@@ -157,3 +157,12 @@ Emir: "hago todo esto hoy mismo". Para que sus empleados partan hoy: tabla `empl
 - Piezas sin auto: 53. Asignadas con certeza 3 (CELK10-016/017 → CEL1523, SWK12M18-068P → Swift gris). Creada la ficha **SFE0712 Hyundai Santa Fe 2.4 G4KE 2010-2012** (borrador, no pública) con sus 15 piezas (14 disponibles, $2,97 M a precio de lista); falta su costo y confirmar si sigue en el patio (tarea #764). Las otras ~35 (SUZ-*, DZIRE1217-*, sueltas) no tienen auto identificable con certeza.
 - Pieza de prueba QA-WEBPAY-001: sin slug y filtrada del catálogo, no la ve ningún cliente; se deja para probar Webpay.
 - Duplicados y piezas que se pisan (mismo N° de parte y mismo auto): ver `supabase/migrations/20261127_fase4_conjuntos_y_cola_disponible.sql` (pendiente de confirmación en Supabase). Probables duplicados para borrar uno: SWGLX-002 = KIT-ECU-CHAPA-SWIFT-K12M-83P20 (mismo kit ECU Swift 2017, $229.990); SWK12M18-070 = SWK12M18-075 (chapa puerta del. der., $45.000).
+
+## 28-nov · protección contra vender dos veces y ventas por rescatar
+- Aplicado: la cola de grupos salta piezas vendidas/sin stock; ML pausa siempre al vender; **conjuntos** (misma pieza publicada de varias formas, se excluyen entre sí: 7 grupos, 17 publicaciones) y **kits** (kit vendido bloquea sus partes; parte vendida bloquea solo el kit: 3 kits de aire acondicionado). Detalle en `supabase/migrations/20261127_fase4_conjuntos_y_cola_disponible.sql`.
+- Papelera: DMAX-001/002/003 (duplicados viejos del D-Max).
+- Cola de grupos: 155 pendientes y **0 publicadas** desde el 26-11: el agente de Chrome no se ha echado a andar.
+- 325 piezas disponibles sin publicar (≈ $29 M a precio de lista): 145 solo necesitan foto (CELAMA, S-Cross, Swift gris), 175 foto + N° de parte.
+- Pedido web #52 (07-11, foco trasero izq. Swift, $39.990) sin pagar y fuera de la ventana del recuperador (14 días): tarea #857 con mensaje y botón de WhatsApp para Emir.
+- Preguntas abiertas para Emir: ¿cuántas ECU "código HD" físicas hay del Celerio 2015-2023? (CELK10-002, -004, -005 y SUZ-CELERIO-K10B-ECU-BCM las incluyen); "Disco de freno trasero" SWK12M18-141 en un Swift que tiene tambor atrás.
+- Sigue pendiente (pide confirmación en Supabase): sincronización cada 6 h del estado real en ML.

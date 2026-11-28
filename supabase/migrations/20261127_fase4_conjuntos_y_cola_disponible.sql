@@ -37,3 +37,12 @@ from (values ('SWK12M18-112','SWK12M18-motor-K12M'),('SWK12M18-100','SWK12M18-mo
              ('SWGLX-002','SWI1723-ecu-chapa-83P20'),('KIT-ECU-CHAPA-SWIFT-K12M-83P20','SWI1723-ecu-chapa-83P20'),
              ('SWK12M18-070','SWK12M18-chapa-del-der'),('SWK12M18-075','SWK12M18-chapa-del-der')) x(sku, c)
 where p.sku = x.sku and p.deleted_at is null;
+
+-- 28-11 (2): APLICADO. Regla de KITS además de conjuntos (función conjunto_no_disponible reemplazada):
+--   metadata.kit_grupo en el kit, metadata.componente_de en sus partes sueltas (mismo valor).
+--   Kit VENDIDO → partes no_disponible. Parte vendida/sin stock → solo el kit no_disponible (las otras partes siguen a la venta).
+--   Probado en transacción revertida: compresor SWK12M18-002 vendido → solo SWK12M18-135 (kit) bloqueado;
+--   kit CEL12-018 vendido → CEL12-023 y CEL12-032 bloqueados.
+-- Kits marcados: SWK12M18-kit-ac (135 kit; 136, 002, 138, 137), CEL12-kit-ac (018; 023, 032), CEL0813-kit-ac (021; 013).
+-- Conjunto agregado: SWK12M18-chapa-inmov-ecu (022, 023, 027, 187: misma chapa/llave/inmovilizador del Swift gris).
+-- Papelera (reversible): DMAX-001/002/003, duplicados viejos (jul) de DMAX25BT-CONDENSADOR-AC / -RADIADOR-MOTOR / -INTERCOOLER.
