@@ -1,6 +1,7 @@
 -- MERCADO LIBRE: ESTADO REAL
--- 28-11: APLICADA la parte 1 (crm_products_meli_sync: pausa siempre al vender). PENDIENTE la parte 2 (tabla meli_sync_req,
--- meli_estado_disparar/procesar y los 2 cron): Supabase pide confirmación de Emir para ese bloque.
+-- 28-11: APLICADA COMPLETA (en partes). Primera corrida: 120 publicaciones → 76 activas, 35 en revisión, 9 pausadas; 0 activas
+-- con pieza vendida. Motivos de revisión (API moderations/infractions): fotos con plantilla/logo/contacto, título o fotos que no
+-- coinciden, faltan compatibilidades. Arreglada 1 (ALTO800-REFRI-001: solo foto limpia → activa). Resto en tarea #1008 para Emir.
 -- Hallazgo 26-11: 2 piezas VENDIDAS seguían ACTIVAS en ML (puerta del. izq. Swift SWK12M18-150, espejo SWK12M18-071); ya pausadas a mano.
 -- Causa: crm_products_meli_sync solo encolaba la pausa si el registro decía meli_status='active', y el registro estaba desactualizado
 -- (30 de 33 "pausadas" estaban activas en ML).
