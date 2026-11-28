@@ -217,6 +217,17 @@
     X-Robots-Tag = "noindex, nofollow"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://connect.facebook.net; connect-src 'self' https://zlyforhywunqhitrdreo.supabase.co https://esm.sh https://*.facebook.com https://graph.facebook.com; frame-src https://*.facebook.com; img-src 'self' data: https://zlyforhywunqhitrdreo.supabase.co https://*.facebook.com https://*.fbcdn.net; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 
+# Recortador: el modelo de quitar fondo (gratis, corre en el navegador) se carga desde jsDelivr y sus datos desde
+# staticimgly.com; usa WebAssembly y workers. Sin esto la CSP de /admin/* lo bloquea y el botón "Recortar" no hace nada.
+[[headers]]
+  for = "/admin/recortador.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://esm.sh https://cdn.jsdelivr.net blob:; connect-src 'self' https://zlyforhywunqhitrdreo.supabase.co https://esm.sh https://cdn.jsdelivr.net https://staticimgly.com data: blob:; worker-src 'self' blob:; img-src 'self' data: blob: https://zlyforhywunqhitrdreo.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+
 # Cache agresivo para assets estáticos
 [[headers]]
   for = "/styles.css"

@@ -67,15 +67,38 @@ async function modelo() {
   removeBackground = (src) => mod.removeBackground(src, { output: { format: 'image/png', quality: 0.9 } });
   $('#msg').textContent = ''; return removeBackground;
 }
+// Pieza recortada → fondo blanco puro, cuadrada 1200×1200, pieza centrada con margen, JPG liviano.
+// Es lo que pide Mercado Libre para la foto principal y se ve igual en la web, Facebook y WhatsApp
+// (un PNG transparente se ve con fondo negro en WhatsApp oscuro y pesa varias veces más).
+async function aBlanco(png) {
+  const bmp = await createImageBitmap(png);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const c1 = document.createElement('canvas'); c1.width = w; c1.height = h;
+  const x1 = c1.getContext('2d'); x1.drawImage(bmp, 0, 0, w, h);
+  const a = x1.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (a[(y * w + x) * 4 + 3] > 16) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+  if (maxX < 0) { minX = 0; minY = 0; maxX = w - 1; maxY = h - 1; }
+  const bw = maxX - minX + 1, bh = maxY - minY + 1, S = 1200, pad = Math.round(S * 0.08);
+  const s = Math.min((S - 2 * pad) / bw, (S - 2 * pad) / bh);
+  const c2 = document.createElement('canvas'); c2.width = S; c2.height = S;
+  const x2 = c2.getContext('2d'); x2.fillStyle = '#ffffff'; x2.fillRect(0, 0, S, S);
+  x2.imageSmoothingQuality = 'high';
+  x2.drawImage(c1, minX, minY, bw, bh, Math.round((S - bw * s) / 2), Math.round((S - bh * s) / 2), Math.round(bw * s), Math.round(bh * s));
+  return await new Promise((ok, mal) => c2.toBlob((b) => (b ? ok(b) : mal(new Error('no pude generar el JPG'))), 'image/jpeg', 0.9));
+}
 async function recortar(el) {
   const tipo = el.dataset.tipo, id = Number(el.dataset.id); const st = el.querySelector('.st'); const img = el.querySelector('img');
   try {
     st.textContent = 'recortando…'; const rb = await modelo();
     const src = abs(img.getAttribute('src'));
     const r = await fetch(src, { mode: 'cors' }); if (!r.ok) throw new Error('no pude bajar la foto'); const blob0 = await r.blob();
-    const blob = await rb(blob0);
-    const nombre = tipo === 'vehiculo' ? `png/auto-${id}-${Date.now()}.png` : `png/foto-limpia-${id}-${Date.now()}.png`; // "foto" en el nombre = Mercado Libre la toma como foto limpia
-    const { error } = await supabase.storage.from('product-images').upload(nombre, blob, { contentType: 'image/png', upsert: true, cacheControl: '31536000' }); if (error) throw error;
+    const png = await rb(blob0);
+    // Autos: PNG transparente (para el Diseñador). Piezas: fondo blanco en JPG (web, Mercado Libre, Facebook).
+    const blob = tipo === 'vehiculo' ? png : await aBlanco(png);
+    const nombre = tipo === 'vehiculo' ? `png/auto-${id}-${Date.now()}.png` : `png/foto-limpia-${id}-${Date.now()}.jpg`; // "foto" en el nombre = Mercado Libre la toma como foto limpia
+    const { error } = await supabase.storage.from('product-images').upload(nombre, blob, { contentType: tipo === 'vehiculo' ? 'image/png' : 'image/jpeg', upsert: true, cacheControl: '31536000' }); if (error) throw error;
     const { data: { publicUrl } } = supabase.storage.from('product-images').getPublicUrl(nombre);
     const { error: e2 } = await supabase.rpc('recortador_guardar', { p_tipo: tipo, p_id: id, p_url: publicUrl }); if (e2) throw e2;
     img.src = publicUrl; el.classList.add('done'); st.textContent = 'guardado ✓'; el.querySelector('button').remove();
