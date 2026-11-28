@@ -1,0 +1,18 @@
+-- AGENTE BUSCADOR DE CLIENTES EN GRUPOS DE FACEBOOK (aplicado en producción el 28-11-2026 vía MCP, en partes)
+-- Facebook no tiene API para leer grupos: el agente (Claude en el Chrome de Emir / Cowork) lee los posts y los envía aquí;
+-- el sistema busca en el stock, arma el comentario y lleva el registro. Página: /admin/grupos-clientes.html.
+-- Tabla grupos_pedidos (post_url único; estados nuevo/no_es_pedido/sin_stock/propuesto/aprobado/comentando/comentado/fallido/descartado).
+-- grupos_facebook.revisado_at (ronda de revisión de los 63 grupos).
+-- grupos_pedido_registrar(jsonb): por cada post (una o varias piezas): limpia lado/año/artículos, sinónimos (busqueda_variantes),
+--   el producto debe EMPEZAR con la pieza pedida (kit piola de capot ≠ capot), modelo vía grupos_modelos, lado chofer=izquierdo
+--   filtrado aparte, sin "trasero" se prefiere delantero, precio > 0. Un solo comentario por post con todas las piezas que hay
+--   (formato de la skill responder-pedidos-grupos-facebook), pregunta color / versión / lado cuando corresponde, "Nuevo no tenemos,
+--   pero sí original usado" si piden nuevo. Sin stock → queda como demanda. Propuestos → aviso al celular (notificar).
+--   crm_settings.grupos_pedidos_auto=true aprueba solo los sin dudas y con foto (por defecto: false, aprueba Emir).
+-- grupos_pedido_siguiente(): más reciente primero, tope crm_settings.grupos_comentarios_max_dia (20), 60-120 s entre comentarios,
+--   descarta si la pieza se vendió mientras esperaba. grupos_pedido_resultado / grupos_pedido_decidir / grupos_para_revisar /
+--   grupos_marcar_revisado / grupos_pedidos_lista (resumen + demanda sin stock 30 días).
+-- busqueda_variantes: + chofer/conductor = izquierdo, acompañante = derecho, barra frontal = refuerzo parachoque, capot = capó, espejo = retrovisor.
+-- Probado en transacción revertida con los posts reales del 27-11 (Suzuki Sx4 Chile): Francisco → parachoque $85.000, refuerzo $85.000,
+--   tapabarro izq. $70.000, foco delantero izq. $30.000 + "¿De qué color es tu auto?"; Pablo (compresor nuevo) → "Nuevo no tenemos,
+--   pero sí original usado: compresor SX4 $154.990"; "vendo mi SX4" → no_es_pedido; "turbo SX4" → sin_stock.

@@ -166,3 +166,7 @@ Emir: "hago todo esto hoy mismo". Para que sus empleados partan hoy: tabla `empl
 - Pedido web #52 (07-11, foco trasero izq. Swift, $39.990) sin pagar y fuera de la ventana del recuperador (14 días): tarea #857 con mensaje y botón de WhatsApp para Emir.
 - Preguntas abiertas para Emir: ¿cuántas ECU "código HD" físicas hay del Celerio 2015-2023? (CELK10-002, -004, -005 y SUZ-CELERIO-K10B-ECU-BCM las incluyen); "Disco de freno trasero" SWK12M18-141 en un Swift que tiene tambor atrás.
 - **Sincronización con ML cada 6 h: aplicada.** Primera corrida: 76 activas, 35 en revisión (no se venden), 9 pausadas, 0 vendidas activas. Motivos de ML: fotos con plantilla/logo/teléfono (la regla: archivo con "foto" en el nombre = foto limpia para ML), título o fotos que no coinciden (13 del Audi A4), faltan compatibilidades (7). Arreglada 1; las otras 34 en la tarea #1008.
+
+## 28-nov (2) · Agente buscador de clientes en grupos
+- `/admin/grupos-clientes.html` + `grupos_pedidos` + RPCs (ver `supabase/migrations/20261128_fase4_clientes_en_grupos.sql` y `docs/equipo-ia/clientes_en_grupos.md`). Lo opera el agente de Chrome/Cowork; Emir aprueba desde el celular. Probado con los posts reales del video de Emir (27-11, Suzuki Sx4 Chile).
+- Recortador: piezas sobre fondo blanco 1200×1200 JPG; CSP propia para que cargue el modelo (antes bloqueado).
