@@ -37,6 +37,11 @@ pre{background:#f7f7f8;border-radius:10px;padding:.6rem;white-space:pre-wrap;wor
 <main>
   <div class="card"><div class="kpi" id="kpi">cargando…</div></div>
 
+  <div class="card" id="cfgCard">
+    <h2>⚙️ Modo de trabajo</h2>
+    <div id="cfg" class="note">cargando…</div>
+  </div>
+
   <div class="card">
     <h2>Por aprobar <span class="note">(lo que el agente encontró y tenemos en stock)</span></h2>
     <div id="porAprobar" class="note">cargando…</div>
@@ -118,6 +123,19 @@ async function cargar() {
   $('#recientes').innerHTML = R.length ? `<table><tr><th>Quién</th><th>Pide</th><th>Estado</th><th>Detalle</th></tr>${R.map((x) => `<tr><td>${esc(x.autor || '')}<div class="note">${esc(x.grupo_nombre || '')}</div></td><td>${esc([x.pieza, x.vehiculo].filter(Boolean).join(' · '))}</td><td><span class="tag ${T[x.estado] || ''}">${esc((x.estado || '').replace(/_/g, ' '))}</span></td><td>${esc(x.detalle || x.motivo || '')}</td></tr>`).join('')}</table>` : 'Todavía nada.';
 }
 
+async function cargarCfg(cambios) {
+  const { data: c, error } = await supabase.rpc('grupos_config', cambios || {});
+  if (error) { $('#cfg').innerHTML = `<div class="warn">${esc(error.message)}</div>`; return; }
+  $('#cfg').innerHTML = `<div class="${c.auto ? 'okbox' : 'warn'}">${c.auto
+      ? '<b>Automático encendido.</b> Los pedidos claros (tenemos la pieza, tiene foto y no hay que preguntar color, versión ni lado) se comentan sin esperar tu aprobación. Los que tienen dudas igual te llegan para aprobar.'
+      : '<b>Automático apagado.</b> Todo comentario espera tu aprobación aquí.'}</div>
+    <div class="row"><button class="btn ${c.auto ? '' : 'ok'}" id="cfgAuto">${c.auto ? 'Apagar automático' : 'Encender automático'}</button></div>
+    <div class="row" style="align-items:center"><label class="note" style="flex:1 1 150px">Máximo de comentarios por día</label><input id="cfgMax" type="number" min="1" max="40" value="${c.max_dia}" style="flex:0 0 90px"><button class="btn" id="cfgMaxOk" style="flex:0 0 110px">Guardar</button></div>
+    <div class="note" style="margin-top:.4rem">Facebook castiga a las cuentas que comentan mucho y rápido. Sube el máximo solo después de 1 o 2 semanas sin avisos.</div>`;
+  $('#cfgAuto').onclick = () => cargarCfg({ p_auto: !c.auto });
+  $('#cfgMaxOk').onclick = () => cargarCfg({ p_max: Number($('#cfgMax').value) });
+}
+
 function parse(t) {
   t = t.trim(); if (!t) return { items: [], malas: [], txtMalas: [] };
   if (t.startsWith('[')) return { items: JSON.parse(t), malas: [], txtMalas: [] };
@@ -184,7 +202,7 @@ document.addEventListener('click', async (e) => {
   cargar();
 });
 
-await cargar();
+await Promise.all([cargar(), cargarCfg()]);
 </script>
 </body>
 </html>

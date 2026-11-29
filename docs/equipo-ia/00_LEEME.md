@@ -170,3 +170,10 @@ Emir: "hago todo esto hoy mismo". Para que sus empleados partan hoy: tabla `empl
 ## 28-nov (2) · Agente buscador de clientes en grupos
 - `/admin/grupos-clientes.html` + `grupos_pedidos` + RPCs (ver `supabase/migrations/20261128_fase4_clientes_en_grupos.sql` y `docs/equipo-ia/clientes_en_grupos.md`). Lo opera el agente de Chrome/Cowork; Emir aprueba desde el celular. Probado con los posts reales del video de Emir (27-11, Suzuki Sx4 Chile).
 - Recortador: piezas sobre fondo blanco 1200×1200 JPG; CSP propia para que cargue el modelo (antes bloqueado).
+
+## 29-nov · "Activa todo"
+- **Clientes en grupos: automático encendido**, tope 10 comentarios/día la primera semana. Tarjeta "Modo de trabajo" en `/admin/grupos-clientes.html` para apagarlo o cambiar el tope (RPC `grupos_config`). Sigue sin correr en vivo: falta programar el agente en Cowork en el PC de Emir (no se puede desde la nube: Facebook necesita su Chrome con su sesión).
+- **Bug corregido en ventas de caja**: al aprobar "marcar vendida", el sistema dejaba stock 0 aunque hubiera 2 unidades (p. ej. piezas mecánicas del SX4 azul + rojo, que comparten ficha). Ahora descuenta 1 y solo marca vendida al llegar a 0. Puede que ya se hayan perdido unidades de piezas "(c/u)" del Swift gris (soporte de motor, tensor frontal, espejo, tapabarro delantero): tarea #1051 para que Emir las cuente.
+- Ventas de caja confirmadas (claras): cuerpo de aceleración SX4 (#626, stock 2→1), cremallera SX4 (#855, 2→1), tapabarro der. SX4 rojo (#856, vendido). Quedan 5 ambiguas para Emir (#64 foco SX4 sin lado, #102 lote Swift, #107 dos cajas Celerio con 4 candidatas, #129 kit encendido "Celerio negro" sin auto negro registrado, #642 llanta suelta de un juego).
+- ML: de las 38 pausadas con stock (tarea #644) queda 1, el motor K12M SWK12M18-100, pausado a propósito el 20-11; en la web dice "requiere empaquetadura de culata" y en ML no: no se reactiva sin corregir el aviso.
+- Garantía: las fichas públicas del SX4 azul y del Swift gris decían "sin garantía"; corregido a la política real (7 días en todo salvo piezas eléctricas, que se prueban antes de entregar).
