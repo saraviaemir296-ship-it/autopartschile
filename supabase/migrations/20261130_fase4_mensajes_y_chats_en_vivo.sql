@@ -35,3 +35,7 @@ grant select on public.v_wa_revisar_en_vivo to authenticated;
 -- 7) SX41010R-091 (capot SX4 rojo) → vendida: vendido 16-nov con la máscara según notas del vehículo.
 -- 8) CIAZ18-PLATA: costo_compra 1.000.000 y fecha 21-11 (de sus notas). Despiece listo para generar (155 piezas en simulación)
 --    cuando Emir confirme dirección y frenos traseros.
+
+-- 9) Edge function meli-publish v16: si ningún archivo se llama "*foto*", a ML van las fotos SIN la promo (*promo*).
+--    Antes mandaba todas con la promo primero (las 24 piezas cargadas el 30-11 tienen la promo como images[0]) → revisión en ML.
+-- 10) SX40515-186 (chapa de capot SX4): quedaba 1 de 2 (venta de caja del 06-11 vendió una); aviso MLC2405453257 reactivado.

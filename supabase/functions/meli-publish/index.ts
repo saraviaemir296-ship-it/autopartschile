@@ -5,6 +5,7 @@
 // v14: en ML usa solo fotos limpias (archivo con "foto" en el nombre) si existen, porque ML modera
 //      las imágenes promo con sellos; compatibilidades con domain_id y en lotes de 10.
 // v15: la descripción incluye metadata.nota_estado (detalles visibles: rayones, color, mica opaca).
+// v16 (30-nov): sin archivos "foto", se excluye la imagen promo (*promo*) de las fotos para ML.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -263,9 +264,12 @@ Deno.serve(async (req) => {
       if (!pics.length) throw new Error("Sin foto real (Mercado Libre la exige)");
       // ML pausa publicaciones cuya foto trae sellos/precios (imagen promo). Si hay fotos limpias
       // (archivo con "foto" en el nombre), se usan solo esas en ML; la promo queda para la web y Facebook.
-      const clean = pics.filter((u) => /foto/i.test(u.split("/").pop() || ""));
-      const mlPics = clean.length ? clean : pics;
-      res.ml_pics = clean.length ? `${clean.length} foto(s) limpia(s)` : "solo imagen promo (riesgo de revisión en ML)";
+      // v16: si no hay archivos "foto", se mandan las demás SIN la promo (archivo *promo*), que ML manda a revisión.
+      const archivo = (u: string) => u.split("/").pop() || "";
+      const clean = pics.filter((u) => /foto/i.test(archivo(u)));
+      const sinPromo = pics.filter((u) => !/promo|plantilla|portada/i.test(archivo(u)));
+      const mlPics = clean.length ? clean : sinPromo.length ? sinPromo : pics;
+      res.ml_pics = clean.length ? `${clean.length} foto(s) limpia(s)` : sinPromo.length ? `${sinPromo.length} foto(s) sin la promo` : "solo imagen promo (riesgo de revisión en ML)";
 
       const t = title(p);
       const cat = await pickCategory(tk, p, t);
