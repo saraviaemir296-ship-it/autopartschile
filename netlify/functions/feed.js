@@ -73,7 +73,7 @@ function xmlEscape(s) {
 function realImage(p) {
   const imgs = Array.isArray(p.images) ? p.images : [];
   const url = imgs.find(function (u) {
-    return typeof u === 'string' && u && !/favicon|placeholder|logo|-promo\./i.test(u);
+    return typeof u === 'string' && u && !/favicon|placeholder|logo|-promo/i.test(u);
   });
   if (!url) return null;
   return /^https?:\/\//.test(url) ? url : SITE_URL + (url.charAt(0) === '/' ? '' : '/') + url;
