@@ -5,6 +5,7 @@
 // v14: en ML usa solo fotos limpias (archivo con "foto" en el nombre) si existen, porque ML modera
 //      las imágenes promo con sellos; compatibilidades con domain_id y en lotes de 10.
 // v15: la descripción incluye metadata.nota_estado (detalles visibles: rayones, color, mica opaca).
+// v17 (30-nov): nunca manda a ML imágenes editadas (*promo*, *-promo-e*, plantilla, portada), ni siquiera si el nombre trae "foto".
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -128,7 +129,7 @@ async function addCompat(tk: string, itemId: string | null, p: any) {
   const c = compat(p);
   if (!c.make || !c.model) return { ok: false, error: "sin marca/modelo" };
   const D = "MLC-CARS_AND_VANS_FOR_COMPATIBILITIES";
-  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   const b = await ml(tk, "POST", `/catalog_domains/${D}/attributes/BRAND/top_values`, {});
   const brand = (Array.isArray(b.data) ? b.data : []).find((x: any) => norm(x.name) === norm(c.make));
   if (!brand) return { ok: false, error: "marca no encontrada en catálogo ML" };
@@ -261,11 +262,12 @@ Deno.serve(async (req) => {
       if (p.part_status === "vendida" || p.part_status === "no_disponible") throw new Error("Marcada como " + p.part_status);
       const pics = realImages(p.images);
       if (!pics.length) throw new Error("Sin foto real (Mercado Libre la exige)");
-      // ML pausa publicaciones cuya foto trae sellos/precios (imagen promo). Si hay fotos limpias
-      // (archivo con "foto" en el nombre), se usan solo esas en ML; la promo queda para la web y Facebook.
-      const clean = pics.filter((u) => /foto/i.test(u.split("/").pop() || ""));
-      const mlPics = clean.length ? clean : pics;
-      res.ml_pics = clean.length ? `${clean.length} foto(s) limpia(s)` : "solo imagen promo (riesgo de revisión en ML)";
+      // ML pausa publicaciones con fotos editadas (sellos, texto, logos). Solo se mandan fotos reales sin editar.
+      const archivo = (u: string) => u.split("/").pop() || "";
+      const sinEditar = pics.filter((u) => !/promo|plantilla|portada/i.test(archivo(u)));
+      const clean = sinEditar.filter((u) => /foto/i.test(archivo(u)));
+      const mlPics = clean.length ? clean : sinEditar.length ? sinEditar : pics;
+      res.ml_pics = sinEditar.length ? `${mlPics.length} foto(s) real(es) sin editar` : "solo imagen promo (riesgo de revisión en ML)";
 
       const t = title(p);
       const cat = await pickCategory(tk, p, t);
