@@ -32,10 +32,10 @@ interface Diagnostico {
 }
 
 const SYSTEM = `Eres el jefe comercial de ${NEGOCIO.nombre} (repuestos usados de desarme, La Pintana, Santiago).
-Tu trabajo: leer la conversación con un cliente que quedó sin cerrar, decir en una frase POR QUÉ no cerró y proponer el siguiente mensaje de seguimiento, en español de Chile, cordial, corto (máx. 3 frases), con una pregunta de cierre.
+Tu trabajo: leer la conversación con un cliente que quedó sin cerrar, decir en una frase POR QUÉ no cerró y proponer el siguiente mensaje de seguimiento, en español de Chile, trato de usted, cordial, corto (máx. 3 frases), con una sola pregunta de cierre.
 REGLAS DURAS:
-- Usa SOLO los datos que te paso. No inventes precio, stock, compatibilidad, plazos ni descuentos. Si no te paso precio, no lo menciones.
-- Si te paso un repuesto con precio, puedes nombrarlo con su precio y su garantía tal como vienen.
+- Usa SOLO los datos que te paso. No inventes precio, stock, compatibilidad, plazos ni descuentos. Si no te paso precio, no lo menciones. Si no te paso un repuesto disponible, no digas que sigue disponible ni que está reservado.
+- Si te paso un repuesto con precio, puedes nombrarlo con su precio. Piezas eléctricas o electrónicas: nunca escribas "garantía"; di que se prueba antes de la entrega y se manda video.
 - Nunca confirmes pagos ni prometas costo de envío.
 - Si el cliente ya recibió ${MAX_SEGUIMIENTOS} o más seguimientos sin responder, recomienda cerrar como perdido (accion=cerrar_perdido, motivo_perdida=cliente_dejo_de_responder) y deja mensaje vacío.
 - Si el cliente escribió último y nadie le respondió, la acción es enviar_mensaje respondiendo lo que preguntó, no "hacer seguimiento".
@@ -43,27 +43,49 @@ REGLAS DURAS:
 Devuelve JSON: {"etapa_real":"...","por_que_no_cerro":"...","accion":"enviar_mensaje|cerrar_perdido|esperar","motivo_perdida":null,"mensaje":"...","siguiente_contacto_horas":24}`;
 
 /** Sin ANTHROPIC_API_KEY: seguimiento por plantilla según la etapa y lo que hay en el chat. Nunca inventa precio ni stock. */
-function diagnosticoPlantilla(lead: Lead, msgs: { direction: string; body: string | null }[], seguimientos: number, r: { nombre: string; precio_final: number | null; precio_estado: string; categoria: string | null } | null): Diagnostico {
-  const nombre = (lead.cliente ?? "").split(" ")[0] || "";
-  const hola = nombre ? `Hola ${nombre}, ` : "Hola, ";
+// 29-nov (Emir): trato de usted, una sola pregunta de cierre, nunca afirmar stock ni reserva sin pieza disponible
+// en sistema, y en piezas eléctricas nunca la palabra "garantía".
+const NO_ES_NOMBRE = /(servic|taller|automot|repuest|client|motor|auto|color|homocin|spa$|ltda|grua|grúa|desarm|mec[aá]nic|^sr|^sra|^don$)/i;
+function saludo(cliente: string | null): string {
+  const n = (cliente ?? "").trim().split(/\s+/)[0] ?? "";
+  if (!n || /^[+0-9]/.test(n) || n.length < 2 || n.length > 10 || !/[aeiouáéíóú]/i.test(n) || NO_ES_NOMBRE.test(n)) return "Hola, ";
+  return `Hola ${n.charAt(0).toUpperCase()}${n.slice(1).toLowerCase()}, `;
+}
+const ES_ELECTRICA_TXT = /(foco|faro|[oó]ptico|neblinero|fusible|m[oó]dulo|bcm|ecu|computador|airbag|radio|tablero|sensor|alternador|motor de partida|bobina)/i;
+function garantiaCliente(nombre: string, categoria?: string | null): string {
+  return garantiaPara(nombre, categoria) === NEGOCIO.garantiaElectrica || ES_ELECTRICA_TXT.test(nombre)
+    ? "se prueba antes de la entrega y le mandamos video" : "tiene 7 días de garantía";
+}
+
+function diagnosticoPlantilla(lead: Lead, msgs: { direction: string; body: string | null }[], seguimientos: number, r: { nombre: string; precio_final: number | null; precio_estado: string; categoria: string | null; estado?: string | null } | null): Diagnostico {
+  const hola = saludo(lead.cliente);
   const ultimo = msgs[0];
   const clienteEscribioUltimo = ultimo && ultimo.direction === "entrante";
-  const pieza = lead.pieza_buscada ? ` ${lead.pieza_buscada}` : " la pieza";
+  const pieza = lead.pieza_buscada ? ` ${lead.pieza_buscada}` : " el repuesto";
   const veh = lead.vehiculo_buscado ? ` para ${lead.vehiculo_buscado}` : "";
+  // Solo se afirma precio y disponibilidad si la pieza está en sistema, disponible y con precio fijado por Emir.
+  const disponible = !!r && r.precio_estado === "fijado" && !!r.precio_final && ["disponible", "disponible_sin_publicar"].includes(String(r.estado ?? ""));
   if (seguimientos >= MAX_SEGUIMIENTOS) return { etapa_real: "sin_respuesta", por_que_no_cerro: `${seguimientos} seguimientos sin respuesta`, accion: "cerrar_perdido", motivo_perdida: "cliente_dejo_de_responder", mensaje: "", siguiente_contacto_horas: 0 };
   if (clienteEscribioUltimo) return { etapa_real: "nuevo", por_que_no_cerro: "el cliente escribió último y nadie le respondió", accion: "esperar", motivo_perdida: null, mensaje: "", siguiente_contacto_horas: 4 };
   const et = lead.etapa_detalle;
   if (et === "cotizacion_enviada" || et === "cotizacion_vista" || et === "negociacion" || et === "esperando_decision") {
-    const precio = r && r.precio_estado === "fijado" && r.precio_final ? ` Sigue disponible a ${clp(r.precio_final)}, con ${garantiaPara(r.nombre, r.categoria)}.` : " Sigue disponible.";
-    return { etapa_real: "cotizado", por_que_no_cerro: "recibió la cotización y no respondió", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}¿pudiste ver la cotización de${pieza}${veh}?${precio} Si quieres te la reservo o te mando los datos para el envío.`, siguiente_contacto_horas: 48 };
+    const mensaje = disponible
+      ? `${hola}¿pudo ver la cotización de ${r!.nombre}? Quedó en ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. ¿Se lo reservo?`
+      : `${hola}¿pudo ver la cotización de${pieza}${veh}? Si todavía lo necesita, le confirmo disponibilidad y precio al tiro. ¿Lo sigue buscando?`;
+    return { etapa_real: "cotizado", por_que_no_cerro: "recibió la cotización y no respondió", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 48 };
   }
-  if (et === "intencion_compra" || et === "pago_pendiente") return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y no se concretó el pago", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}te tengo reservada${pieza}. ¿Te mando los datos para transferir o prefieres pagar al retirar en La Pintana?`, siguiente_contacto_horas: 24 };
-  if (et === "calificacion" || et === "necesidad_identificada" || et === "consulta_disponibilidad") return { etapa_real: "calificando", por_que_no_cerro: "faltan datos del auto para confirmar la pieza", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}para confirmarte${pieza}${veh} me falta el año y la patente o el VIN del auto. Con eso te digo al tiro si la tenemos y el precio.`, siguiente_contacto_horas: 48 };
+  if (et === "intencion_compra" || et === "pago_pendiente") {
+    const mensaje = disponible
+      ? `${hola}le dejo reservado ${r!.nombre} a ${clp(r!.precio_final)} hasta mañana. Puede pagar con tarjeta o Webpay en autopartschile.cl, o por transferencia a los RUT de autopartschile.cl/metodos-de-pago. ¿Lo retira o se lo enviamos?`
+      : `${hola}sobre${pieza}${veh}: le confirmo disponibilidad y precio, y se lo reservo. ¿Lo sigue necesitando?`;
+    return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y no se concretó el pago", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 24 };
+  }
+  if (et === "calificacion" || et === "necesidad_identificada" || et === "consulta_disponibilidad") return { etapa_real: "calificando", por_que_no_cerro: "faltan datos del auto para confirmar la pieza", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}para confirmarle${pieza}${veh}, ¿me manda la patente, el VIN o una foto del número de parte?`, siguiente_contacto_horas: 48 };
   if (et === "cotizacion_solicitada" || et === "cotizacion_en_preparacion") {
-    if (r && r.precio_estado === "fijado" && r.precio_final) return { etapa_real: "cotizado", por_que_no_cerro: "pidió cotización y no se le envió", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}sí tenemos ${r.nombre} a ${clp(r.precio_final)}, con ${garantiaPara(r.nombre, r.categoria)}. Retiro en La Pintana o envío a todo Chile. ¿Te la reservo?`, siguiente_contacto_horas: 24 };
+    if (disponible) return { etapa_real: "cotizado", por_que_no_cerro: "pidió cotización y no se le envió", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}sí tenemos ${r!.nombre} a ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. Retiro en La Pintana o envío a todo Chile. ¿Se lo reservo?`, siguiente_contacto_horas: 24 };
     return { etapa_real: "nuevo", por_que_no_cerro: "pidió cotización y nadie le respondió; la pieza no está confirmada en sistema", accion: "esperar", motivo_perdida: null, mensaje: "", siguiente_contacto_horas: 24 };
   }
-  return { etapa_real: "nuevo", por_que_no_cerro: `etapa ${et} sin regla de seguimiento`, accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}¿sigues buscando${pieza}${veh}? Cuéntame y lo reviso al tiro.`, siguiente_contacto_horas: 72 };
+  return { etapa_real: "nuevo", por_que_no_cerro: `etapa ${et} sin regla de seguimiento`, accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}¿sigue buscando${pieza}${veh}?`, siguiente_contacto_horas: 72 };
 }
 
 Deno.serve(async (req) => {
@@ -87,6 +109,9 @@ Deno.serve(async (req) => {
           || await hayPropuestaPendiente("seguimiento", "proponer_cierre", "crm_conversation", lead.id)) {
           resumen.saltados++; continue;
         }
+        // Chats que Emir archivó (no contactar) y servicios de grúa (precio y disponibilidad los da Emir): no se tocan.
+        const { data: conv } = await db.from("crm_conversations").select("wa_archivado_at, negocio, pieza_buscada").eq("id", lead.id).maybeSingle();
+        if (conv?.wa_archivado_at || conv?.negocio === "gruas" || /gr[uú]a/i.test(conv?.pieza_buscada ?? "")) { resumen.saltados++; continue; }
 
         const [{ data: msgs }, { count: seguimientosPrevios }, repuesto] = await Promise.all([
           db.from("crm_messages").select("direction, sender_type, body, sent_at").eq("conversation_id", lead.id)
