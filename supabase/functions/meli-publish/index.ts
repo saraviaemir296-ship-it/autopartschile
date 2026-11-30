@@ -62,7 +62,7 @@ function errorCauses(d: any): any[] {
 
 function realImages(arr: unknown): string[] {
   return (Array.isArray(arr) ? arr : [])
-    .filter((u) => typeof u === "string" && u && !/favicon|placeholder|logo|-promo\./i.test(u))
+    .filter((u) => typeof u === "string" && u && !/favicon|placeholder|logo/i.test(u))
     .map((u: string) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith("/") ? "" : "/") + u));
 }
 
