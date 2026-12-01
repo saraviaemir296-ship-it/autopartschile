@@ -6,6 +6,7 @@ const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
 const SITE = 'https://autopartschile.cl';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+const { fetchAll } = require('./lib/fetch-all');
 const { MODELOS, repuestosSuzuki, deModelo, MOTORES, tieneCodigo, motorDe } = require('./modelo');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const x = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
@@ -13,7 +14,7 @@ const x = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;
 exports.handler = async () => {
   try {
     const [ps, vs, suz] = await Promise.all([
-      fetch(SUPABASE_URL + '/rest/v1/products?select=slug,updated_at,part_status,stock&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&order=updated_at.desc', { headers: H }).then((r) => (r.ok ? r.json() : [])),
+      fetchAll(SUPABASE_URL + '/rest/v1/products?select=slug,updated_at,part_status,stock&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&order=updated_at.desc,id.asc', H).catch(() => []),
       fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=slug,updated_at&is_active=eq.true&slug=not.is.null', { headers: H }).then((r) => (r.ok ? r.json() : [])),
       repuestosSuzuki(),
     ]);

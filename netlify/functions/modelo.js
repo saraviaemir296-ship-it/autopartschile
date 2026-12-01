@@ -61,6 +61,8 @@ const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? '' 
 const realImgs = (a) => (Array.isArray(a) ? a : []).filter((u) => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)).map(abs);
 const ldJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
+const { fetchAll } = require('./lib/fetch-all');
+
 async function api(path) {
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: H });
@@ -250,7 +252,7 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 
 // Todos los repuestos Suzuki publicados (una consulta), para las páginas por tipo de pieza.
 async function repuestosSuzuki() {
-  const prods = await api('products?select=sku,name,slug,price_sale,images,oem_number,part_status,stock,vehicle_compatibility&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&or=(vehicle_compatibility->>make.ilike.suzuki,name.ilike.*suzuki*)&order=updated_at.desc&limit=3000');
+  const prods = await fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,images,oem_number,part_status,stock,vehicle_compatibility&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&or=(vehicle_compatibility->>make.ilike.suzuki,name.ilike.*suzuki*)&order=updated_at.desc,id.asc', H).catch((e) => { console.error('repuestosSuzuki', e.message); return []; });
   return prods.filter((p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0 && !/^QA-/i.test(p.sku || ''));
 }
 const modeloDeProd = (p) => (p.vehicle_compatibility && p.vehicle_compatibility.model) || p.name;
