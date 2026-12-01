@@ -21,8 +21,15 @@
 
   function plain(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
+  // Categorías oficiales (las mismas del filtro). Si la base ya trae una, manda la base (normalizada el 01-12-2026).
+  var CANON = ['Airbags y seguridad', 'Parachoques', 'Puertas y portalón', 'Espejos', 'Ópticos y focos', 'Cajas de cambio y transmisión',
+    'Aire acondicionado y calefacción', 'Refrigeración', 'Eléctrico y electrónica', 'Combustible', 'Frenos', 'Dirección', 'Suspensión y ejes',
+    'Vidrios y alzavidrios', 'Interior', 'Carrocería', 'Vehículo completo', 'Motores y componentes', 'Otros repuestos'];
+  var CANON_P = {};
   function categoria(cat, name) {
+    if (!CANON_P.__ok) { CANON.forEach(function (x) { CANON_P[plain(x)] = x; }); CANON_P.__ok = true; }
     var n = plain(name), c = plain(cat);
+    if (CANON_P[c] && c !== '__ok') return CANON_P[c];
     function t(re, s) { return re.test(s); }
     if (t(/airbag/, n) || t(/airbag|seguridad/, c)) return 'Airbags y seguridad';
     if (t(/parachoque/, n)) return 'Parachoques';

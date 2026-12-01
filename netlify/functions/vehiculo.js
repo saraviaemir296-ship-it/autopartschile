@@ -101,6 +101,8 @@ ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
     .replace(/<title id="pageTitle">[\s\S]*?<\/title>/, `<title id="pageTitle">${esc(title)}</title>`)
     .replace(/<meta id="metaDesc" name="description" content="[^"]*">/, `<meta id="metaDesc" name="description" content="${esc(desc)}">\n<link rel="canonical" href="${esc(url)}">\n<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}\n<script type="application/ld+json" id="ssr-ld">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`)
     .replace('<p style="text-align:center;padding:3rem 0;color:#888;">Cargando vehículo...</p>', ssr);
+  // Sin piezas disponibles la página es contenido pobre para Google: se muestra igual, pero no se indexa.
+  if (!ps.length) out = out.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">');
 
   return { statusCode: 200, headers: { ...html, 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' }, body: out };
 };

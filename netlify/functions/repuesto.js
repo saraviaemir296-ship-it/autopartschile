@@ -137,12 +137,15 @@ exports.handler = async (event) => {
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Product', '@id': url + '#producto', name: h1, sku: p.sku, url, inLanguage: 'es-CL',
     description: p.description || desc, category: p.category || 'Repuestos de autos', disambiguatingDescription: resumenIa,
-    ...(p.lado ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Lado', value: p.lado }] } : {}),
     ...(imgs.length ? { image: imgs.slice(0, 5) } : {}),
     ...(oems[0] ? { mpn: oems[0], productID: 'oem:' + oems[0] } : {}),
-    ...(oemVars.length ? { keywords: [p.name, ...oemVars, compMain, ...also].filter(Boolean).join(', '), additionalProperty: [{ '@type': 'PropertyValue', name: 'Número de parte OEM', value: oemVars.join(', ') }] } : {}),
+    ...(oemVars.length ? { keywords: [p.name, ...oemVars, compMain, ...also].filter(Boolean).join(', ') } : {}),
+    // Lado y N° de parte juntos: antes el segundo additionalProperty pisaba al primero y se perdía el lado.
+    ...((p.lado || oemVars.length) ? { additionalProperty: [
+      ...(p.lado ? [{ '@type': 'PropertyValue', name: 'Lado', value: p.lado }] : []),
+      ...(oemVars.length ? [{ '@type': 'PropertyValue', name: 'Número de parte OEM', value: oemVars.join(', ') }] : []),
+    ] } : {}),
     ...(compatLd.length ? { isAccessoryOrSparePartFor: compatLd } : {}),
-    ...(v && v.marca && !compMain ? {} : {}),
     ...(brandName ? { brand: { '@type': 'Brand', name: brandName } } : {}),
     offers: {
       '@type': 'Offer', url, price, priceCurrency: 'CLP', priceValidUntil: validez,

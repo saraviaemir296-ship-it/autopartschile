@@ -14,8 +14,8 @@ const x = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;
 exports.handler = async () => {
   try {
     const [ps, vs, suz] = await Promise.all([
-      fetchAll(SUPABASE_URL + '/rest/v1/products?select=slug,updated_at,part_status,stock&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&order=updated_at.desc,id.asc', H).catch(() => []),
-      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=slug,updated_at&is_active=eq.true&slug=not.is.null', { headers: H }).then((r) => (r.ok ? r.json() : [])),
+      fetchAll(SUPABASE_URL + '/rest/v1/products?select=slug,updated_at,part_status,stock,vehiculo_id&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&order=updated_at.desc,id.asc', H).catch(() => []),
+      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,updated_at&is_active=eq.true&slug=not.is.null', { headers: H }).then((r) => (r.ok ? r.json() : [])),
       repuestosSuzuki(),
     ]);
     const urls = [];
@@ -31,7 +31,9 @@ exports.handler = async () => {
     for (const e of MOTORES) if (suz.filter((p) => tieneCodigo(motorDe(p), e.code) || tieneCodigo(p.name, e.code)).length >= 3) piezaUrls.push('/suzuki/' + e.slug);
     for (const u of ['/suzuki', ...MODELOS.map((m) => '/suzuki/' + m.slug)]) urls.push(`<url><loc>${x(SITE + u)}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
     for (const u of piezaUrls) urls.push(`<url><loc>${x(SITE + u)}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
-    for (const v of vs) urls.push(`<url><loc>${x(SITE + '/vehiculo.html?slug=' + encodeURIComponent(v.slug))}</loc>${v.updated_at ? `<lastmod>${v.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq><priority>0.8</priority></url>`);
+    // Vehículos solo si tienen al menos una pieza disponible (los vacíos van con noindex en vehiculo.js).
+    const conPiezas = new Set(ps.filter((p) => p.vehiculo_id && p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0).map((p) => p.vehiculo_id));
+    for (const v of vs.filter((x) => conPiezas.has(x.id))) urls.push(`<url><loc>${x(SITE + '/vehiculo?slug=' + encodeURIComponent(v.slug))}</loc>${v.updated_at ? `<lastmod>${v.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq><priority>0.8</priority></url>`);
     for (const p of ps) {
       if (p.part_status === 'vendida' || p.part_status === 'no_disponible' || !(p.stock > 0)) continue;
       urls.push(`<url><loc>${x(SITE + '/repuesto/' + p.slug)}</loc>${p.updated_at ? `<lastmod>${p.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>0.7</priority></url>`);
