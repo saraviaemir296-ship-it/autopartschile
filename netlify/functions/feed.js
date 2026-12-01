@@ -13,6 +13,7 @@ const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
 const SITE_URL = 'https://autopartschile.cl';
+const { fetchAll } = require('./lib/fetch-all');
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'GET') {
@@ -20,18 +21,17 @@ exports.handler = async function (event) {
   }
 
   try {
-    const res = await fetch(
-      SUPABASE_URL +
-        '/rest/v1/products?select=sku,slug,name,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,part_status,warranty&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&order=sku.asc',
-      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } },
-    );
-
-    if (!res.ok) {
-      console.error('feed.js: Supabase error', res.status, await res.text());
+    let products;
+    try {
+      products = await fetchAll(
+        SUPABASE_URL +
+          '/rest/v1/products?select=sku,slug,name,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,part_status,warranty&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&order=sku.asc',
+        { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+      );
+    } catch (e) {
+      console.error('feed.js: Supabase error', e.message);
       return { statusCode: 502, body: 'Upstream error' };
     }
-
-    const products = await res.json();
     // Google Merchant y el catálogo de Meta rechazan productos sin foto real del artículo.
     // Sin foto, la pieza se vende igual en la web ("en el vehículo"), pero no entra al feed.
     const eligible = products.filter(function (p) {
@@ -73,7 +73,7 @@ function xmlEscape(s) {
 function realImage(p) {
   const imgs = Array.isArray(p.images) ? p.images : [];
   const url = imgs.find(function (u) {
-    return typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u);
+    return typeof u === 'string' && u && !/favicon|placeholder|logo|-promo/i.test(u);
   });
   if (!url) return null;
   return /^https?:\/\//.test(url) ? url : SITE_URL + (url.charAt(0) === '/' ? '' : '/') + url;

@@ -8,6 +8,7 @@ const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
 const SITE = 'https://autopartschile.cl';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+const { fetchAll } = require('./lib/fetch-all');
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
 
 function compat(p, v) {
@@ -31,7 +32,7 @@ function garantia(p) {
 exports.handler = async () => {
   try {
     const [ps, vs] = await Promise.all([
-      fetch(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,oem_number,vehicle_compatibility,vehiculo_id,category,lado,part_status,stock,updated_at&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&order=vehiculo_id.asc,name.asc&limit=5000', { headers: H }).then((r) => (r.ok ? r.json() : [])),
+      fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,oem_number,vehicle_compatibility,vehiculo_id,category,lado,part_status,stock,updated_at&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&order=vehiculo_id.asc,name.asc,id.asc', H).catch(() => []),
       fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,color,is_active&order=marca.asc,modelo.asc', { headers: H }).then((r) => (r.ok ? r.json() : [])),
     ]);
     const byV = new Map(vs.map((v) => [v.id, v]));
