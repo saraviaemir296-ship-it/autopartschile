@@ -69,7 +69,7 @@ exports.handler = async (event) => {
   if (p.vehiculo_id) {
     const vs = await api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,is_active&id=eq.' + p.vehiculo_id);
     v = vs[0] || null;
-    related = await api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12');
+    related = await api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&part_status=not.in.(vendida,no_disponible)&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12');
   }
   const veh = vehText(p, v);
   const modelName = (v && v.modelo) || (p.vehicle_compatibility && !Array.isArray(p.vehicle_compatibility) && typeof p.vehicle_compatibility === 'object' && p.vehicle_compatibility.model) || '';
@@ -147,13 +147,14 @@ exports.handler = async (event) => {
     offers: {
       '@type': 'Offer', url, price, priceCurrency: 'CLP', priceValidUntil: validez,
       itemCondition: p.condicion === 'nuevo' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
-      availability: sold ? 'https://schema.org/OutOfStock' : enVeh ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+      // Montada en el vehículo = disponible (se desmonta al confirmar, entrega en 0-2 días): InStock, no PreOrder.
+      availability: sold ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       inventoryLevel: { '@type': 'QuantitativeValue', value: sold ? 0 : Math.max(1, Number(p.stock) || 1) },
       areaServed: { '@type': 'Country', name: 'Chile' },
       acceptedPaymentMethod: ['http://purl.org/goodrelations/v1#ByBankTransferInAdvance', 'http://purl.org/goodrelations/v1#PaymentMethodCreditCard', 'http://purl.org/goodrelations/v1#Cash'],
       hasMerchantReturnPolicy: hasWarranty
         ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnInStore', returnFees: 'https://schema.org/FreeReturn', description: warrantyText + '. Cambio o reembolso si la pieza no es la publicada.' }
-        : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted', description: 'Pieza eléctrica/electrónica: se prueba con video antes de la entrega; sin garantía posventa. Cambio o reembolso solo si la pieza recibida no es la publicada.' },
+        : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted', description: elecNoWarranty ? 'Pieza eléctrica/electrónica: se prueba con video antes de la entrega; sin garantía posventa. Cambio o reembolso solo si la pieza recibida no es la publicada.' : warrantyText + ' Cambio o reembolso solo si la pieza recibida no es la publicada.' },
       shippingDetails: [
         { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress o Blue Express (costo se cotiza según comuna). Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
       ],

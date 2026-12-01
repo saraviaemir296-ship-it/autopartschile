@@ -24,6 +24,12 @@ function compat(p, v) {
   return out.join('; ');
 }
 function garantia(p) {
+  // Primero el texto real de la ficha; adivinar por el nombre solo si la pieza no tiene garantía cargada.
+  const w = String(p.warranty || '');
+  if (/^garant/i.test(w)) return w.replace(/\.$/, '').toLowerCase();
+  if (/espejo|carrocer/i.test(w)) return 'sin garantía posventa (carrocería); cambio si no es la pieza publicada';
+  if (/el[eé]ctric|electr[oó]nic/i.test(w)) return 'pieza eléctrica: se prueba con video antes de entregar, sin garantía posventa';
+  if (w) return w.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
   const t = (p.name + ' ' + (p.category || '')).toLowerCase();
   const el = /el[eé]ctric|electr[oó]nic|computador|\becu\b|sensor|m[oó]dulo|bobina|alternador|motor de partida|radio|pantalla|tablero|switch|rel[eé]|airbag|\bbcm\b|\babs\b/.test(t);
   return el ? 'pieza eléctrica: se prueba con video antes de entregar, sin garantía posventa' : 'garantía de funcionamiento 7 días';
@@ -32,7 +38,7 @@ function garantia(p) {
 exports.handler = async () => {
   try {
     const [ps, vs] = await Promise.all([
-      fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,oem_number,vehicle_compatibility,vehiculo_id,category,lado,part_status,stock,updated_at&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&order=vehiculo_id.asc,name.asc,id.asc', H).catch(() => []),
+      fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,oem_number,vehicle_compatibility,vehiculo_id,category,lado,part_status,stock,updated_at,warranty&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&order=vehiculo_id.asc,name.asc,id.asc', H).catch(() => []),
       fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,color,is_active&order=marca.asc,modelo.asc', { headers: H }).then((r) => (r.ok ? r.json() : [])),
     ]);
     const byV = new Map(vs.map((v) => [v.id, v]));

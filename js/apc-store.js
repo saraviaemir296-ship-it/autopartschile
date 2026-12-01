@@ -123,9 +123,14 @@
   function load() {
     if (cache) return cache;
     var q = 'products?select=sku,name,slug,price_sale,images,category,part_status,stock,brand,vehicle_compatibility,created_at,oem_number,tags,vehiculos(marca,modelo,anio_desde,anio_hasta,motor)' +
-      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&sku=not.like.QA-*&order=created_at.desc&limit=2000';
-    cache = fetch(URL_ + '/rest/v1/' + q, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
+    // La API entrega como máximo 1.000 filas por pedido: se pide de a 1.000 hasta traer todo el catálogo.
+    function page(off, acc) {
+      return fetch(URL_ + '/rest/v1/' + q + '&limit=1000&offset=' + off, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { acc = acc.concat(rows); return rows.length < 1000 || off >= 20000 ? acc : page(off + 1000, acc); });
+    }
+    cache = page(0, [])
       .then(function (rows) {
         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
           var v = vehiculo(p);
