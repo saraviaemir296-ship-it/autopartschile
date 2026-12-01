@@ -5,7 +5,10 @@
 // v14: en ML usa solo fotos limpias (archivo con "foto" en el nombre) si existen, porque ML modera
 //      las imágenes promo con sellos; compatibilidades con domain_id y en lotes de 10.
 // v15: la descripción incluye metadata.nota_estado (detalles visibles: rayones, color, mica opaca).
-// v16 (30-nov): sin archivos "foto", se excluye la imagen promo (*promo*) de las fotos para ML.
+// v17 (30-nov): nunca manda a ML imágenes editadas (*promo*, *-promo-e*, plantilla, portada), ni siquiera si el nombre trae "foto".
+// v18 (1-dic): además del admin logueado, acepta un job_token de un solo uso de tmp_meli_jobs (tabla con RLS sin políticas:
+//      solo la crea el servidor/SQL) para publicar desde tareas del sistema. Piezas eléctricas: la descripción no habla de
+//      garantía, dice que se prueba antes de la entrega y se manda video. Si ML pide dirección pendiente, se detiene el lote.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -129,7 +132,7 @@ async function addCompat(tk: string, itemId: string | null, p: any) {
   const c = compat(p);
   if (!c.make || !c.model) return { ok: false, error: "sin marca/modelo" };
   const D = "MLC-CARS_AND_VANS_FOR_COMPATIBILITIES";
-  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   const b = await ml(tk, "POST", `/catalog_domains/${D}/attributes/BRAND/top_values`, {});
   const brand = (Array.isArray(b.data) ? b.data : []).find((x: any) => norm(x.name) === norm(c.make));
   if (!brand) return { ok: false, error: "marca no encontrada en catálogo ML" };
@@ -176,6 +179,13 @@ function saleTerms(p: any) {
     : [{ id: "WARRANTY_TYPE", value_name: "Sin garantía" }];
 }
 
+// Piezas eléctricas/electrónicas: nunca se escribe "garantía"; se prueba antes de la entrega y se manda video.
+function pruebaSinGarantia(w: unknown): string {
+  const t = String(w || "").replace(/sin garant[ií]a[^.:]*[.:]?\s*/gi, "").replace(/garant[ií]a/gi, "").replace(/\s+/g, " ").trim();
+  const base = t || "Venía funcionando en el vehículo y se prueba antes de la entrega.";
+  return /video/i.test(base) ? base : base.replace(/\.?$/, ".") + " Le mandamos video de la prueba.";
+}
+
 function description(p: any) {
   const c = compat(p);
   const vc = p.vehicle_compatibility && typeof p.vehicle_compatibility === "object" && !Array.isArray(p.vehicle_compatibility) ? p.vehicle_compatibility : {};
@@ -190,7 +200,7 @@ function description(p: any) {
     p.metadata?.nota_estado ? `Estado: ${p.metadata.nota_estado}` : "",
     "",
     "Antes de comprar, confirma la compatibilidad con tu patente o número de pieza por la sección de preguntas.",
-    d > 0 ? `Garantía de funcionamiento ${d} días.` : (p.warranty ? String(p.warranty).trim() : "Sin garantía (repuesto usado). Se revisa antes de la entrega."),
+    d > 0 ? `Garantía de funcionamiento ${d} días.` : pruebaSinGarantia(p.warranty),
     "Retiro en La Pintana o despacho a todo Chile.",
   ].filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n");
 }
@@ -219,13 +229,23 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return json({ error: "método no permitido" }, 405);
 
-  const userClient = createClient(SB_URL, ANON, { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } }, auth: { persistSession: false } });
-  const { data: u } = await userClient.auth.getUser();
-  if (!u?.user) return json({ error: "no autenticado" }, 401);
-  const { data: isAdm } = await userClient.rpc("is_admin");
-  if (!isAdm) return json({ error: "no autorizado" }, 403);
-
   const body = await req.json().catch(() => ({}));
+  const jobTok = String(body.job_token || "");
+  if (jobTok) {
+    // Tarea del sistema: token de un solo uso creado por SQL en tmp_meli_jobs con payload.fn = "meli-publish".
+    if (jobTok.length < 32) return json({ error: "no autorizado" }, 403);
+    const { data: job } = await admin.from("tmp_meli_jobs").delete().eq("token", jobTok).select().maybeSingle();
+    if (!job || job.payload?.fn !== "meli-publish" || Date.now() - new Date(job.created_at).getTime() > 15 * 60_000) {
+      return json({ error: "no autorizado" }, 403);
+    }
+  } else {
+    const userClient = createClient(SB_URL, ANON, { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } }, auth: { persistSession: false } });
+    const { data: u } = await userClient.auth.getUser();
+    if (!u?.user) return json({ error: "no autenticado" }, 401);
+    const { data: isAdm } = await userClient.rpc("is_admin");
+    if (!isAdm) return json({ error: "no autorizado" }, 403);
+  }
+
   const ids: number[] = (Array.isArray(body.product_ids) ? body.product_ids : []).map(Number).filter(Boolean).slice(0, 50);
   const listing = String(body.listing_type_id || "");
   const markup = Math.max(0, Math.min(100, Number(body.markup_pct) || 0));
@@ -253,8 +273,10 @@ Deno.serve(async (req) => {
   await attachVehicles(prods ?? []);
 
   const results: any[] = [];
+  let detener: string | null = null;
   for (const p of prods ?? []) {
     const res: any = { id: p.id, sku: p.sku, name: p.name };
+    if (detener) { res.ok = false; res.error = "No se intentó: " + detener; results.push(res); continue; }
     try {
       if (p.deleted_at || !p.is_active) throw new Error("No está publicada en la web");
       if (p.meli_item_id) throw new Error("Ya está en Mercado Libre: " + p.meli_item_id);
@@ -262,14 +284,12 @@ Deno.serve(async (req) => {
       if (p.part_status === "vendida" || p.part_status === "no_disponible") throw new Error("Marcada como " + p.part_status);
       const pics = realImages(p.images);
       if (!pics.length) throw new Error("Sin foto real (Mercado Libre la exige)");
-      // ML pausa publicaciones cuya foto trae sellos/precios (imagen promo). Si hay fotos limpias
-      // (archivo con "foto" en el nombre), se usan solo esas en ML; la promo queda para la web y Facebook.
-      // v16: si no hay archivos "foto", se mandan las demás SIN la promo (archivo *promo*), que ML manda a revisión.
+      // ML pausa publicaciones con fotos editadas (sellos, texto, logos). Solo se mandan fotos reales sin editar.
       const archivo = (u: string) => u.split("/").pop() || "";
-      const clean = pics.filter((u) => /foto/i.test(archivo(u)));
-      const sinPromo = pics.filter((u) => !/promo|plantilla|portada/i.test(archivo(u)));
-      const mlPics = clean.length ? clean : sinPromo.length ? sinPromo : pics;
-      res.ml_pics = clean.length ? `${clean.length} foto(s) limpia(s)` : sinPromo.length ? `${sinPromo.length} foto(s) sin la promo` : "solo imagen promo (riesgo de revisión en ML)";
+      const sinEditar = pics.filter((u) => !/promo|plantilla|portada/i.test(archivo(u)));
+      const clean = sinEditar.filter((u) => /foto/i.test(archivo(u)));
+      const mlPics = clean.length ? clean : sinEditar.length ? sinEditar : pics;
+      res.ml_pics = sinEditar.length ? `${mlPics.length} foto(s) real(es) sin editar` : "solo imagen promo (riesgo de revisión en ML)";
 
       const t = title(p);
       const cat = await pickCategory(tk, p, t);
@@ -318,10 +338,13 @@ Deno.serve(async (req) => {
         res.compat = await addCompat(tk, c.data.id, p);
         await admin.from("products").update({ meli_item_id: c.data.id, meli_status: c.data.status, meli_synced_at: new Date().toISOString() }).eq("id", p.id);
       }
-    } catch (e) { res.ok = false; res.error = (e as Error).message; }
+    } catch (e) {
+      res.ok = false; res.error = (e as Error).message;
+      if (/address[_ ]?pending|direcci[oó]n (pendiente|del vendedor|de la cuenta)/i.test(res.error)) detener = "Mercado Libre pide completar la dirección de la cuenta";
+    }
     results.push(res);
   }
-  return json({ dry_run: dry, results });
+  return json({ dry_run: dry, ...(detener ? { detenido: detener } : {}), results });
 });
 
 async function fee(tk: string, price: number, categoryId: string, listing: string) {
