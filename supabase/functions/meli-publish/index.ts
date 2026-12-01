@@ -9,6 +9,7 @@
 // v18 (1-dic): además del admin logueado, acepta un job_token de un solo uso de tmp_meli_jobs (tabla con RLS sin políticas:
 //      solo la crea el servidor/SQL) para publicar desde tareas del sistema. Piezas eléctricas: la descripción no habla de
 //      garantía, dice que se prueba antes de la entrega y se manda video. Si ML pide dirección pendiente, se detiene el lote.
+// v19 (1-dic): títulos sin conectores colgando ("…con Suzuki") y metadata.ml_title para fijar el título a mano.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -81,6 +82,9 @@ function compat(p: any) {
 }
 
 function title(p: any) {
+  // v19 (1-dic): título manual opcional (metadata.ml_title) y el recorte nunca deja "con", "de", "sin"... colgando al final.
+  const manual = String(p.metadata?.ml_title || "").replace(/\s+/g, " ").trim();
+  if (manual) return manual.length > 60 ? manual.slice(0, 60).replace(/\s+\S*$/, "") : manual;
   const c = compat(p);
   const eng = (String(c.engine).match(/\d\.\d/) || [""])[0];
   let piece = String(p.name);
@@ -91,7 +95,8 @@ function title(p: any) {
   if (suffix.length > 40) suffix = [c.make, c.model, c.years].filter(Boolean).join(" ");
   const budget = 60 - (suffix ? suffix.length + 1 : 0);
   if (piece.length > budget) piece = piece.slice(0, budget).replace(/\s+\S*$/, "");
-  let t = (piece + " " + suffix).replace(/\s+/g, " ").trim();
+  while (/\s(con|de|del|y|sin|para|la|el|los|las|a|en)$/i.test(piece)) piece = piece.replace(/\s+\S+$/, "");
+  let t =(piece + " " + suffix).replace(/\s+/g, " ").trim();
   if (!/original/i.test(t) && t.length + 9 <= 60) t += " Original";
   return t;
 }
