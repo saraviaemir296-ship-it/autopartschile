@@ -239,8 +239,12 @@ function rowEl(p) {
   });
   el.querySelector('select').addEventListener('change', e => {
     const st = e.target.value;
-    const upd = { part_status: st, stock: (st === 'vendida' || st === 'no_disponible') ? 0 : 1 };
-    if (st === 'vendida' || st === 'no_disponible') upd.is_active = false;
+    const n = Number(p.stock) || 0;
+    let upd;
+    // Piezas con más de una unidad (ej. SX4 azul + rojo comparten ficha): no se pierde stock al cambiar de estado.
+    if (st === 'vendida' && n > 1) { upd = { stock: n - 1 }; e.target.value = p.part_status; toast(`Vendida 1: quedan ${n - 1} en stock.`); }
+    else if (st === 'vendida' || st === 'no_disponible') upd = { part_status: st, stock: 0, is_active: false };
+    else upd = { part_status: st, stock: Math.max(1, n) };
     save(p, upd, el);
   });
   el.querySelector('.pub input').addEventListener('change', e => {
