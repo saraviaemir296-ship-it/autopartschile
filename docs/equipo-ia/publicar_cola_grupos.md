@@ -19,3 +19,10 @@ Mirar en Facebook las 2 primeras publicaciones que haga el agente (texto, fotos,
 - `grupos_cola_siguiente()`: entrega uno a la vez, espera 60-120 s entre publicaciones, respeta el tope diario `crm_settings.grupos_max_dia` (15) y la pausa de 24 h si Facebook avisó.
 - `grupos_cola_resultado(id, estado, detalle, link)`: publicado / pendiente del admin / no se pudo / saltado / Facebook avisó límite (pausa y aviso al celular). Guarda el link real del grupo la primera vez.
 - Todo queda en `grupos_publicaciones` (registro) y en la tabla de la página.
+
+## Perfil de Google (novedades): 1 por día (agregado 01-12-2026)
+Hay 78 publicaciones aprobadas con canal `google_perfil` en `publicaciones`. Aparecen en /admin/hoy.html como botón "Publicada en google perfil ✓". Solo entran piezas que cumplen la regla de publicación: número de parte o permiso, foto, imagen promocional, precio fijado y stock.
+- **Ritmo: una por día.** Google trata muchas novedades seguidas como spam y puede limitar el perfil. Para que aparezcan todos los productos en Google se usa el feed `https://autopartschile.cl/feed.xml` en Merchant Center, no las novedades.
+- El texto va sin teléfono ni enlace dentro, porque Google rechaza las novedades con teléfono. El enlace va en el botón "Comprar" o "Más información", con la URL de la ficha `https://autopartschile.cl/repuesto/<slug>`, guardada en `publicaciones.url`.
+- Prompt para Claude en Chrome (sesión de Emir):
+> Publica 1 novedad en el Perfil de Google de Desarmaduría Saravia: abre https://autopartschile.cl/admin/hoy.html, toma la primera tarjeta que tenga el botón "Publicada en google perfil". Copia su texto y abre su imagen. En business.google.com (o en la búsqueda "Desarmaduría Saravia" → "Agregar novedad") crea una novedad con ese texto, esa imagen y el botón "Comprar" apuntando a la ficha de la pieza en autopartschile.cl. Publícala y toca "Publicada en google perfil ✓" en la tarjeta. Si Google muestra un aviso o rechaza la novedad, detente y no reintentes.
