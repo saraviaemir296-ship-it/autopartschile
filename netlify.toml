@@ -61,11 +61,31 @@
   to = "/.netlify/functions/sitemap-repuestos"
   status = 200
 
-# Catálogo completo legible para asistentes de IA (GEO): todas las piezas disponibles, en vivo.
+# Catálogo completo para IA retirado el 02-12-2026: entregaba todo el inventario (precio, N° OEM, compatibilidad) en un solo archivo.
+# Las fichas y páginas por modelo siguen públicas para Google y la búsqueda con IA.
 [[redirects]]
   from = "/llms-full.txt"
-  to = "/.netlify/functions/llms-full"
-  status = 200
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Código y datos de trabajo del repositorio: no se sirven en el sitio (02-12-2026).
+[[redirects]]
+  from = "/data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
   force = true
 
 [[redirects]]

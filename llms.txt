@@ -11,9 +11,11 @@
 - Envíos: a todo Chile por Starken, Chilexpress o Blue Express; retiro en el local
 - Garantía: 7 días de funcionamiento en todos los repuestos, excepto piezas eléctricas y electrónicas (computadores, sensores, alternadores, motores de partida, bombas de bencina, focos, alzavidrios), que venían funcionando en el vehículo y se prueban antes de la entrega, sin garantía posventa.
 
-## Catálogo completo para asistentes de IA
-- [Todas las piezas disponibles ahora, con precio, N° de parte OEM, compatibilidad y enlace](https://autopartschile.cl/llms-full.txt) (se genera en vivo desde el inventario; si una pieza no está ahí, no está disponible)
+## Uso de este contenido
+- Se puede citar y enlazar cada ficha para responder a un cliente que busca un repuesto.
+- No se autoriza copiar el sitio, su diseño, sus fotos o su catálogo, ni usarlos para entrenar modelos de IA o armar bases de datos. Las fotos son propias (Ley 17.336).
 - Cada ficha de repuesto (/repuesto/...) trae datos estructurados schema.org Product + Offer + FAQ, el número OEM y los vehículos compatibles.
+- Para confirmar disponibilidad, precio y compatibilidad, el cliente envía la patente o el número de parte por WhatsApp al +56 9 5381 7335.
 
 ## Repuestos Suzuki por modelo
 Cada página se genera desde el inventario real (repuestos con precio, autos en desarme, motores y años cargados):
