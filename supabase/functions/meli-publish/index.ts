@@ -10,6 +10,7 @@
 //      solo la crea el servidor/SQL) para publicar desde tareas del sistema. Piezas eléctricas: la descripción no habla de
 //      garantía, dice que se prueba antes de la entrega y se manda video. Si ML pide dirección pendiente, se detiene el lote.
 // v19 (1-dic): títulos sin conectores colgando ("…con Suzuki") y metadata.ml_title para fijar el título a mano.
+// v20 (2-dic): nunca manda solo la imagen promo; respeta metadata.ml_fotos / ml_fotos_excluir de la auditoría de fotos.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -290,11 +291,18 @@ Deno.serve(async (req) => {
       const pics = realImages(p.images);
       if (!pics.length) throw new Error("Sin foto real (Mercado Libre la exige)");
       // ML pausa publicaciones con fotos editadas (sellos, texto, logos). Solo se mandan fotos reales sin editar.
+      // v20: la auditoría de fotos marca en metadata.ml_fotos_excluir las que tienen precio, contacto, texto o muestran otra pieza
+      // (aunque el nombre del archivo no diga "promo"), y metadata.ml_fotos fija las aptas. Si no queda ninguna apta, NO se publica.
       const archivo = (u: string) => u.split("/").pop() || "";
-      const sinEditar = pics.filter((u) => !/promo|plantilla|portada/i.test(archivo(u)));
+      const meta = (p.metadata && typeof p.metadata === "object") ? p.metadata : {};
+      const excluir = new Set<string>((Array.isArray(meta.ml_fotos_excluir) ? meta.ml_fotos_excluir : []).map((u: string) => archivo(String(u))));
+      const aptasMeta = new Set<string>((Array.isArray(meta.ml_fotos) ? meta.ml_fotos : []).map((u: string) => archivo(String(u))));
+      const sinEditar = pics.filter((u) => !excluir.has(archivo(u)) && !/promo|plantilla|portada/i.test(archivo(u)));
+      const fijadas = sinEditar.filter((u) => aptasMeta.has(archivo(u)));
       const clean = sinEditar.filter((u) => /foto/i.test(archivo(u)));
-      const mlPics = clean.length ? clean : sinEditar.length ? sinEditar : pics;
-      res.ml_pics = sinEditar.length ? `${mlPics.length} foto(s) real(es) sin editar` : "solo imagen promo (riesgo de revisión en ML)";
+      const mlPics = fijadas.length ? fijadas : clean.length ? clean : sinEditar;
+      if (!mlPics.length) throw new Error("Sin foto real apta para Mercado Libre: solo hay imágenes con texto, precio, contacto o que no muestran la pieza");
+      res.ml_pics = `${mlPics.length} foto(s) real(es) sin editar`;
 
       const t = title(p);
       const cat = await pickCategory(tk, p, t);
