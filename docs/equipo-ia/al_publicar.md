@@ -32,3 +32,15 @@ update vehiculos set imagen_png_url = 'https://autopartschile.cl/img/repuestos/s
 ## 4. Otros pendientes del mismo día
 - Cambiar el slug de la ficha 699 (motor M16A sin VVT) con redirección 301 desde el slug antiguo.
 - Conectar la foto del motor y caja del Swift indio (`img/repuestos/swift-k12m-gris/`) a la ficha que Emir confirme.
+
+## 5. Pagos con Mercado Pago (NO el mismo día: junto con una compra de prueba)
+Se despliegan juntas `mp-create-preference` y `mp-webhook` (código en `supabase/functions/`), en una franja tranquila y con Emir presente.
+1. En Mercado Pago (Tus integraciones → Webhooks) copiar la clave secreta y guardarla en Supabase → Edge Functions → Secrets como `MP_WEBHOOK_SECRET`. Nunca por chat.
+2. Antes de desplegar, correr la prueba: `node --experimental-strip-types supabase/functions/_tests/mp_webhook_test.mjs supabase/functions/mp-webhook/index.ts` (debe terminar en "Todo OK").
+3. Desplegar `mp-webhook` (verify_jwt desactivado: Mercado Pago no manda token) y `mp-create-preference`. Los avisos van al mismo Telegram que Webpay (`TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`).
+4. Compra de prueba real con una pieza barata (después se reembolsa desde Mercado Pago):
+   - la orden pasa a `completed`, el stock de la pieza baja en 1 una sola vez y llega "✅ Venta web pagada (Mercado Pago)" a Telegram;
+   - en Mercado Pago, "Reenviar notificación": la orden sigue igual y el stock no vuelve a bajar;
+   - reembolsar: la orden pasa a `refunded` con nota "revisar stock y devolución"; reponer el stock a mano.
+5. Si algo falla: volver a desplegar la versión anterior desde el historial de la función y avisar.
+6. Revisar cada semana las órdenes con `review_reason` (monto distinto, pagada sin stock, reembolso).
