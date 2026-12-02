@@ -1,7 +1,7 @@
 /**
  * Anti-copia y anti-scraping de autopartschile.cl (02-12-2026).
  *
- * Qué bloquea (403):
+ * Qué bloquea (403). Las fotos nunca se bloquean (las descargan ML, Meta y el lector de N° de parte con IA):
  *  - Robots de entrenamiento de IA y recolección masiva (GPTBot, ClaudeBot, CCBot, Bytespider, Meta...): todo el sitio.
  *  - Programas para copiar sitios completos (HTTrack, wget, Firecrawl, Scrapy, SiteSucker...): todo el sitio.
  *  - Navegadores automáticos y librerías de scraping (HeadlessChrome, python-requests, curl...): las páginas.
@@ -22,6 +22,7 @@ const AUTOMATICOS = /(HeadlessChrome|python-requests|python-urllib|aiohttp|pytho
 const IA_A_PEDIDO = /(ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User)/i;
 const PERMITIDOS = /(Googlebot|Google-InspectionTool|Storebot-Google|AdsBot-Google|Mediapartners-Google|bingbot|BingPreview|DuckDuckBot|Applebot\/|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Chrome-Lighthouse)/i;
 const ARCHIVO = /\.(css|js|mjs|map|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|json|xml|txt|pdf)$/i;
+const IMAGEN = /\.(png|jpe?g|webp|avif|gif|svg|ico)$/i;
 const DISENO = /\.(css|js|mjs|map)$/i;
 const PORTADA = /^\/(index\.html)?$|^\/catalogo(\.html)?$/i;
 
@@ -34,6 +35,8 @@ const prohibido = () =>
 export default async (request) => {
   const ua = request.headers.get('user-agent') || '';
   const ruta = new URL(request.url).pathname;
+  // Las fotos pasan siempre: Mercado Libre, Meta y la lectura de N° de parte con IA las descargan con estos programas.
+  if (IMAGEN.test(ruta)) return;
   if (IA_ENTRENAMIENTO.test(ua) || COPIADORES.test(ua)) return prohibido();
   if (PERMITIDOS.test(ua)) return; // buscadores y vistas previas: pasan
   if (AUTOMATICOS.test(ua) && !ARCHIVO.test(ruta)) return prohibido();
