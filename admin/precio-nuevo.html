@@ -83,11 +83,15 @@ try {
     if (r.key === 'precio_piso' && v > 0) F.piso = v;
   }
 } catch {}
-$('fac').textContent = ` Sin stock nuevo: parte en ${Math.round(F.sinStock * 100)} % del nuevo y decide Emir · piso ${money(F.piso)}.`;
+$('fac').textContent = ` Sin stock nuevo: parte en ${Math.round(F.sinStock * 100)} % del nuevo y decide Emir · piso ${money(F.piso)} (nunca sobre el 90 % del nuevo).`;
 
 const r990 = (x) => Math.max(990, Math.round(x / 1000) * 1000 - 10);
 const factorBase = (p) => FC[p.category] || F.usado;
-const sugerir = (nuevo, hay, f) => Math.max(F.piso, r990(nuevo * (hay ? f : F.sinStock)));
+// Igual que precio_sugerido_regla(): el piso nunca deja la usada sobre el 90 % del original nuevo.
+const sugerir = (nuevo, hay, f) => {
+  const bruto = r990(nuevo * (hay ? f : F.sinStock));
+  return F.piso > 0 && bruto < F.piso ? Math.max(bruto, Math.min(F.piso, r990(nuevo * 0.9))) : bruto;
+};
 const oemLimpio = (o) => String(o || '').split(/[\s(\/,;]|\bo\b/)[0].trim();
 
 let rows = [];
@@ -144,7 +148,9 @@ function recalcular(c) {
   const s = sugerir(nuevo, hay, fa), dif = p.price_sale ? Math.round(100 * (s - p.price_sale) / p.price_sale) : 0;
   c.dataset.sug = s;
   const txt = `Sugerido: <span class="s">${money(s)}</span> = ${hay ? Math.round(fa * 100) : Math.round(F.sinStock * 100)} % de ${money(nuevo)} <span class="${dif >= 0 ? 'up' : 'down'}">(${dif >= 0 ? '+' : ''}${dif} % vs hoy)</span>`;
-  res.innerHTML = hay ? txt : `<span class="emir">⚠️ No se consigue nuevo: <b>decide Emir</b>. ${txt} (punto de partida, puede subir)</span>`;
+  const bajo = F.piso > 0 && r990(nuevo * (hay ? fa : F.sinStock)) < F.piso;
+  res.innerHTML = (hay ? txt : `<span class="emir">⚠️ No se consigue nuevo: <b>decide Emir</b>. ${txt} (punto de partida, puede subir)</span>`)
+    + (bajo ? `<br><span class="emir">Pieza barata: con la regla queda bajo el piso de ${money(F.piso)}. Conviene venderla en kit con otras del mismo auto.</span>` : '');
 }
 
 $('list').addEventListener('input', (e) => { const c = e.target.closest('.card'); if (c) recalcular(c); });

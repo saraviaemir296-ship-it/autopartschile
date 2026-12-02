@@ -1,0 +1,3 @@
+-- 02-12-2026 · Aplicada con apply_migration "precio_piso_nunca_sobre_nuevo".
+-- precio_sugerido_regla(): el piso (crm_settings.precio_piso) nunca deja la usada sobre el 90 % del original nuevo;
+-- si la regla da menos que el piso, devuelve bajo_piso = true (mejor venderla en kit). Ver la función en la base.
