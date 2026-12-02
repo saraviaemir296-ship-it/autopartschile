@@ -1,0 +1,4 @@
+-- 02-12-2026 · Aplicada con apply_migration "precio_usada_puede_valer_nuevo".
+-- Emir: "la usada sí puede tener precio de nuevo dependiendo del stock; va a criterio mío".
+-- crm_settings.precio_factor_sin_stock = 1.0; el % propio de la pieza (hasta 150 %) manda siempre;
+-- el piso puede llegar hasta el 100 % del nuevo. Ver precio_sugerido_regla() en la base.

@@ -53,7 +53,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
 </div>
 <div class="info" id="info">
   <b>Regla de Emir:</b> precio usado = precio del repuesto <b>original nuevo en el mercado chileno</b> (repuesteras, importadores, Mercado Libre nuevo; <b>no</b> concesionario, <b>no</b> precio de India) menos el descuento fijado.
-  Si el original nuevo <b>no se consigue</b> en Chile, la sugerencia parte más alta y <b>decide Emir</b> (puede subirla).
+  Si el original nuevo <b>no se consigue</b> en Chile, la usada parte al <b>precio del nuevo</b> y <b>decide Emir</b> (puede subirla con el % de la pieza).
   <span id="fac"></span><br>
   Cómo cotizar: toca <b>🔎 Google</b> en la pieza (busca su N° de parte como original nuevo), mira 2 o 3 precios de original nuevo (no alternativo), anota el típico, elige si se consigue y escribe la fuente (ej. "Google, 3 tiendas").
   El <b>% del nuevo</b> viene según el tipo de repuesto; cámbialo en la pieza si esa pieza lo merece.
@@ -71,7 +71,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Factores (se leen de la configuración; si no se pueden leer, se usan los valores por defecto y el servidor recalcula al guardar).
-let F = { usado: 0.70, sinStock: 0.90, piso: 14990 };
+let F = { usado: 0.70, sinStock: 1.0, piso: 14990 };
 const FC = {}; // factor por categoría
 try { const { data } = await supabase.from('precio_factor_categoria').select('category,factor'); for (const r of data || []) FC[r.category] = Number(r.factor); } catch {}
 try {
@@ -83,14 +83,15 @@ try {
     if (r.key === 'precio_piso' && v > 0) F.piso = v;
   }
 } catch {}
-$('fac').textContent = ` Sin stock nuevo: parte en ${Math.round(F.sinStock * 100)} % del nuevo y decide Emir · piso ${money(F.piso)} (nunca sobre el 90 % del nuevo).`;
+$('fac').textContent = ` Sin stock nuevo: parte en ${Math.round(F.sinStock * 100)} % del nuevo y decide Emir · piso ${money(F.piso)} (nunca sobre el precio del nuevo).`;
 
 const r990 = (x) => Math.max(990, Math.round(x / 1000) * 1000 - 10);
 const factorBase = (p) => FC[p.category] || F.usado;
-// Igual que precio_sugerido_regla(): el piso nunca deja la usada sobre el 90 % del original nuevo.
-const sugerir = (nuevo, hay, f) => {
-  const bruto = r990(nuevo * (hay ? f : F.sinStock));
-  return F.piso > 0 && bruto < F.piso ? Math.max(bruto, Math.min(F.piso, r990(nuevo * 0.9))) : bruto;
+// Igual que precio_sugerido_regla(): el % propio de la pieza (lo fija Emir) manda; sin stock nuevo parte en el 100 % del nuevo;
+// el piso nunca deja la usada sobre el precio del nuevo.
+const sugerir = (nuevo, hay, f, propio) => {
+  const bruto = r990(nuevo * (propio || hay ? f : F.sinStock));
+  return F.piso > 0 && bruto < F.piso ? Math.max(bruto, Math.min(F.piso, r990(nuevo))) : bruto;
 };
 const oemLimpio = (o) => String(o || '').split(/[\s(\/,;]|\bo\b/)[0].trim();
 
@@ -145,10 +146,11 @@ function recalcular(c) {
   const fa = (Number(c.querySelector('.fa').value) || Math.round(factorBase(p) * 100)) / 100;
   const res = c.querySelector('.res');
   if (!nuevo) { res.innerHTML = '<span class="sku">Carga el precio del original nuevo para ver el sugerido.</span>'; c.dataset.sug = ''; return; }
-  const s = sugerir(nuevo, hay, fa), dif = p.price_sale ? Math.round(100 * (s - p.price_sale) / p.price_sale) : 0;
+  const propioF = !!(p.metadata || {}).precio_factor || Math.abs(fa - factorBase(p)) > 0.004;
+  const s = sugerir(nuevo, hay, fa, propioF), dif = p.price_sale ? Math.round(100 * (s - p.price_sale) / p.price_sale) : 0;
   c.dataset.sug = s;
-  const txt = `Sugerido: <span class="s">${money(s)}</span> = ${hay ? Math.round(fa * 100) : Math.round(F.sinStock * 100)} % de ${money(nuevo)} <span class="${dif >= 0 ? 'up' : 'down'}">(${dif >= 0 ? '+' : ''}${dif} % vs hoy)</span>`;
-  const bajo = F.piso > 0 && r990(nuevo * (hay ? fa : F.sinStock)) < F.piso;
+  const txt = `Sugerido: <span class="s">${money(s)}</span> = ${propioF || hay ? Math.round(fa * 100) : Math.round(F.sinStock * 100)} % de ${money(nuevo)} <span class="${dif >= 0 ? 'up' : 'down'}">(${dif >= 0 ? '+' : ''}${dif} % vs hoy)</span>`;
+  const bajo = F.piso > 0 && r990(nuevo * (propioF || hay ? fa : F.sinStock)) < F.piso;
   res.innerHTML = (hay ? txt : `<span class="emir">⚠️ No se consigue nuevo: <b>decide Emir</b>. ${txt} (punto de partida, puede subir)</span>`)
     + (bajo ? `<br><span class="emir">Pieza barata: con la regla queda bajo el piso de ${money(F.piso)}. Conviene venderla en kit con otras del mismo auto.</span>` : '');
 }
