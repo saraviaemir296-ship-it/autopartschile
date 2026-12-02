@@ -61,7 +61,7 @@ function alsoList(comp) {
 exports.handler = async (event) => {
   const slug = decodeURIComponent((event.path || '').replace(/^.*\/repuesto\//, '').replace(/\/$/, ''));
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
-  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
+  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
   if (!p) return notFound();
   let v = null;
@@ -113,6 +113,8 @@ exports.handler = async (event) => {
   ];
 
   const validez = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+  // Desde cuándo rige el precio publicado: la última actualización de la ficha (Search Console pide validFrom en offers).
+  const vigenteDesde = (p.updated_at ? String(p.updated_at) : new Date().toISOString()).slice(0, 10);
   const vehLd = (nombre, make, model, engine, years) => ({
     '@type': 'Vehicle', name: nombre,
     ...(make ? { brand: { '@type': 'Brand', name: make }, manufacturer: { '@type': 'Organization', name: make } } : {}),
@@ -148,7 +150,7 @@ exports.handler = async (event) => {
     ...(compatLd.length ? { isAccessoryOrSparePartFor: compatLd } : {}),
     ...(brandName ? { brand: { '@type': 'Brand', name: brandName } } : {}),
     offers: {
-      '@type': 'Offer', url, price, priceCurrency: 'CLP', priceValidUntil: validez,
+      '@type': 'Offer', url, price, priceCurrency: 'CLP', validFrom: vigenteDesde, priceValidUntil: validez,
       itemCondition: p.condicion === 'nuevo' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
       // Montada en el vehículo = disponible (se desmonta al confirmar, entrega en 0-2 días): InStock, no PreOrder.
       availability: sold ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
