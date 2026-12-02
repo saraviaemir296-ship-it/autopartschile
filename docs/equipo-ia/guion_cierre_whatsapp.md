@@ -1,0 +1,56 @@
+# Guion de cierre por WhatsApp (roadmap, fase 1 · Hermano)
+
+Meta: **cerrar el mismo día**. Cada consulta termina en una de tres cosas: pagado, fecha de pago acordada o "no" con su motivo. Nunca en "lo veo".
+
+Reglas que no se rompen:
+- Trato de **usted**.
+- **Precio, stock, compatibilidad, N° de parte y plazo de entrega**: solo lo que dice el sistema o lo que se ve en la pieza. Si no se sabe: "Lo reviso y le confirmo en 15 minutos". Nunca se inventa.
+- **Descuentos**: no se ofrecen. Si los pide: "Lo consulto con el encargado y le aviso".
+- **Pagos**: solo a las cuentas que aparecen en https://autopartschile.cl/metodos-de-pago. Un pago se da por recibido solo cuando Emir revisó el comprobante.
+- **Piezas eléctricas** (ECU, módulos, sensores, motores eléctricos, tableros): "Se prueba antes de la entrega y le mandamos el video". En los chats no se habla de garantía para estas piezas.
+
+## 1. Responder en menos de 15 minutos
+> Hola, buenas tardes, le habla [nombre] de Desarmaduría Saravia. ¿Me confirma la patente o el año y motor de su auto para revisar la pieza exacta?
+
+Patente o VIN sirven para confirmar compatibilidad. Sin ese dato no se cotiza.
+
+## 2. Buscar en el sistema ANTES de decir "no hay"
+Busque por modelo y por nombre en el catálogo del admin. La auditoría del 02-12 encontró pedidos marcados "sin producto" que sí estaban en bodega (ECU y ABS de Celerio, compresor de A/C de SX4, tapabarros de Celerio).
+
+## 3. Cotizar con foto, precio y link en un solo mensaje
+> Sí, la tenemos: [pieza], original usada, sacada de un [auto] de nuestro desarme. Precio $[precio fijado].
+> Fotos y detalle: https://autopartschile.cl/repuesto/[slug]
+> Retiro en Av. Lo Blanco 1072, La Pintana, o despacho a todo Chile.
+> ¿Se la dejo reservada para hoy?
+
+Termine siempre con una pregunta de sí o no. Así el cliente tiene que decidir.
+
+## 4. Cerrar: dos caminos, ambos hoy
+> Para reservarla tiene dos opciones: pagar en línea desde el link (Webpay o Mercado Pago, con cuotas) o transferir a la cuenta que aparece en https://autopartschile.cl/metodos-de-pago. Apenas me mande el comprobante, la dejamos apartada a su nombre.
+
+Si dice que viene a buscarla:
+> Perfecto, ¿a qué hora viene hoy o mañana? Se la dejo apartada hasta esa hora.
+
+## 5. Objeciones frecuentes
+- **"Está cara"**: "Es original y se revisa antes de entregar. Una nueva sale [solo si hay un dato real; si no, no se compara]. Lo del precio lo consulto con el encargado si usted quiere".
+- **"¿Le sirve a mi auto?"**: pida la patente o una foto del N° de parte de la pieza vieja. Nunca diga "sí, sirve" sin confirmarlo.
+- **"Lo voy a pensar"**: "Claro. ¿Qué le falta para decidir: precio, compatibilidad o el envío? Así se lo resuelvo ahora".
+- **"¿Tiene garantía?"**: mecánica y carrocería se rigen por la ficha de la pieza. En piezas eléctricas: "Se prueba antes de la entrega y le mandamos el video".
+
+## 6. Seguimiento si no responde
+- **24 horas después**:
+  > Hola [nombre], ¿pudo ver lo del [pieza]? Sigue disponible.
+- **72 horas después**:
+  > Hola [nombre], le escribo por última vez por el [pieza]. Si ya lo resolvió, me avisa y cierro la consulta. ¡Gracias!
+
+El sistema propone estos mensajes (agentes cerrador y seguimiento). Los borradores que nadie envía en 72 horas se vencen solos (regla R3).
+
+## 7. Registrar cada cierre (fase 2)
+Cada venta va a caja con el **N° de ficha (SKU)** de la pieza, por ejemplo "Venta SWK14B-HOMO-DER". Así:
+- la pieza se marca vendida;
+- Mercado Libre y la web se actualizan solos;
+- el margen por auto se mide.
+
+Meta del roadmap: 0 ventas de caja sin N° de ficha. El 02-12 eran 64 de 87 en 30 días.
+
+Venta perdida: deje anotado el motivo en la tarjeta del CRM (precio, no le servía, compró en otro lado, no respondió).

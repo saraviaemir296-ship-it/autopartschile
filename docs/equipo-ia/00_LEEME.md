@@ -183,3 +183,15 @@ Emir: "hago todo esto hoy mismo". Para que sus empleados partan hoy: tabla `empl
 - **Chats viejos fuera de Hoy**: 102 tareas armadas con la lectura del 26-11 quedaron como obsoletas. Los clientes con plata en juego siguen en la vista `v_wa_revisar_en_vivo` (106 chats, 38 de potencial alto) para que el agente de Cowork los revise en vivo antes de escribir.
 - 30-11 (11:18): un agente revisó en vivo 13 chats; hoy piden piezas del **Ciaz 2018** (espejo, parasol, manilla de techo, parachoque trasero) que no están cargadas: el Ciaz (comprado en $1.000.000) tiene 3 piezas en el sistema. Despiece de 155 piezas listo cuando Emir confirme dirección y frenos.
 - ML: motor K12M SWK12M18-100 marcado como pausa intencional (no se vuelve a proponer). Capot SX4 rojo marcado vendido (16-nov).
+
+## Roadmap 90 días · carril Equipo IA (02-12-2026)
+- **Reglas de aprobación automática** (`agente_reglas`, se revisan cada 30 minutos con `agente_autoaprobar()`):
+  - R1: se aprueba sola la publicación de una pieza completa (foto, N° de parte, imagen promocional, precio fijado y stock).
+  - R2: si hay propuestas duplicadas, queda solo la más nueva.
+  - R3: los borradores de mensaje a clientes que nadie envió en 72 horas se vencen. Nunca se envía nada solo.
+  - R4: las acciones semanales del estratega se vencen a los 7 días.
+  - Para apagar una regla: `update agente_reglas set activa = false where id = 'R1';`
+- **Mercado Libre automático:** cada 20 minutos (de 9:00 a 20:40) sube hasta 5 publicaciones aprobadas con las opciones del panel (Clásica, cubriendo la comisión), con un máximo de 3 intentos por pieza. Archivo: `meli_publicar_aprobadas()`.
+- **Publicación diaria por auto en grupos:** todos los días a las 08:40, con un tope de 20 publicaciones por auto y 30 en total por día. Archivo: `grupos_auto_del_dia()`.
+- **Reporte semanal:** los lunes a las 08:50, con las metas de cada fase y el margen por auto. Funciones: `reporte_semanal()`, `roadmap_metricas()` y `margen_por_auto()`.
+- **Guion de cierre para el hermano:** `guion_cierre_whatsapp.md`.
