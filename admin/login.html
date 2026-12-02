@@ -40,16 +40,24 @@ import { supabase } from '/admin/admin-common.js';
 var params = new URLSearchParams(location.search);
 var msg = document.getElementById('msg');
 if (params.get('error') === 'no_autorizado') {
-  msg.textContent = 'Esta cuenta no tiene permisos de administrador.';
+  msg.textContent = 'Esta cuenta no tiene acceso. Pídele a Emir que te dé acceso.';
   msg.className = 'msg err';
 }
 
-// Si ya hay sesión válida de admin, saltar directo al dashboard.
+// Adónde ir después de entrar: la página pedida (?next=, solo dentro de /admin/) o el inicio según el rol.
+// Los empleados (tabla empleados) entran a Hoy; los administradores al panel.
+function destino(esAdmin) {
+  var n = params.get('next') || '';
+  if (/^\/admin\/[A-Za-z0-9._\-\/]*(\?[^#]*)?$/.test(n) && !/login|set-password/.test(n) && n.indexOf('..') < 0) return n;
+  return esAdmin ? '/admin/index.html' : '/admin/hoy.html';
+}
+
+// Si ya hay sesión válida (administrador o empleado), saltar directo.
 (async function(){
   var { data: { session } } = await supabase.auth.getSession();
-  if (session) {
-    var { data: row } = await supabase.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
-    if (row) { location.href = '/admin/index.html'; }
+  if (session && params.get('error') !== 'no_autorizado') {
+    var { data: esStaff } = await supabase.rpc('is_staff');
+    if (esStaff) { var { data: esAdmin } = await supabase.rpc('is_admin'); location.href = destino(!!esAdmin); }
   }
 })();
 
@@ -70,16 +78,16 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     return;
   }
 
-  var { data: adminRow } = await supabase.from('admins').select('user_id').eq('user_id', data.session.user.id).maybeSingle();
-  if (!adminRow) {
+  var { data: esStaff } = await supabase.rpc('is_staff');
+  if (!esStaff) {
     await supabase.auth.signOut();
-    msg.textContent = 'Esta cuenta no tiene permisos de administrador.';
+    msg.textContent = 'Esta cuenta no tiene acceso. Pídele a Emir que te dé acceso.';
     msg.className = 'msg err';
     btn.disabled = false; btn.textContent = 'Ingresar';
     return;
   }
-
-  location.href = '/admin/index.html';
+  var { data: esAdmin } = await supabase.rpc('is_admin');
+  location.href = destino(!!esAdmin);
 });
 </script>
 </body>

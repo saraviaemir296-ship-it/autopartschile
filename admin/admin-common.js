@@ -7,12 +7,17 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Al pedir login se recuerda la página (ej. la ficha que abrió el QR de una etiqueta) para volver a ella después.
+function loginUrl() {
+  return '/admin/login?next=' + encodeURIComponent(location.pathname + location.search);
+}
+
 // Redirige a /admin/login si no hay sesión o el usuario no está en la tabla admins.
 // Devuelve la sesión si todo OK (para usarla en la página que llama a esto).
 export async function requireAdmin() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) {
-    location.href = '/admin/login';
+    location.href = loginUrl();
     return null;
   }
   const { data: adminRow } = await supabase
@@ -35,7 +40,7 @@ export async function requireAdmin() {
 // Igual que requireAdmin pero acepta también empleados (tabla empleados). Para Hoy, Diseñador y la ficha de producto.
 export async function requireStaff() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { location.href = '/admin/login'; return null; }
+  if (!session) { location.href = loginUrl(); return null; }
   const { data: esStaff } = await supabase.rpc('is_staff');
   if (!esStaff) { await supabase.auth.signOut(); location.href = '/admin/login?error=no_autorizado'; return null; }
   const { data: esAdmin } = await supabase.rpc('is_admin');
