@@ -55,7 +55,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
   <b>Regla de Emir:</b> precio usado = precio del repuesto <b>original nuevo en el mercado chileno</b> (repuesteras, importadores, Mercado Libre nuevo; <b>no</b> concesionario, <b>no</b> precio de India) menos el descuento fijado.
   Si el original nuevo <b>no se consigue</b> en Chile, la sugerencia parte más alta y <b>decide Emir</b> (puede subirla).
   <span id="fac"></span><br>
-  Cómo cotizar: toca <b>🟡 ML nuevo</b> en la pieza, mira 2 o 3 avisos de original nuevo (no alternativo), anota el precio típico, elige si se consigue y escribe la fuente (ej. "ML nuevo, 3 avisos").
+  Cómo cotizar: toca <b>🔎 Google</b> en la pieza (busca su N° de parte como original nuevo), mira 2 o 3 precios de original nuevo (no alternativo), anota el típico, elige si se consigue y escribe la fuente (ej. "Google, 3 tiendas").
+  El <b>% del nuevo</b> viene según el tipo de repuesto; cámbialo en la pieza si esa pieza lo merece.
 </div>
 <div class="wrap" id="list">Cargando…</div>
 <div class="foot">
@@ -71,6 +72,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 // Factores (se leen de la configuración; si no se pueden leer, se usan los valores por defecto y el servidor recalcula al guardar).
 let F = { usado: 0.70, sinStock: 0.90, piso: 14990 };
+const FC = {}; // factor por categoría
+try { const { data } = await supabase.from('precio_factor_categoria').select('category,factor'); for (const r of data || []) FC[r.category] = Number(r.factor); } catch {}
 try {
   const { data } = await supabase.from('crm_settings').select('key,value').in('key', ['precio_factor_usado', 'precio_factor_sin_stock', 'precio_piso']);
   for (const r of data || []) {
@@ -80,15 +83,16 @@ try {
     if (r.key === 'precio_piso' && v > 0) F.piso = v;
   }
 } catch {}
-$('fac').textContent = ` Hoy: con stock nuevo × ${F.usado.toFixed(2)} (${Math.round((1 - F.usado) * 100)} % menos) · sin stock nuevo × ${F.sinStock.toFixed(2)} · piso ${money(F.piso)}.`;
+$('fac').textContent = ` Sin stock nuevo: parte en ${Math.round(F.sinStock * 100)} % del nuevo y decide Emir · piso ${money(F.piso)}.`;
 
 const r990 = (x) => Math.max(990, Math.round(x / 1000) * 1000 - 10);
-const sugerir = (nuevo, hay) => Math.max(F.piso, r990(nuevo * (hay ? F.usado : F.sinStock)));
+const factorBase = (p) => FC[p.category] || F.usado;
+const sugerir = (nuevo, hay, f) => Math.max(F.piso, r990(nuevo * (hay ? f : F.sinStock)));
 const oemLimpio = (o) => String(o || '').split(/[\s(\/,;]|\bo\b/)[0].trim();
 
 let rows = [];
 async function cargar() {
-  const sel = 'id,sku,name,price_sale,oem_number,metadata,vehiculo_id,vehiculos(codigo,marca,modelo)';
+  const sel = 'id,sku,name,category,price_sale,oem_number,metadata,vehiculo_id,vehiculos(codigo,marca,modelo)';
   const { data, error } = await supabase.from('products').select(sel).is('deleted_at', null).gt('stock', 0)
     .not('part_status', 'in', '("vendida","no_disponible")').gt('price_sale', 0).order('price_sale', { ascending: false }).limit(800);
   if (error) { $('list').textContent = 'Error: ' + error.message; return; }
@@ -109,13 +113,18 @@ function pintar() {
   $('list').innerHTML = lista.map((p) => {
     const m = p.metadata || {}; const oem = oemLimpio(p.oem_number);
     const ml = oem ? `https://listado.mercadolibre.cl/${encodeURIComponent(oem)}_ITEM*CONDITION_2230284` : `https://listado.mercadolibre.cl/${encodeURIComponent(p.name)}_ITEM*CONDITION_2230284`;
+    const gq = (oem ? `"${oem}" ` : p.name.split(' ').slice(0, 8).join(' ') + ' ') + 'original nuevo precio';
+    const google = `https://www.google.com/search?gl=cl&hl=es&q=${encodeURIComponent(gq)}`;
+    const fPieza = m.precio_factor ? Number(m.precio_factor) : factorBase(p);
     return `<div class="card" data-id="${p.id}">
       <div class="top"><div><div class="nm">${esc(p.name)}</div><div class="sku">${esc(p.sku)} ${p.oem_number ? '· N° <span class="oem">' + esc(p.oem_number) + '</span>' : '· sin N° de parte'}</div></div>
       <div class="act">Hoy: <b>${money(p.price_sale)}</b></div></div>
       <div class="row">
         <label>Original nuevo en Chile ($)<input class="pr" type="number" inputmode="numeric" min="0" step="1" value="${m.precio_nuevo_cl || ''}"></label>
         <label>¿Se consigue nuevo?<select class="hay"><option value="1"${m.nuevo_hay_stock === false ? '' : ' selected'}>Sí, hay stock</option><option value="0"${m.nuevo_hay_stock === false ? ' selected' : ''}>No se consigue</option></select></label>
-        <label class="fl">Fuente<input class="fu" type="text" placeholder="ej. ML nuevo, 3 avisos" value="${esc(m.precio_nuevo_fuente || '')}"></label>
+        <label>% del nuevo<input class="fa" type="number" inputmode="numeric" min="10" max="150" step="5" style="width:80px" value="${Math.round(fPieza * 100)}" title="Tipo ${esc(p.category || '')}: ${Math.round(factorBase(p) * 100)} %"></label>
+        <label class="fl">Fuente<input class="fu" type="text" placeholder="ej. Google, 3 tiendas" value="${esc(m.precio_nuevo_fuente || '')}"></label>
+        <a class="btn" href="${google}" target="_blank" rel="noopener">🔎 Google</a>
         <a class="btn ml" href="${ml}" target="_blank" rel="noopener">🟡 ML nuevo</a>
         <button class="btn" data-act="guardar">Guardar</button>
         ${session.esAdmin ? '<button class="btn red" data-act="aplicar">Aplicar sugerido</button>' : ''}
@@ -129,11 +138,12 @@ function pintar() {
 function recalcular(c) {
   const p = rows.find((x) => String(x.id) === c.dataset.id); if (!p) return;
   const nuevo = Number(c.querySelector('.pr').value) || 0, hay = c.querySelector('.hay').value === '1';
+  const fa = (Number(c.querySelector('.fa').value) || Math.round(factorBase(p) * 100)) / 100;
   const res = c.querySelector('.res');
   if (!nuevo) { res.innerHTML = '<span class="sku">Carga el precio del original nuevo para ver el sugerido.</span>'; c.dataset.sug = ''; return; }
-  const s = sugerir(nuevo, hay), dif = p.price_sale ? Math.round(100 * (s - p.price_sale) / p.price_sale) : 0;
+  const s = sugerir(nuevo, hay, fa), dif = p.price_sale ? Math.round(100 * (s - p.price_sale) / p.price_sale) : 0;
   c.dataset.sug = s;
-  const txt = `Sugerido: <span class="s">${money(s)}</span> <span class="${dif >= 0 ? 'up' : 'down'}">(${dif >= 0 ? '+' : ''}${dif} % vs hoy)</span>`;
+  const txt = `Sugerido: <span class="s">${money(s)}</span> = ${hay ? Math.round(fa * 100) : Math.round(F.sinStock * 100)} % de ${money(nuevo)} <span class="${dif >= 0 ? 'up' : 'down'}">(${dif >= 0 ? '+' : ''}${dif} % vs hoy)</span>`;
   res.innerHTML = hay ? txt : `<span class="emir">⚠️ No se consigue nuevo: <b>decide Emir</b>. ${txt} (punto de partida, puede subir)</span>`;
 }
 
@@ -143,23 +153,27 @@ $('list').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const c = b.closest('.card'), id = Number(c.dataset.id), p = rows.find((x) => x.id === id);
   const nuevo = Number(c.querySelector('.pr').value) || 0, hay = c.querySelector('.hay').value === '1', fuente = c.querySelector('.fu').value;
+  const fa = (Number(c.querySelector('.fa').value) || 0) / 100, propio = fa > 0 && Math.abs(fa - factorBase(p)) > 0.004;
   b.disabled = true;
   try {
     if (b.dataset.act === 'guardar') {
       const { data, error } = await supabase.rpc('precio_nuevo_guardar', { p_product: id, p_precio: nuevo || null, p_hay_stock: hay, p_fuente: fuente });
       if (error) throw error;
-      p.metadata = { ...(p.metadata || {}), precio_nuevo_cl: nuevo || undefined, nuevo_hay_stock: hay, precio_nuevo_fuente: fuente };
+      const rf = await supabase.rpc('precio_factor_guardar', { p_product: id, p_factor: propio ? fa : null });
+      if (rf.error) throw rf.error;
+      p.metadata = { ...(p.metadata || {}), precio_nuevo_cl: nuevo || undefined, nuevo_hay_stock: hay, precio_nuevo_fuente: fuente, precio_factor: propio ? fa : undefined };
       toast(nuevo ? `Guardado. Sugerido ${money(data?.sugerido)}` : 'Referencia borrada', 'ok');
     } else {
       const s = Number(c.dataset.sug); if (!s) throw new Error('Primero carga el precio del original nuevo');
       if (!hay && !confirm(`El original nuevo no se consigue en Chile. ¿Fijar ${money(s)} o prefieres escribir otro precio en Mercado Libre/ficha?`)) return;
       await supabase.rpc('precio_nuevo_guardar', { p_product: id, p_precio: nuevo, p_hay_stock: hay, p_fuente: fuente });
+      await supabase.rpc('precio_factor_guardar', { p_product: id, p_factor: propio ? fa : null });
       const { error } = await supabase.rpc('precio_aplicar', { p_product: id, p_precio: s });
       if (error) throw error;
       p.price_sale = s; toast(`Precio fijado en ${money(s)}`, 'ok'); recalcular(c);
       c.querySelector('.act').innerHTML = `Hoy: <b>${money(s)}</b>`;
     }
-  } catch (err) { toast('No se pudo: ' + (err.message || err), 'error'); }
+  } catch (err) { toast('No se pudo: ' + (err.message || err), 'err'); }
   finally { b.disabled = false; }
 });
 $('proponer').addEventListener('click', async () => {

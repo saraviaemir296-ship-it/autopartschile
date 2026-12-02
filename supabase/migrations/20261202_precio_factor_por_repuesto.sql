@@ -1,4 +1,3 @@
--- PENDIENTE (02-12): todavía NO aplicada en la base; el servidor pidió confirmación (reemplaza precio_nuevo_guardar).
 -- 02-12-2026 · "No es exacto, va dependiendo del repuesto" (Emir): el descuento sobre el original nuevo depende del tipo de pieza.
 -- Factor = fracción del precio nuevo original (buscado en Google) que se cobra por la usada. Valores de partida; Emir los cambia aquí
 -- o pieza por pieza en /admin/precio-nuevo.html (metadata.precio_factor gana sobre la categoría).
@@ -9,9 +8,7 @@ create table if not exists public.precio_factor_categoria (
   actualizado_at timestamptz not null default now()
 );
 alter table public.precio_factor_categoria enable row level security;
-drop policy if exists pfc_leer on public.precio_factor_categoria;
 create policy pfc_leer on public.precio_factor_categoria for select to authenticated using (public.is_staff());
-drop policy if exists pfc_cambiar on public.precio_factor_categoria;
 create policy pfc_cambiar on public.precio_factor_categoria for all to authenticated using (public.is_admin()) with check (public.is_admin());
 revoke all on public.precio_factor_categoria from anon;
 grant select, insert, update on public.precio_factor_categoria to authenticated;
@@ -66,25 +63,21 @@ begin
     'fuente', p.metadata->>'precio_nuevo_fuente', 'fecha', p.metadata->>'precio_nuevo_fecha');
 end $$;
 
-drop function if exists public.precio_nuevo_guardar(bigint, numeric, boolean, text);
-create or replace function public.precio_nuevo_guardar(p_product bigint, p_precio numeric, p_hay_stock boolean, p_fuente text, p_factor numeric default null)
-returns jsonb language plpgsql security definer set search_path to 'public' as $$
+-- Descuento propio de una pieza (sin reemplazar precio_nuevo_guardar): factor = fracción del original nuevo; null lo borra.
+create or replace function public.precio_factor_guardar(p_product bigint, p_factor numeric) returns jsonb
+language plpgsql security definer set search_path to 'public' as $$
 begin
   if not public.is_staff() then raise exception 'no autorizado'; end if;
-  if p_precio is null or p_precio <= 0 then
-    update products set metadata = coalesce(metadata, '{}') - 'precio_nuevo_cl' - 'nuevo_hay_stock' - 'precio_nuevo_fuente' - 'precio_nuevo_fecha' - 'precio_nuevo_por' - 'precio_factor'
-     where id = p_product;
+  if p_factor is null then
+    update products set metadata = coalesce(metadata, '{}') - 'precio_factor' where id = p_product;
+  elsif p_factor > 0 and p_factor <= 1.5 then
+    update products set metadata = coalesce(metadata, '{}') || jsonb_build_object('precio_factor', round(p_factor, 2)) where id = p_product;
   else
-    update products set metadata = (coalesce(metadata, '{}') - 'precio_factor') || jsonb_build_object(
-        'precio_nuevo_cl', round(p_precio), 'nuevo_hay_stock', coalesce(p_hay_stock, true),
-        'precio_nuevo_fuente', left(coalesce(nullif(btrim(p_fuente), ''), 'Google'), 200),
-        'precio_nuevo_fecha', to_char(now() at time zone 'America/Santiago', 'YYYY-MM-DD'), 'precio_nuevo_por', auth.uid())
-        || case when p_factor is not null and p_factor > 0 and p_factor <= 1.5 then jsonb_build_object('precio_factor', round(p_factor, 2)) else '{}'::jsonb end
-     where id = p_product;
+    raise exception 'factor inválido';
   end if;
   return public.precio_sugerido_regla(p_product);
 end $$;
-revoke execute on function public.precio_nuevo_guardar(bigint, numeric, boolean, text, numeric) from public, anon;
-grant execute on function public.precio_nuevo_guardar(bigint, numeric, boolean, text, numeric) to authenticated, service_role;
+revoke execute on function public.precio_factor_guardar(bigint, numeric) from public, anon;
+grant execute on function public.precio_factor_guardar(bigint, numeric) to authenticated, service_role;
 update public.crm_settings set description = 'Factor general si la categoría no tiene uno (ver precio_factor_categoria). Precio usado = original nuevo buscado en Google × factor.'
  where key = 'precio_factor_usado';
