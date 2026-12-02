@@ -15,3 +15,9 @@ revoke all on public.v_inventario_vehiculo from anon;
 
 -- (is_staff/is_empleado siguen ejecutables sin sesión a propósito: las políticas de lectura de tablas públicas
 --  como vehiculos las evalúan también para anon; quitarlas rompería el sitio. Devuelven false sin sesión.)
+
+-- 3) Tablas internas sin políticas: además de RLS, sin permisos de tabla para anon ni authenticated.
+revoke all on public.tmp_meli_jobs, public.tmp_ml_infr, public.meli_oauth_state, public.meli_sync_req, public.meli_account,
+              public.agente_nonces, public.backup_precios_celerio_20261029, public.private_config, public.venta_atribucion,
+              public.agent_errors, public.agent_handoffs, public.chat_history, public.grupos_pedidos
+  from anon, authenticated;
