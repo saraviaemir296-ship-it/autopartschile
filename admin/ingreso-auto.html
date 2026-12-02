@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ingreso de auto · Desarmaduría Saravia</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#111;font-size:17px;line-height:1.4}
+.bar{background:#111;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar h1{font-size:19px;margin:0;flex:1 1 auto}
+.bar a{color:#fff;font-size:14px}
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+.nav a{flex:0 0 auto;text-decoration:none;color:#111;background:#f1f1f1;border-radius:20px;padding:8px 12px;font-size:15px;font-weight:700;white-space:nowrap}
+.nav a.ok{background:#e7f6ec;color:#0a7a2f}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+.sec{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 5px rgba(0,0,0,.07);scroll-margin-top:60px}
+.sec h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.sec h2 .n{background:#d6121c;color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 34px}
+.ayuda{color:#555;font-size:15px;margin:0 0 12px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ccc;border-radius:10px;font:inherit;font-size:17px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#d6121c}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+@media (max-width:560px){.g2,.g3{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:#d6121c;color:#fff;text-decoration:none}
+.btn.gris{background:#eee;color:#111}
+.btn.verde{background:#0a7a2f}
+.btn.chico{padding:8px 12px;font-size:15px}
+.btn:disabled{opacity:.55}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.solo-emir{background:#fff8e6;border:1px dashed #e0b04a;border-radius:10px;padding:4px 12px 12px;margin-top:12px}
+.solo-emir b.t{display:block;margin-top:8px;font-size:14px;color:#8a5a00}
+details.mec{margin-top:14px;border:1px solid #ddd;border-radius:10px;padding:8px 12px}
+details.mec summary{cursor:pointer;font-weight:700}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.checks label{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}
+.checks input{width:auto}
+.fotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fotos div{position:relative}
+.fotos img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ccc;display:block}
+.fotos button{position:absolute;top:-6px;right:-6px;border:0;background:#111;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.cod{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;margin-top:8px}
+.cod button{border:0;background:#eee;border-radius:10px;font-size:20px;cursor:pointer}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.zona{border:2px solid #ccc;background:#fff;border-radius:22px;padding:9px 14px;font:inherit;font-size:16px;cursor:pointer}
+.zona.on{border-color:#d6121c;background:#fdecee;color:#a00c14;font-weight:700}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.res span{background:#f1f1f1;border-radius:8px;padding:6px 10px;font-size:15px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.filtros button{border:1.5px solid #ccc;background:#fff;border-radius:18px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer}
+.filtros button.on{background:#111;color:#fff;border-color:#111}
+details.cat{border-top:1px solid #eee;padding:6px 0}
+details.cat>summary{cursor:pointer;font-weight:700;font-size:17px;padding:6px 0}
+.pz{border:1.5px solid #e3e3e3;border-radius:12px;padding:12px;margin:10px 0}
+.pz.rev{border-color:#f0b429;background:#fffdf5}
+.pz.no{border-color:#bbb;background:#f6f6f6}
+.pz .nm{font-weight:700}
+.pz .sk{color:#666;font-size:14px}
+.badge{display:inline-block;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:700;margin:6px 6px 0 0}
+.b-ok{background:#e7f6ec;color:#0a7a2f}.b-prop{background:#fff4d6;color:#8a5a00}.b-sin{background:#f1f1f1;color:#444}.b-no{background:#fde8e8;color:#a00c14}.b-det{background:#eef3ff;color:#1f4fbf}
+.alerta{background:#fff4d6;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:15px}
+.vacio{color:#666;padding:10px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;opacity:0;transition:.2s;z-index:20;max-width:92vw}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>🚗 Ingreso de auto <span id="titulo" style="font-weight:400"></span></h1>
+  <a href="/admin/ingreso.html">← Tablero de ingreso</a>
+  <a href="/admin/hoy.html">Hoy</a>
+</div>
+<nav class="nav" id="nav">
+  <a href="#s1" id="n1">1 · Datos del auto</a>
+  <a href="#s2" id="n2">2 · Scanner y choques</a>
+  <a href="#s3" id="n3">3 · Lista de piezas</a>
+  <a href="#s4" id="n4">4 · Etiquetas QR</a>
+</nav>
+<div class="wrap">
+
+<section class="sec" id="s1">
+  <h2><span class="n">1</span> Datos del auto</h2>
+  <p class="ayuda">Lo primero cuando llega el auto. Los campos con * son obligatorios.</p>
+  <div class="g2">
+    <div><label for="marca">Marca *</label><input id="marca" placeholder="Suzuki"></div>
+    <div><label for="modelo">Modelo *</label><input id="modelo" placeholder="Celerio"></div>
+  </div>
+  <div class="g3">
+    <div><label for="anio_desde">Año *</label><input id="anio_desde" type="number" inputmode="numeric" placeholder="2015"></div>
+    <div><label for="anio_hasta">Hasta año (compatibles)</label><input id="anio_hasta" type="number" inputmode="numeric" placeholder="2023"></div>
+    <div><label for="motor">Motor *</label><input id="motor" placeholder="1.0 K10B"></div>
+  </div>
+  <div class="g2">
+    <div><label for="transmision">Caja</label><select id="transmision"><option value="">—</option><option>Mecánica</option><option>Automática</option><option>AMT</option><option>CVT</option></select></div>
+    <div><label for="color">Color</label><input id="color" placeholder="Amarillo"></div>
+  </div>
+  <label for="codigo">Código del auto *</label>
+  <div style="display:flex;gap:8px"><input id="codigo" placeholder="CELK10B-AMA" style="text-transform:uppercase"><button class="btn gris chico" id="sugerir" type="button">Sugerir</button></div>
+  <p class="ayuda" style="margin-top:4px">Corto y único. Con él se arman los códigos de todas las piezas.</p>
+  <div class="g2">
+    <div><label for="patente">Patente</label><input id="patente" placeholder="ABCD12" style="text-transform:uppercase"></div>
+    <div><label for="vin">VIN (número de chasis)</label><input id="vin" placeholder="17 caracteres" maxlength="20" style="text-transform:uppercase"></div>
+  </div>
+  <div class="g2">
+    <div><label for="km">Kilometraje</label><input id="km" inputmode="numeric" placeholder="85000"></div>
+    <div><label for="fecha_ingreso">Fecha de llegada</label><input id="fecha_ingreso" type="date"></div>
+  </div>
+  <div class="solo-emir" id="emirBox" hidden>
+    <b class="t">Solo lo ve Emir</b>
+    <div class="g2">
+      <div><label for="costo_compra">Costo de compra ($)</label><input id="costo_compra" inputmode="numeric" placeholder="1500000"></div>
+      <div><label for="fecha_compra">Fecha de compra</label><input id="fecha_compra" type="date"></div>
+    </div>
+  </div>
+  <details class="mec" id="mecBox">
+    <summary>Mecánica (necesaria para armar la lista de piezas)</summary>
+    <div class="g2">
+      <div><label for="traccion">Tracción</label><select id="traccion"><option value="">—</option><option value="fwd">Delantera</option><option value="rwd">Trasera</option><option value="4x4">4x4 / AWD</option></select></div>
+      <div><label for="combustible">Combustible</label><select id="combustible"><option value="">—</option><option value="bencina">Bencina</option><option value="diesel">Diésel</option></select></div>
+      <div><label for="direccion">Dirección</label><select id="direccion"><option value="">—</option><option value="eps">Eléctrica (EPS)</option><option value="hidraulica">Hidráulica</option></select></div>
+      <div><label for="frenos_traseros">Frenos traseros</label><select id="frenos_traseros"><option value="">—</option><option value="tambor">Tambor</option><option value="disco">Disco</option></select></div>
+    </div>
+    <label>Caja de este auto</label>
+    <div class="checks"><label><input type="checkbox" class="tx" value="mecanica"> Mecánica</label><label><input type="checkbox" class="tx" value="automatica"> Automática</label><label><input type="checkbox" class="tx" value="amt"> AMT</label><label><input type="checkbox" id="turbo"> Turbo</label><label><input type="checkbox" id="hibrido"> Híbrido</label></div>
+  </details>
+  <label style="margin-top:16px">Fotos del auto (mínimo 2: auto entero y motor)</label>
+  <div class="fila" style="margin-top:4px">
+    <label class="btn gris chico" style="margin:0">📷 Sacar foto<input type="file" id="fotoCam" accept="image/*" capture="environment" hidden></label>
+    <label class="btn gris chico" style="margin:0">🖼️ Elegir fotos<input type="file" id="fotoGal" accept="image/*" multiple hidden></label>
+  </div>
+  <div class="fotos" id="fotos"></div>
+  <div class="fila"><button class="btn" id="guardar1" type="button">Guardar datos del auto</button></div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="n">2</span> Scanner y choques</h2>
+  <p class="ayuda">Antes de desarmar: conecta el scanner y revisa el auto por fuera y por dentro. Las piezas relacionadas quedan marcadas para revisar.</p>
+  <label>Códigos de error del scanner</label>
+  <div id="codigos"></div>
+  <div class="fila" style="margin-top:8px">
+    <button class="btn gris chico" id="addCod" type="button">+ Agregar código</button>
+    <label class="checks" style="margin:0"><input type="checkbox" id="sinCodigos"> El scanner no mostró códigos</label>
+  </div>
+  <label style="margin-top:16px">Choques, daños o detalles</label>
+  <div class="zonas" id="zonas"></div>
+  <div id="zonaDet"></div>
+  <div class="fila"><button class="btn" id="guardar2" type="button">Guardar scanner y choques</button></div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="n">3</span> Lista de piezas</h2>
+  <p class="ayuda" id="ayuda3">Cada pieza con su N° de parte, años y precio. El equipo <b>propone</b> el precio y Emir lo <b>aprueba</b>. Regla: precio del repuesto original nuevo menos el % según el tipo de pieza.</p>
+  <div id="armar"></div>
+  <div class="res" id="res3"></div>
+  <div id="aprobarTodo"></div>
+  <div class="filtros" id="filtros"></div>
+  <div id="piezas"><div class="vacio">Guarda primero los datos del auto.</div></div>
+  <div style="border-top:1px solid #eee;margin-top:12px;padding-top:6px">
+    <label for="nuevaPieza">¿Falta una pieza en la lista? Agrégala</label>
+    <div class="g2"><input id="nuevaPieza" placeholder="Ej: Mascarilla delantera"><input id="nuevaCat" placeholder="Categoría (opcional)"></div>
+    <div class="fila"><button class="btn gris" id="addPieza" type="button">+ Agregar pieza</button></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="n">4</span> Etiquetas QR</h2>
+  <p class="ayuda">Imprime las etiquetas de este auto. Cada una trae el código grande y un QR que abre la ficha de la pieza. Pega la etiqueta al desmontar y anota el estante.</p>
+  <a class="btn" id="linkEtq" href="/admin/etiquetas.html">🏷️ Imprimir etiquetas de este auto</a>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { supabase, requireStaff } from '/admin/admin-common.js';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
+const errTxt = (e) => String((e && (e.message || e.details)) || e || 'Error').replace(/^.*?ERROR:\s*/, '');
+
+const session = await requireStaff(); if (!session) throw new Error('sin sesión');
+const ADMIN = !!session.esAdmin;
+let ID = Number(new URLSearchParams(location.search).get('id')) || null;
+let AUTO = null, PIEZAS = [], FOTOS = [], FILTRO = 'todas';
+const ZONAS = [['frontal', 'Frente'], ['trasero', 'Atrás'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho'], ['techo', 'Techo'], ['interior', 'Interior'], ['motor', 'Motor'], ['inundado', 'Agua / inundado'], ['otro', 'Otro']];
+let DANOS = {}; // zona -> detalle
+if (ADMIN) $('emirBox').hidden = false;
+$('fecha_ingreso').value = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
+
+// ---------- Sección 1 ----------
+const CAMPOS = ['marca', 'modelo', 'anio_desde', 'anio_hasta', 'motor', 'transmision', 'color', 'codigo', 'patente', 'vin', 'km', 'fecha_ingreso', 'traccion', 'combustible', 'direccion', 'frenos_traseros'];
+function pintarAuto() {
+  const a = AUTO || {};
+  CAMPOS.forEach((k) => { if (a[k] != null) $(k).value = a[k]; });
+  if (ADMIN) { $('costo_compra').value = a.costo_compra ?? ''; $('fecha_compra').value = a.fecha_compra ?? ''; }
+  document.querySelectorAll('.tx').forEach((c) => { c.checked = (a.transmisiones || []).includes(c.value); });
+  $('turbo').checked = !!a.turbo; $('hibrido').checked = !!a.hibrido;
+  FOTOS = Array.isArray(a.images) ? a.images.slice() : []; pintarFotos();
+  $('titulo').textContent = a.id ? '· ' + [a.marca, a.modelo, a.motor, a.color].filter(Boolean).join(' ') : '· nuevo';
+  if (a.id && !(a.traccion && a.combustible && a.direccion && a.frenos_traseros && (a.transmisiones || []).length)) $('mecBox').open = true;
+  // sección 2
+  const cods = Array.isArray(a.scanner_codigos) ? a.scanner_codigos : [];
+  $('codigos').innerHTML = ''; cods.forEach((c) => addCodigo(c.codigo, c.texto)); if (!cods.length) addCodigo();
+  $('sinCodigos').checked = !!a.revision_at && !cods.length;
+  DANOS = {}; (Array.isArray(a.danos) ? a.danos : []).forEach((d) => { DANOS[d.zona] = d.detalle || ''; }); pintarZonas();
+  $('n1').classList.toggle('ok', !!a.id);
+  $('n2').classList.toggle('ok', !!a.revision_at);
+  $('linkEtq').href = '/admin/etiquetas.html' + (a.id ? '?v=' + a.id : '');
+}
+function datosSeccion1() {
+  const d = {}; CAMPOS.forEach((k) => { d[k] = $(k).value.trim(); });
+  d.transmisiones = [...document.querySelectorAll('.tx')].filter((c) => c.checked).map((c) => c.value);
+  d.turbo = $('turbo').checked; d.hibrido = $('hibrido').checked; d.images = FOTOS;
+  if (ADMIN) { d.costo_compra = $('costo_compra').value.trim(); d.fecha_compra = $('fecha_compra').value; }
+  return d;
+}
+$('sugerir').onclick = () => {
+  const lim = (s, n) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, n);
+  const mot = String($('motor').value).toUpperCase().match(/[A-Z]\d{1,3}[A-Z]{0,2}\d?/);
+  $('codigo').value = [lim($('modelo').value, 3) + (mot ? mot[0] : lim($('motor').value, 4)), lim($('color').value, 3)].filter(Boolean).join('-');
+};
+async function guardarAuto(extra, msg) {
+  const datos = extra || datosSeccion1();
+  if (!ID && (!datos.marca || !datos.modelo)) { toast('Falta marca o modelo'); return false; }
+  const { data, error } = await supabase.rpc('ingreso_guardar_auto', { p_id: ID, p_datos: datos });
+  if (error) { toast('No se guardó: ' + errTxt(error)); return false; }
+  if (!ID) { ID = data; history.replaceState(null, '', '?id=' + ID); }
+  await cargar(); toast(msg || 'Guardado'); return true;
+}
+$('guardar1').onclick = async (e) => { e.target.disabled = true; await guardarAuto(null, 'Datos del auto guardados'); e.target.disabled = false; };
+
+function pintarFotos() {
+  $('fotos').innerHTML = FOTOS.map((u, i) => `<div><img src="${esc(u)}" alt=""><button type="button" data-quitar="${i}" aria-label="Quitar">×</button></div>`).join('');
+}
+$('fotos').onclick = async (e) => { const b = e.target.closest('[data-quitar]'); if (!b || !ID) return; FOTOS.splice(Number(b.dataset.quitar), 1); pintarFotos(); await guardarAuto({ images: FOTOS }, 'Foto quitada'); };
+function achicar(file) {
+  return new Promise((res) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const m = 1600, s = Math.min(1, m / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob((b) => res(b || file), 'image/jpeg', 0.82); };
+    img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+    img.src = url;
+  });
+}
+async function subirFotos(files) {
+  if (!files.length) return;
+  if (!ID && !(await guardarAuto(null, 'Auto creado'))) return;
+  toast('Subiendo ' + files.length + ' foto(s)…');
+  for (const f of files) {
+    const blob = await achicar(f), path = 'vehiculos/' + ID + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+    const { error } = await supabase.storage.from('product-images').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+    if (error) { toast('No se subió una foto: ' + errTxt(error)); continue; }
+    FOTOS.push(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+  }
+  pintarFotos(); await guardarAuto({ images: FOTOS }, 'Fotos guardadas');
+}
+['fotoCam', 'fotoGal'].forEach((id) => { $(id).onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ''; await subirFotos(fs); }; });
+
+// ---------- Sección 2 ----------
+function addCodigo(c = '', t = '') {
+  const d = document.createElement('div'); d.className = 'cod';
+  d.innerHTML = `<input class="cc" placeholder="P0301" value="${esc(c)}" style="text-transform:uppercase"><input class="ct" placeholder="Qué dice (ej. falla cilindro 1)" value="${esc(t)}"><button type="button" aria-label="Quitar">×</button>`;
+  d.querySelector('button').onclick = () => d.remove();
+  $('codigos').appendChild(d);
+}
+$('addCod').onclick = () => addCodigo();
+function pintarZonas() {
+  $('zonas').innerHTML = ZONAS.map(([k, n]) => `<button type="button" class="zona ${k in DANOS ? 'on' : ''}" data-z="${k}">${esc(n)}</button>`).join('');
+  $('zonaDet').innerHTML = ZONAS.filter(([k]) => k in DANOS).map(([k, n]) => `<label>${esc(n)}: ¿qué tiene?</label><input data-zd="${k}" value="${esc(DANOS[k])}" placeholder="Ej: choque en parachoque y foco derecho">`).join('');
+}
+$('zonas').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; guardarDetZonas(); const k = b.dataset.z; if (k in DANOS) delete DANOS[k]; else DANOS[k] = ''; pintarZonas(); };
+function guardarDetZonas() { document.querySelectorAll('[data-zd]').forEach((i) => { DANOS[i.dataset.zd] = i.value.trim(); }); }
+$('guardar2').onclick = async (e) => {
+  if (!ID) { toast('Primero guarda los datos del auto (sección 1)'); return; }
+  guardarDetZonas();
+  const cods = [...document.querySelectorAll('.cod')].map((d) => ({ codigo: d.querySelector('.cc').value.trim().toUpperCase(), texto: d.querySelector('.ct').value.trim() })).filter((c) => c.codigo);
+  if (!cods.length && !$('sinCodigos').checked) { toast('Escribe los códigos o marca "El scanner no mostró códigos"'); return; }
+  e.target.disabled = true;
+  await guardarAuto({ scanner_codigos: cods, danos: Object.entries(DANOS).map(([zona, detalle]) => ({ zona, detalle })), revision: true }, 'Scanner y choques guardados');
+  e.target.disabled = false;
+};
+
+// ---------- Sección 3 ----------
+function precioInfo(p) {
+  if (Number(p.precio) > 0 && p.precio_estado === 'fijado') return `<span class="badge b-ok">✓ Precio aprobado ${clp(p.precio)}</span>`;
+  if (p.propuesto) return `<span class="badge b-prop">⏳ Propuesto ${clp(p.propuesto)}: falta que Emir apruebe</span>`;
+  return `<span class="badge b-sin">Sin precio${p.sugerido ? ' · sugerido ' + clp(p.sugerido) : ''}</span>`;
+}
+function estadoInfo(p) {
+  const c = (p.condicion && p.condicion.estado) || '';
+  if (p.estado === 'no_disponible') return `<span class="badge b-no">🚫 No se vende${p.condicion && p.condicion.nota ? ': ' + esc(p.condicion.nota) : ''}</span>`;
+  if (c === 'detalle') return `<span class="badge b-det">Con detalle${p.condicion.nota ? ': ' + esc(p.condicion.nota) : ''}</span>`;
+  if (p.estado === 'vendida') return '<span class="badge b-ok">Vendida</span>';
+  return p.estado === 'desmontada' ? '<span class="badge b-sin">📦 Desmontada</span>' : '<span class="badge b-sin">🚗 En el auto</span>';
+}
+function tarjeta(p) {
+  const rev = (p.revisar || []).length, c = (p.condicion && p.condicion.estado) || (p.estado === 'no_disponible' ? 'no_vender' : 'bien');
+  return `<div class="pz ${p.estado === 'no_disponible' ? 'no' : rev ? 'rev' : ''}" id="pz-${p.id}">
+    <div class="nm">${esc(p.name)}</div><div class="sk">${esc(p.sku)}${p.ubicacion ? ' · 📍 ' + esc(p.ubicacion) : ''}${p.fotos ? ' · 📷 ' + p.fotos : ''}</div>
+    <div>${precioInfo(p)}${estadoInfo(p)}</div>
+    ${rev ? `<div class="alerta">⚠️ Revisar antes de vender: ${p.revisar.map(esc).join(' · ')}</div>` : ''}
+    <div class="g2">
+      <div><label>N° de parte</label><input data-f="oem" value="${esc(p.oem)}" placeholder="Ej: 33920-79G90"></div>
+      <div><label>Años que sirve</label><input data-f="anios" value="${esc(p.anios)}" placeholder="Ej: 2015-2023"></div>
+    </div>
+    <label>También sirve en (otros modelos)</label><input data-f="tambien" value="${esc(p.tambien)}" placeholder="Ej: Alto K10 2015-2020">
+    <div class="g2">
+      <div><label>${ADMIN ? 'Precio ($)' : 'Precio propuesto ($)'}</label><input data-f="precio" inputmode="numeric" placeholder="${p.sugerido ? 'sugerido ' + Math.round(p.sugerido) : 'Ej: 49990'}" value="${ADMIN && Number(p.precio) > 0 ? Math.round(p.precio) : (p.propuesto ? Math.round(p.propuesto) : '')}"></div>
+      <div><label>Estado de la pieza</label><select data-f="estado"><option value="bien" ${c === 'bien' ? 'selected' : ''}>Bien</option><option value="detalle" ${c === 'detalle' ? 'selected' : ''}>Con detalle (se vende, avisando)</option><option value="no_vender" ${c === 'no_vender' ? 'selected' : ''}>No vender (falla o choque)</option></select></div>
+    </div>
+    <label>Nota del estado</label><input data-f="nota" value="${esc((p.condicion && p.condicion.nota) || '')}" placeholder="Ej: rayón en la esquina, código P0301">
+    <div class="fila"><button class="btn chico" data-guardar="${p.id}" type="button">Guardar pieza</button>${ADMIN && p.propuesto ? `<button class="btn verde chico" data-aprobar="${p.id}" type="button">✓ Aprobar ${clp(p.propuesto)}</button>` : ''}<a class="btn gris chico" href="/admin/producto.html?id=${p.id}">Ficha y fotos</a></div>
+  </div>`;
+}
+function pasaFiltro(p) {
+  if (FILTRO === 'revisar') return (p.revisar || []).length > 0;
+  if (FILTRO === 'sinprecio') return !(Number(p.precio) > 0) && !p.propuesto;
+  if (FILTRO === 'propuestos') return !!p.propuesto;
+  if (FILTRO === 'novender') return p.estado === 'no_disponible';
+  return true;
+}
+function pintarPiezas() {
+  const P = PIEZAS, conPrecio = P.filter((p) => Number(p.precio) > 0).length, prop = P.filter((p) => p.propuesto).length, rev = P.filter((p) => (p.revisar || []).length).length, nov = P.filter((p) => p.estado === 'no_disponible').length;
+  $('n3').classList.toggle('ok', P.length > 0 && conPrecio >= 0.9 * P.length);
+  $('armar').innerHTML = !ID ? '' : P.length ? '' : `<div class="alerta" style="margin-bottom:10px">Este auto todavía no tiene lista de piezas.</div><button class="btn" id="btnArmar" type="button">🧩 Armar lista automática</button><p class="ayuda" style="margin-top:6px">Usa la mecánica de la sección 1 (tracción, combustible, dirección, frenos y caja).</p>`;
+  $('res3').innerHTML = P.length ? `<span><b>${P.length}</b> piezas</span><span><b>${conPrecio}</b> con precio</span><span><b>${prop}</b> propuestos</span><span><b>${rev}</b> para revisar</span><span><b>${nov}</b> no se venden</span>` : '';
+  $('aprobarTodo').innerHTML = ADMIN && prop ? `<button class="btn verde" id="btnAprobarTodo" type="button">✓ Aprobar los ${prop} precios propuestos</button>` : '';
+  $('filtros').innerHTML = P.length ? [['todas', 'Todas'], ['revisar', '⚠️ Revisar'], ['sinprecio', 'Sin precio'], ['propuestos', 'Propuestos'], ['novender', 'No se venden']].map(([k, n]) => `<button type="button" data-filtro="${k}" class="${FILTRO === k ? 'on' : ''}">${n}</button>`).join('') : '';
+  if (!ID) { $('piezas').innerHTML = '<div class="vacio">Guarda primero los datos del auto.</div>'; return; }
+  const L = P.filter(pasaFiltro);
+  if (!L.length) { $('piezas').innerHTML = P.length ? '<div class="vacio">No hay piezas con este filtro.</div>' : ''; return; }
+  const grupos = {}; L.forEach((p) => { (grupos[p.category || 'Otras'] = grupos[p.category || 'Otras'] || []).push(p); });
+  const abiertos = new Set([...document.querySelectorAll('details.cat[open]')].map((d) => d.dataset.cat));
+  $('piezas').innerHTML = Object.entries(grupos).map(([cat, ps]) => `<details class="cat" data-cat="${esc(cat)}" ${abiertos.has(cat) || FILTRO !== 'todas' || ps.some((p) => (p.revisar || []).length) ? 'open' : ''}><summary>${esc(cat)} (${ps.length})</summary>${ps.map(tarjeta).join('')}</details>`).join('');
+}
+async function cargarPiezas() {
+  if (!ID) { PIEZAS = []; pintarPiezas(); return; }
+  const { data, error } = await supabase.rpc('ingreso_piezas', { p_vehiculo: ID });
+  if (error) { $('piezas').innerHTML = '<div class="vacio">No se pudo cargar la lista: ' + esc(errTxt(error)) + '</div>'; return; }
+  PIEZAS = data || []; pintarPiezas();
+}
+document.addEventListener('click', async (e) => {
+  const f = e.target.closest('[data-filtro]'); if (f) { FILTRO = f.dataset.filtro; pintarPiezas(); return; }
+  if (e.target.id === 'btnArmar') {
+    e.target.disabled = true; e.target.textContent = 'Armando…';
+    const { data, error } = await supabase.rpc('aplicar_despiece', { p_vehiculo_id: ID });
+    if (error) { toast(errTxt(error)); e.target.disabled = false; e.target.textContent = '🧩 Armar lista automática'; $('mecBox').open = true; return; }
+    const r = Array.isArray(data) ? data[0] : data; toast('Lista armada: ' + ((r && r.creadas) || 0) + ' piezas'); await cargarPiezas(); return;
+  }
+  if (e.target.id === 'btnAprobarTodo') {
+    if (!confirm('¿Aprobar todos los precios propuestos de este auto?')) return;
+    const { data, error } = await supabase.rpc('ingreso_aprobar_precios', { p_vehiculo: ID, p_ids: null });
+    toast(error ? 'No se aprobaron: ' + errTxt(error) : data + ' precios aprobados'); await cargarPiezas(); return;
+  }
+  const ap = e.target.closest('[data-aprobar]');
+  if (ap) { const { error } = await supabase.rpc('ingreso_aprobar_precios', { p_vehiculo: ID, p_ids: [Number(ap.dataset.aprobar)] }); toast(error ? 'No se aprobó: ' + errTxt(error) : 'Precio aprobado'); await refrescarPieza(Number(ap.dataset.aprobar)); return; }
+  const g = e.target.closest('[data-guardar]');
+  if (g) {
+    const id = Number(g.dataset.guardar), card = $('pz-' + id), v = (k) => card.querySelector(`[data-f="${k}"]`).value.trim();
+    const d = { oem: v('oem'), anios: v('anios'), tambien: v('tambien'), condicion: { estado: v('estado'), nota: v('nota') } };
+    if (v('precio')) d.precio = v('precio');
+    if (d.condicion.estado === 'no_vender' && !confirm('Esta pieza se va a sacar de la venta (web y Mercado Libre). ¿Seguro?')) return;
+    g.disabled = true;
+    const { error } = await supabase.rpc('ingreso_guardar_pieza', { p_id: id, p_datos: d });
+    g.disabled = false;
+    if (error) { toast('No se guardó: ' + errTxt(error)); return; }
+    toast(!ADMIN && d.precio ? 'Guardada. Precio enviado a Emir para aprobar' : 'Pieza guardada'); await refrescarPieza(id);
+  }
+});
+async function refrescarPieza(id) {
+  const { data } = await supabase.rpc('ingreso_piezas', { p_vehiculo: ID }); PIEZAS = data || PIEZAS;
+  const p = PIEZAS.find((x) => x.id === id), el = $('pz-' + id);
+  if (p && el) { el.outerHTML = tarjeta(p); } else pintarPiezas();
+  const keep = document.querySelectorAll('details.cat[open]').length; if (!keep) pintarPiezas();
+  const P = PIEZAS; $('res3').innerHTML = `<span><b>${P.length}</b> piezas</span><span><b>${P.filter((x) => Number(x.precio) > 0).length}</b> con precio</span><span><b>${P.filter((x) => x.propuesto).length}</b> propuestos</span><span><b>${P.filter((x) => (x.revisar || []).length).length}</b> para revisar</span><span><b>${P.filter((x) => x.estado === 'no_disponible').length}</b> no se venden</span>`;
+  const prop = P.filter((x) => x.propuesto).length; $('aprobarTodo').innerHTML = ADMIN && prop ? `<button class="btn verde" id="btnAprobarTodo" type="button">✓ Aprobar los ${prop} precios propuestos</button>` : '';
+}
+$('addPieza').onclick = async (e) => {
+  if (!ID) { toast('Primero guarda los datos del auto'); return; }
+  const n = $('nuevaPieza').value.trim(); if (!n) { toast('Escribe el nombre de la pieza'); return; }
+  e.target.disabled = true;
+  const { error } = await supabase.rpc('ingreso_agregar_pieza', { p_vehiculo: ID, p_nombre: n, p_categoria: $('nuevaCat').value.trim() || null });
+  e.target.disabled = false;
+  if (error) { toast('No se agregó: ' + errTxt(error)); return; }
+  $('nuevaPieza').value = ''; toast('Pieza agregada'); await cargarPiezas();
+};
+
+// ---------- Carga ----------
+async function cargar() {
+  if (ID) {
+    const { data, error } = await supabase.rpc('ingreso_auto', { p_id: ID });
+    if (error) { toast('No se pudo cargar el auto: ' + errTxt(error)); return; }
+    AUTO = data;
+  } else AUTO = null;
+  pintarAuto(); await cargarPiezas();
+}
+await cargar();
+</script>
+</body>
+</html>

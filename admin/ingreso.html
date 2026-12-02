@@ -41,7 +41,7 @@ details summary{cursor:pointer;font-size:12.5px;color:#444;margin-top:8px}
 <body>
 <div class="bar">
   <h1>🚗 Ingreso de autos</h1>
-  <a class="btn" href="/admin/vehiculo.html">+ Nuevo auto</a>
+  <a class="btn" href="/admin/ingreso-auto.html">+ Nuevo auto</a>
   <label><input type="checkbox" id="soloAtr"> Solo atrasados</label>
   <label><input type="checkbox" id="recientes" checked> Últimos 30 días primero</label>
   <a href="/admin/">← Panel</a>
@@ -58,6 +58,8 @@ details summary{cursor:pointer;font-size:12.5px;color:#444;margin-top:8px}
 <script type="module">
 import { supabase, requireStaff } from '/admin/admin-common.js';
 const session = await requireStaff(); if (!session) throw new Error('sin sesión');
+// Los pasos de datos, scanner, lista y precios se hacen en la pantalla Ingreso de auto (sirve al equipo y a Emir).
+const irA = (u) => { const m = String(u || '').match(/^\/admin\/(vehiculo|despiece)\.html\?id=(\d+)/); return m ? '/admin/ingreso-auto.html?id=' + m[2] + (m[1] === 'despiece' ? '#s3' : '#s1') : u; };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (id) => document.getElementById(id);
 let AUTOS = [];
@@ -81,11 +83,11 @@ function pintar() {
     const pct = Math.round(100 * a.hechos / a.total), s = a.siguiente;
     return `<div class="card ${a.atrasado ? 'atr' : ''}">
       <div class="top"><div class="nm">${esc(a.nombre)} ${a.anios ? '<span class="meta">' + esc(a.anios) + '</span>' : ''}</div>
-        <div class="meta">#${a.id}${a.codigo ? ' · ' + esc(a.codigo) : ''}${a.patente ? ' · ' + esc(a.patente) : ''} · ingresó hace ${a.dias} día(s)${a.activo ? '' : ' · oculto en la web'}</div></div>
+        <div class="meta"><a href="/admin/ingreso-auto.html?id=${a.id}" style="color:inherit">Abrir ingreso</a> · #${a.id}${a.codigo ? ' · ' + esc(a.codigo) : ''}${a.patente ? ' · ' + esc(a.patente) : ''} · ingresó hace ${a.dias} día(s)${a.activo ? '' : ' · oculto en la web'}</div></div>
       <div class="prog"><span style="width:${pct}%"></span></div>
       <div class="meta">${a.hechos} de ${a.total} pasos listos${a.atrasado ? ' · <b style="color:#d6121c">atrasado</b>' : ''}</div>
-      ${s ? `<div class="sig" style="margin-top:8px"><span><b>Ahora:</b> ${esc(s.paso)} <span class="meta">(${esc(s.quien)}) · ${esc(s.detalle)}</span></span><a class="btn dark" href="${esc(s.url)}">Ir</a></div>` : '<div class="sig" style="background:#f1fbf4;border-color:#9bd3ad">✓ Ingreso completo</div>'}
-      <details><summary>Ver los ${a.total} pasos</summary><div class="pasos">${a.pasos.map((p) => `<a href="${esc(p.url)}"><span class="${p.ok ? 'ok' : 'no'}">${p.ok ? '✓' : '○'}</span><span>${esc(p.paso)}<br><small>${esc(p.quien)} · ${esc(p.detalle)}</small></span></a>`).join('')}</div></details>
+      ${s ? `<div class="sig" style="margin-top:8px"><span><b>Ahora:</b> ${esc(s.paso)} <span class="meta">(${esc(s.quien)}) · ${esc(s.detalle)}</span></span><a class="btn dark" href="${esc(irA(s.url))}">Ir</a></div>` : '<div class="sig" style="background:#f1fbf4;border-color:#9bd3ad">✓ Ingreso completo</div>'}
+      <details><summary>Ver los ${a.total} pasos</summary><div class="pasos">${a.pasos.map((p) => `<a href="${esc(irA(p.url))}"><span class="${p.ok ? 'ok' : 'no'}">${p.ok ? '✓' : '○'}</span><span>${esc(p.paso)}<br><small>${esc(p.quien)} · ${esc(p.detalle)}</small></span></a>`).join('')}</div></details>
     </div>`;
   }).join('');
 }
