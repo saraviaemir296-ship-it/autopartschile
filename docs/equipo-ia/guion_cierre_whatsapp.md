@@ -2,6 +2,22 @@
 
 Meta: **cerrar el mismo día**. Cada consulta termina en una de tres cosas: pagado, fecha de pago acordada o "no" con su motivo. Nunca en "lo veo".
 
+## Lo que muestran 209 chats reales (auditoría 26-11 al 01-12)
+- 88 (42 %): se le prometió algo al cliente (foto, precio, video) y no se cumplió, o no se le respondió.
+- 81 (39 %): el cliente pidió foto o video antes de comprar.
+- 27 (13 %): no había la pieza.
+- **7 (3 %): reclamó por el precio.**
+
+La venta no se pierde por precio: se pierde por no contestar y por no mandar la foto. Bajar precios arregla el 3 % y le quita margen al 100 %.
+
+## Las 6 reglas que más venden
+1. **Nunca "enseguida".** Se dice un plazo y se cumple: "Le mando la foto antes de las 13:00". Si no alcanza, avise antes de que venza.
+2. **Primer mensaje completo:** foto + precio + link de la ficha + pregunta de sí o no. Sin foto, el cliente no compra.
+3. **Pieza todavía en el auto:** foto de la pieza montada + "se desmonta al confirmar y queda lista en 24 horas".
+4. **Escasez real:** cada pieza usada es única. "Es la única que tenemos de ese auto" es verdad; úsela. Nunca invente otra urgencia.
+5. **Facilite el pago en vez de bajar el precio:** "Puede pagar con su tarjeta en cuotas, por Webpay o Mercado Pago". No diga "sin interés" si no está confirmado.
+6. **Sin stock:** "Ahora no la tengo. ¿Le aviso apenas llegue un auto que la traiga?". Quede registrado: esos pedidos deciden qué autos comprar.
+
 Reglas que no se rompen:
 - Trato de **usted**.
 - **Precio, stock, compatibilidad, N° de parte y plazo de entrega**: solo lo que dice el sistema o lo que se ve en la pieza. Si no se sabe: "Lo reviso y le confirmo en 15 minutos". Nunca se inventa.
@@ -33,6 +49,8 @@ Si dice que viene a buscarla:
 
 ## 5. Objeciones frecuentes
 - **"Está cara"**: "Es original y se revisa antes de entregar. Una nueva sale [solo si hay un dato real; si no, no se compara]. Lo del precio lo consulto con el encargado si usted quiere".
+  Antes de consultar: ofrezca una alternativa real si existe (misma pieza con detalle estético a menor precio, o la del otro auto) y el pago en cuotas.
+- **"Vi otra más barata"**: "¿Es original o alternativa? ¿Está probada? Nosotros la probamos antes de entregarla". No se iguala el precio sin Emir.
 - **"¿Le sirve a mi auto?"**: pida la patente o una foto del N° de parte de la pieza vieja. Nunca diga "sí, sirve" sin confirmarlo.
 - **"Lo voy a pensar"**: "Claro. ¿Qué le falta para decidir: precio, compatibilidad o el envío? Así se lo resuelvo ahora".
 - **"¿Tiene garantía?"**: mecánica y carrocería se rigen por la ficha de la pieza. En piezas eléctricas: "Se prueba antes de la entrega y le mandamos el video".
