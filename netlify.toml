@@ -70,6 +70,15 @@
   force = true
 
 # Código y datos de trabajo del repositorio: no se sirven en el sitio (02-12-2026).
+# La ficha de vehículo se arma en el servidor en /vehiculo?slug=...; la plantilla /vehiculo.html?slug=... era la versión
+# que se arma en el navegador (sin título ni canonical para Google). 301 a la versión del servidor (02-12-2026).
+[[redirects]]
+  from = "/vehiculo.html"
+  query = {slug = ":slug"}
+  to = "/vehiculo?slug=:slug"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/data/*"
   to = "/404.html"

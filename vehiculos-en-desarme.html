@@ -545,7 +545,7 @@ function loadDynamicVehicles(){
           '<h3>' + esc(title) + '</h3>' +
           '<span class="dcard-year">' + esc(metaText || 'Nuevo ingreso') + '</span>' +
           '<a href="https://wa.me/56953817335?text=' + waText + '" class="dcard-btn" target="_blank" rel="noopener">&#128172; Consultar piezas</a>' +
-          '<a href="/vehiculo.html?slug=' + encodeURIComponent(v.slug || '') + '" class="dcard-btn2">Ver ficha del vehículo &rarr;</a>' +
+          '<a href="/vehiculo?slug=' + encodeURIComponent(v.slug || '') + '" class="dcard-btn2">Ver ficha del vehículo &rarr;</a>' +
         '</div>';
       frag.appendChild(card);
     });
