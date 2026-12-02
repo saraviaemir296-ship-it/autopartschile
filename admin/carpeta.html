@@ -169,7 +169,7 @@ async function carpeta() {
       <a class="btn red" href="/admin/etiquetas.html?v=${v.id}">🏷️ Etiquetas QR de este auto</a>
       <a class="btn" href="/admin/despiece.html?id=${v.id}">🧩 Despiece</a>
       <a class="btn" href="/admin/vehiculo.html?id=${v.id}">Datos / fotos</a>
-      ${v.is_active && v.slug ? `<a class="btn" target="_blank" rel="noopener" href="/vehiculo.html?slug=${encodeURIComponent(v.slug)}">Ver en la web ↗</a>` : ''}
+      ${v.is_active && v.slug ? `<a class="btn" target="_blank" rel="noopener" href="/vehiculo?slug=${encodeURIComponent(v.slug)}">Ver en la web ↗</a>` : ''}
     </div>
   </div>
   <div class="card">
