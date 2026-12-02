@@ -56,6 +56,20 @@ button:disabled{opacity:.6;}
   <a href="/admin/vehiculo.html">+ Nuevo vehículo</a>
 </div>
 
+<div class="card" id="rapido" style="display:none;border:2px solid var(--red,#d6121c)">
+<h2>⚡ Acción rápida</h2>
+<div id="rpInfo" style="font-size:1rem;line-height:1.5;margin-bottom:.6rem"></div>
+<label for="rpEstante">Estante donde queda la pieza</label>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><input type="text" id="rpEstante" placeholder="ej. B3" style="text-transform:uppercase;max-width:140px;font-size:1.1rem"><button type="button" class="primary" id="rpUbicar">📍 Guardar estante</button></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">
+<button type="button" class="primary" id="rpDesmontar" style="display:none">🔧 Marcar desmontada</button>
+<label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">📷 Sacar foto<input type="file" id="rpCam" accept="image/*" capture="environment" style="display:none"></label>
+<label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">🖼️ Subir fotos<input type="file" id="rpGal" accept="image/*" multiple style="display:none"></label>
+</div>
+<p class="msg" id="rpMsg"></p>
+<p style="font-size:.8rem;color:#777;margin:.4rem 0 0">Las fotos que subes aquí se guardan al tiro. El estante queda recordado para la siguiente pieza que escanees.</p>
+</div>
+
 <form id="prodForm">
 <div class="card">
 <h2>Datos del producto</h2>
@@ -239,9 +253,45 @@ async function loadExisting() {
   document.getElementById('meta_description').value = p.meta_description || '';
   images = Array.isArray(p.images) ? p.images.slice() : [];
   renderImages();
-  document.getElementById('deleteBtn').style.display = 'inline-block';
+  document.getElementById('deleteBtn').style.display = (currentSession && currentSession.esAdmin) ? 'inline-block' : 'none';
   document.getElementById('deleteBtn').dataset.name = p.name || '';
+  pintarRapido(p);
 }
+
+// ---- Acción rápida (la usa el equipo al escanear el QR de la etiqueta) ----
+var RP = null;
+function escR(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function rpMsg(t, ok) { var m = document.getElementById('rpMsg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function pintarRapido(p) {
+  RP = p; var est = { en_vehiculo: '🚗 Sigue en el auto', desmontada: '📦 Desmontada', vendida: '✅ Vendida', no_disponible: '🚫 No se vende' }[p.part_status] || p.part_status;
+  document.getElementById('rapido').style.display = 'block';
+  document.getElementById('rpInfo').innerHTML = '<b>' + escR(p.name) + '</b><br>' + escR(p.sku) + ' · ' + escR(est) + ' · 📍 ' + escR(p.ubicacion_fisica || 'sin estante') + ' · 📷 ' + (Array.isArray(p.images) ? p.images.length : 0) + ' foto(s)';
+  var ult = ''; try { ult = localStorage.getItem('apc_estante') || ''; } catch (e) {}
+  document.getElementById('rpEstante').value = p.ubicacion_fisica || ult;
+  document.getElementById('rpDesmontar').style.display = p.part_status === 'en_vehiculo' ? 'inline-block' : 'none';
+}
+function rpEstanteVal() { var v = document.getElementById('rpEstante').value.trim().toUpperCase(); try { if (v) localStorage.setItem('apc_estante', v); } catch (e) {} return v; }
+document.getElementById('rpUbicar').addEventListener('click', async function () {
+  var v = rpEstanteVal(); if (!v) { rpMsg('Escribe el estante (ej. B3)', false); return; }
+  var r = await supabase.rpc('empleado_ubicacion', { p_id: Number(productId), p_ubicacion: v });
+  if (r.error) { rpMsg('No se guardó: ' + r.error.message, false); return; }
+  RP.ubicacion_fisica = v; pintarRapido(RP); rpMsg('Guardada en el estante ' + v, true);
+});
+document.getElementById('rpDesmontar').addEventListener('click', async function () {
+  var v = rpEstanteVal();
+  var r = await supabase.rpc('empleado_desmontar', { p_id: Number(productId), p_ubicacion: v || null });
+  if (r.error || !r.data) { rpMsg(r.error ? 'No se marcó: ' + r.error.message : 'La pieza ya no estaba en el auto', false); return; }
+  RP.part_status = 'desmontada'; if (v) RP.ubicacion_fisica = v; pintarRapido(RP); rpMsg(v ? 'Desmontada y guardada en ' + v : 'Desmontada. Falta anotar el estante', true);
+});
+async function rpSubir(files) {
+  if (!files.length) return;
+  rpMsg('Subiendo ' + files.length + ' foto(s)…', true);
+  for (var i = 0; i < files.length; i++) { try { images.push(await uploadFile(files[i])); } catch (err) { rpMsg('No se subió una foto: ' + err.message, false); } }
+  var r = await supabase.from('products').update({ images: images }).eq('id', productId);
+  if (r.error) { rpMsg('Las fotos se subieron pero no se guardaron en la ficha: ' + r.error.message, false); return; }
+  RP.images = images.slice(); renderImages(); pintarRapido(RP); rpMsg('Fotos guardadas en la ficha', true);
+}
+['rpCam', 'rpGal'].forEach(function (id) { document.getElementById(id).addEventListener('change', async function (e) { var fs = Array.prototype.slice.call(e.target.files); e.target.value = ''; await rpSubir(fs); }); });
 
 document.getElementById('deleteBtn').addEventListener('click', async function(){
   if (!productId) return;
@@ -309,7 +359,7 @@ document.getElementById('prodForm').addEventListener('submit', async function(e)
 
   msg.textContent = '¡Guardado! Redirigiendo...';
   msg.className = 'msg ok';
-  setTimeout(function(){ location.href = '/admin/productos.html'; }, 900);
+  setTimeout(function(){ location.href = (currentSession && currentSession.esAdmin) ? '/admin/productos.html' : '/admin/hoy.html'; }, 900);
 });
 
 document.getElementById('logoutBtn').addEventListener('click', async function(){
@@ -321,6 +371,11 @@ document.getElementById('logoutBtn').addEventListener('click', async function(){
   var session = await requireStaff();
   if (!session) return;
   currentSession = session;
+  if (!session.esAdmin) {
+    var nav = document.querySelector('.admin-nav'); if (nav) nav.innerHTML = '<a href="/admin/hoy.html">← Hoy</a><a href="/admin/ingreso.html">Ingreso de autos</a>';
+    var top = document.querySelector('.admin-topbar a'); if (top) top.setAttribute('href', '/admin/hoy.html');
+    var canc = document.querySelector('.actions-bar a.secondary'); if (canc) canc.setAttribute('href', '/admin/hoy.html');
+  }
   await loadExisting();
 })();
 </script>
