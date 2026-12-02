@@ -23,8 +23,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
 /* ---- A4 adhesiva 70 x 37 mm, 24 por hoja ---- */
 .a4 .sheet{width:210mm;margin:10px auto;background:#fff;display:grid;grid-template-columns:repeat(3,70mm);grid-auto-rows:37mm;align-content:start}
 .a4 .lb{width:70mm;height:37mm;padding:3mm;position:relative;outline:.2mm dashed #bbb;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
-.a4 .n{position:absolute;left:3mm;top:3mm;width:21mm;height:13mm;background:#d6121c;color:#fff;font:900 8.6mm/13mm "Arial Black",Impact,Arial,sans-serif;text-align:center;letter-spacing:-.3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.a4 .n.s{font-size:6.6mm}
+.a4 .n{position:absolute;left:3mm;top:3mm;width:21mm;height:13mm;background:#d6121c;color:#fff;font:900 8.6mm/13mm "Arial Black",Impact,Arial,sans-serif;text-align:center;letter-spacing:-.3mm;white-space:nowrap;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .a4 .m{position:absolute;left:25.5mm;top:3mm;right:19.5mm;font-size:1.95mm;line-height:2.75mm;color:#333;white-space:nowrap;overflow:hidden}
 .a4 .m b{font-size:2.2mm;color:#000;display:block;overflow:hidden;text-overflow:ellipsis}
 .a4 .qr{position:absolute;right:3mm;top:2.5mm;width:15mm;height:15mm}
@@ -108,7 +107,8 @@ const precioTxt = (p) => (+p.price_sale > 0 ? money(+p.price_sale) : '$________'
 
 function labelA4(p) {
   const n = num(p.sku), v = p.vehiculos;
-  return '<div class="lb"><div class="n' + (n.length > 3 ? ' s' : '') + '">' + esc(n) + '</div>' +
+  // El código se achica según su largo para que quepa entero en el recuadro rojo (21 mm), como en las térmicas.
+  return '<div class="lb"><div class="n" style="font-size:' + Math.min(8.6, 20 / (String(n).length * 0.74)).toFixed(2) + 'mm">' + esc(n) + '</div>' +
     '<div class="m">' + esc((p.category || '').toUpperCase()) + '<b>' + esc(v ? (v.modelo + ' ' + (v.motor || '')).toUpperCase() : '') + '</b>' + esc(years(v)) + '<br>' + esc(p.sku) + '</div>' +
     '<div class="qr">' + qr(destino(p)) + '</div>' +
     '<div class="t">' + esc(shortName(p)) + '</div>' +

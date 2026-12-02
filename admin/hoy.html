@@ -52,10 +52,11 @@ pre{white-space:pre-wrap;font:inherit;font-size:.9rem;background:#fafafa;border-
 <main>
   <section><h2>💬 Responder a clientes <b id="nResp">0</b></h2><div class="help">Toca <b>Tenemos</b>, <b>No tenemos</b> o <b>Faltan datos</b>: el mensaje se arma solo con la pieza y el precio. Revísalo y envíalo.</div><div id="resp"></div></section>
   <section><h2>📣 Publicar hoy <b id="nPub">0</b></h2><div class="help">Texto listo y aprobado por el jefe. Copiar, pegar en Marketplace o el grupo con la imagen, y marcar publicada.</div><div id="pub"></div></section>
-  <section><h2>📷 Sacar fotos <b id="nFoto">0</b></h2><div class="help">Las piezas más valiosas sin foto. Saca la foto desde la ficha (botón Abrir) y sube la imagen.</div><div id="foto"></div></section>
+  <section><h2>🔧 Desmontar primero <b id="nDesm">0</b></h2><div class="help">Las piezas más caras que siguen en los autos nuevos. Desmontar, etiquetar, escribir el estante (ej. B3) y tocar <b>Desmontada</b>. Motor, culata y caja quedan en el auto hasta que Emir diga (se muestran funcionando).</div><div id="desm"></div></section>
+  <section><h2>📷 Sacar fotos <b id="nFoto">0</b></h2><div class="help">Primero las piezas <b>ya desmontadas</b>: están en la mano y sin foto no se venden. Saca la foto desde la ficha (botón Abrir ficha) y sube la imagen.</div><div id="foto"></div></section>
   <section><h2>🏷️ Buscar número de parte <b id="nOem">0</b></h2><div class="help">Mira la etiqueta de la pieza o la foto y escribe el N° OEM en la ficha.</div><div id="oem"></div></section>
   <section><h2>📦 Despachar y entregar <b id="nDesp">0</b></h2><div id="desp"></div></section>
-  <section class="solo-admin"><h2>👷 Empleados con acceso a esta pantalla</h2><div class="help">Primero invita al empleado desde Supabase → Authentication → Users → Invite user. Cuando tenga clave, agrégalo aquí. Solo ve Hoy, el Diseñador y las fichas (fotos, N° de parte, ubicación). No ve caja, precios de costo ni aprobaciones, y no puede cambiar precios.</div><div id="empleados"></div><div class="card"><div class="body"><input id="empEmail" type="email" placeholder="correo del empleado" style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px;font:inherit"><input id="empNombre" type="text" placeholder="nombre" style="width:100%;margin-top:.4rem;padding:.6rem;border:1px solid #ccc;border-radius:8px;font:inherit"></div><div class="acts"><button class="btn red" id="empAdd">Dar acceso</button></div></div></section>
+  <section class="solo-admin"><h2>👷 Empleados con acceso a esta pantalla</h2><div class="help">Escribe el nombre y el correo del empleado y toca <b>Crear acceso</b>. Sale un link para mandárselo por WhatsApp: con ese link elige su contraseña (vence en 1 hora; si vence, se crea otro). Solo ve Hoy, el Diseñador y las fichas (fotos, N° de parte, ubicación). No ve caja, precios de costo ni aprobaciones, y no puede cambiar precios.</div><div id="empleados"></div><div class="card"><div class="body"><input id="empEmail" type="email" placeholder="correo del empleado" style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px;font:inherit"><input id="empNombre" type="text" placeholder="nombre" style="width:100%;margin-top:.4rem;padding:.6rem;border:1px solid #ccc;border-radius:8px;font:inherit"></div><div class="acts"><button class="btn red" id="empAdd">Crear acceso</button></div><div id="empLink" style="flex:1 1 100%"></div></div></section>
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
@@ -74,7 +75,7 @@ const ubic = (p) => `<div class="m" style="margin-top:.4rem;display:flex;gap:.3r
 async function cargar() {
   const [pubs, sinFoto, sinOem, pedidos] = await Promise.all([
     supabase.from('publicaciones').select('id,product_id,canal,titulo,texto,imagen_url,created_at').eq('estado', 'aprobada').order('product_id').limit(300),
-    supabase.from('products').select('id,sku,name,price_sale,ubicacion_fisica,images').eq('is_active', true).is('deleted_at', null).gt('stock', 0).not('part_status', 'in', '("vendida","no_disponible")').or('images.is.null,images.eq.[]').order('price_sale', { ascending: false }).limit(25),
+    Promise.all(['desmontada', 'en_vehiculo'].map((st, i) => supabase.from('products').select('id,sku,name,price_sale,ubicacion_fisica,images,part_status,vehiculos(modelo,color)').eq('is_active', true).is('deleted_at', null).gt('stock', 0).eq('part_status', st).or('images.is.null,images.eq.[]').order('price_sale', { ascending: false }).limit(i ? 10 : 25))).then((r) => ({ data: [...(r[0].data || []), ...(r[1].data || [])] })),
     supabase.from('products').select('id,sku,name,price_sale,ubicacion_fisica,images,oem_number').is('deleted_at', null).gt('stock', 0).not('part_status', 'in', '("vendida","no_disponible")').or('oem_number.is.null,oem_number.eq.').not('images', 'is', null).neq('images', '[]').order('price_sale', { ascending: false }).limit(25),
     supabase.from('orders').select('id,total,delivery_method,tracking_number,fulfillment_status,created_at,shipping_address,customer_id').eq('status', 'completed').gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(30),
   ]);
@@ -86,7 +87,13 @@ async function cargar() {
   $('#pub').innerHTML = grupos.length ? grupos.map((g) => { const p = g[0]; return `<div class="card"><img src="${esc(abs(p.imagen_url))}" alt=""><div class="body"><div class="t">${esc(p.titulo)}</div><div class="m">canales: ${g.map((x) => x.canal.replace(/_/g, ' ')).join(', ')}</div><pre>${esc(p.texto || '')}</pre></div><div class="acts"><button class="btn" data-copiar="${p.id}">Copiar texto</button>${p.imagen_url ? `<a class="btn" target="_blank" rel="noopener" href="${esc(abs(p.imagen_url))}">Abrir imagen</a>` : ''}${g.some((x) => x.canal === 'grupo_facebook') ? `<button class="btn red" data-aprobargrupos="${p.product_id}">✅ Aprobar: el agente publica en todos los grupos</button><button class="btn" data-grupos="${p.product_id}">Ver grupos / a mano</button>` : ''}${g.filter((x) => x.canal !== 'mercadolibre' && x.canal !== 'grupo_facebook').map((x) => `<button class="btn ok" data-pub="${x.id}">Publicada en ${esc(x.canal.replace(/_/g, ' '))} ✓</button>`).join('')}</div><div class="gp" id="gp-${p.product_id}" style="flex:1 1 100%"></div></div>`; }).join('') : '<div class="empty">Nada aprobado para publicar.</div>';
   // 3. fotos
   const F = sinFoto.data || []; $('#nFoto').textContent = F.length;
-  $('#foto').innerHTML = F.length ? F.map((p) => `<div class="card"><div class="body"><div class="t">${esc(p.name)}</div><div class="m">${esc(p.sku)} · ${clp(p.price_sale)}</div>${ubic(p)}</div><div class="acts"><a class="btn red" href="/admin/producto.html?id=${p.id}">Abrir ficha</a></div></div>`).join('') : '<div class="empty">Todas las piezas disponibles tienen foto.</div>';
+  const estadoFoto = (p) => p.part_status === 'desmontada' ? '<span style="background:#e8f9ee;color:#0a7a2f;border-radius:6px;padding:1px 6px;font-weight:700">📦 Desmontada: foto ahora</span>' : '<span style="background:#fff4d6;color:#8a5a00;border-radius:6px;padding:1px 6px;font-weight:700">🚗 Sigue en el auto: foto al desmontarla</span>';
+  const autoDe = (p) => (p.vehiculos ? ' · ' + esc([p.vehiculos.modelo, p.vehiculos.color].filter(Boolean).join(' ')) : '');
+  $('#foto').innerHTML = F.length ? F.map((p) => `<div class="card"><div class="body"><div class="t">${esc(p.name)}</div><div class="m">${estadoFoto(p)}</div><div class="m">${esc(p.sku)} · ${clp(p.price_sale)}${autoDe(p)}</div>${ubic(p)}</div><div class="acts"><a class="btn red" href="/admin/producto.html?id=${p.id}">Abrir ficha</a></div></div>`).join('') : '<div class="empty">Todas las piezas disponibles tienen foto.</div>';
+  // 3b. desmontar primero (autos nuevos; motor y caja quedan en el auto)
+  const { data: DM } = await supabase.rpc('empleado_desmontar_lista', { p_por_auto: 8 });
+  const autos = DM || []; $('#nDesm').textContent = autos.reduce((n, a) => n + (a.piezas || []).length, 0);
+  $('#desm').innerHTML = autos.length ? autos.map((a, i) => `<details ${i < 2 ? 'open' : ''} style="margin:.5rem 0"><summary style="cursor:pointer;font-weight:700;padding:.35rem 0">${esc(a.auto)} <span class="m" style="font-weight:400">· llegó hace ${a.dias} día(s) · ${a.desmontadas} ya desmontadas</span></summary>${(a.piezas || []).map((p) => `<div class="card" id="dm-${p.id}"><div class="body"><div class="t">${esc(p.name)}</div><div class="m">${esc(p.sku)} · ${clp(p.price_sale)}</div><div class="m" style="margin-top:.4rem;display:flex;gap:.3rem;align-items:center">📍 <input data-dmubic="${p.id}" placeholder="estante (ej. B3)" style="padding:.35rem .5rem;border:1px solid #ccc;border-radius:8px;font:inherit;font-size:.85rem;width:150px"></div></div><div class="acts"><button class="btn red" data-desmontar="${p.id}">✓ Desmontada</button><a class="btn" href="/admin/producto.html?id=${p.id}">Ficha</a></div></div>`).join('')}</details>`).join('') : '<div class="empty">No hay autos nuevos con piezas por desmontar.</div>';
   // 4. oem
   const O = sinOem.data || []; $('#nOem').textContent = O.length;
   $('#oem').innerHTML = O.length ? O.map((p) => `<div class="card"><img src="${esc(abs((p.images || [])[0]))}" alt=""><div class="body"><div class="t">${esc(p.name)}</div><div class="m">${esc(p.sku)} · ${clp(p.price_sale)}</div>${ubic(p)}</div><div class="acts"><a class="btn red" href="/admin/producto.html?id=${p.id}">Abrir ficha</a></div></div>`).join('') : '<div class="empty">Todas las piezas con foto tienen número de parte.</div>';
@@ -100,7 +107,32 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tarea) { b.disabled = true; const { error } = await supabase.rpc('empleado_tarea_lista', { p_id: Number(b.dataset.tarea) }); if (error) { toast('Error: ' + error.message); b.disabled = false; return; } toast('Listo'); cargar(); }
   if (b.dataset.ubicok) { const inp = document.querySelector(`input[data-ubic="${b.dataset.ubicok}"]`); const { error } = await supabase.rpc('empleado_ubicacion', { p_id: Number(b.dataset.ubicok), p_ubicacion: inp.value }); toast(error ? 'Error: ' + error.message : 'Ubicación guardada'); }
-  if (b.id === 'empAdd') { const { data, error } = await supabase.rpc('empleado_agregar', { p_email: $('#empEmail').value, p_nombre: $('#empNombre').value || null }); toast(error ? 'Error: ' + error.message : data); if (!error) cargar(); }
+  if (b.id === 'empAdd') {
+    const email = $('#empEmail').value.trim(), nombre = $('#empNombre').value.trim();
+    if (!email) { toast('Falta el correo'); return; }
+    b.disabled = true; b.textContent = 'Creando…';
+    const { data, error } = await supabase.functions.invoke('empleado-invitar', { body: { email, nombre } });
+    b.disabled = false; b.textContent = 'Crear acceso';
+    let msgErr = error ? 'No se pudo crear el acceso' : (data && data.error);
+    if (error && error.context && typeof error.context.json === 'function') { try { msgErr = (await error.context.json()).error || msgErr; } catch {} }
+    if (msgErr) { toast(msgErr); return; }
+    const texto = `Hola${nombre ? ' ' + nombre : ''}, este es tu acceso al sistema de Desarmaduría Saravia. Ábrelo antes de 1 hora y elige tu contraseña: ${data.link}\nDespués entras en https://autopartschile.cl/admin/login con tu correo (${data.email}) y esa contraseña.`;
+    $('#empLink').innerHTML = `<div class="help" style="margin:.5rem 0"><b>Listo.</b> Manda este mensaje a ${esc(nombre || data.email)} (el link sirve una sola vez):</div><pre style="white-space:pre-wrap;word-break:break-all">${esc(texto)}</pre><div class="acts"><button class="btn" data-copiartxt="1">Copiar mensaje</button><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Enviar por WhatsApp</a></div>`;
+    $('#empLink').dataset.texto = texto;
+    $('#empEmail').value = ''; $('#empNombre').value = '';
+    cargar(); return;
+  }
+  if (b.dataset.desmontar) {
+    const id = b.dataset.desmontar, est = (document.querySelector(`input[data-dmubic="${id}"]`) || {}).value || '';
+    b.disabled = true;
+    const { data, error } = await supabase.rpc('empleado_desmontar', { p_id: Number(id), p_ubicacion: est.trim().toUpperCase() || null });
+    if (error || !data) { toast(error ? 'Error: ' + error.message : 'Esa pieza ya no estaba en el auto'); b.disabled = false; return; }
+    toast(est ? 'Desmontada y guardada en ' + est.trim().toUpperCase() : 'Desmontada. Falta anotar el estante');
+    const c = document.getElementById('dm-' + id); if (c) c.remove();
+    $('#nDesm').textContent = Math.max(0, Number($('#nDesm').textContent) - 1);
+    return;
+  }
+  if (b.dataset.copiartxt) { try { await navigator.clipboard.writeText($('#empLink').dataset.texto || ''); toast('Mensaje copiado'); } catch { toast('Cópialo a mano'); } return; }
   if (b.dataset.quitar) { const { data, error } = await supabase.rpc('empleado_quitar', { p_email: b.dataset.quitar }); toast(error ? 'Error: ' + error.message : data); cargar(); }
   if (b.dataset.pub) { b.disabled = true; const { error } = await supabase.from('publicaciones').update({ estado: 'publicada' }).eq('id', Number(b.dataset.pub)); if (error) { toast('Error: ' + error.message); b.disabled = false; return; } toast('Marcada como publicada'); cargar(); }
   if (b.dataset.aprobargrupos) { b.disabled = true; const { data: r, error } = await supabase.rpc('grupos_aprobar_publicacion', { p_product: Number(b.dataset.aprobargrupos) }); if (error) { toast('Error: ' + error.message); b.disabled = false; return; } const c = document.getElementById('gp-' + b.dataset.aprobargrupos); if (c) c.innerHTML = `<div class="aviso">✅ ${r.encolados} grupos en cola para el agente${r.solo_marketplace ? ' · ' + r.solo_marketplace + ' solo aceptan Marketplace' : ''}${r.encolados ? '' : ' (ya estaba en cola o publicado en los últimos 7 días)'}.<br>${esc((r.grupos || []).join(' · '))}<br><a href="/admin/grupos-cola.html">Ver la cola →</a></div>`; b.textContent = `En cola ✓ (${r.encolados})`; return; }
