@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ingreso de autos · Desarmaduría Saravia</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#111}
+.bar{background:#111;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h1{font-size:17px;margin:0 12px 0 0}
+.bar a{color:#fff;font-size:13px}
+.bar label{font-size:13px;display:flex;align-items:center;gap:6px}
+.btn{background:#d6121c;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.dark{background:#111}
+.info{padding:10px 16px;font-size:13px;color:#333;background:#fff;border-bottom:1px solid #ddd;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:12px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.res div{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.res b{font-size:18px;display:block}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 5px rgba(0,0,0,.06);border-left:6px solid #0a7a2f}
+.card.atr{border-left-color:#d6121c}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.nm{font-weight:700;font-size:15px}
+.meta{font-size:12px;color:#666}
+.prog{height:9px;background:#eee;border-radius:6px;overflow:hidden;margin:8px 0}
+.prog span{display:block;height:100%;background:#0a7a2f}
+.card.atr .prog span{background:#d6121c}
+.sig{background:#fff4d6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.pasos{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:4px 10px;margin-top:8px;font-size:12.5px}
+.pasos a{color:#111;text-decoration:none;display:flex;gap:6px;align-items:flex-start;padding:2px 0}
+.pasos .ok{color:#0a7a2f;font-weight:700}
+.pasos .no{color:#b00;font-weight:700}
+.pasos small{color:#777}
+details summary{cursor:pointer;font-size:12.5px;color:#444;margin-top:8px}
+.vacio{padding:30px;text-align:center;color:#666}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>🚗 Ingreso de autos</h1>
+  <a class="btn" href="/admin/vehiculo.html">+ Nuevo auto</a>
+  <label><input type="checkbox" id="soloAtr"> Solo atrasados</label>
+  <label><input type="checkbox" id="recientes" checked> Últimos 30 días primero</label>
+  <a href="/admin/">← Panel</a>
+</div>
+<div class="info">
+  <b>Meta:</b> auto nuevo con sus <b>20 piezas más caras publicadas en 72 horas</b>.
+  Cada auto muestra cuántos pasos lleva y cuál conviene hacer ahora: primero lo que más vende (lista de piezas, precios, web, fotos), después el papeleo (costo, VIN).
+  Toca un paso para ir directo a la pantalla donde se hace.
+</div>
+<div class="wrap">
+  <div class="res" id="res"></div>
+  <div id="list">Cargando…</div>
+</div>
+<script type="module">
+import { supabase, requireStaff } from '/admin/admin-common.js';
+const session = await requireStaff(); if (!session) throw new Error('sin sesión');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+let AUTOS = [];
+
+async function cargar() {
+  const { data, error } = await supabase.rpc('ingreso_autos_estado');
+  if (error) { $('list').innerHTML = '<div class="vacio">No se pudo cargar: ' + esc(error.message) + '</div>'; return; }
+  AUTOS = data || [];
+  pintar();
+}
+
+function pintar() {
+  const soloAtr = $('soloAtr').checked, rec = $('recientes').checked;
+  let L = AUTOS.slice();
+  if (soloAtr) L = L.filter((a) => a.atrasado);
+  if (rec) L.sort((a, b) => (a.dias <= 30 ? 0 : 1) - (b.dias <= 30 ? 0 : 1) || a.dias - b.dias);
+  const nuevos = AUTOS.filter((a) => a.dias <= 30), atr = AUTOS.filter((a) => a.atrasado && a.dias <= 30);
+  $('res').innerHTML = `<div><b>${AUTOS.length}</b>autos</div><div><b>${nuevos.length}</b>ingresados en 30 días</div><div><b style="color:#d6121c">${atr.length}</b>de esos, atrasados</div>`;
+  if (!L.length) { $('list').innerHTML = '<div class="vacio">Nada que mostrar con este filtro.</div>'; return; }
+  $('list').innerHTML = L.map((a) => {
+    const pct = Math.round(100 * a.hechos / a.total), s = a.siguiente;
+    return `<div class="card ${a.atrasado ? 'atr' : ''}">
+      <div class="top"><div class="nm">${esc(a.nombre)} ${a.anios ? '<span class="meta">' + esc(a.anios) + '</span>' : ''}</div>
+        <div class="meta">#${a.id}${a.codigo ? ' · ' + esc(a.codigo) : ''}${a.patente ? ' · ' + esc(a.patente) : ''} · ingresó hace ${a.dias} día(s)${a.activo ? '' : ' · oculto en la web'}</div></div>
+      <div class="prog"><span style="width:${pct}%"></span></div>
+      <div class="meta">${a.hechos} de ${a.total} pasos listos${a.atrasado ? ' · <b style="color:#d6121c">atrasado</b>' : ''}</div>
+      ${s ? `<div class="sig" style="margin-top:8px"><span><b>Ahora:</b> ${esc(s.paso)} <span class="meta">(${esc(s.quien)}) · ${esc(s.detalle)}</span></span><a class="btn dark" href="${esc(s.url)}">Ir</a></div>` : '<div class="sig" style="background:#f1fbf4;border-color:#9bd3ad">✓ Ingreso completo</div>'}
+      <details><summary>Ver los ${a.total} pasos</summary><div class="pasos">${a.pasos.map((p) => `<a href="${esc(p.url)}"><span class="${p.ok ? 'ok' : 'no'}">${p.ok ? '✓' : '○'}</span><span>${esc(p.paso)}<br><small>${esc(p.quien)} · ${esc(p.detalle)}</small></span></a>`).join('')}</div></details>
+    </div>`;
+  }).join('');
+}
+$('soloAtr').onchange = pintar; $('recientes').onchange = pintar;
+cargar();
+</script>
+</body>
+</html>

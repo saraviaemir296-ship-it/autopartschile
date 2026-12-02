@@ -80,6 +80,20 @@ button:disabled{opacity:.6;}
 </div>
 
 <div class="card">
+<h2>Compra e ingreso <span style="font-size:.8rem;font-weight:400;color:#888">(solo para el equipo, no se publica)</span></h2>
+<div class="grid2">
+<div><label for="patente">Patente</label><input type="text" id="patente" maxlength="10" placeholder="AB-CD-12" style="text-transform:uppercase"></div>
+<div><label for="vin">VIN (número de chasis)</label><input type="text" id="vin" maxlength="20" placeholder="17 caracteres" style="text-transform:uppercase"></div>
+</div>
+<div class="grid3">
+<div><label for="costo_compra">Costo de compra ($)</label><input type="number" id="costo_compra" min="0" step="1000" placeholder="Ej: 1500000"></div>
+<div><label for="fecha_compra">Fecha de compra</label><input type="date" id="fecha_compra"></div>
+<div><label for="fecha_ingreso">Fecha de ingreso</label><input type="date" id="fecha_ingreso"></div>
+</div>
+<p class="hint">Sin el costo no se puede saber cuánto deja cada auto. Patente y VIN sirven para confirmar compatibilidades y para el registro del desarme.</p>
+</div>
+
+<div class="card">
 <h2>Mecánica (define qué piezas lleva el despiece)</h2>
 <p class="hint" style="margin-top:0">Con estos datos el sistema arma solo la lista de piezas: sin turbo en un atmosférico, sin cardán en tracción delantera, sin embrague en un automático, con inyectora e intercooler en un diésel.</p>
 <div class="grid3">
@@ -214,6 +228,11 @@ async function loadExisting() {
   document.getElementById('codigo').value = v.codigo || '';
   document.getElementById('descripcion').value = v.descripcion || '';
   document.getElementById('notas_internas').value = v.notas_internas || '';
+  document.getElementById('patente').value = v.patente || '';
+  document.getElementById('vin').value = v.vin || '';
+  document.getElementById('costo_compra').value = v.costo_compra || '';
+  document.getElementById('fecha_compra').value = v.fecha_compra || '';
+  document.getElementById('fecha_ingreso').value = v.fecha_ingreso || '';
   document.getElementById('slug').value = v.slug || '';
   document.getElementById('seo_title').value = v.seo_title || '';
   document.getElementById('meta_description').value = v.meta_description || '';
@@ -260,6 +279,11 @@ document.getElementById('vehForm').addEventListener('submit', async function(e){
     transmisiones: Array.prototype.slice.call(document.querySelectorAll('.tx:checked')).map(function(c){ return c.value; }),
     descripcion: document.getElementById('descripcion').value.trim() || null,
     notas_internas: document.getElementById('notas_internas').value.trim() || null,
+    patente: document.getElementById('patente').value.trim().toUpperCase() || null,
+    vin: document.getElementById('vin').value.replace(/\s+/g, '').toUpperCase() || null,
+    costo_compra: document.getElementById('costo_compra').value ? Number(document.getElementById('costo_compra').value) : null,
+    fecha_compra: document.getElementById('fecha_compra').value || null,
+    fecha_ingreso: document.getElementById('fecha_ingreso').value || (vehiculoId ? null : new Date().toISOString().slice(0, 10)),
     slug: slug,
     seo_title: document.getElementById('seo_title').value.trim() || null,
     meta_description: document.getElementById('meta_description').value.trim() || null,
