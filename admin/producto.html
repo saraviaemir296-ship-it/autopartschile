@@ -66,8 +66,10 @@ button:disabled{opacity:.6;}
 <label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">📷 Sacar foto<input type="file" id="rpCam" accept="image/*" capture="environment" style="display:none"></label>
 <label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">🖼️ Subir fotos<input type="file" id="rpGal" accept="image/*" multiple style="display:none"></label>
 </div>
+<div style="margin-top:.8rem"><button type="button" class="primary" id="rpPromo" style="width:100%">🎨 Foto limpia y promoción</button></div>
+<div id="rpPromoRes" style="margin-top:.6rem"></div>
 <p class="msg" id="rpMsg"></p>
-<p style="font-size:.8rem;color:#777;margin:.4rem 0 0">Las fotos que subes aquí se guardan al tiro. El estante queda recordado para la siguiente pieza que escanees.</p>
+<p style="font-size:.8rem;color:#777;margin:.4rem 0 0">La promoción usa la primera foto real, el auto en PNG, el precio aprobado, el N° de parte y la compatibilidad, y queda esperando el OK de Emir antes de publicarse. Las fotos que subes aquí se guardan al tiro. El estante queda recordado para la siguiente pieza que escanees.</p>
 </div>
 
 <form id="prodForm">
@@ -128,6 +130,7 @@ button:disabled{opacity:.6;}
 
 <script type="module">
 import { supabase, requireStaff, slugify, toast, confirmModal } from '/admin/admin-common.js';
+import { crearPromo } from '/admin/promo-auto.js';
 
 var params = new URLSearchParams(location.search);
 var productId = params.get('id');
@@ -291,6 +294,16 @@ async function rpSubir(files) {
   if (r.error) { rpMsg('Las fotos se subieron pero no se guardaron en la ficha: ' + r.error.message, false); return; }
   RP.images = images.slice(); renderImages(); pintarRapido(RP); rpMsg('Fotos guardadas en la ficha', true);
 }
+document.getElementById('rpPromo').addEventListener('click', async function () {
+  var btn = this, res = document.getElementById('rpPromoRes'); btn.disabled = true;
+  try {
+    var r = await crearPromo(Number(productId), function (t) { rpMsg(t, true); });
+    res.innerHTML = '<img src="' + escR(r.promo) + '" alt="" style="width:100%;max-width:360px;border-radius:10px;border:1px solid #ddd;display:block"><a href="' + escR(r.promo) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:.4rem">Abrir la promoción</a>';
+    rpMsg('Promoción lista. Queda esperando el OK de Emir para publicarse.', true);
+    var d = await supabase.from('products').select('images').eq('id', productId).single(); if (d.data) { images = d.data.images || images; renderImages(); RP.images = images.slice(); pintarRapido(RP); }
+  } catch (e) { rpMsg('No se pudo: ' + (e.message || e), false); }
+  btn.disabled = false;
+});
 ['rpCam', 'rpGal'].forEach(function (id) { document.getElementById(id).addEventListener('change', async function (e) { var fs = Array.prototype.slice.call(e.target.files); e.target.value = ''; await rpSubir(fs); }); });
 
 document.getElementById('deleteBtn').addEventListener('click', async function(){

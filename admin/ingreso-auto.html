@@ -176,6 +176,7 @@ details.cat>summary{cursor:pointer;font-weight:700;font-size:17px;padding:6px 0}
 
 <script type="module">
 import { supabase, requireStaff } from '/admin/admin-common.js';
+import { crearPromo } from '/admin/promo-auto.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
@@ -312,7 +313,7 @@ function tarjeta(p) {
       <div><label>Estado de la pieza</label><select data-f="estado"><option value="bien" ${c === 'bien' ? 'selected' : ''}>Bien</option><option value="detalle" ${c === 'detalle' ? 'selected' : ''}>Con detalle (se vende, avisando)</option><option value="no_vender" ${c === 'no_vender' ? 'selected' : ''}>No vender (falla o choque)</option></select></div>
     </div>
     <label>Nota del estado</label><input data-f="nota" value="${esc((p.condicion && p.condicion.nota) || '')}" placeholder="Ej: rayón en la esquina, código P0301">
-    <div class="fila"><button class="btn chico" data-guardar="${p.id}" type="button">Guardar pieza</button>${ADMIN && p.propuesto ? `<button class="btn verde chico" data-aprobar="${p.id}" type="button">✓ Aprobar ${clp(p.propuesto)}</button>` : ''}<a class="btn gris chico" href="/admin/producto.html?id=${p.id}">Ficha y fotos</a></div>
+    <div class="fila"><button class="btn chico" data-guardar="${p.id}" type="button">Guardar pieza</button>${ADMIN && p.propuesto ? `<button class="btn verde chico" data-aprobar="${p.id}" type="button">✓ Aprobar ${clp(p.propuesto)}</button>` : ''}${p.fotos && Number(p.precio) > 0 && p.precio_estado === 'fijado' ? `<button class="btn gris chico" data-promo="${p.id}" type="button">🎨 Foto limpia y promo</button>` : ''}<a class="btn gris chico" href="/admin/producto.html?id=${p.id}">Ficha y fotos</a></div>
   </div>`;
 }
 function pasaFiltro(p) {
@@ -357,6 +358,13 @@ document.addEventListener('click', async (e) => {
   }
   const ap = e.target.closest('[data-aprobar]');
   if (ap) { const { error } = await supabase.rpc('ingreso_aprobar_precios', { p_vehiculo: ID, p_ids: [Number(ap.dataset.aprobar)] }); toast(error ? 'No se aprobó: ' + errTxt(error) : 'Precio aprobado'); await refrescarPieza(Number(ap.dataset.aprobar)); return; }
+  const pr = e.target.closest('[data-promo]');
+  if (pr) {
+    pr.disabled = true;
+    try { const r = await crearPromo(Number(pr.dataset.promo), (t) => toast(t)); toast('Promoción lista: queda esperando el OK de Emir'); window.open(r.promo, '_blank', 'noopener'); await refrescarPieza(Number(pr.dataset.promo)); }
+    catch (err) { toast('No se pudo: ' + errTxt(err)); pr.disabled = false; }
+    return;
+  }
   const g = e.target.closest('[data-guardar]');
   if (g) {
     const id = Number(g.dataset.guardar), card = $('pz-' + id), v = (k) => card.querySelector(`[data-f="${k}"]`).value.trim();
