@@ -332,7 +332,7 @@ function injectJsonLd() {
     numberOfItems: parts.length,
     itemListElement: parts.slice(0, 100).map(function(p, i){
       var img = realImgs(p.images)[0];
-      var o = { '@type': 'Product', name: p.name, sku: p.sku, url: location.origin + '/producto?sku=' + encodeURIComponent(p.sku),
+      var o = { '@type': 'Product', name: p.name, sku: p.sku, url: location.origin + (p.slug ? '/repuesto/' + encodeURIComponent(p.slug) : '/producto?sku=' + encodeURIComponent(p.sku)),
         offers: { '@type': 'Offer', price: Math.round(p.price_sale), priceCurrency: 'CLP', itemCondition: 'https://schema.org/UsedCondition', availability: 'https://schema.org/InStock' } };
       if (img) o.image = /^https?:/.test(img) ? img : location.origin + img;
       return { '@type': 'ListItem', position: i + 1, item: o };

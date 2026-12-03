@@ -100,6 +100,9 @@ try {
   var rows = res.ok ? await res.json() : [];
   var p = rows[0];
   if (!p) { showNotFound(); return; }
+  // SEO (03-12-2026): la ficha oficial es /repuesto/<slug> (armada en el servidor). Google tenía indexadas las dos
+  // versiones y se repartían la posición; esta página antigua ahora lleva a la oficial (Google lo toma como 301).
+  if (p.slug) { location.replace('/repuesto/' + encodeURIComponent(p.slug)); return; }
 
   var url = 'https://autopartschile.cl/producto?sku=' + encodeURIComponent(p.sku);
   var oem = (p.oem_number || (Array.isArray(p.tags) ? p.tags.join(', ') : '')) || 'No especificado';
