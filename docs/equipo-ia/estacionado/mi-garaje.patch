@@ -1,0 +1,232 @@
+Mi Garaje (03-12-2026), ESTACIONADO sin publicar y sin probar. Vuelve cuando la web tenga 1.000 visitas al mes desde Google.
+Para retomarlo: git apply docs/equipo-ia/estacionado/mi-garaje.patch (falta CSS, ficha de repuesto y pruebas).
+
+diff --git a/js/apc-store.js b/js/apc-store.js
+index d8ff2a8..ffe7208 100644
+--- a/js/apc-store.js
++++ b/js/apc-store.js
+@@ -142,8 +142,11 @@
+       .then(function (rows) {
+         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
+           var v = vehiculo(p);
++          var vc = p.vehicle_compatibility;
+           return {
+             sku: p.sku, name: p.name, slug: p.slug, price: Number(p.price_sale), img: realImg(p),
++            stock: Number(p.stock) || 0, nuevo: !!p.created_at && Date.now() - Date.parse(p.created_at) < 7 * 864e5,
++            also: vc && Array.isArray(vc.also) ? vc.also.map(String) : [],
+             cat: categoria(p.category, p.name), v: v, veh: vehTxt(v), href: href(p),
+             nameP: plain(p.name), search: plain([p.sku, p.name, p.category, vehTxt(v), v.motor, p.brand, p.oem_number, (p.tags || []).join(' '),
+               (p.vehicle_compatibility && Array.isArray(p.vehicle_compatibility.also) ? p.vehicle_compatibility.also.join(' ') : '')].join(' ')).replace(/[-.\/·]/g, ' ') + ' ' + plain(p.oem_number || '').replace(/[^a-z0-9]/g, '')
+@@ -176,6 +179,145 @@
+   }
+   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.apc-fav'); if (b) { e.preventDefault(); toggleFav(b.dataset.sku, b); } });
+ 
++  function track(ev, p) { try { if (typeof window.gtag === 'function') window.gtag('event', ev, p || {}); } catch (e) {} }
++
++  // ---------- Mi Garaje (03-12-2026) ----------
++  // El auto del cliente queda en este navegador y, si inició sesión, también en su cuenta ("Mis vehículos").
++  // Solo ordena y marca piezas según lo que dice la ficha publicada: nunca da una compatibilidad por confirmada.
++  var GK = 'apcGaraje', AUTO = null;
++  function gKey(a) { return plain([a.marca, a.modelo, a.anio].join('|')).replace(/\s+/g, ''); }
++  function limpio(a) { return { marca: String(a.marca || '').trim().slice(0, 30), modelo: String(a.modelo || '').trim().slice(0, 40), anio: String(a.anio || '').replace(/\D/g, '').slice(0, 4) }; }
++  function garaje() {
++    try { var g = JSON.parse(localStorage.getItem(GK) || 'null'); if (g && Array.isArray(g.list)) return { list: g.list.filter(function (a) { return a && a.marca; }).slice(0, 10), on: +g.on }; } catch (e) {}
++    return { list: [], on: -1 };
++  }
++  function miAuto() { var g = garaje(); return g.list[g.on] || null; }
++  function autoTxt(a) { return a ? [a.marca, a.modelo, a.anio].filter(Boolean).join(' ') : ''; }
++  function autoQS(a) { var s = new URLSearchParams(); ['marca', 'modelo', 'anio'].forEach(function (k) { if (a && a[k]) s.set(k, a[k]); }); return s.toString(); }
++  function guardarGaraje(g, subir) {
++    try { localStorage.setItem(GK, JSON.stringify(g)); } catch (e) {}
++    AUTO = g.list[g.on] || null;
++    if (subir !== false) subirGaraje(g);
++    try { document.dispatchEvent(new CustomEvent('apc:garaje')); } catch (e) {}
++  }
++  function usarAuto(a) {
++    a = limpio(a); if (!a.marca) return;
++    var g = garaje(), k = gKey(a), i = -1, cur = g.list[g.on];
++    g.list.forEach(function (x, j) { if (gKey(x) === k) i = j; });
++    // Si el auto en uso es el mismo con menos datos (sin modelo o sin año), se completa en vez de duplicarlo.
++    if (i === -1 && cur && plain(cur.marca) === plain(a.marca) && (!cur.modelo || (plain(cur.modelo) === plain(a.modelo) && !cur.anio))) { g.list[g.on] = a; i = g.on; }
++    if (i === -1) { g.list.unshift(a); g.list = g.list.slice(0, 10); i = 0; }
++    g.on = i;
++    guardarGaraje(g);
++    track('select_vehicle', { vehicle_make: a.marca, vehicle_model: a.modelo, vehicle_year: a.anio });
++  }
++  function soltarAuto() { var g = garaje(); g.on = -1; guardarGaraje(g, false); }
++  function subirGaraje(g) {
++    var x = sess(); if (!x) return;
++    fetch(URL_ + '/rest/v1/clientes_perfil?user_id=eq.' + encodeURIComponent(x.user.id), {
++      method: 'PATCH', headers: { apikey: KEY, Authorization: 'Bearer ' + x.access_token, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
++      body: JSON.stringify({ vehiculos: g.list, updated_at: new Date().toISOString() })
++    }).catch(function () {});
++  }
++  // Con sesión: se juntan los autos de la cuenta y los de este navegador (la página de cuenta mantiene ambos al día).
++  function bajarGaraje() {
++    var x = sess(); if (!x) return;
++    fetch(URL_ + '/rest/v1/clientes_perfil?select=vehiculos&user_id=eq.' + encodeURIComponent(x.user.id), { headers: { apikey: KEY, Authorization: 'Bearer ' + x.access_token } })
++      .then(function (r) { return r.ok ? r.json() : []; })
++      .then(function (rows) {
++        if (!rows || !rows[0]) return;
++        var cuenta = (Array.isArray(rows[0].vehiculos) ? rows[0].vehiculos : []).filter(function (a) { return a && a.marca; }).map(limpio);
++        var g = garaje(), act = g.list[g.on], keys = cuenta.map(gKey), list = cuenta.slice();
++        g.list.forEach(function (a) { if (keys.indexOf(gKey(a)) === -1) list.push(a); });
++        list = list.slice(0, 10);
++        var on = act ? list.map(gKey).indexOf(gKey(act)) : -1;
++        if (on === -1 && !act && g.on === -1 && list.length && !g.list.length) on = 0;
++        var cambio = JSON.stringify(list) !== JSON.stringify(g.list) || on !== g.on;
++        if (cambio) guardarGaraje({ list: list, on: on }, list.length > cuenta.length);
++      }).catch(function () {});
++  }
++
++  // ¿La pieza es para el auto del cliente? Solo según la ficha publicada (nunca por parecido en la foto).
++  // 'si' = marca y modelo calzan y el año no choca · 'anio' = mismo modelo, otros años · 'no' = la ficha dice otro auto · '' = no se sabe
++  function encaja(p, a) {
++    if (!a || !a.marca || !a.modelo) return '';
++    var v = p.v || {};
++    if (!v.marca && !v.modelo) return '';
++    var also = plain((p.also || []).join(' ')), am = plain(a.modelo);
++    var mk = !v.marca || plain(v.marca) === plain(a.marca) || (also && also.indexOf(plain(a.marca)) !== -1);
++    var md = modelMatch(p, a.modelo) || (also && also.indexOf(am) !== -1);
++    if (!mk) return 'no';
++    if (!md) return v.modelo ? 'no' : '';
++    var y = +a.anio;
++    if (y && v.desde && (y < v.desde || y > (v.hasta || v.desde))) return 'anio';
++    return 'si';
++  }
++
++  // Ventana para elegir o cambiar el auto. Marcas y modelos salen del catálogo real (no de una lista inventada).
++  var dlg = null;
++  function abrirGaraje(items) {
++    if (!dlg) {
++      dlg = document.createElement('dialog'); dlg.className = 'apc-gdlg'; dlg.setAttribute('aria-labelledby', 'apcGTit');
++      document.body.appendChild(dlg);
++      dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrar(); });
++    }
++    function cerrar() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
++    var g = garaje(), mk = {}, md = {};
++    items.forEach(function (p) {
++      if (!p.v.marca) return;
++      mk[p.v.marca] = (mk[p.v.marca] || 0) + 1;
++      if (p.v.modelo) { var k = p.v.marca + '|' + plain(p.v.modelo); if (!md[k]) md[k] = { n: 0, name: p.v.modelo, marca: p.v.marca }; md[k].n++; }
++    });
++    var marcas = Object.keys(mk).sort(function (a, b) { return (b === 'Suzuki') - (a === 'Suzuki') || mk[b] - mk[a]; });
++    dlg.innerHTML = '<form class="apc-gform" novalidate>' +
++      '<div class="apc-ghead"><h2 id="apcGTit"><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg> Mi garaje</h2><button type="button" class="apc-gx" aria-label="Cerrar">✕</button></div>' +
++      (g.list.length ? '<ul class="apc-glist">' + g.list.map(function (a, i) {
++        return '<li' + (i === g.on ? ' class="on"' : '') + '><button type="button" class="apc-guse" data-use="' + i + '">' + esc(autoTxt(a)) + (i === g.on ? ' <small>en uso</small>' : '') + '</button>' +
++          '<button type="button" class="apc-gdel" data-del="' + i + '" aria-label="Quitar ' + esc(autoTxt(a)) + '">✕</button></li>';
++      }).join('') + '</ul><p class="apc-gsub">Agregar otro auto</p>' : '<p class="apc-gsub">Elige tu auto y te marcamos las piezas que, según su ficha, son para él.</p>') +
++      '<div class="apc-grow"><select name="marca" aria-label="Marca"><option value="">Marca</option>' + marcas.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('') + '</select>' +
++      '<select name="modelo" aria-label="Modelo" disabled><option value="">Modelo</option></select>' +
++      '<input name="anio" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año"></div>' +
++      '<p class="apc-gerr" role="alert" hidden></p>' +
++      '<button type="submit" class="apc-btn apc-btn-red apc-gok">Guardar mi auto</button>' +
++      '<p class="apc-gnote">¿No aparece tu auto? Es porque no tenemos piezas suyas publicadas. <a target="_blank" rel="noopener" href="' + waLink('Hola, busco repuestos para mi auto: ') + '">Pregúntanos por WhatsApp</a>: hay piezas en bodega sin publicar.</p></form>';
++    var f = dlg.querySelector('form'), err = dlg.querySelector('.apc-gerr');
++    f.marca.addEventListener('change', function () {
++      var list = Object.keys(md).map(function (k) { return md[k]; }).filter(function (x) { return x.marca === f.marca.value; }).sort(function (a, b) { return b.n - a.n; });
++      f.modelo.innerHTML = '<option value="">Modelo</option>' + list.map(function (x) { return '<option>' + esc(x.name) + '</option>'; }).join('');
++      f.modelo.disabled = !list.length;
++    });
++    dlg.querySelector('.apc-gx').addEventListener('click', cerrar);
++    dlg.querySelectorAll('[data-use]').forEach(function (b) { b.addEventListener('click', function () { var g2 = garaje(); g2.on = +b.dataset.use; guardarGaraje(g2, false); track('select_vehicle', { vehicle_make: g2.list[g2.on].marca, vehicle_model: g2.list[g2.on].modelo, vehicle_year: g2.list[g2.on].anio }); cerrar(); }); });
++    dlg.querySelectorAll('[data-del]').forEach(function (b) {
++      b.addEventListener('click', function () {
++        var g2 = garaje(), i = +b.dataset.del; g2.list.splice(i, 1);
++        if (g2.on === i) g2.on = -1; else if (g2.on > i) g2.on--;
++        guardarGaraje(g2); abrirGaraje(items);
++      });
++    });
++    f.addEventListener('submit', function (e) {
++      e.preventDefault();
++      var y = f.anio.value.replace(/\D/g, ''), max = new Date().getFullYear() + 1;
++      var msg = !f.marca.value ? 'Elige la marca.' : !f.modelo.value ? 'Elige el modelo.' : (y && (y.length !== 4 || +y < 1980 || +y > max)) ? 'Revisa el año (4 números, por ejemplo 2015).' : '';
++      if (msg) { err.textContent = msg; err.hidden = false; return; }
++      usarAuto({ marca: f.marca.value, modelo: f.modelo.value, anio: y });
++      cerrar();
++    });
++    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
++  }
++
++  // Línea "Tu auto" bajo el buscador
++  function garBar(el, items) {
++    var a = AUTO;
++    el.innerHTML = a
++      ? '<svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg><span>Tu auto: <b>' + esc(autoTxt(a)) + '</b></span>' +
++        (/^\/catalogo/.test(location.pathname) ? '' : ' <a href="/catalogo?' + autoQS(a) + '#resultados">Ver sus repuestos</a>') +
++        ' <button type="button" class="apc-gar-btn">Cambiar</button>'
++      : '<button type="button" class="apc-gar-btn apc-gar-add"><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg> Agrega tu auto y te marcamos lo que le sirve</button>';
++    el.querySelector('.apc-gar-btn').addEventListener('click', function () { abrirGaraje(items); });
++  }
++
+   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+ 
+   function card(p) {
+@@ -183,12 +325,14 @@
+       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="320" height="240">'
+       : (window.APCRef ? APCRef.thumb(p) + '<small class="apc-ref-note">Imagen referencial · pide la foto real por WhatsApp</small>'
+         : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pide la foto real por WhatsApp</small></div>');
++    var fit = encaja(p, AUTO);
+     return '<article class="apc-card">' +
+-      '<a class="apc-card-img" href="' + p.href + '">' + img + '</a>' +
++      '<a class="apc-card-img" href="' + p.href + '">' + img + (p.nuevo ? '<span class="apc-badge-new">Nuevo ingreso</span>' : '') + '</a>' +
+       '<button type="button" class="apc-fav' + (isFav(p.sku) ? ' on' : '') + '" data-sku="' + esc(p.sku) + '" aria-pressed="' + isFav(p.sku) + '" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg></button>' +
+       '<div class="apc-card-body">' +
+       '<h3 class="apc-card-name"><a href="' + p.href + '">' + esc(p.name) + '</a></h3>' +
+       '<p class="apc-card-veh">' + (p.veh ? esc(p.veh) : 'Compatibilidad por confirmar') + '</p>' +
++      (fit === 'si' ? '<p class="apc-fit" title="Según la ficha publicada. Antes de despachar lo confirmamos con tu patente."><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Para tu ' + esc(AUTO.modelo) + '</p>' : '') +
+       '<p class="apc-card-price">' + money(p.price) + '</p>' +
+       '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + p.href + '">Ver repuesto</a>' +
+       '<a class="apc-btn apc-btn-wa" target="_blank" rel="noopener" href="' + waLink('Hola, me interesa: ' + p.name + (p.veh ? ' (' + p.veh + ')' : '') + ' — ' + money(p.price) + ' [' + p.sku + ']. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg></a></div>' +
+@@ -246,7 +390,10 @@
+       '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto">' +
+       '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busca tu pieza: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
+       '<div class="apc-sug" id="' + uid + '" role="listbox" hidden></div></div>' +
+-      '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
++      '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>' +
++      '<div class="apc-gar"></div>';
++    var gb = el.querySelector('.apc-gar'); garBar(gb, items);
++    document.addEventListener('apc:garaje', function () { garBar(gb, items); });
+     var f = el.querySelector('form'), q = f.q, box = el.querySelector('.apc-sug'), sel = -1, timer;
+     q.value = pr.get('q') || '';
+     function go(text) {
+@@ -377,9 +524,13 @@
+     var state = {};
+     var pr = new URLSearchParams(location.search);
+     ['q', 'anio', 'marca', 'modelo', 'cat'].forEach(function (k) { state[k] = pr.get(k) || ''; });
++    // Sin auto en el enlace: se usa el de Mi Garaje. Con auto en el enlace (ej. desde "Mis vehículos"): pasa a ser el auto en uso.
++    if (!state.marca && !state.modelo && AUTO) { state.marca = AUTO.marca; state.modelo = AUTO.modelo; state.anio = AUTO.anio; }
++    else if (state.marca && state.modelo) usarAutoSilencioso();
++    function usarAutoSilencioso() { var a = limpio(state), g = garaje(); if (!AUTO || gKey(AUTO) !== gKey(a)) usarAuto(a); }
+     var n = {}; items.forEach(function (p) { n[p.cat] = (n[p.cat] || 0) + 1; });
+     el.innerHTML = '<div class="apc-chips" role="group" aria-label="Categorías"></div>' +
+-      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Opcional: solo ordena los resultados</small></span>' +
++      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Opcional: queda guardado en Mi garaje</small></span>' +
+       '<select name="marca" aria-label="Marca"><option value="">Marca</option></select>' +
+       '<select name="modelo" aria-label="Modelo"><option value="">Modelo</option></select>' +
+       '<input name="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año">' +
+@@ -410,12 +561,20 @@
+       bX.hidden = !(state.marca || state.modelo || state.anio);
+     }
+     sM.addEventListener('change', function () { state.marca = sM.value; state.modelo = ''; drawAuto(); apply(); });
+-    sMo.addEventListener('change', function () { state.modelo = sMo.value; drawAuto(); apply(); });
+-    iY.addEventListener('input', function () { var v = iY.value.replace(/\D/g, ''); if (v.length === 4 || !v) { state.anio = v; bX.hidden = !(state.marca || state.modelo || state.anio); apply(); } });
+-    bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); apply(); });
++    sMo.addEventListener('change', function () { state.modelo = sMo.value; drawAuto(); if (state.marca && state.modelo) usarAutoSilencioso(); apply(); });
++    iY.addEventListener('input', function () { var v = iY.value.replace(/\D/g, ''); if (v.length === 4 || !v) { state.anio = v; bX.hidden = !(state.marca || state.modelo || state.anio); if (state.marca && state.modelo) usarAutoSilencioso(); apply(); } });
++    bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); soltarAuto(); apply(); });
++    // Si cambian el auto desde "Mi garaje", el catálogo se ordena para ese auto.
++    document.addEventListener('apc:garaje', function () {
++      var a = AUTO || { marca: '', modelo: '', anio: '' };
++      if (a.marca === state.marca && a.modelo === state.modelo && a.anio === state.anio) { apply(); return; }
++      state.marca = a.marca; state.modelo = a.modelo; state.anio = a.anio; drawAuto(); apply();
++    });
++    var lastQ = '';
+     function apply() {
+       var r = buscar(items, state), res = r.res, partial = r.partial;
+       grid.innerHTML = res.map(card).join('');
++      if (state.q && state.q !== lastQ) { lastQ = state.q; track('search', { search_term: state.q, results_count: res.length }); }
+       var veh = [state.marca, state.modelo, state.anio].filter(Boolean).join(' ');
+       document.getElementById('apcTitle').textContent = (state.cat || (state.q ? (partial ? 'Lo más parecido a "' : 'Resultados para "') + state.q + '"' : 'Todos los repuestos')) + (veh ? ' · ' + veh : '');
+       document.getElementById('apcCount').textContent = res.length + (res.length === 1 ? ' resultado' : ' resultados');

@@ -352,8 +352,9 @@
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     var href = a.getAttribute("href") || "";
+    // Único lugar que cuenta el clic a WhatsApp (antes la ficha y la página de vehículo lo contaban otra vez: leads dobles).
     if (/wa\.me|api\.whatsapp\.com/.test(href)) {
-      track("generate_lead", { method: "whatsapp", page: window.location.pathname });
+      track("generate_lead", { method: "whatsapp", page: window.location.pathname, lead_source: a.getAttribute("data-lead") || "" });
     } else if (/^tel:/.test(href)) {
       track("generate_lead", { method: "telefono", page: window.location.pathname });
     }

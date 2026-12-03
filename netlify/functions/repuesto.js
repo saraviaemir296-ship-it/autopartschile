@@ -268,7 +268,6 @@ ${WAFLOAT}
 (function(){
 var th=document.querySelector('.rp-th');if(th)th.addEventListener('click',function(e){var i=e.target.closest('img');if(i)document.getElementById('rpImg').src=i.getAttribute('data-full');});
 var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(){if(!window.apcCart)return;window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);try{gtag('event','add_to_cart',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}b.textContent='✓ Agregado';setTimeout(function(){b.innerHTML='<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito'},1400);});
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','generate_lead',{method:'whatsapp',lead_source:'repuesto'})}catch(e){}})});
 })();
 </script>
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
