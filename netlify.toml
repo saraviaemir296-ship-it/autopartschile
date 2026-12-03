@@ -61,12 +61,12 @@
   to = "/.netlify/functions/sitemap-repuestos"
   status = 200
 
-# Catálogo completo para IA retirado el 02-12-2026: entregaba todo el inventario (precio, N° OEM, compatibilidad) en un solo archivo.
-# Las fichas y páginas por modelo siguen públicas para Google y la búsqueda con IA.
+# Catálogo completo para IA (GEO): todas las piezas disponibles con precio, N° OEM y compatibilidad, en vivo desde Supabase.
+# Retirado el 02-12-2026 por anti-copia; vuelve el 03-12-2026 por decisión de Emir (GEO al máximo).
 [[redirects]]
   from = "/llms-full.txt"
-  to = "/404.html"
-  status = 404
+  to = "/.netlify/functions/llms-full"
+  status = 200
   force = true
 
 # Código y datos de trabajo del repositorio: no se sirven en el sitio (02-12-2026).
