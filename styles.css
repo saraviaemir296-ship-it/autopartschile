@@ -614,3 +614,39 @@ tr:hover td{background:var(--gray-light)}
 /* Imagen referencial en tarjetas sin foto real */
 .apc-card-img .apc-ref-th{position:absolute;inset:0}
 .apc-card-img .apc-ref-note{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.82);color:#fff;font-size:.68rem;font-weight:600;text-align:center;padding:4px 6px}
+
+/* Buscador simple (03-12-2026): una sola caja de texto con resultados al escribir; el auto es opcional y solo ordena */
+.apc-finder.apc-finder-simple{grid-template-columns:1fr auto;align-items:stretch;gap:.5rem}
+.apc-finder-simple .apc-f-q{position:relative}
+.apc-finder-simple .apc-f-q input{height:48px;font-size:16px;padding:0 1rem}
+.apc-finder-simple .apc-f-go{height:48px;grid-column:auto;padding:0 1.4rem}
+.apc-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:#111;border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.3);z-index:200;max-height:70vh;overflow:auto;padding:.3rem;animation:apcSugIn .14s ease-out}
+@keyframes apcSugIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.apc-sug-item{display:grid;grid-template-columns:48px 1fr auto;gap:.7rem;align-items:center;padding:.45rem .5rem;border-radius:8px;color:#111;text-decoration:none}
+.apc-sug-item:hover,.apc-sug-item.on{background:#f3f3f3}
+.apc-sug-item img,.apc-sug-ph{width:48px;height:48px;object-fit:contain;background:#f2f2f2;border-radius:6px;display:block}
+.apc-sug-txt{min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.apc-sug-txt b{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apc-sug-txt small{font-size:.78rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apc-sug-price{font-weight:800;color:var(--red);font-size:.95rem;white-space:nowrap}
+.apc-sug-all{display:block;width:100%;margin-top:.2rem;padding:.7rem .5rem;border:0;border-top:1px solid #eee;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.apc-sug-none{margin:0;padding:.8rem;font-size:.9rem;line-height:1.45}
+.apc-sug-none a{color:var(--red);font-weight:700}
+.apc-auto{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0 .2rem;padding:.6rem .8rem;background:#f6f6f6;border-radius:var(--r)}
+.apc-auto-lbl{font-weight:700;font-size:.9rem;margin-right:.3rem}
+.apc-auto-lbl small{display:block;font-weight:400;color:#666;font-size:.75rem}
+.apc-auto select,.apc-auto input{height:38px;border:1px solid #ccc;border-radius:8px;padding:0 .5rem;font:inherit;font-size:16px;background:#fff;color:#111}
+.apc-auto input{width:5.5rem}
+.apc-auto-x{border:0;background:none;color:var(--red);font:inherit;font-weight:600;cursor:pointer}
+.apc-note{margin:.2rem 0 .8rem;padding:.55rem .8rem;border-left:3px solid var(--red);background:#fff5f5;font-size:.9rem;line-height:1.45}
+@media (max-width:640px){
+ .apc-finder-simple .apc-f-go{padding:0 1rem}
+ .apc-sug-item{grid-template-columns:40px 1fr auto;gap:.5rem}
+ .apc-sug-item img,.apc-sug-ph{width:40px;height:40px}
+ .apc-auto-lbl{width:100%}
+ .apc-auto select{flex:1 1 40%}
+}
+@media (prefers-reduced-motion:reduce){.apc-sug{animation:none}}
+.apc-f .apc-sug span{text-transform:none;letter-spacing:0;font-size:inherit;color:inherit}
+.apc-f .apc-sug .apc-sug-price{color:var(--red);font-size:.95rem}
+.apc-f .apc-sug .apc-sug-txt small{color:#666}

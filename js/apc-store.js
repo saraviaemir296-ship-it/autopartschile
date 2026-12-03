@@ -123,7 +123,8 @@
   function vehTxt(v) {
     if (!v.marca && !v.modelo) return '';
     var y = v.desde ? (v.hasta && v.hasta !== v.desde ? v.desde + '–' + v.hasta : String(v.desde)) : '';
-    return [v.marca, v.modelo, y].filter(Boolean).join(' ');
+    var auto = [v.marca, v.modelo, v.motor].filter(Boolean).join(' ');
+    return y ? auto + ' · ' + y : auto;
   }
 
   var cache = null;
@@ -144,7 +145,8 @@
           return {
             sku: p.sku, name: p.name, slug: p.slug, price: Number(p.price_sale), img: realImg(p),
             cat: categoria(p.category, p.name), v: v, veh: vehTxt(v), href: href(p),
-            nameP: plain(p.name), search: plain([p.sku, p.name, p.category, vehTxt(v), v.motor, p.brand, p.oem_number, (p.tags || []).join(' ')].join(' ')).replace(/[-.\/]/g, ' ') + ' ' + plain(p.oem_number || '').replace(/[^a-z0-9]/g, '')
+            nameP: plain(p.name), search: plain([p.sku, p.name, p.category, vehTxt(v), v.motor, p.brand, p.oem_number, (p.tags || []).join(' '),
+              (p.vehicle_compatibility && Array.isArray(p.vehicle_compatibility.also) ? p.vehicle_compatibility.also.join(' ') : '')].join(' ')).replace(/[-.\/·]/g, ' ') + ' ' + plain(p.oem_number || '').replace(/[^a-z0-9]/g, '')
           };
         });
       });
@@ -193,45 +195,95 @@
       '</div></article>';
   }
 
-  // ---------- Buscador Año → Marca → Modelo ----------
-  function fitsYear(p, y) { if (!y) return true; if (!p.v.desde) return false; return y >= p.v.desde && y <= (p.v.hasta || p.v.desde); }
+  // ---------- Búsqueda (03-12-2026) ----------
+  // Texto libre, como cualquier buscador: "muñón", "foco swift 2015", "computador celerio".
+  // El auto y el año solo ordenan los resultados; nunca dejan la lista vacía (antes eran filtros obligatorios
+  // y, si la ficha tenía el modelo escrito distinto o sin año, la pieza desaparecía).
+  function qParse(q) {
+    var y = 0;
+    var rest = String(q || '').replace(/\b(19[89]\d|20[0-4]\d)\b/g, function (m) { if (!y) y = +m; return ' '; });
+    return { toks: qTokens(rest), year: y };
+  }
+  // 1 = el año calza, 0 = la ficha no dice años, -1 = la ficha es de otros años
+  function yearFit(p, y) { if (!y || !p.v.desde) return 0; return y >= p.v.desde && y <= (p.v.hasta || p.v.desde) ? 1 : -1; }
+  function modelMatch(p, m) {
+    var a = plain(m).replace(/[^a-z0-9]/g, ''), b = plain(p.v.modelo).replace(/[^a-z0-9]/g, '');
+    if (!a) return true;
+    if (b && (b.indexOf(a) !== -1 || a.indexOf(b) !== -1)) return true;
+    return p.search.replace(/[^a-z0-9]/g, '').indexOf(a) !== -1;
+  }
+  function buscar(items, st) {
+    var pq = qParse(st.q), toks = pq.toks, y = +st.anio || pq.year, partial = false, relaxed = false;
+    var rows = items.filter(function (p) { return !st.cat || p.cat === st.cat; }).map(function (p) {
+      var r = toks.length ? qScore(p, toks) : { hit: 0, sc: 0 }, veh = 0;
+      if (st.marca) veh += p.v.marca === st.marca || p.search.indexOf(plain(st.marca)) !== -1 ? 1 : -9;
+      if (st.modelo) veh += modelMatch(p, st.modelo) ? 2 : -9;
+      return { p: p, hit: r.hit, sc: r.sc, veh: veh, yf: yearFit(p, y) };
+    });
+    if (toks.length) {
+      var full = rows.filter(function (x) { return x.hit === toks.length; });
+      if (!full.length && toks.length > 1) {
+        var mx = Math.max.apply(null, rows.map(function (x) { return x.hit; }).concat([0]));
+        if (mx > 0) { full = rows.filter(function (x) { return x.hit === mx; }); partial = true; }
+      }
+      rows = full;
+    }
+    // Auto elegido: si hay piezas de ese auto se muestran esas; si no hay ninguna, se muestra el resto (con aviso).
+    if (st.marca || st.modelo) {
+      var mine = rows.filter(function (x) { return x.veh > 0; });
+      if (mine.length) rows = mine; else relaxed = rows.length > 0;
+    }
+    rows.sort(function (a, b) {
+      return ((a.yf === -1) - (b.yf === -1)) || ((b.sc + (b.yf === 1 ? 2 : 0)) - (a.sc + (a.yf === 1 ? 2 : 0))) || ((b.p.img ? 1 : 0) - (a.p.img ? 1 : 0));
+    });
+    return { res: rows.map(function (x) { return x.p; }), partial: partial, relaxed: relaxed, year: y, otrosAnios: rows.filter(function (x) { return x.yf === -1; }).length };
+  }
+
   function finder(el, items, opts) {
     opts = opts || {};
-    var pr = new URLSearchParams(location.search);
+    var pr = new URLSearchParams(location.search), uid = 'apcSug' + Math.random().toString(36).slice(2, 7);
     el.innerHTML =
-      '<form class="apc-finder" role="search" aria-label="Buscar repuesto por vehículo">' +
-      '<label class="apc-f apc-f-q"><span>¿Qué repuesto buscas?</span><input name="q" type="search" placeholder="Ej: motor celerio, foco swift…" autocomplete="off"></label>' +
-      '<label class="apc-f"><span>1. Año</span><select name="anio"><option value="">Año</option></select></label>' +
-      '<label class="apc-f"><span>2. Marca</span><select name="marca"><option value="">Marca</option></select></label>' +
-      '<label class="apc-f"><span>3. Modelo</span><select name="modelo"><option value="">Modelo</option></select></label>' +
-      '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar repuesto</button></form>';
-    var f = el.querySelector('form'), sY = f.anio, sM = f.marca, sMo = f.modelo, q = f.q;
-    function fill(sel, vals, label, keep) {
-      sel.innerHTML = '<option value="">' + label + '</option>' + vals.map(function (v) { return '<option' + (String(v) === String(keep) ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
-    }
-    function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
-    var minY = 3000, maxY = 0;
-    items.forEach(function (p) { if (p.v.desde) { minY = Math.min(minY, p.v.desde); maxY = Math.max(maxY, p.v.hasta || p.v.desde); } });
-    var years = []; for (var y = maxY; y >= minY && y > 0; y--) years.push(y);
-    function refresh(keepM, keepMo) {
-      var y = +sY.value || 0;
-      var byY = items.filter(function (p) { return fitsYear(p, y); });
-      fill(sM, uniq(byY.map(function (p) { return p.v.marca; })).sort(), 'Marca', keepM);
-      var byM = byY.filter(function (p) { return !sM.value || p.v.marca === sM.value; });
-      fill(sMo, uniq(byM.map(function (p) { return p.v.modelo; })).sort(), sM.value ? 'Modelo' : 'Elige marca', keepMo);
-      sMo.disabled = !sM.value;
-    }
-    fill(sY, years, 'Año', pr.get('anio'));
+      '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto">' +
+      '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busca tu pieza: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
+      '<div class="apc-sug" id="' + uid + '" role="listbox" hidden></div></div>' +
+      '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
+    var f = el.querySelector('form'), q = f.q, box = el.querySelector('.apc-sug'), sel = -1, timer;
     q.value = pr.get('q') || '';
-    refresh(pr.get('marca'), pr.get('modelo'));
-    sY.addEventListener('change', function () { refresh(sM.value, sMo.value); });
-    sM.addEventListener('change', function () { refresh(sM.value, ''); });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var s = new URLSearchParams();
-      ['q', 'anio', 'marca', 'modelo'].forEach(function (k) { if (f[k].value) s.set(k, f[k].value.trim()); });
-      if (opts.onSearch) opts.onSearch(s); else location.href = '/catalogo?' + s.toString() + '#resultados';
+    function go(text) {
+      var s = new URLSearchParams(); if (text && text.trim()) s.set('q', text.trim());
+      if (opts.onSearch) opts.onSearch(s); else location.href = '/catalogo' + (s.toString() ? '?' + s : '') + '#resultados';
+    }
+    function close() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); sel = -1; }
+    function show() {
+      var text = q.value.trim();
+      if (text.length < 2) { close(); return; }
+      var r = buscar(items, { q: text }), list = r.res.slice(0, 6);
+      box.innerHTML = list.length
+        ? list.map(function (p, i) {
+            return '<a role="option" id="' + uid + '-' + i + '" class="apc-sug-item" href="' + p.href + '">' +
+              (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="apc-sug-ph" aria-hidden="true"></span>') +
+              '<span class="apc-sug-txt"><b>' + esc(p.name) + '</b><small>' + esc(p.veh || 'Compatibilidad por confirmar') + '</small></span>' +
+              '<span class="apc-sug-price">' + money(p.price) + '</span></a>';
+          }).join('') + '<button type="button" class="apc-sug-all">Ver ' + (r.res.length === 1 ? 'el resultado' : 'los ' + r.res.length + ' resultados') + ' ›</button>'
+        : '<p class="apc-sug-none">No tenemos "' + esc(text) + '" publicado todavía. <a href="' + waLink('Hola, busco ' + text + '. ¿Lo tienen?') + '" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>: hay piezas en bodega sin publicar.</p>';
+      box.hidden = false; q.setAttribute('aria-expanded', 'true'); sel = -1;
+    }
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 120); });
+    q.addEventListener('focus', function () { if (q.value.trim().length >= 2) show(); });
+    q.addEventListener('keydown', function (e) {
+      var its = box.querySelectorAll('.apc-sug-item');
+      if (e.key === 'Escape') { close(); return; }
+      if (box.hidden || !its.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length;
+        its.forEach(function (o, i) { o.classList.toggle('on', i === sel); o.setAttribute('aria-selected', i === sel); });
+        q.setAttribute('aria-activedescendant', its[sel].id);
+      } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); location.href = its[sel].href; }
     });
+    box.addEventListener('click', function (e) { if (e.target.closest('.apc-sug-all')) { close(); go(q.value); } });
+    document.addEventListener('click', function (e) { if (!el.contains(e.target)) close(); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); close(); go(q.value); });
   }
 
   function catNav(el, items) {
@@ -327,7 +379,13 @@
     ['q', 'anio', 'marca', 'modelo', 'cat'].forEach(function (k) { state[k] = pr.get(k) || ''; });
     var n = {}; items.forEach(function (p) { n[p.cat] = (n[p.cat] || 0) + 1; });
     el.innerHTML = '<div class="apc-chips" role="group" aria-label="Categorías"></div>' +
+      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Opcional: solo ordena los resultados</small></span>' +
+      '<select name="marca" aria-label="Marca"><option value="">Marca</option></select>' +
+      '<select name="modelo" aria-label="Modelo"><option value="">Modelo</option></select>' +
+      '<input name="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año">' +
+      '<button type="button" class="apc-auto-x" hidden>Quitar auto</button></div>' +
       '<div class="apc-results-head"><h2 id="apcTitle"></h2><span id="apcCount"></span></div>' +
+      '<p class="apc-note" role="status" hidden></p>' +
       '<div class="apc-grid"></div>' +
       '<div class="apc-empty" hidden><p><b>No tenemos ese repuesto publicado todavía.</b> Muchas piezas están en bodega sin publicar: escríbenos y te respondemos con foto y precio.</p>' +
       '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="#">💬 Preguntar por WhatsApp</a></div>';
@@ -339,29 +397,34 @@
           return '<button type="button" data-cat="' + esc(c[0]) + '" class="apc-chip' + (state.cat === c[0] ? ' on' : '') + '">' + c[1] + ' ' + esc(c[0]) + ' <b>' + n[c[0]] + '</b></button>';
         }).join('');
     }
+    var auto = el.querySelector('.apc-auto'), sM = auto.querySelector('[name=marca]'), sMo = auto.querySelector('[name=modelo]'), iY = auto.querySelector('[name=anio]'), bX = auto.querySelector('.apc-auto-x');
+    function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }).sort(); }
+    function fillSel(sel, vals, label, keep) {
+      if (keep && vals.indexOf(keep) === -1) vals = vals.concat([keep]);
+      sel.innerHTML = '<option value="">' + label + '</option>' + vals.map(function (v) { return '<option' + (v === keep ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+    }
+    function drawAuto() {
+      fillSel(sM, uniq(items.map(function (p) { return p.v.marca; })), 'Marca', state.marca);
+      fillSel(sMo, uniq(items.filter(function (p) { return !state.marca || p.v.marca === state.marca; }).map(function (p) { return p.v.modelo; })), 'Modelo', state.modelo);
+      iY.value = state.anio;
+      bX.hidden = !(state.marca || state.modelo || state.anio);
+    }
+    sM.addEventListener('change', function () { state.marca = sM.value; state.modelo = ''; drawAuto(); apply(); });
+    sMo.addEventListener('change', function () { state.modelo = sMo.value; drawAuto(); apply(); });
+    iY.addEventListener('input', function () { var v = iY.value.replace(/\D/g, ''); if (v.length === 4 || !v) { state.anio = v; bX.hidden = !(state.marca || state.modelo || state.anio); apply(); } });
+    bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); apply(); });
     function apply() {
-      var toks = qTokens(state.q), y = +state.anio || 0, partial = false;
-      var base = items.filter(function (p) {
-        if (state.cat && p.cat !== state.cat) return false;
-        if (state.marca && p.v.marca !== state.marca) return false;
-        if (state.modelo && p.v.modelo !== state.modelo) return false;
-        if (y && !fitsYear(p, y)) return false;
-        return true;
-      });
-      var res = base;
-      if (toks.length) {
-        var scored = base.map(function (p) { var r = qScore(p, toks); return { p: p, hit: r.hit, sc: r.sc }; });
-        var full = scored.filter(function (x) { return x.hit === toks.length; });
-        if (!full.length && toks.length > 1) { var mx = Math.max.apply(null, scored.map(function (x) { return x.hit; })); if (mx > 0) { full = scored.filter(function (x) { return x.hit === mx; }); partial = true; } }
-        res = full.sort(function (a, b) { return (b.sc - a.sc) || ((b.p.img ? 1 : 0) - (a.p.img ? 1 : 0)); }).map(function (x) { return x.p; });
-      } else {
-        res = base.slice().sort(function (a, b) { return (b.img ? 1 : 0) - (a.img ? 1 : 0); });
-      }
+      var r = buscar(items, state), res = r.res, partial = r.partial;
       grid.innerHTML = res.map(card).join('');
       var veh = [state.marca, state.modelo, state.anio].filter(Boolean).join(' ');
       document.getElementById('apcTitle').textContent = (state.cat || (state.q ? (partial ? 'Lo más parecido a "' : 'Resultados para "') + state.q + '"' : 'Todos los repuestos')) + (veh ? ' · ' + veh : '');
       document.getElementById('apcCount').textContent = res.length + (res.length === 1 ? ' resultado' : ' resultados');
       empty.hidden = res.length > 0;
+      var note = el.querySelector('.apc-note'), msgs = [];
+      if (r.relaxed) msgs.push('No hay piezas publicadas que digan ' + veh.replace(/ ?\d{4}$/, '') + '. Te mostramos las demás: algunas pueden servir, confírmalo por WhatsApp.');
+      if (r.year && r.otrosAnios && res.length > r.otrosAnios) msgs.push('Primero las que calzan con el año ' + r.year + '; al final, las de otros años.');
+      else if (r.year && r.otrosAnios && res.length === r.otrosAnios) msgs.push('Ninguna ficha publicada dice el año ' + r.year + '. Te mostramos las de otros años: muchas piezas sirven igual, pregúntanos.');
+      note.textContent = msgs.join(' '); note.hidden = !msgs.length;
       empty.querySelector('a').href = waLink('Hola, busco ' + (state.q || state.cat || 'un repuesto') + (veh ? ' para ' + veh : '') + '. ¿Lo tienen?');
       var s = new URLSearchParams(); Object.keys(state).forEach(function (k) { if (state[k]) s.set(k, state[k]); });
       history.replaceState(null, '', location.pathname + (s.toString() ? '?' + s : '') + location.hash);
@@ -371,7 +434,8 @@
       state.cat = b.dataset.cat; drawChips(); apply();
     });
     drawChips(); apply();
-    return { set: function (s) { ['q', 'anio', 'marca', 'modelo'].forEach(function (k) { state[k] = s.get(k) || ''; }); apply(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+    drawAuto();
+    return { set: function (s) { state.q = s.get('q') || ''; apply(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   }
 
   function askForm(el) {
