@@ -129,7 +129,7 @@
               '<p class="s" style="margin-top:.5rem">La revisamos y te respondemos por WhatsApp al ' + esc(telv) + ". Mientras tanto el repuesto sigue a la venta: si otro cliente lo compra antes, te avisamos." +
               (cur ? ' Puedes ver el estado en <a href="/cuenta">Mi cuenta</a>.' : "") + "</p>" +
               '<a class="apo-send" style="display:block;text-align:center;text-decoration:none;background:#25D366" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
-              encodeURIComponent("Hola, acabo de ofertar " + clp(monto) + " por " + d.name + " (" + d.sku + ") en la web.") + '">💬 Avisar por WhatsApp</a>';
+              encodeURIComponent("Hola, acabo de ofertar " + clp(monto) + " por " + d.name + " (" + d.sku + ") en la web.") + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Avisar por WhatsApp</a>';
             return;
           }
           return r.text().then(function (t) { btn.disabled = false; m.className = "apo-msg err"; m.textContent = errMsg(t); });
@@ -143,7 +143,7 @@
     box.className = "apo-socio";
     var s = session();
     if (!s) {
-      box.innerHTML = "🔒 <b>Precio socio disponible</b> para este repuesto. " +
+      box.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#lock></use></svg> <b>Precio socio disponible</b> para este repuesto. " +
         (nivel === "tarjeta" ? 'Exclusivo con <a href="/tarjeta-saravia">Tarjeta Saravia</a>.' : '<a href="/cuenta">Crea tu cuenta gratis o ingresa</a> para verlo.');
       el.appendChild(box);
       return;
@@ -153,11 +153,11 @@
       .then(function (rows) {
         var o = rows && rows[0];
         if (!o) {
-          box.innerHTML = "🔒 <b>Precio socio</b> exclusivo con <a href=\"/tarjeta-saravia\">Tarjeta Saravia</a>.";
+          box.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#lock></use></svg> <b>Precio socio</b> exclusivo con <a href=\"/tarjeta-saravia\">Tarjeta Saravia</a>.";
         } else {
-          box.innerHTML = "⭐ <b>Tu precio socio: " + clp(o.precio_socio) + "</b> <s style=\"color:#888\">" + clp(d.price) + "</s>" +
+          box.innerHTML = "<svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> <b>Tu precio socio: " + clp(o.precio_socio) + "</b> <s style=\"color:#888\">" + clp(d.price) + "</s>" +
             (o.nota ? "<br><small>" + esc(o.nota) + "</small>" : "") + (o.hasta ? "<br><small>Válido hasta " + esc(o.hasta.split("-").reverse().join("-")) + "</small>" : "") +
-            '<br><a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Hola, soy socio (" + (s.user && s.user.email) + ") y quiero comprar " + d.name + " (" + d.sku + ") a precio socio " + clp(o.precio_socio) + ".") + '">💬 Comprar a precio socio por WhatsApp</a>';
+            '<br><a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Hola, soy socio (" + (s.user && s.user.email) + ") y quiero comprar " + d.name + " (" + d.sku + ") a precio socio " + clp(o.precio_socio) + ".") + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Comprar a precio socio por WhatsApp</a>';
         }
         el.appendChild(box);
       })
@@ -171,7 +171,7 @@
       el.setAttribute("data-apo", "1");
       el.classList.add("apo");
       var b = document.createElement("button");
-      b.type = "button"; b.className = "apo-btn"; b.innerHTML = "💸 Hacer una oferta";
+      b.type = "button"; b.className = "apo-btn"; b.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta";
       b.onclick = function () { openModal(d); };
       el.appendChild(b);
       loadSociosSkus().then(function (map) { if (map[d.sku]) socioBox(el, d, map[d.sku]); });

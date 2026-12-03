@@ -270,3 +270,14 @@
 
 [functions.vehiculo]
   included_files = ["vehiculo.html"]
+
+# Letra de títulos (Barlow Condensed, licencia OFL en /fonts/OFL.txt) e íconos (img/i.svg). 03-12-2026.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/i.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

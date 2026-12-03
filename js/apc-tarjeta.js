@@ -34,9 +34,9 @@
       btn.disabled = false;
       if (!r.ok) throw new Error('HTTP ' + r.status);
       if (window.gtag) try { gtag('event', 'generate_lead', { method: 'tarjeta_saravia' }); } catch (x) {}
-      f.innerHTML = '<div class="tj-ok"><h3>✅ Recibimos tu solicitud</h3><p>La revisamos y te contactamos por WhatsApp al ' + tel.replace(/[<>&]/g, '') + '. ' +
+      f.innerHTML = '<div class="tj-ok"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Recibimos tu solicitud</h3><p>La revisamos y te contactamos por WhatsApp al ' + tel.replace(/[<>&]/g, '') + '. ' +
         (ses ? 'Cuando esté aprobada la verás en <a href="/cuenta">Mi cuenta</a>.' : 'Si <a href="/cuenta">creas tu cuenta</a> con el mismo correo, podrás ver tu tarjeta ahí.') + '</p>' +
-        '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, acabo de solicitar la Tarjeta Saravia (' + row.tipo + ') a nombre de ' + row.nombre + '.') + '">💬 Avisar por WhatsApp para agilizar</a></div>';
+        '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, acabo de solicitar la Tarjeta Saravia (' + row.tipo + ') a nombre de ' + row.nombre + '.') + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Avisar por WhatsApp para agilizar</a></div>';
     }).catch(function () {
       btn.disabled = false;
       msg.innerHTML = 'No se pudo enviar. <a target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, quiero solicitar la Tarjeta Saravia. Soy ' + row.nombre + ', tel ' + tel) + '">Solicítala por WhatsApp</a>.';

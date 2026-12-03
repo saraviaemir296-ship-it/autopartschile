@@ -9,15 +9,15 @@
 
   // Orden y nombre de las categorías que ve el cliente
   var CATS = [
-    ['Motores y componentes', '⚙️'], ['Cajas de cambio y transmisión', '🔩'],
-    ['Parachoques', '🚘'], ['Carrocería', '🚗'], ['Puertas y portalón', '🚪'],
-    ['Ópticos y focos', '💡'], ['Espejos', '🪞'], ['Eléctrico y electrónica', '⚡'],
-    ['Aire acondicionado y calefacción', '❄️'], ['Refrigeración', '💧'],
-    ['Suspensión y ejes', '🛞'], ['Dirección', '🎯'], ['Frenos', '🛑'],
-    ['Interior', '💺'], ['Airbags y seguridad', '🛡️'], ['Combustible', '⛽'],
-    ['Vidrios y alzavidrios', '🪟'], ['Vehículo completo', '🚙'], ['Otros repuestos', '📦']
+    ['Motores y componentes', 'c-motor'], ['Cajas de cambio y transmisión', 'c-caja'],
+    ['Parachoques', 'c-parachoque'], ['Carrocería', 'c-carroceria'], ['Puertas y portalón', 'c-puerta'],
+    ['Ópticos y focos', 'c-optico'], ['Espejos', 'c-espejo'], ['Eléctrico y electrónica', 'c-electrico'],
+    ['Aire acondicionado y calefacción', 'c-aire'], ['Refrigeración', 'c-refri'],
+    ['Suspensión y ejes', 'c-suspension'], ['Dirección', 'c-direccion'], ['Frenos', 'c-frenos'],
+    ['Interior', 'c-interior'], ['Airbags y seguridad', 'c-airbag'], ['Combustible', 'c-combustible'],
+    ['Vidrios y alzavidrios', 'c-vidrio'], ['Vehículo completo', 'c-vehiculo'], ['Otros repuestos', 'c-otros']
   ];
-  var ICON = {}; CATS.forEach(function (c) { ICON[c[0]] = c[1]; });
+  var ICON = {}; CATS.forEach(function (c) { ICON[c[0]] = '<svg class="i" aria-hidden="true"><use href="/img/i.svg#' + c[1] + '"></use></svg>'; });
 
   function plain(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
@@ -169,7 +169,7 @@
       else fetch(URL_ + '/rest/v1/clientes_favoritos?user_id=eq.' + x.user.id + '&sku=eq.' + encodeURIComponent(sku), { method: 'DELETE', headers: h });
     } else if (on && !sessionStorage.getItem('apcFavTip')) {
       try { sessionStorage.setItem('apcFavTip', '1'); } catch (e) {}
-      var t = document.createElement('div'); t.className = 'apc-toast'; t.innerHTML = '❤ Guardado en este navegador. <a href="/cuenta">Crea tu cuenta</a> para tenerlo en todos tus dispositivos.';
+      var t = document.createElement('div'); t.className = 'apc-toast'; t.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Guardado en este navegador. <a href="/cuenta">Crea tu cuenta</a> para tenerlo en todos tus dispositivos.';
       document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
     }
     if (on && window.gtag) try { gtag('event', 'add_to_wishlist', { items: [{ item_id: sku }] }); } catch (e) {}
@@ -182,16 +182,16 @@
     var img = p.img
       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="320" height="240">'
       : (window.APCRef ? APCRef.thumb(p) + '<small class="apc-ref-note">Imagen referencial · pide la foto real por WhatsApp</small>'
-        : '<div class="apc-nophoto"><span>📷</span><small>Pide la foto real por WhatsApp</small></div>');
+        : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pide la foto real por WhatsApp</small></div>');
     return '<article class="apc-card">' +
       '<a class="apc-card-img" href="' + p.href + '">' + img + '</a>' +
-      '<button type="button" class="apc-fav' + (isFav(p.sku) ? ' on' : '') + '" data-sku="' + esc(p.sku) + '" aria-pressed="' + isFav(p.sku) + '" aria-label="Guardar en favoritos">❤</button>' +
+      '<button type="button" class="apc-fav' + (isFav(p.sku) ? ' on' : '') + '" data-sku="' + esc(p.sku) + '" aria-pressed="' + isFav(p.sku) + '" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg></button>' +
       '<div class="apc-card-body">' +
       '<h3 class="apc-card-name"><a href="' + p.href + '">' + esc(p.name) + '</a></h3>' +
       '<p class="apc-card-veh">' + (p.veh ? esc(p.veh) : 'Compatibilidad por confirmar') + '</p>' +
       '<p class="apc-card-price">' + money(p.price) + '</p>' +
       '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + p.href + '">Ver repuesto</a>' +
-      '<a class="apc-btn apc-btn-wa" target="_blank" rel="noopener" href="' + waLink('Hola, me interesa: ' + p.name + (p.veh ? ' (' + p.veh + ')' : '') + ' — ' + money(p.price) + ' [' + p.sku + ']. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp">💬</a></div>' +
+      '<a class="apc-btn apc-btn-wa" target="_blank" rel="noopener" href="' + waLink('Hola, me interesa: ' + p.name + (p.veh ? ' (' + p.veh + ')' : '') + ' — ' + money(p.price) + ' [' + p.sku + ']. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg></a></div>' +
       '</div></article>';
   }
 
@@ -289,7 +289,7 @@
   function catNav(el, items) {
     var n = {}; items.forEach(function (p) { n[p.cat] = (n[p.cat] || 0) + 1; });
     el.innerHTML = '<div class="apc-catnav-inner">' + CATS.filter(function (c) { return n[c[0]]; }).map(function (c) {
-      return '<a class="apc-catlink" href="/catalogo?cat=' + encodeURIComponent(c[0]) + '#resultados"><span aria-hidden="true">' + c[1] + '</span>' + esc(c[0]) + ' <b>' + n[c[0]] + '</b></a>';
+      return '<a class="apc-catlink" href="/catalogo?cat=' + encodeURIComponent(c[0]) + '#resultados">' + ICON[c[0]] + esc(c[0]) + ' <b>' + n[c[0]] + '</b></a>';
     }).join('') + '</div>';
   }
 
@@ -388,13 +388,13 @@
       '<p class="apc-note" role="status" hidden></p>' +
       '<div class="apc-grid"></div>' +
       '<div class="apc-empty" hidden><p><b>No tenemos ese repuesto publicado todavía.</b> Muchas piezas están en bodega sin publicar: escríbenos y te respondemos con foto y precio.</p>' +
-      '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="#">💬 Preguntar por WhatsApp</a></div>';
+      '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="#"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Preguntar por WhatsApp</a></div>';
     var chips = el.querySelector('.apc-chips'), grid = el.querySelector('.apc-grid');
     var empty = el.querySelector('.apc-empty');
     function drawChips() {
       chips.innerHTML = '<button type="button" data-cat="" class="apc-chip' + (state.cat ? '' : ' on') + '">Todos <b>' + items.length + '</b></button>' +
         CATS.filter(function (c) { return n[c[0]]; }).map(function (c) {
-          return '<button type="button" data-cat="' + esc(c[0]) + '" class="apc-chip' + (state.cat === c[0] ? ' on' : '') + '">' + c[1] + ' ' + esc(c[0]) + ' <b>' + n[c[0]] + '</b></button>';
+          return '<button type="button" data-cat="' + esc(c[0]) + '" class="apc-chip' + (state.cat === c[0] ? ' on' : '') + '">' + ICON[c[0]] + ' ' + esc(c[0]) + ' <b>' + n[c[0]] + '</b></button>';
         }).join('');
     }
     var auto = el.querySelector('.apc-auto'), sM = auto.querySelector('[name=marca]'), sMo = auto.querySelector('[name=modelo]'), iY = auto.querySelector('[name=anio]'), bX = auto.querySelector('.apc-auto-x');
@@ -451,7 +451,7 @@
       '<label>Código OEM (si lo tienes)<input name="oem"></label>' +
       '<label class="apc-ask-wide">Comentario<textarea name="nota" rows="2" placeholder="Si tienes foto de la pieza o del padrón, la mandas en el chat"></textarea></label>' +
       '<input name="web" tabindex="-1" autocomplete="off" class="apc-hp" aria-hidden="true">' +
-      '</div><p class="apc-ask-msg" role="status"></p><button class="apc-btn apc-btn-wa-full" type="submit">💬 Enviar consulta por WhatsApp</button></form>';
+      '</div><p class="apc-ask-msg" role="status"></p><button class="apc-btn apc-btn-wa-full" type="submit"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Enviar consulta por WhatsApp</button></form>';
     var f = el.querySelector('form'), msg = el.querySelector('.apc-ask-msg');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -477,6 +477,10 @@
     var rEl = document.querySelector('[data-apc-rows]'), cEl = document.querySelector('[data-apc-catalog]'), pEl = document.querySelector('[data-apc-promo]');
     document.querySelectorAll('[data-apc-ask]').forEach(askForm);
     if (!fEls.length && !nEls.length && !rEl && !cEl && !pEl) return;
+    // Esqueleto mientras carga el catálogo (03-12-2026): la página no se ve vacía ni salta al llegar los datos.
+    [[cEl, 8], [rEl, 4]].forEach(function (x) {
+      if (x[0] && !x[0].children.length) x[0].innerHTML = '<div class="apc-skel-grid" aria-hidden="true">' + new Array(x[1] + 1).join('<div class="apc-skel"><i></i><b></b><b></b></div>') + '</div>';
+    });
     load().then(function (items) {
       var cat = cEl ? catalog(cEl, items) : null;
       fEls.forEach(function (el) { finder(el, items, cat ? { onSearch: cat.set } : null); });

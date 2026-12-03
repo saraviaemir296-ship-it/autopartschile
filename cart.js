@@ -125,8 +125,13 @@
   function updateBadge() {
     if (!badgeEl) return;
     var n = cartCount();
+    var prev = badgeEl.textContent;
     badgeEl.textContent = String(n);
     badgeEl.classList.remove("hidden"); // siempre visible, incluso en 0 (aprobado por Emir)
+    // Salto corto del contador al agregar algo (03-12-2026).
+    if (prev !== String(n) && Number(n) > Number(prev || 0)) {
+      badgeEl.classList.remove("bump"); void badgeEl.offsetWidth; badgeEl.classList.add("bump");
+    }
   }
 
   function injectCartIcon() {
@@ -141,7 +146,7 @@
     btn.id = "apc-cart-icon";
     btn.className = "apc-cart-btn";
     btn.setAttribute("aria-label", "Ver carrito");
-    btn.innerHTML = '🛒 Carrito<span class="apc-cart-badge hidden">0</span>';
+    btn.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Carrito<span class="apc-cart-badge hidden">0</span>';
     if (waBtn && waBtn.parentNode) {
       waBtn.parentNode.insertBefore(btn, waBtn.nextSibling);
     } else {
@@ -157,7 +162,7 @@
       acct.setAttribute("aria-label", "Mi cuenta");
       var logged = false;
       try { logged = !!JSON.parse(localStorage.getItem("sb-zlyforhywunqhitrdreo-auth-token") || "null"); } catch (e) {}
-      acct.innerHTML = '👤<span class="apc-acct-txt">' + (logged ? "Mi cuenta" : "Ingresar") + "</span>";
+      acct.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#user></use></svg><span class="apc-acct-txt">' + (logged ? "Mi cuenta" : "Ingresar") + "</span>";
       btn.parentNode.insertBefore(acct, btn);
     }
     btn.addEventListener("click", openPanel);
@@ -281,17 +286,17 @@
       var addBtn = document.createElement("button");
       addBtn.type = "button";
       addBtn.className = "apc-add-btn";
-      addBtn.textContent = "🛒 Agregar";
+      addBtn.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar";
       actions.insertBefore(addBtn, payBtn);
 
       addBtn.addEventListener("click", function (e) {
         e.preventDefault();
         addToCart(sku, name, price, 1);
-        var original = addBtn.textContent;
+        var original = addBtn.innerHTML;
         addBtn.textContent = "✓ Agregado";
         addBtn.classList.add("added");
         setTimeout(function () {
-          addBtn.textContent = original;
+          addBtn.innerHTML = original;
           addBtn.classList.remove("added");
         }, 1200);
       });
@@ -367,7 +372,7 @@
     loadScript("/js/apc-pagos.js?v=20261019p");
     // OFERTAS_ON: activar cuando exista la migración supabase/migrations/20261020_fidelizacion_ofertas.sql
     var OFERTAS_ON = false;
-    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261020a");
+    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261203a");
   }
 
   function init() {
