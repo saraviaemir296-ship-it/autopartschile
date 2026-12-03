@@ -50,8 +50,11 @@ pre{white-space:pre-wrap;font:inherit;font-size:.9rem;background:#fafafa;border-
   <div style="margin-top:.4rem"><a class="solo-admin" href="/admin/index.html">Admin</a><a class="solo-admin" href="/admin/equipo-ia.html">Centro de Mando (jefe)</a><a href="/admin/ingreso.html">🚗 Ingreso de autos</a><a href="/admin/disenador.html">Diseñador</a><a href="/admin/recortador.html">Recortador PNG</a><a href="/admin/grupos-cola.html">Cola de grupos</a><a href="/admin/grupos-clientes.html">🎯 Clientes en grupos</a><a class="solo-admin" href="/admin/wa-auditoria.html">Clasificar WhatsApp</a></div>
 </header>
 <main>
+  <section><h2>💰 Venta del mes</h2><div id="meta"></div></section>
   <section><h2>💬 Responder a clientes <b id="nResp">0</b></h2><div class="help">Toca <b>Tenemos</b>, <b>No tenemos</b> o <b>Faltan datos</b>: el mensaje se arma solo con la pieza y el precio. Revísalo y envíalo.</div><div id="resp"></div></section>
+  <section><h2>🧾 Anotar venta</h2><div class="help">Cada venta <b>en el momento</b>, con la pieza y el teléfono del cliente. Emir la pasa a la caja; venta no anotada no cuenta para la comisión.</div><div id="ventas"></div></section>
   <section><h2>📣 Publicar hoy <b id="nPub">0</b></h2><div class="help">Texto listo y aprobado por el jefe. Copiar, pegar en Marketplace o el grupo con la imagen, y marcar publicada.</div><div id="pub"></div></section>
+  <section><h2>🤝 Clientes y talleres traídos</h2><div class="help">Primero se atiende, después se sale a buscar. Quien te escribe por tu Marketplace o tu estado, o el taller que visitas o llamas: anótalo aquí apenas te contacta.</div><div id="traidos"></div></section>
   <section><h2>🔧 Desmontar primero <b id="nDesm">0</b></h2><div class="help">Las piezas más caras que siguen en los autos nuevos. Desmontar, etiquetar, escribir el estante (ej. B3) y tocar <b>Desmontada</b>. Motor, culata y caja quedan en el auto hasta que Emir diga (se muestran funcionando).</div><div id="desm"></div></section>
   <section><h2>📷 Sacar fotos <b id="nFoto">0</b></h2><div class="help">Primero las piezas <b>ya desmontadas</b>: están en la mano y sin foto no se venden. Saca la foto desde la ficha (botón Abrir ficha) y sube la imagen.</div><div id="foto"></div></section>
   <section><h2>🏷️ Buscar número de parte <b id="nOem">0</b></h2><div class="help">Mira la etiqueta de la pieza o la foto y escribe el N° OEM en la ficha.</div><div id="oem"></div></section>
@@ -62,6 +65,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:.9rem;background:#fafafa;border-
 <script type="module">
 import { supabase, requireStaff } from '/admin/admin-common.js';
 import { montarResponder } from '/admin/responder.js';
+import { montarMeta, montarVentas, montarTraidos } from '/admin/ventas-equipo.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
@@ -79,6 +83,8 @@ async function cargar() {
     supabase.from('products').select('id,sku,name,price_sale,ubicacion_fisica,images,oem_number').is('deleted_at', null).gt('stock', 0).not('part_status', 'in', '("vendida","no_disponible")').or('oem_number.is.null,oem_number.eq.').not('images', 'is', null).neq('images', '[]').order('price_sale', { ascending: false }).limit(25),
     supabase.from('orders').select('id,total,delivery_method,tracking_number,fulfillment_status,created_at,shipping_address,customer_id').eq('status', 'completed').gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(30),
   ]);
+  // 0. venta del mes contra la meta
+  montarMeta($('#meta'), supabase);
   // 1. responder (botones: Tenemos / No tenemos / Faltan datos / Otro)
   const nResp = await montarResponder($('#resp'), supabase, { toast, onDone: () => { $('#nResp').textContent = Math.max(0, Number($('#nResp').textContent) - 1); } }); $('#nResp').textContent = nResp;
   // 2. publicar (una tarjeta por pieza; los canales como botones)
@@ -160,6 +166,8 @@ async function grupos(pid) {
       <div class="row"><button class="btn red" data-gabrir="${g.id}">Copiar texto y abrir grupo ↗</button><button class="btn ok" data-gestado="${g.id}|publicado">Publicado ✓</button><button class="btn" data-gestado="${g.id}|pendiente_admin">Quedó pendiente del admin</button><button class="btn" data-gestado="${g.id}|salteado">Saltar</button></div></div>`).join('')
       : '<div class="aviso">No hay grupos compatibles libres para esta pieza (o ya se publicó en todos esta semana).</div>');
 }
+montarVentas($('#ventas'), supabase, { toast, onDone: () => montarMeta($('#meta'), supabase) });
+montarTraidos($('#traidos'), supabase, { toast });
 await cargar();
 </script>
 </body>
