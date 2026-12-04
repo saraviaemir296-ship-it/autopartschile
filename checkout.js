@@ -33,13 +33,13 @@
   function injectStyles() {
     if (document.getElementById("apc-checkout-styles")) return;
     var css =
-      ".apc-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}" +
-      ".apc-modal{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:1.5rem;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative}" +
+      ".apc-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}" +
+      ".apc-modal{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:1.5rem;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative;margin:auto 0}" +
       ".apc-modal h3{font-size:1.1rem;font-weight:800;margin:0 0 .3rem;color:#111}" +
       ".apc-modal p.apc-sub{font-size:.85rem;color:#666;margin:0 0 1rem}" +
       ".apc-field{margin-bottom:.75rem}" +
       ".apc-field label{display:block;font-size:.78rem;font-weight:700;color:#333;margin-bottom:.25rem}" +
-      ".apc-field input{width:100%;padding:.55rem .7rem;border:1.5px solid #ddd;border-radius:8px;font-size:.9rem;box-sizing:border-box}" +
+      ".apc-field input{width:100%;padding:.6rem .7rem;border:1.5px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}" +
       ".apc-field input:focus{outline:none;border-color:#009ee3}" +
       ".apc-modal-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem}" +
       ".apc-btn-pay{width:100%;color:#fff;border:none;border-radius:8px;padding:.7rem;font-size:.92rem;font-weight:800;cursor:pointer}" +
@@ -49,7 +49,7 @@
       ".apc-btn-webpay:hover{background:#c40044}" +
       ".apc-btn-pay:disabled{opacity:.6;cursor:default}" +
       ".apc-btn-cancel{background:transparent;border:none;color:#888;font-size:.85rem;cursor:pointer;padding:.5rem}" +
-      ".apc-close{position:absolute;top:.6rem;right:.8rem;background:none;border:none;font-size:1.3rem;color:#999;cursor:pointer;line-height:1}" +
+      ".apc-close{position:absolute;top:.35rem;right:.45rem;background:none;border:none;font-size:1.5rem;color:#777;cursor:pointer;line-height:1;width:44px;height:44px}" +
       ".apc-error{color:#c0392b;font-size:.82rem;margin-top:.6rem;display:none}" +
       ".apc-item-summary{background:#f4f6f8;border-radius:8px;padding:.65rem .8rem;margin-bottom:1rem;font-size:.85rem;color:#333}" +
       ".apc-item-summary strong{display:block;font-size:.92rem;color:#111;margin-bottom:.15rem}" +
@@ -97,10 +97,10 @@
       '<p class="apc-sub">Completa tus datos para generar el link de pago seguro.</p>' +
       '<div class="apc-item-summary"><strong>' + (productName || "Repuesto") + "</strong>" + (priceText || "") + "</div>" +
       '<form id="apc-form">' +
-      '<div class="apc-field"><label>Nombre</label><input type="text" name="first_name" required value="' + (saved.first_name || "") + '"></div>' +
-      '<div class="apc-field"><label>Apellido</label><input type="text" name="last_name" value="' + (saved.last_name || "") + '"></div>' +
-      '<div class="apc-field"><label>Email</label><input type="email" name="email" required value="' + (saved.email || "") + '"></div>' +
-      '<div class="apc-field"><label>Teléfono</label><input type="tel" name="phone" placeholder="+56 9 ..." value="' + (saved.phone || "") + '"></div>' +
+      '<div class="apc-field"><label>Nombre</label><input type="text" name="first_name" autocomplete="given-name" required value="' + (saved.first_name || "") + '"></div>' +
+      '<div class="apc-field"><label>Apellido</label><input type="text" name="last_name" autocomplete="family-name" value="' + (saved.last_name || "") + '"></div>' +
+      '<div class="apc-field"><label>Email</label><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + (saved.email || "") + '"></div>' +
+      '<div class="apc-field"><label>Teléfono</label><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+56 9 ..." value="' + (saved.phone || "") + '"></div>' +
       '<label class="apc-usado" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem;color:#444;margin:.2rem 0 .8rem;line-height:1.35"><input type="checkbox" name="acepta_usado" required style="margin-top:.15rem;flex-shrink:0"> <span>Entiendo que es un <b>repuesto usado</b> y que tiene <b>7 días de garantía</b> (las piezas eléctricas y electrónicas no tienen garantía posventa). <a href="/garantias" target="_blank" rel="noopener" style="color:#D10B0C">Ver condiciones</a></span></label>' +
       '<div class="apc-modal-actions">' +
       '<button type="submit" class="apc-btn-pay apc-btn-mp" name="gateway" value="mercadopago">Pagar con Mercado Pago &rarr;</button>' +
@@ -123,9 +123,20 @@
 
     var form = overlay.querySelector("#apc-form");
     var errorEl = overlay.querySelector(".apc-error");
+    var priceNum = parseInt(String(priceText || "").replace(/[^\d]/g, ""), 10) || 0;
+    var gaItem = [{ item_id: String(sku), item_name: String(productName || ""), price: priceNum, quantity: 1 }];
+    if (window.apcTrack) window.apcTrack.track("begin_checkout", { currency: "CLP", value: priceNum, items: gaItem });
+    var chosenBtn = null;
+    form.querySelectorAll(".apc-btn-pay").forEach(function (b) {
+      b.addEventListener("click", function () { chosenBtn = b; });
+    });
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target && e.target.tagName === "INPUT" && e.target.type !== "checkbox") { e.preventDefault(); e.target.blur(); }
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var gateway = (e.submitter && e.submitter.value) || "mercadopago";
+      var clickedBtn = (e.submitter && e.submitter.classList && e.submitter.classList.contains("apc-btn-pay")) ? e.submitter : (chosenBtn || form.querySelector(".apc-btn-pay"));
+      var gateway = clickedBtn.value || "mercadopago";
       if (gateway === "webpay" && !WEBPAY_LIVE) {
         return; // salvaguarda: no debería poder dispararse sin el botón, pero por si acaso.
       }
@@ -138,7 +149,7 @@
       };
       saveCustomer(customer);
 
-      var clickedBtn = e.submitter;
+      if (window.apcTrack) window.apcTrack.track("add_payment_info", { currency: "CLP", value: priceNum, payment_type: gateway, items: gaItem });
       var allBtns = form.querySelectorAll(".apc-btn-pay");
       allBtns.forEach(function (b) { b.disabled = true; });
       var originalText = clickedBtn.textContent;
@@ -168,15 +179,13 @@
           if (!res.ok || !res.data.init_point) {
             throw new Error((res.data && res.data.error) || "No se pudo generar el pago");
           }
-          if (window.apcTrack) {
-            var num = parseInt(String(priceText || "").replace(/[^\d]/g, ""), 10) || 0;
-            window.apcTrack.rememberPurchase([{ sku: sku, name: productName, price: num, qty: 1 }]);
-          }
           window.location.href = res.data.init_point;
         })
         .catch(function (err) {
-          errorEl.textContent =
-            "No pudimos generar el link de pago (" + err.message + "). Puedes escribirnos por WhatsApp para coordinar el pago.";
+          if (window.apcTrack) window.apcTrack.track("payment_failed", { payment_type: gateway, stage: "crear_pago", reason: String(err.message || "").slice(0, 90) });
+          errorEl.textContent = /^(Sin stock suficiente|Producto no disponible|Producto sin precio válido):/.test(String(err.message || ""))
+            ? "Este repuesto ya no está disponible para pago en línea (puede haberse vendido). Escríbanos por WhatsApp y le confirmamos disponibilidad."
+            : "No pudimos generar el link de pago (" + err.message + "). Puede escribirnos por WhatsApp para coordinar el pago.";
           errorEl.style.display = "block";
           allBtns.forEach(function (b) { b.disabled = false; });
           clickedBtn.textContent = originalText;

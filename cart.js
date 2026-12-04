@@ -100,9 +100,9 @@
       ".apc-item-info h4{margin:0 0 .25rem;font-size:.88rem;font-weight:700;color:var(--black,#111);line-height:1.25}" +
       ".apc-item-price{font-size:.85rem;color:var(--red,#E31E24);font-weight:800;margin:0 0 .4rem}" +
       ".apc-item-qty{display:flex;align-items:center;gap:.4rem}" +
-      ".apc-qty-btn{width:24px;height:24px;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
+      ".apc-qty-btn{width:36px;height:36px;font-size:1rem;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
       ".apc-qty-val{min-width:20px;text-align:center;font-size:.85rem;font-weight:700}" +
-      ".apc-item-remove{background:none;border:none;color:#999;font-size:.78rem;cursor:pointer;text-decoration:underline;margin-top:.4rem}" +
+      ".apc-item-remove{background:none;border:none;color:#777;font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:.3rem;padding:.55rem .2rem;min-height:40px}" +
       ".apc-panel-foot{border-top:1px solid var(--gray-border,#E0E0E0);padding:1rem 1.1rem;background:var(--gray-light,#F5F5F5)}" +
       ".apc-subtotal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}" +
       ".apc-subtotal-row span:first-child{font-size:.85rem;color:#555;font-weight:600}" +
@@ -165,7 +165,7 @@
       acct.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#user></use></svg><span class="apc-acct-txt">' + (logged ? "Mi cuenta" : "Ingresar") + "</span>";
       btn.parentNode.insertBefore(acct, btn);
     }
-    btn.addEventListener("click", openPanel);
+    btn.addEventListener("click", function () { openPanel(); cartEvent("view_cart"); });
     updateBadge();
   }
 
@@ -221,13 +221,14 @@
           "</div>";
         row.querySelector(".apc-qty-minus").addEventListener("click", function () {
           setQty(it.sku, it.qty - 1 <= 0 ? 1 : it.qty - 1);
-          if (it.qty - 1 <= 0) removeFromCart(it.sku);
+          if (it.qty - 1 <= 0) { removeFromCart(it.sku); cartEvent("remove_from_cart", [it]); }
         });
         row.querySelector(".apc-qty-plus").addEventListener("click", function () {
           setQty(it.sku, it.qty + 1);
         });
         row.querySelector(".apc-item-remove").addEventListener("click", function () {
           removeFromCart(it.sku);
+          cartEvent("remove_from_cart", [it]);
         });
         itemsEl.appendChild(row);
       });
@@ -292,6 +293,7 @@
       addBtn.addEventListener("click", function (e) {
         e.preventDefault();
         addToCart(sku, name, price, 1);
+        track("add_to_cart", { currency: "CLP", value: price, items: [{ item_id: String(sku), item_name: String(name || ""), price: price, quantity: 1 }] });
         var original = addBtn.innerHTML;
         addBtn.textContent = "✓ Agregado";
         addBtn.classList.add("added");
@@ -304,8 +306,11 @@
   }
 
   // ---------- medición (GA4 → importable como conversión en Google Ads) ----------
-  // generate_lead: clic a WhatsApp o teléfono. purchase: al volver de un pago
-  // aprobado, con el monto guardado justo antes de ir a la pasarela.
+  // generate_lead: clic a WhatsApp o teléfono. add_to_cart / view_cart / remove_from_cart: carrito.
+  // purchase: ya NO se manda desde aquí. 04-12: antes se disparaba con cualquier visita a
+  // /pago-exitoso y el monto guardado en el navegador (sin saber si el banco aprobó). Ahora lo
+  // manda receipt.js solo cuando el servidor confirma el pedido como pagado (Webpay), con el
+  // N° de pedido y el monto del servidor.
   var PENDING_KEY = "apc_pending_purchase";
 
   function track(eventName, params) {
@@ -314,38 +319,29 @@
     } catch (e) {}
   }
 
-  function rememberPurchase(items) {
-    try {
-      var list = (items || []).map(function (it) {
-        return {
-          item_id: String(it.sku || ""),
-          item_name: String(it.name || ""),
-          price: Number(it.price) || 0,
-          quantity: Number(it.qty) || 1,
-        };
-      });
-      var value = list.reduce(function (n, it) { return n + it.price * it.quantity; }, 0);
-      localStorage.setItem(PENDING_KEY, JSON.stringify({ items: list, value: value, ts: Date.now() }));
-    } catch (e) {}
+  function gaItems(cart) {
+    return (cart || []).map(function (it) {
+      return { item_id: String(it.sku || ""), item_name: String(it.name || ""), price: Number(it.price) || 0, quantity: Number(it.qty) || 1 };
+    });
+  }
+  function cartEvent(eventName, cart) {
+    cart = cart || getCart();
+    track(eventName, { currency: "CLP", value: cartSubtotal(cart), items: gaItems(cart) });
   }
 
-  function sendPurchaseIfReturning() {
-    var path = window.location.pathname;
-    if (!/\/pago-(exitoso|confirmado)/.test(path)) return;
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("pendiente")) return; // pago aún no acreditado
-    var pending;
-    try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch (e) { pending = null; }
-    // Sin datos guardados o de hace más de 2 días: no se inventa un monto.
-    if (!pending || !pending.ts || Date.now() - pending.ts > 2 * 24 * 3600 * 1000) return;
-    var txId = params.get("order") || params.get("payment_id") || params.get("sku") + "-" + pending.ts;
-    track("purchase", {
-      transaction_id: String(txId),
-      value: pending.value,
-      currency: "CLP",
-      items: pending.items,
-    });
+  // Se mantiene por compatibilidad (páginas con checkout.js antiguo en caché); ya no guarda nada.
+  function rememberPurchase() {}
+
+  // Al volver de la pasarela: limpia el registro viejo y vacía el carrito SOLO si el pago fue aprobado.
+  // Webpay: lo vacía receipt.js cuando el servidor confirma. Mercado Pago (sin comprobante del
+  // servidor): se vacía cuando MP devuelve status=approved; no se manda purchase (no está verificado).
+  function handlePaymentReturn() {
     try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+    if (!/\/pago-(exitoso|confirmado)/.test(window.location.pathname)) return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("k")) return; // Webpay: decide receipt.js con el estado del servidor
+    var st = params.get("collection_status") || params.get("status");
+    if (st === "approved") saveCart([]);
   }
 
   document.addEventListener("click", function (e) {
@@ -360,7 +356,7 @@
     }
   }, true);
 
-  window.apcTrack = { rememberPurchase: rememberPurchase, track: track };
+  window.apcTrack = { rememberPurchase: rememberPurchase, track: track, cartEvent: cartEvent, gaItems: gaItems };
 
   function loadScript(src) {
     if (document.querySelector('script[src^="' + src.split("?")[0] + '"]')) return;
@@ -381,7 +377,7 @@
     injectCartIcon();
     injectAddButtons();
     updateBadge();
-    sendPurchaseIfReturning();
+    handlePaymentReturn();
   }
 
   if (document.readyState === "loading") {

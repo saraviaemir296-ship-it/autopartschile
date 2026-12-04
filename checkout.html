@@ -29,7 +29,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-cart-row .price{font-weight:800;color:var(--black)}
 .co-field{margin-bottom:.8rem}
 .co-field label{display:block;font-size:.8rem;font-weight:700;color:#333;margin-bottom:.3rem}
-.co-field input,.co-field select{width:100%;padding:.6rem .7rem;border:1.5px solid var(--gray-border);border-radius:8px;font-size:.9rem;box-sizing:border-box;font-family:inherit}
+.co-field input,.co-field select{width:100%;padding:.65rem .7rem;border:1.5px solid var(--gray-border);border-radius:8px;font-size:16px;box-sizing:border-box;font-family:inherit}
 .co-field input:focus,.co-field select:focus{outline:none;border-color:var(--red)}
 .co-row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .co-error-text{color:#c0392b;font-size:.76rem;margin-top:.25rem;display:none}
@@ -84,13 +84,13 @@ gtag('config', 'G-TXKXWQCTZ1');
   <div class="co-step">
     <h2><span class="n">2</span>Datos del cliente</h2>
     <div class="co-row2">
-      <div class="co-field" data-field="first_name"><label>Nombre</label><input type="text" name="first_name" required><p class="co-error-text">Ingresa tu nombre.</p></div>
-      <div class="co-field" data-field="last_name"><label>Apellido</label><input type="text" name="last_name" required><p class="co-error-text">Ingresa tu apellido.</p></div>
+      <div class="co-field" data-field="first_name"><label for="co-first_name">Nombre</label><input id="co-first_name" type="text" name="first_name" autocomplete="given-name" required><p class="co-error-text">Ingresa tu nombre.</p></div>
+      <div class="co-field" data-field="last_name"><label for="co-last_name">Apellido</label><input id="co-last_name" type="text" name="last_name" autocomplete="family-name" required><p class="co-error-text">Ingresa tu apellido.</p></div>
     </div>
-    <div class="co-field" data-field="rut"><label>RUT</label><input type="text" name="rut" placeholder="12.345.678-9" required><p class="co-error-text">RUT inválido.</p></div>
+    <div class="co-field" data-field="rut"><label for="co-rut">RUT</label><input id="co-rut" type="text" name="rut" placeholder="12.345.678-9" autocomplete="off" autocapitalize="characters" required><p class="co-error-text">RUT inválido.</p></div>
     <div class="co-row2">
-      <div class="co-field" data-field="email"><label>Correo</label><input type="email" name="email" required><p class="co-error-text">Correo inválido.</p></div>
-      <div class="co-field" data-field="phone"><label>Teléfono</label><input type="tel" name="phone" placeholder="+56 9 ..." required><p class="co-error-text">Ingresa tu teléfono.</p></div>
+      <div class="co-field" data-field="email"><label for="co-email">Correo</label><input id="co-email" type="email" name="email" autocomplete="email" inputmode="email" required><p class="co-error-text">Correo inválido.</p></div>
+      <div class="co-field" data-field="phone"><label for="co-phone">Teléfono</label><input id="co-phone" type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" inputmode="tel" required><p class="co-error-text">Ingresa tu teléfono.</p></div>
     </div>
   </div>
 
@@ -108,7 +108,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <div id="co-address-fields">
       <div class="co-field" data-field="region">
         <label>Región</label>
-        <select name="region" required>
+        <select name="region" autocomplete="address-level1" required>
           <option value="">Selecciona una región</option>
           <option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option>
           <option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option>
@@ -119,12 +119,12 @@ gtag('config', 'G-TXKXWQCTZ1');
         </select>
         <p class="co-error-text">Selecciona tu región.</p>
       </div>
-      <div class="co-field" data-field="comuna"><label>Comuna</label><input type="text" name="comuna"><p class="co-error-text">Ingresa tu comuna.</p></div>
+      <div class="co-field" data-field="comuna"><label for="co-comuna">Comuna</label><input id="co-comuna" type="text" name="comuna" autocomplete="address-level2"><p class="co-error-text">Ingresa tu comuna.</p></div>
       <div class="co-row2">
-        <div class="co-field" data-field="direccion"><label>Dirección</label><input type="text" name="direccion" placeholder="Calle"><p class="co-error-text">Ingresa tu dirección.</p></div>
-        <div class="co-field" data-field="numero"><label>Número</label><input type="text" name="numero"><p class="co-error-text">Ingresa el número.</p></div>
+        <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección</label><input id="co-direccion" type="text" name="direccion" placeholder="Calle" autocomplete="address-line1"><p class="co-error-text">Ingresa tu dirección.</p></div>
+        <div class="co-field" data-field="numero"><label for="co-numero">Número</label><input id="co-numero" type="text" name="numero" inputmode="numeric"><p class="co-error-text">Ingresa el número.</p></div>
       </div>
-      <div class="co-field"><label>Depto / Casa (opcional)</label><input type="text" name="depto"></div>
+      <div class="co-field"><label for="co-depto">Depto / Casa (opcional)</label><input id="co-depto" type="text" name="depto" autocomplete="address-line2"></div>
       <div class="co-field"><label>Referencia de entrega (opcional)</label><input type="text" name="referencia" placeholder="Ej: casa color azul, portón negro"></div>
     </div>
   </div>
@@ -251,7 +251,17 @@ gtag('config', 'G-TXKXWQCTZ1');
       subtotal += it.price * it.qty;
       var row = document.createElement("div");
       row.className = "co-cart-row";
-      row.innerHTML = "<span>" + it.name + ' <span class="qty">x' + it.qty + "</span></span><span class=\"price\">" + formatPrice(it.price * it.qty) + "</span>";
+      var nameSpan = document.createElement("span");
+      nameSpan.textContent = it.name + " ";
+      var qtySpan = document.createElement("span");
+      qtySpan.className = "qty";
+      qtySpan.textContent = "x" + it.qty;
+      nameSpan.appendChild(qtySpan);
+      var priceSpan = document.createElement("span");
+      priceSpan.className = "price";
+      priceSpan.textContent = formatPrice(it.price * it.qty);
+      row.appendChild(nameSpan);
+      row.appendChild(priceSpan);
       cartItemsEl.appendChild(row);
     });
     sumProducts.textContent = formatPrice(subtotal);
@@ -340,12 +350,44 @@ gtag('config', 'G-TXKXWQCTZ1');
     });
   })();
 
+  // Botón de pago elegido. Enter/"Ir" del teclado no paga: pasa al campo siguiente
+  // (antes pagaba siempre con Mercado Pago, el primer botón del formulario).
+  var chosenBtn = null;
+  formEl.querySelectorAll(".co-pay-btn").forEach(function (b) {
+    b.addEventListener("click", function () { chosenBtn = b; });
+  });
+  formEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || !e.target || e.target.tagName !== "INPUT" || e.target.type === "checkbox") return;
+    e.preventDefault();
+    var fields = Array.prototype.filter.call(formEl.querySelectorAll("input:not([type=hidden]):not([type=radio]),select"), function (el) { return el.offsetParent !== null; });
+    var i = fields.indexOf(e.target);
+    if (i >= 0 && i + 1 < fields.length) fields[i + 1].focus(); else e.target.blur();
+  });
+
+  // Medición: llegó al checkout con productos.
+  (function () {
+    var c = getCart();
+    if (c.length && window.apcTrack && window.apcTrack.cartEvent) window.apcTrack.cartEvent("begin_checkout", c);
+    else if (c.length) document.addEventListener("DOMContentLoaded", function () { if (window.apcTrack) window.apcTrack.cartEvent("begin_checkout", getCart()); });
+  })();
+
+  // "Sin stock suficiente: SKU" → mensaje con el nombre del repuesto.
+  function friendlyError(msg, cart) {
+    msg = String(msg || "");
+    var m = msg.match(/^(Sin stock suficiente|Producto no disponible|Producto sin precio válido):\s*(.+)$/);
+    if (!m) return "No pudimos generar el link de pago (" + msg + "). Puede escribirnos por WhatsApp para coordinar el pago.";
+    var it = (cart || []).filter(function (x) { return x.sku === m[2]; })[0];
+    var nombre = it ? it.name : m[2];
+    return "«" + nombre + "» ya no está disponible para pago en línea (puede haberse vendido). Quítelo del carrito o escríbanos por WhatsApp y le confirmamos disponibilidad.";
+  }
+
   formEl.addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(formEl);
     if (!validate(fd)) return;
 
-    var gateway = (e.submitter && e.submitter.value) || "mercadopago";
+    var clickedBtn = (e.submitter && e.submitter.classList && e.submitter.classList.contains("co-pay-btn")) ? e.submitter : (chosenBtn || formEl.querySelector(".co-pay-btn"));
+    var gateway = clickedBtn.value || "mercadopago";
     var cart = getCart();
     var customer = {
       first_name: fd.get("first_name"),
@@ -374,8 +416,12 @@ gtag('config', 'G-TXKXWQCTZ1');
     };
 
     var btns = formEl.querySelectorAll(".co-pay-btn");
-    var clickedBtn = e.submitter;
     btns.forEach(function (b) { b.disabled = true; });
+    if (window.apcTrack && window.apcTrack.track) {
+      var gaParams = { currency: "CLP", value: cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0), items: window.apcTrack.gaItems(cart) };
+      window.apcTrack.track("add_shipping_info", Object.assign({ shipping_tier: method }, gaParams));
+      window.apcTrack.track("add_payment_info", Object.assign({ payment_type: gateway }, gaParams));
+    }
     var originalText = clickedBtn.textContent;
     clickedBtn.textContent = "Generando pago...";
     globalErrorEl.style.display = "none";
@@ -393,20 +439,17 @@ gtag('config', 'G-TXKXWQCTZ1');
           if (!res.ok || !res.data.url || !res.data.token) {
             throw new Error((res.data && res.data.error) || "No se pudo generar el pago");
           }
-          if (window.apcTrack) window.apcTrack.rememberPurchase(cart);
-          if (window.apcCart) window.apcCart.clear();
           redirectPost(res.data.url, { token_ws: res.data.token });
           return;
         }
         if (!res.ok || !res.data.init_point) {
           throw new Error((res.data && res.data.error) || "No se pudo generar el pago");
         }
-        if (window.apcTrack) window.apcTrack.rememberPurchase(cart);
-        if (window.apcCart) window.apcCart.clear();
         window.location.href = res.data.init_point;
       })
       .catch(function (err) {
-        globalErrorEl.textContent = "No pudimos generar el link de pago (" + err.message + "). Puedes escribirnos por WhatsApp para coordinar el pago.";
+        if (window.apcTrack && window.apcTrack.track) window.apcTrack.track("payment_failed", { payment_type: gateway, stage: "crear_pago", reason: String(err.message || "").slice(0, 90) });
+        globalErrorEl.textContent = friendlyError(err.message, cart);
         globalErrorEl.style.display = "block";
         btns.forEach(function (b) { b.disabled = false; });
         clickedBtn.textContent = originalText;

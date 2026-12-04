@@ -21,7 +21,7 @@ Con casi nada que perder, el costo es mínimo ahora y sería mucho mayor más ad
 | 7 | Perfil de Google (Maps): cambiar el sitio web. | Emir | |
 | 8 | Instagram, Facebook, WhatsApp Business, Mercado Libre: cambiar el link en la bio o el perfil. | Emir | |
 | 9 | Catálogo de Meta y Google Merchant: cambiar la URL del feed a `https://desarmaduriasaravia.cl/feed.xml`. | Emir (Claude guía) | El feed se procesa sin errores |
-| 10 | Pagos y logins (Webpay, Mercado Pago, Mercado Libre, WhatsApp de Meta): pasar de uno en uno al dominio nuevo, **cada uno con una compra o conexión de prueba**. Mientras tanto siguen funcionando con autopartschile.cl. | Claude + Emir | Compra de prueba aprobada |
+| 10 | Pagos y logins (Webpay, Mercado Pago, Mercado Libre, WhatsApp de Meta): pasar de uno en uno al dominio nuevo, **cada uno con una compra o conexión de prueba**. **Corrección 04-12:** NO siguen funcionando solos: webpay-create-transaction, mp-create-preference y webpay-receipt solo aceptan llamadas desde https://autopartschile.cl (cabecera Access-Control-Allow-Origin). Si el dominio nuevo pasa a ser el principal y autopartschile.cl redirige a él, el navegador bloquea todos los pagos ("No pudimos generar el link de pago (Failed to fetch)"). Antes del paso 3: desplegar esas 3 funciones aceptando ambos dominios y probar con una compra. | Claude + Emir | Compra de prueba aprobada; va ANTES de cambiar el dominio principal |
 | 11 | Material impreso nuevo (tarjetas, etiquetas, letreros) con el dominio nuevo. | Emir | |
 
 ## Reglas

@@ -36,6 +36,48 @@
     if (el) el.textContent = text;
   }
 
+  // ---- medición (04-12): purchase SOLO cuando el servidor confirma el pedido como pagado ----
+  // transaction_id = N° de pedido (el mismo en GA4 y en /admin); monto = el del servidor.
+  // Se manda una sola vez por pedido en este navegador (y GA4 descarta transaction_id repetidos).
+  var SENT_KEY = "apc_ga_sent_v1";
+  function alreadySent(tag) {
+    try { return (JSON.parse(localStorage.getItem(SENT_KEY) || "[]")).indexOf(tag) !== -1; } catch (e) { return false; }
+  }
+  function markSent(tag) {
+    try {
+      var l = JSON.parse(localStorage.getItem(SENT_KEY) || "[]");
+      l.push(tag);
+      localStorage.setItem(SENT_KEY, JSON.stringify(l.slice(-50)));
+    } catch (e) {}
+  }
+  function ga(eventName, params, tag) {
+    if (alreadySent(tag)) return;
+    try {
+      if (typeof window.gtag !== "function") return;
+      window.gtag("event", eventName, params);
+      markSent(tag);
+    } catch (e) {}
+  }
+  function gaItemsFrom(d) {
+    return (d.items || []).map(function (i) {
+      return { item_name: String(i.name || ""), price: Number(i.unit_price) || 0, quantity: Number(i.quantity) || 1 };
+    });
+  }
+  function measure(d) {
+    var tx = "web-" + String(d.order_id || order);
+    var value = Math.round(Number(d.amount) || 0);
+    if (page === "ok" && d.status === "completed") {
+      ga("purchase", { transaction_id: tx, value: value, currency: d.currency || "CLP", payment_type: "webpay", items: gaItemsFrom(d) }, "purchase:" + tx);
+      // Pago confirmado por el servidor: recién ahora se vacía el carrito.
+      try {
+        if (window.apcCart) window.apcCart.clear();
+        else localStorage.removeItem("apc_cart_v1");
+      } catch (e) {}
+    } else if (page === "fail" && (d.status === "cancelled" || d.status === "refunded")) {
+      ga("payment_failed", { transaction_id: tx, value: value, currency: d.currency || "CLP", payment_type: "webpay", stage: "pasarela" }, "failed:" + tx);
+    }
+  }
+
   var url = ENDPOINT + "?order=" + encodeURIComponent(order) + "&k=" + encodeURIComponent(key);
   var qs = "?order=" + encodeURIComponent(order) + "&k=" + encodeURIComponent(key);
 
@@ -58,6 +100,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d) return;
+      measure(d);
       if (page === "pending") {
         if (d.status === "completed") { window.location.replace("/pago-exitoso.html" + qs); return; }
         if (d.status === "cancelled" || d.status === "refunded") { window.location.replace("/pago-fallido.html" + qs); return; }
