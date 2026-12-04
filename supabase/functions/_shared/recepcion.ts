@@ -8,15 +8,15 @@ export type Canal = "whatsapp" | "messenger" | "instagram";
 export interface Entrada { canal: Canal; externalId: string; telefono?: string | null; nombre?: string | null; texto: string; tipo: "texto" | "imagen" | "audio" | "video" | "documento" | "ubicacion" | "sticker" | "otro"; mediaUrl?: string | null; msgId?: string | null; raw?: unknown; sentAt?: string; }
 export interface Salida { convId: string | null; respuesta: string | null; motivo: string; paraEmir: string | null; duplicado?: boolean; }
 
-const norm = (s: string) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const norm = (s: string) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export function informativa(t: string): { tema: string; texto: string } | null {
   const s = norm(t);
   if (/\b(horario|a que hora|abren|cierran|atienden|abierto|hoy atienden)\b/.test(s)) return { tema: "horario", texto: `Atendemos ${NEGOCIO.horario}. Estamos en ${NEGOCIO.direccion}.` };
-  if (/\b(direccion|donde estan|donde quedan|ubicacion|como llego|comuna|sucursal)\b/.test(s)) return { tema: "direccion", texto: `Estamos en ${NEGOCIO.direccion}. Horario ${NEGOCIO.horario}. Si vienes a retirar, avísanos antes para tener la pieza lista.` };
-  if (/\b(formas? de pago|transferencia|webpay|tarjeta|mercado ?pago|efectivo|cuotas|como pago)\b/.test(s) && !/\b(la quiero|reserv|lo compro)\b/.test(s)) return { tema: "pago", texto: "Puedes pagar por transferencia, Webpay (débito o crédito) en autopartschile.cl, Mercado Pago o en efectivo en el local. Te paso los datos apenas confirmemos la pieza." };
-  if (/\b(envio|envian|despacho|despachan|starken|chilexpress|blue ?express|a regiones|regiones|mandan)\b/.test(s)) return { tema: "envio", texto: "Sí, despachamos a todo Chile por Starken, Chilexpress o Blue Express (el costo depende de la comuna y el tamaño de la pieza; te lo confirmamos antes de pagar). También puedes retirar en La Pintana." };
-  if (/\b(garantia|garantias|devolucion|cambio si no sirve)\b/.test(s)) return { tema: "garantia", texto: "Todos nuestros repuestos van con garantía de funcionamiento de 7 días, salvo las piezas eléctricas o electrónicas, que se prueban con video antes de entregarlas. Si recibes algo distinto a lo publicado, se cambia o devuelve." };
+  if (/\b(direccion|donde estan|donde quedan|ubicacion|como llego|comuna|sucursal)\b/.test(s)) return { tema: "direccion", texto: `Estamos en ${NEGOCIO.direccion}. Horario ${NEGOCIO.horario}. Si viene a retirar, avísenos antes para tener la pieza lista.` };
+  if (/\b(formas? de pago|transferencia|webpay|tarjeta|mercado ?pago|efectivo|cuotas|como pago)\b/.test(s) && !/\b(la quiero|reserv|lo compro)\b/.test(s)) return { tema: "pago", texto: "Puede pagar por transferencia, Webpay (débito o crédito) en autopartschile.cl, Mercado Pago o en efectivo en el local. Le enviamos los datos cuando confirmemos la pieza." };
+  if (/\b(envio|envian|despacho|despachan|starken|chilexpress|blue ?express|a regiones|regiones|mandan)\b/.test(s)) return { tema: "envio", texto: "Sí, despachamos a todo Chile por Starken, Chilexpress o Blue Express (el costo depende de la comuna y el tamaño de la pieza; se lo confirmamos antes de pagar). También puede retirar en La Pintana." };
+  if (/\b(garantia|garantias|devolucion|cambio si no sirve)\b/.test(s)) return { tema: "garantia", texto: "Todos nuestros repuestos van con garantía de funcionamiento de 7 días, salvo las piezas eléctricas o electrónicas, que se prueban con video antes de entregarlas. Si recibe algo distinto a lo publicado, se cambia o devuelve." };
   return null;
 }
 const esSaludo = (t: string) => /^\s*(hola|holaa+|buenas|buenos dias|buenas tardes|buenas noches|hey|ola|que tal|alo)\s*[!.?]*\s*$/.test(norm(t));
@@ -52,17 +52,17 @@ export async function recibir(e: Entrada): Promise<Salida> {
   const info = e.texto ? informativa(e.texto) : null;
   if (e.tipo !== "texto" && !e.texto) {
     const et = e.tipo === "imagen" ? "la foto" : e.tipo === "audio" ? "el audio" : e.tipo === "video" ? "el video" : "el archivo";
-    if (e.tipo === "imagen") { respuesta = `Recibí ${et} de la pieza, gracias. ${faltantes(conv, datos).length ? "Para confirmarte dime " + pedir(faltantes(conv, datos)) + "." : "Una persona del equipo la revisa y te confirma por aquí."}`; motivo = "foto"; }
-    else { respuesta = `Recibí ${et}. Por aquí me cuesta escucharlo; escríbeme qué pieza buscas y para qué auto (marca, modelo y año) y te confirmo.`; motivo = "adjunto"; }
+    if (e.tipo === "imagen") { respuesta = `Recibí ${et} de la pieza, gracias. ${faltantes(conv, datos).length ? "Para confirmarle, indíqueme " + pedir(faltantes(conv, datos)) + "." : "Una persona del equipo la revisa y le confirma por aquí."}`; motivo = "foto"; }
+    else { respuesta = `Recibí ${et}. Por este medio no lo puedo revisar; escríbame qué pieza busca y para qué auto (marca, modelo y año) y le confirmo.`; motivo = "adjunto"; }
     if (e.tipo !== "imagen" || !faltantes(conv, datos).length) paraEmir = `${e.nombre ?? e.externalId} mandó ${et} por ${e.canal}. Revísalo y responde.`;
   } else if (info) { respuesta = info.texto; motivo = "informativa:" + info.tema; }
   else if (quiereComprar(e.texto)) {
-    respuesta = "Perfecto. Te la dejo reservada y en un momento te mando por aquí los datos para el pago y el retiro o envío.";
+    respuesta = `Perfecto. Antes de pagar le mostramos la pieza por videollamada (o le enviamos un video) para que la vea en detalle. La pieza queda reservada solo cuando el abono está recibido en nuestra cuenta. ¿A qué hora le acomoda la videollamada? Atendemos ${NEGOCIO.horario}.`;
     motivo = "intencion_compra";
-    await db.from("crm_conversations").update({ sales_stage: "intencion_compra", next_action: "Cerrar venta: mandar datos de pago", next_action_at: new Date().toISOString(), next_action_type: "mensaje" }).eq("id", conv.id);
-    paraEmir = `🔥 ${e.nombre ?? e.externalId} quiere comprar${conv.pieza_buscada ? " " + conv.pieza_buscada : ""}${conv.vehiculo_buscado ? " para " + conv.vehiculo_buscado : ""} (${e.canal}). Mándale los datos de pago y confirma reserva.`;
+    await db.from("crm_conversations").update({ sales_stage: "intencion_compra", next_action: "Cerrar venta: coordinar videollamada; reservar solo con abono recibido", next_action_at: new Date().toISOString(), next_action_type: "mensaje" }).eq("id", conv.id);
+    paraEmir = `🔥 ${e.nombre ?? e.externalId} quiere comprar${conv.pieza_buscada ? " " + conv.pieza_buscada : ""}${conv.vehiculo_buscado ? " para " + conv.vehiculo_buscado : ""} (${e.canal}). Coordina la videollamada. Se reserva solo con el abono recibido en la cuenta.`;
   } else if (esSaludo(e.texto) && !conv.pieza_buscada) {
-    respuesta = "¡Hola! Gracias por escribir a Desarmaduría Saravia. Para confirmarte si tenemos la pieza, cuéntame: qué repuesto buscas, marca, modelo y año del auto, y si puedes la patente o el VIN. Una foto de la pieza también ayuda.";
+    respuesta = "¡Hola! Gracias por escribir a Desarmaduría Saravia. Para confirmarle si tenemos la pieza, indíquenos qué repuesto busca, marca, modelo y año del auto, y si puede la patente o el VIN. Una foto de la pieza también ayuda.";
     motivo = "saludo";
   } else {
     const { data: r } = await db.rpc("lead_match_stock", { p_conv: conv.id });
@@ -71,12 +71,12 @@ export async function recibir(e: Entrada): Promise<Salida> {
     const top = r?.top; const n = Number(r?.candidatos ?? 0); const falt = faltantes(conv, datos);
     if (n === 1 && top && top.precio_estado === "fijado" && Number(top.precio) > 0) {
       const gar = esElectrica(String(top.nombre)) ? "Es pieza eléctrica: se prueba con video antes de entregarla." : "Va con garantía de funcionamiento de 7 días.";
-      respuesta = `Sí, la tenemos: ${top.nombre} (código ${top.sku}) a ${clp(top.precio)}. ${gar} Retiro en La Pintana o envío a todo Chile.${falt.includes("patente o VIN") ? " Si me mandas la patente o el VIN confirmo la compatibilidad al 100 %." : ""} ¿Te la reservo?`;
+      respuesta = `Sí, la tenemos: ${top.nombre} (código ${top.sku}) a ${clp(top.precio)}. ${gar} Retiro en La Pintana o envío a todo Chile.${falt.includes("patente o VIN") ? " Si me envía la patente o el VIN, revisamos la compatibilidad con su auto." : ""} ¿Quiere verla por videollamada?`;
       motivo = "stock_confirmado_precio_fijado";
-    } else if (n === 1 && top) { respuesta = `Sí, tenemos ${top.nombre}. Te confirmo el precio por aquí en un momento.`; motivo = "stock_sin_precio_fijado"; }
-    else if (n > 1) { respuesta = "Tenemos más de una pieza que podría ser; una persona del equipo te confirma por aquí cuál es y el precio." + (datos.foto_url ? "" : " Si puedes, mándame una foto de la pieza."); motivo = "varios_candidatos"; }
+    } else if (n === 1 && top) { respuesta = `Sí, tenemos ${top.nombre}. Le confirmamos el precio por este medio.`; motivo = "stock_sin_precio_fijado"; }
+    else if (n > 1) { respuesta = "Tenemos más de una pieza que podría ser; una persona del equipo le confirma por aquí cuál es y el precio." + (datos.foto_url ? "" : " Si puede, envíeme una foto de la pieza."); motivo = "varios_candidatos"; }
     else if (falt.length) { respuesta = "Para buscarla bien necesito " + pedir(falt) + "."; motivo = "faltan_datos:" + falt.join(","); }
-    else { respuesta = "Por ahora no la veo en el sistema. Lo reviso en el patio y te confirmo por aquí."; motivo = "sin_stock"; paraEmir = `${e.nombre ?? e.externalId} pide "${conv.pieza_buscada ?? e.texto.slice(0, 80)}"${conv.vehiculo_buscado ? " para " + conv.vehiculo_buscado : ""} y no figura. ¿Está en el patio?`; }
+    else { respuesta = "Por ahora no la veo en el sistema. La revisamos en el patio y le confirmamos por aquí."; motivo = "sin_stock"; paraEmir = `${e.nombre ?? e.externalId} pide "${conv.pieza_buscada ?? e.texto.slice(0, 80)}"${conv.vehiculo_buscado ? " para " + conv.vehiculo_buscado : ""} y no figura. ¿Está en el patio?`; }
     if (!datos.pidio_identificacion && (motivo.startsWith("stock") || motivo === "varios_candidatos")) datos.pidio_identificacion = true;
   }
   await db.from("crm_conversations").update({ datos_recepcion: datos }).eq("id", conv.id);
@@ -87,7 +87,7 @@ export async function recibir(e: Entrada): Promise<Salida> {
 
 function faltantes(conv: { pieza_buscada: string | null; vehiculo_buscado: string | null }, datos: Record<string, unknown>): string[] {
   const f: string[] = [];
-  if (!conv.pieza_buscada) f.push("qué pieza buscas");
+  if (!conv.pieza_buscada) f.push("qué pieza busca");
   if (!conv.vehiculo_buscado) f.push("marca y modelo del auto");
   if (!datos.anio && !/\b(19[89]\d|20[0-2]\d)\b/.test(conv.vehiculo_buscado ?? "")) f.push("el año");
   if (!datos.vin && !datos.patente && !datos.pidio_identificacion) f.push("patente o VIN");
