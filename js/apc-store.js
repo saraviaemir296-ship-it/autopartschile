@@ -413,12 +413,34 @@
     sMo.addEventListener('change', function () { state.modelo = sMo.value; drawAuto(); apply(); });
     iY.addEventListener('input', function () { var v = iY.value.replace(/\D/g, ''); if (v.length === 4 || !v) { state.anio = v; bX.hidden = !(state.marca || state.modelo || state.anio); apply(); } });
     bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); apply(); });
+    // Medición 04-12: qué buscan y qué NO encuentran (GA4 + tabla search_logs, sin datos personales).
+    var lastQ = null, lastVeh = '';
+    function medirBusqueda(q, n, partial, veh) {
+      if (veh && veh !== lastVeh) { lastVeh = veh; try { if (window.gtag) gtag('event', 'select_vehicle', { vehicle: veh }); } catch (e) {} }
+      q = String(q || '').trim().toLowerCase().slice(0, 100);
+      if (q.length < 2 || q === lastQ) return;
+      lastQ = q;
+      try {
+        if (window.gtag) {
+          gtag('event', 'search', { search_term: q });
+          if (!n || partial) gtag('event', 'search_no_results', { search_term: q, parcial: !!partial });
+        }
+      } catch (e) {}
+      try {
+        fetch(URL_ + '/rest/v1/search_logs', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ query_raw: q, channel: 'web', results_count: Math.min(n, 5000), metadata: { parcial: !!partial, vehiculo: veh || null, pagina: location.pathname.slice(0, 60) } })
+        }).catch(function () {});
+      } catch (e) {}
+    }
     function apply() {
       var r = buscar(items, state), res = r.res, partial = r.partial;
       grid.innerHTML = res.map(card).join('');
       var veh = [state.marca, state.modelo, state.anio].filter(Boolean).join(' ');
       document.getElementById('apcTitle').textContent = (state.cat || (state.q ? (partial ? 'Lo más parecido a "' : 'Resultados para "') + state.q + '"' : 'Todos los repuestos')) + (veh ? ' · ' + veh : '');
       document.getElementById('apcCount').textContent = res.length + (res.length === 1 ? ' resultado' : ' resultados');
+      medirBusqueda(state.q, res.length, partial, veh);
       empty.hidden = res.length > 0;
       var note = el.querySelector('.apc-note'), msgs = [];
       if (r.relaxed) msgs.push('No hay piezas publicadas que digan ' + veh.replace(/ ?\d{4}$/, '') + '. Te mostramos las demás: algunas pueden servir, confírmalo por WhatsApp.');
