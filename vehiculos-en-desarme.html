@@ -524,11 +524,11 @@ a.dcard-img-wrap{display:block}
 (function(){
 // Solo autos reales del patio: marcados "en desarme", con fecha de ingreso y foto propia.
 // Las "fichas de modelo" (sin foto) no son autos y no se muestran. Un auto sin piezas
-// disponibles se muestra solo los primeros 30 días (recién ingresado, piezas por cargar).
+// disponibles se muestra igual ("piezas en proceso de carga"): manda la marca "en desarme".
 // Si una tarjeta fija usa la misma carpeta de fotos que un auto de la base, se quita (duplicado).
 var API = 'https://zlyforhywunqhitrdreo.supabase.co/rest/v1/vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,color,transmision,images,fecha_ingreso,products(sku)&is_active=eq.true&en_desarme=eq.true&fecha_ingreso=not.is.null&products.is_active=eq.true&products.price_sale=gt.0&products.part_status=not.in.(vendida,no_disponible)&order=fecha_ingreso.desc,id.desc';
 var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
-var DIAS_SIN_PIEZAS = 30, DIAS_NUEVO = 14;
+var DIAS_NUEVO = 14;
 function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
 function imgOk(u){ return typeof u === 'string' && (/^https:\/\//.test(u) || /^\/[^\/]/.test(u)) && !/favicon|placeholder|logo/i.test(u); }
 function carpeta(u){ var m = /\/img\/repuestos\/([^\/?#]+)\//.exec(u || ''); return m ? m[1] : ''; }
@@ -545,7 +545,6 @@ function filtrar(rows){
     if(!Array.isArray(v.images) || !imgOk(v.images[0])) return false;
     v._n = Array.isArray(v.products) ? v.products.length : 0;
     v._d = dias(v.fecha_ingreso);
-    if(v._n === 0 && v._d > DIAS_SIN_PIEZAS) return false;
     vistos[v.slug] = 1;
     return true;
   });
