@@ -37,6 +37,7 @@ REGLAS DURAS:
 - Usa SOLO los datos que te paso. No inventes precio, stock, compatibilidad, plazos ni descuentos. Si no te paso precio, no lo menciones. Si no te paso un repuesto disponible, no digas que sigue disponible ni que está reservado.
 - Si te paso un repuesto con precio, puedes nombrarlo con su precio. Piezas eléctricas o electrónicas: nunca escribas "garantía"; di que se prueba antes de la entrega y se manda video.
 - Nunca confirmes pagos ni prometas costo de envío.
+- Reserva (04-12, Emir): una pieza queda reservada SOLO cuando el abono está recibido en la cuenta. Nunca ofrezcas ni prometas reservar ("¿se lo reservo?", "se lo dejo reservado hasta mañana"). Antes del pago, ofrece mostrar la pieza por videollamada o enviar un video.
 - Si el cliente ya recibió ${MAX_SEGUIMIENTOS} o más seguimientos sin responder, recomienda cerrar como perdido (accion=cerrar_perdido, motivo_perdida=cliente_dejo_de_responder) y deja mensaje vacío.
 - Si el cliente escribió último y nadie le respondió, la acción es enviar_mensaje respondiendo lo que preguntó, no "hacer seguimiento".
 - Firma implícita: el mensaje lo envía Emir desde el WhatsApp del local; no firmes como IA.
@@ -45,6 +46,7 @@ Devuelve JSON: {"etapa_real":"...","por_que_no_cerro":"...","accion":"enviar_men
 /** Sin ANTHROPIC_API_KEY: seguimiento por plantilla según la etapa y lo que hay en el chat. Nunca inventa precio ni stock. */
 // 29-nov (Emir): trato de usted, una sola pregunta de cierre, nunca afirmar stock ni reserva sin pieza disponible
 // en sistema, y en piezas eléctricas nunca la palabra "garantía".
+// 04-dic (Emir): se reserva solo con abono recibido; antes se ofrece videollamada o video. Nunca "¿se lo reservo?".
 const NO_ES_NOMBRE = /(servic|taller|automot|repuest|client|motor|auto|color|homocin|spa$|ltda|grua|grúa|desarm|mec[aá]nic|^sr|^sra|^don$)/i;
 function saludo(cliente: string | null): string {
   const n = (cliente ?? "").trim().split(/\s+/)[0] ?? "";
@@ -70,19 +72,19 @@ function diagnosticoPlantilla(lead: Lead, msgs: { direction: string; body: strin
   const et = lead.etapa_detalle;
   if (et === "cotizacion_enviada" || et === "cotizacion_vista" || et === "negociacion" || et === "esperando_decision") {
     const mensaje = disponible
-      ? `${hola}¿pudo ver la cotización de ${r!.nombre}? Quedó en ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. ¿Se lo reservo?`
+      ? `${hola}¿pudo ver la cotización de ${r!.nombre}? Quedó en ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. ¿Se lo mostramos por videollamada?`
       : `${hola}¿pudo ver la cotización de${pieza}${veh}? Si todavía lo necesita, le confirmo disponibilidad y precio al tiro. ¿Lo sigue buscando?`;
     return { etapa_real: "cotizado", por_que_no_cerro: "recibió la cotización y no respondió", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 48 };
   }
   if (et === "intencion_compra" || et === "pago_pendiente") {
     const mensaje = disponible
-      ? `${hola}le dejo reservado ${r!.nombre} a ${clp(r!.precio_final)} hasta mañana. Puede pagar con tarjeta o Webpay en autopartschile.cl, o por transferencia a los RUT de autopartschile.cl/metodos-de-pago. ¿Lo retira o se lo enviamos?`
-      : `${hola}sobre${pieza}${veh}: le confirmo disponibilidad y precio, y se lo reservo. ¿Lo sigue necesitando?`;
+      ? `${hola}${r!.nombre} sigue disponible a ${clp(r!.precio_final)}. Antes de pagar se lo mostramos por videollamada; queda reservado solo cuando el abono está recibido en nuestra cuenta. Puede pagar con tarjeta o Webpay en autopartschile.cl, o por transferencia a los RUT de autopartschile.cl/metodos-de-pago. ¿A qué hora le acomoda la videollamada?`
+      : `${hola}sobre${pieza}${veh}: le confirmo disponibilidad y precio, y se lo mostramos por videollamada antes de pagar. ¿Lo sigue necesitando?`;
     return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y no se concretó el pago", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 24 };
   }
   if (et === "calificacion" || et === "necesidad_identificada" || et === "consulta_disponibilidad") return { etapa_real: "calificando", por_que_no_cerro: "faltan datos del auto para confirmar la pieza", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}para confirmarle${pieza}${veh}, ¿me manda la patente, el VIN o una foto del número de parte?`, siguiente_contacto_horas: 48 };
   if (et === "cotizacion_solicitada" || et === "cotizacion_en_preparacion") {
-    if (disponible) return { etapa_real: "cotizado", por_que_no_cerro: "pidió cotización y no se le envió", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}sí tenemos ${r!.nombre} a ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. Retiro en La Pintana o envío a todo Chile. ¿Se lo reservo?`, siguiente_contacto_horas: 24 };
+    if (disponible) return { etapa_real: "cotizado", por_que_no_cerro: "pidió cotización y no se le envió", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}sí tenemos ${r!.nombre} a ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. Retiro en La Pintana o envío a todo Chile. ¿Se lo mostramos por videollamada?`, siguiente_contacto_horas: 24 };
     return { etapa_real: "nuevo", por_que_no_cerro: "pidió cotización y nadie le respondió; la pieza no está confirmada en sistema", accion: "esperar", motivo_perdida: null, mensaje: "", siguiente_contacto_horas: 24 };
   }
   return { etapa_real: "nuevo", por_que_no_cerro: `etapa ${et} sin regla de seguimiento`, accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}¿sigue buscando${pieza}${veh}?`, siguiente_contacto_horas: 72 };
