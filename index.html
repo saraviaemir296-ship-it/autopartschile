@@ -829,7 +829,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 <h2>No te pierdas ofertas ni vehículos nuevos</h2>
 <p>Te avisamos por correo cuando ingresan vehículos nuevos en desarme o hay ofertas en repuestos Suzuki, Kia, Hyundai y Chevrolet.</p>
 </div>
-<form class="newsletter-form" id="newsletterForm">
+<form class="newsletter-form" id="newsletterForm"><input name="web" tabindex="-1" autocomplete="off" class="apc-hp" aria-hidden="true">
 <input type="email" id="newsletterEmail" name="email" placeholder="tu@correo.cl" required aria-label="Correo electrónico">
 <input type="text" id="newsletterComuna" name="comuna" placeholder="Tu comuna (opcional)" aria-label="Comuna">
 <button type="submit" class="btn-primary">Quiero recibir ofertas</button>
@@ -913,6 +913,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (form.web && form.web.value) return; // anti-robots
     var email = document.getElementById('newsletterEmail').value.trim();
     var comuna = document.getElementById('newsletterComuna').value.trim();
     var btn = form.querySelector('button[type="submit"]');

@@ -51,6 +51,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 <section class="page-content"><div class="container cotiz-wrap">
 
 <form class="cotiz-form" id="cotizForm" novalidate>
+<input name="web" tabindex="-1" autocomplete="off" class="apc-hp" aria-hidden="true">
   <div class="cotiz-field">
     <label for="cf-nombre">Tu nombre <span class="req">*</span></label>
     <input type="text" id="cf-nombre" name="nombre" required maxlength="100" autocomplete="name">
@@ -144,6 +145,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     clearError();
+    if (form.web && form.web.value) return; // anti-robots: campo invisible que solo llena un programa
 
     var nombre = document.getElementById('cf-nombre').value.trim();
     var telefono = document.getElementById('cf-telefono').value.trim();
