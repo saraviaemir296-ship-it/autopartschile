@@ -6,8 +6,8 @@
  */
 const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
-const SITE = 'https://autopartschile.cl';
-const HOST = 'autopartschile.cl';
+const SITE = 'https://desarmaduriasaravia.cl';
+const HOST = 'desarmaduriasaravia.cl';
 const INDEXNOW_KEY = '0dd62e96d86b94b582a4a8060f278d9e';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 const { MODELOS } = require('./modelo');

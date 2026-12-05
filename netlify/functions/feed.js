@@ -12,7 +12,7 @@
 const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
-const SITE_URL = 'https://autopartschile.cl';
+const SITE_URL = 'https://desarmaduriasaravia.cl';
 const { fetchAll } = require('./lib/fetch-all');
 
 exports.handler = async function (event) {
