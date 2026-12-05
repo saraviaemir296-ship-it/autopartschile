@@ -85,5 +85,38 @@ Fecha: 05-12-2026. Solo repuesto original nuevo, sin alternativos.
 | 179 | Piola freno de mano | — | $55.000 CL | https://www.repuestossurchile.cl/piola-freno-de-mano-tras-lhrh-traveller-2017-2024-original |
 | 114 | Manguera de agua | 9805901780 | $39.010 CL | https://emgi.cl/products/manguera-agua-deposito-a-termostato-peugeot-expert-jumpy-k4-2-0-bluehdi |
 
+## Segunda vuelta (augustin-group.com = tienda alemana de originales PSA; precios con IVA 19%)
+| # | Pieza | N° parte | Original nuevo | Fuente |
+|---|---|---|---|---|
+| 151 | Parachoque delantero inferior (fase 2018+) | 16931977XT | $1.049.649 EU | https://augustin-group.com/p/front-lower-bumper-7881217psa |
+| 42 | Parabrisas (ref. 9865245780, confirmar) | 9808004080 / 9865245780 | $1.015.643 EU | https://augustin-group.com/carpart/body/vehicle-front/windscreen/page/7 |
+| 39 | Parachoque trasero | 1614328280 | $942.887 EU (otra variante 1614328180: $719.734) | https://augustin-group.com/carpart/body/body-partswing-bumper/bumper-parts/page/3 |
+| 111 | Condensador A/C | 9816746580 | $778.600 EU | https://augustin-group.com/p/condenser-air-conditioning-psa-oe-2770190psa |
+| 40 | Tapabarro delantero izquierdo | 9808757880 | $685.320 EU | https://augustin-group.com/carpart/body/body-partswing-bumper/mudguard/page/5 |
+| 41 | Tapabarro delantero derecho | 9808757980 | $641.366 EU | (misma fuente 40) |
+| 146 | Tapabarro interior plástico izquierdo | 9808363580 | $174.736 EU | https://augustin-group.com/p/wheel-arch-trim-front-left-psa-oe-9808363580-7940305psa |
+| 141 | Tapa de válvulas (confirmar si es del 2.0) | 9827622780 | $166.849 EU | https://www.piecesdiscount24.fr/oen-9827622780 |
+| 56-57 | Neblinero (c/u) | 9687410080 | $115.848 EU | https://augustin-group.com/p/fog-lights-5730124oe |
+| 113 | Depósito de agua | 9821049380 | $26.874 EU | https://augustin-group.com/p/surge-tank-2840084oe |
+
+## Chasis y eléctrico (Opisto "prix indicatif constructeur" y Aubiri PSA, con IVA)
+| # | Pieza | N° parte | Original nuevo | Fuente |
+|---|---|---|---|---|
+| BEH | Bomba dirección electrohidráulica | 9818127580 | $1.831.442 EU | https://www.opisto.fr/fr/auto/fiche-produit/127214751/pompe-de-direction-citroen-jumpy-3-xs-2016 |
+| 61 | Brazo suspensión trasero izq. (eje es por lado) | — | $1.538.006 EU c/lado | https://www.opisto.fr/fr/auto/fiche-produit/71926159/bras-de-suspension-arriere-gauche-peugeot-expert-3-2021 |
+| 81 | Tablero de instrumentos | 9831169080 | $784.339 EU | https://www.opisto.fr/fr/auto/fiche-produit/39317563/compteur-peugeot-expert-3-2017 |
+| 78 | BSI (ref. de versión 1.6, confirmar) | 9830790580 / 1617016180 | $624.283 EU | https://www.opisto.fr/fr/auto/fiche-produit/125536858/boitier-bsi-citroen-jumpy-3-xs-2017 |
+| 84 | Chapa de contacto (ficha 1.6, confirmar) | 1608682880 | $483.430 EU | https://www.opisto.fr/fr/auto/fiche-produit/78838615/neiman-peugeot-expert-3-2018 |
+| 80 | Radio original | 1628704680 | $470.016 EU | https://www.opisto.fr/fr/auto/fiche-produit/71371029/autoradio-origine-peugeot-expert-3-2021 |
+| 173 | Maza trasera con rodamiento | 9819074780 | $355.320 EU | https://www.aubiri.eu/wheel-hub-c3423/psa/ |
+| 87 | Alzavidrio delantero izq. | 9840159480 | $351.000 EU | https://www.aubiri.eu/window-mechanism-fiat-scudo-since-2022-jumpy-expert-since-2016-front-left-p178548/ |
+| 94 | Botonera alzavidrios piloto | — | $222.631 EU | https://www.opisto.fr/fr/auto/fiche-produit/63772487/interrupteur-de-leve-vitre-avant-gauche-peugeot-expert-3-2019 |
+| 177 | Servofreno con bomba (confirmar ref.) | 9895232280 | $211.205 EU | https://www.opisto.fr/fr/auto/fiche-produit/39318653/mastervac-peugeot-expert-iii-2019 |
+| 93 | Chapa puerta delantera izq. / der. | 9808413980 / 9808414080 | $174.960 / $192.240 EU | https://www.aubiri.eu/front-door-lock-c4159/psa/ |
+| 72-73 | Amortiguador trasero (c/u) | 9816510580 | $132.840 EU | https://www.aubiri.eu/shock-absorber-citroen-jumpy-peugeot-expert-since-2016-rear-gas-pressure-p125404/ |
+| 66-67 | Amortiguador delantero (c/u) | 9821596780 | $126.360 EU | https://www.aubiri.eu/shock-absorber-c3013/psa/ |
+| 76 | Disco freno delantero (c/u) | 9805260180 | $122.040 EU | https://www.aubiri.eu/brake-disc-citroen-jumpy-peugeot-expert-since-2016-front-304mm-p122909/ |
+| 175 | Sensor ABS delantero (c/u) | 9806039580 | $26.611 EU | https://www.aubiri.eu/abs-sensor-citroen-jumpy-since-2016-left-right-front-p98039/ |
+
 ## Sin precio original nuevo publicado (cotizar en concesionario con N° de parte)
 1 caja (reacondicionada $1.000.000–$1.700.000), 3 FAP, 7 ECU, 8 ramal motor, 10 estanque, 12 intercooler (9806562180), 14-15 homocinéticas, 16 riel, 18 partida, 19 múltiple admisión, 21 cuerpo aceleración, 22 bomba sumergida, 24 silenciador, 25 pedalera, 38 frontal, 39 parachoque trasero (1614328280), 40-41 tapabarros (9808757880/9808757980), 42 parabrisas (9808004080), 46 riel corrediza (9839365380), 47 motor limpia, 48-49 vidrios, 56-57 neblineros, **bomba de dirección electrohidráulica (9818127580)**, 59 cremallera (9813692680), 60 ABS (9824510880), 61 eje trasero, 62 cuna, 63 columna, 64-65 muñones, 66-67 amortiguadores delanteros, 68-71 cálipers, 72-73 amortiguadores traseros (9816510580), 74-75 bandejas, 76 discos delanteros (9805260180), 77-95 eléctricos (BSI, airbags, radio, tablero, chapa, comandos, fusibles, alzavidrios, clima, batería, chapas, botonera, bocina), 96 torpedo, 98 asiento piloto, 99 mampara, 100 revestimientos, 101 volante, 102-104 cinturones, 105-107 tapices y guantera, 111 condensador, 112 radiador calefacción, 113 depósito agua, 118 bomba aceite, 124 bomba vacío, 125 varilla aceite, 128 sensor riel (9814383880), 134 caja filtro aire, 136-141 escape, cañerías, múltiple escape, árbol de levas (9804424180/9804424280), tapa válvulas, 144-147, 150-154, 157-162, 165-170, 172-173, 175-178, 180, 182-184, 186-211.
