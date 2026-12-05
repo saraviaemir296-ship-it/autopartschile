@@ -19,7 +19,7 @@ import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.
  */
 
 const CORS = {
-  "Access-Control-Allow-Origin": "https://autopartschile.cl",
+  "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -48,7 +48,29 @@ function normalizeDelivery(delivery: any) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-Deno.serve(async (req: Request) => {
+// Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
+// autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
+const ALLOWED_ORIGINS = new Set([
+  "https://desarmaduriasaravia.cl",
+  "https://www.desarmaduriasaravia.cl",
+  "https://autopartschile.cl",
+  "https://www.autopartschile.cl",
+]);
+
+// Devuelve el Origin real del navegador si está en la lista (CORS solo admite un origen por respuesta).
+function withAllowedOrigin(handler: (req: Request) => Promise<Response>) {
+  return async (req: Request): Promise<Response> => {
+    const res = await handler(req);
+    const origin = req.headers.get("origin") ?? "";
+    if (!ALLOWED_ORIGINS.has(origin)) return res;
+    const headers = new Headers(res.headers);
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.append("Vary", "Origin");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  };
+}
+
+Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return jsonRes({ error: "Method not allowed" }, 405);
 
@@ -208,4 +230,4 @@ Deno.serve(async (req: Request) => {
     console.error("webpay-create-transaction: error", err instanceof Error ? err.stack : JSON.stringify(err));
     return jsonRes({ error: "Error interno" }, 500);
   }
-});
+}));
