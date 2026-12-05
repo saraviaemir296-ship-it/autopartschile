@@ -74,7 +74,10 @@ exports.handler = async (event) => {
   const veh = vehText(p, v);
   const modelName = (v && v.modelo) || (p.vehicle_compatibility && !Array.isArray(p.vehicle_compatibility) && typeof p.vehicle_compatibility === 'object' && p.vehicle_compatibility.model) || '';
   const nameHasVeh = !!modelName && p.name.toLowerCase().includes(String(modelName).toLowerCase());
-  const h1 = nameHasVeh || !veh ? p.name : p.name + ' ' + veh;
+  // No repetir el vehículo si el nombre ya trae todas sus palabras (ej. "Motor ... M16A 1.6 Suzuki" + "Suzuki M16A 1.6").
+  const lowName = p.name.toLowerCase();
+  const vehYaEnNombre = !!veh && String(veh).toLowerCase().split(/[\s·\-–]+/).filter((t) => t.length >= 2).every((t) => lowName.includes(t));
+  const h1 = nameHasVeh || vehYaEnNombre || !veh ? p.name : p.name + ' ' + veh;
   const imgs = realImgs(p.images);
   // Imagen de referencia: foto libre por N° de parte si existe (tabla ref_fotos); si no, ilustración del tipo de pieza.
   const ref = APCRef.info(p);
@@ -210,7 +213,7 @@ exports.handler = async (event) => {
 .rp{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;margin-top:1.2rem;align-items:start}@media(max-width:800px){.rp{grid-template-columns:1fr;gap:1.2rem}}
 .rp-main{border-radius:14px;overflow:hidden;background:#f1f1f1;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#999;font-weight:700}
 .rp-main img{width:100%;height:100%;object-fit:cover}
-.rp-fotos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.8rem;align-items:start}.rp-fotos.rp-solo-ref{grid-template-columns:minmax(0,1fr)}
+.rp-fotos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.8rem;align-items:start}.rp-fotos.rp-solo-ref,.rp-fotos.rp-solo{grid-template-columns:minmax(0,1fr)}
 .rp-real-tag,.rp-ref-tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .5rem;border-radius:6px;margin-bottom:.35rem}
 .rp-real-tag{background:#0a7d3b;color:#fff}.rp-ref-tag{background:#111;color:#fff}
 .rp-ref{margin:0}.rp-ref img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:linear-gradient(160deg,#f6f7f9,#e6e9ee);display:block}.rp-ref img.rp-ref-ilu{object-fit:contain}
@@ -235,7 +238,7 @@ ${HEADER}
 <section class="page-content"><div class="container">
 <div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${vehUrl ? ` › <a href="${esc(vehUrl)}">${esc(veh)}</a>` : ''} › ${esc(p.name)}</div>
 <div class="rp">
-<div><div class="rp-fotos${imgs[0] ? '' : ' rp-solo-ref'}">${imgs[0] ? `<div><span class="rp-real-tag">Foto real del repuesto</span><div class="rp-main"><img id="rpImg" src="${esc(imgs[0])}" alt="${esc(h1)}"></div></div>` : ''}${refHtml}</div>${imgs[0] ? '' : '<p class="rp-ref-aviso">Aún no cargamos la foto real de esta pieza. Pídela por WhatsApp y te la mandamos antes de que compres.</p>'}
+<div><div class="rp-fotos ${imgs[0] ? 'rp-solo' : 'rp-solo-ref'}">${imgs[0] ? `<div><span class="rp-real-tag">Foto real del repuesto</span><div class="rp-main"><img id="rpImg" src="${esc(imgs[0])}" alt="${esc(h1)}"></div></div>` : refHtml}</div>${imgs[0] ? '' : '<p class="rp-ref-aviso">Aún no cargamos la foto real de esta pieza. Pídela por WhatsApp y te la mandamos antes de que compres.</p>'}
 ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img src="${esc(u)}" alt="${esc(h1)}" loading="lazy" data-full="${esc(u)}">`).join('')}</div>` : ''}</div>
 <div>
 <span class="rp-st ${sold ? 'no' : enVeh ? 'veh' : 'ok'}">${sold ? 'No disponible' : enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontado · listo para despacho'}</span>
