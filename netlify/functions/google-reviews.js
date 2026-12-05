@@ -89,7 +89,7 @@ exports.handler = async function (event, context) {
 function corsHeaders() {
   return {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': 'https://autopartschile.cl',
+    'Access-Control-Allow-Origin': 'https://desarmaduriasaravia.cl',
     'Access-Control-Allow-Methods': 'GET',
   };
 }

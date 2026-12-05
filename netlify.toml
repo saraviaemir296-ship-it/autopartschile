@@ -8,6 +8,21 @@
 # Netlify publica la raíz del repo, así que se bloquean explícitamente con 404.
 # Código de funciones de Supabase: vive en el repo como respaldo, no debe servirse.
 # Swift plata: era K14B 1.4, no K12B (corregido 21-nov-2026). La URL vieja ya estaba compartida.
+# Dominio único (dic-2026): todo autopartschile.cl pasa a desarmaduriasaravia.cl con 301, misma ruta.
+# Va primero porque Netlify aplica la primera regla que calza. Los pagos siguen funcionando:
+# las funciones de Supabase aceptan ambos dominios y la vuelta de Webpay llega por esta misma 301.
+[[redirects]]
+  from = "https://autopartschile.cl/*"
+  to = "https://desarmaduriasaravia.cl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.autopartschile.cl/*"
+  to = "https://desarmaduriasaravia.cl/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/repuestos-suzuki-swift-12-k12b-plata"
   to = "/repuestos-suzuki-swift-14-k14b-plata"

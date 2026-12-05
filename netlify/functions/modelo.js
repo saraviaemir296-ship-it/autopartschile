@@ -10,7 +10,7 @@
  */
 const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
-const SITE = 'https://autopartschile.cl';
+const SITE = 'https://desarmaduriasaravia.cl';
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const WA = '56953817335';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
@@ -196,7 +196,7 @@ async function modelo(m) {
   const desc = `${ps.length ? ps.length + ' repuestos' : 'Repuestos'} usados originales de Suzuki ${nombreCorto}${precios.length ? ' desde ' + clp(precios[0]) : ''}. ${vs.length ? vs.length + ' auto(s) en desarme. ' : ''}Retiro en La Pintana o envío a todo Chile. Cotiza por WhatsApp.`;
 
   const faq = [
-    [`¿Dónde comprar repuestos usados de Suzuki ${nombreCorto} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago) ${ps.length ? 'hay ' + ps.length + ' repuestos usados originales de Suzuki ' + nombreCorto + ' publicados con precio en autopartschile.cl/suzuki/' + m.slug : 'desarmamos Suzuki ' + nombreCorto + ' y cotizamos sus repuestos por WhatsApp con tu patente'}. Se puede retirar en el local o pedir envío a todo Chile.`],
+    [`¿Dónde comprar repuestos usados de Suzuki ${nombreCorto} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago) ${ps.length ? 'hay ' + ps.length + ' repuestos usados originales de Suzuki ' + nombreCorto + ' publicados con precio en desarmaduriasaravia.cl/suzuki/' + m.slug : 'desarmamos Suzuki ' + nombreCorto + ' y cotizamos sus repuestos por WhatsApp con tu patente'}. Se puede retirar en el local o pedir envío a todo Chile.`],
     [`¿Cuánto cuestan los repuestos de Suzuki ${nombreCorto}?`, precios.length ? `Los repuestos publicados de Suzuki ${nombreCorto} van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según la pieza. Cada ficha muestra su precio en pesos chilenos.` : 'Cotiza por WhatsApp con tu patente y la pieza.'],
     [`¿Cómo sé si la pieza le sirve a mi Suzuki ${nombreCorto}?`, `Cada repuesto indica el vehículo del que se retiró${motores.length ? ' (motor ' + motores.join(', ') + ')' : ''}${oems ? ' y, cuando está verificado, el número de parte original (OEM)' : ''}. Antes de comprar envía tu patente o el número de pieza por WhatsApp al +56 9 5381 7335 y confirmamos la compatibilidad.`],
     ['¿Los repuestos tienen garantía?', 'Sí: todos los repuestos tienen garantía de funcionamiento de 7 días, excepto las piezas eléctricas y electrónicas, que se prueban antes de la entrega. Te enviamos fotos o video antes de comprar.'],
