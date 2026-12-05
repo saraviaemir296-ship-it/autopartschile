@@ -115,7 +115,7 @@
   function cardHTML(t) {
     return '<div class="sar-card" aria-label="Tarjeta Saravia"><div class="sar-card-top"><span class="sar-card-brand">SARAVIA</span><span class="sar-card-kind">' + esc(t.tipo === 'taller' ? 'TALLER' : t.tipo === 'flota' ? 'FLOTA' : t.tipo === 'revendedor' ? 'REVENDEDOR' : 'CLIENTE FRECUENTE') + '</span></div>' +
       '<div class="sar-card-chip" aria-hidden="true"></div><div class="sar-card-code">' + esc(t.codigo) + '</div>' +
-      '<div class="sar-card-bottom"><span>' + esc(t.nombre) + '</span><span>Desarmaduría Saravia · AutopartsChile</span></div></div>';
+      '<div class="sar-card-bottom"><span>' + esc(t.nombre) + '</span><span>Desarmaduría Saravia</span></div></div>';
   }
 
   function renderDash(tarjeta, favs) {

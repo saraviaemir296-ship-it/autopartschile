@@ -45,7 +45,7 @@ exports.handler = async () => {
     const avail = ps.filter((p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible');
     const hoy = new Date().toISOString().slice(0, 10);
     const L = [];
-    L.push('# Desarmaduría Saravia (AutopartsChile) — catálogo completo de repuestos (actualizado ' + hoy + ')');
+    L.push('# Desarmaduría Saravia — catálogo completo de repuestos (actualizado ' + hoy + ')');
     L.push('');
     L.push('> Repuestos originales usados retirados de vehículos en desarme en La Pintana, Santiago de Chile, más repuestos nuevos importados. Desarmaduría multimarca: autos, camionetas y furgones de todas las marcas, 2008 en adelante. Hoy: Suzuki (Swift, Celerio, Alto, SX4, Dzire, S-Cross, Ciaz, Vitara, Baleno), Audi, Peugeot, Chevrolet, Hyundai, Kia y Jeep. Despacho a todo Chile (Starken, Chilexpress, Blue Express) o retiro en Av. Lo Blanco 1072, La Pintana. WhatsApp +56 9 5381 7335. Pago: Webpay, Mercado Pago, transferencia, efectivo.');
     L.push('> Cómo leer cada línea: nombre de la pieza · precio en pesos chilenos · número de parte OEM (si está) · compatibilidad · vehículo de origen · garantía · enlace. Los precios y el stock se actualizan en vivo; si una pieza no aparece aquí, no está disponible.');

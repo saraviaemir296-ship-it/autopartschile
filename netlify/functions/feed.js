@@ -43,7 +43,7 @@ exports.handler = async function (event) {
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n' +
       '<channel>\n' +
-      '<title>AutopartsChile - Desarmaduría Saravia</title>\n' +
+      '<title>Desarmaduría Saravia</title>\n' +
       '<link>' + SITE_URL + '</link>\n' +
       '<description>Repuestos usados originales de desarme, revisados. Garantía de 7 días excepto piezas eléctricas.</description>\n' +
       items + '\n' +

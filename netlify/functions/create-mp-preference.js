@@ -98,7 +98,7 @@ exports.handler = async function (event) {
           pending: SITE_URL + '/pago-confirmado.html?sku=' + encodeURIComponent(product.sku) + '&pendiente=1',
         },
         auto_return: 'approved',
-        statement_descriptor: 'AUTOPARTSCHILE',
+        statement_descriptor: 'DESARMADURIA SARAVIA',
       }),
     });
 
