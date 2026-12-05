@@ -329,7 +329,7 @@
   // Buscador por auto (portada): Marca -> Modelo -> Año -> "Ver repuestos de mi auto".
   function autoFinder(el, items) {
     function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }).sort(); }
-    var f = el.querySelector('form');
+    var f = el.tagName === 'FORM' ? el : el.querySelector('form');
     if (!f) return;
     var sM = f.marca, sMo = f.modelo;
     function fill(sel, vals, label) { sel.innerHTML = '<option value="">' + label + '</option>' + vals.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join(''); }
