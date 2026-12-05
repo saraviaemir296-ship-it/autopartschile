@@ -264,7 +264,7 @@ ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h
 ${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}</b><button type="button" class="rs-buy" id="rpBuy">Comprar</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261205a" defer></script>
+<script src="/js/apc-store.js?v=20261205b" defer></script>
 <script src="/cart.js" defer></script>
 <script>
 (function(){
