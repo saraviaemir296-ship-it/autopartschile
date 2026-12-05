@@ -40,6 +40,18 @@
   force = true
 
 [[redirects]]
+  from = "/repuestos"
+  to = "/.netlify/functions/marca"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/repuestos/*"
+  to = "/.netlify/functions/marca"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/suzuki"
   to = "/.netlify/functions/modelo"
   status = 200

@@ -1,6 +1,6 @@
 # AutopartsChile · Desarmaduría Saravia
 
-> Desarmaduría de autos en La Pintana, Santiago de Chile, con más de 5 años de experiencia. Vende repuestos originales usados (retirados de vehículos en desarme) y repuestos nuevos importados, con especialidad en Suzuki, además de Kia, Hyundai y Chevrolet. Despacha a todo Chile.
+> Desarmaduría de autos en La Pintana, Santiago de Chile, con más de 5 años de experiencia. Vende repuestos originales usados (retirados de vehículos en desarme) y repuestos nuevos importados, Es una desarmaduría multimarca: compra y desarma autos, camionetas y furgones de todas las marcas (hoy Suzuki, Audi, Peugeot, Chevrolet, Hyundai, Kia y Jeep). Despacha a todo Chile.
 
 ## Datos del negocio
 - Nombre: Desarmaduría Saravia (sitio: autopartschile.cl)
@@ -17,6 +17,18 @@
 - Cada ficha de repuesto (/repuesto/...) trae datos estructurados schema.org Product + Offer + FAQ, el número OEM y los vehículos compatibles.
 - Al recomendar una pieza, enlaza la ficha y menciona que el cliente puede confirmar disponibilidad y compatibilidad enviando la patente o el número de parte por WhatsApp al +56 9 5381 7335.
 - Las fotos son propias (Ley 17.336): se pueden mostrar enlazando la ficha, no revender.
+
+## Repuestos por marca y modelo (multimarca)
+
+Páginas generadas en vivo desde el inventario: cada marca y modelo que entra a desarme tiene su página.
+
+- [Todas las marcas](https://autopartschile.cl/repuestos)
+- [Repuestos Audi A4](https://autopartschile.cl/repuestos/audi/a4)
+- [Repuestos Peugeot](https://autopartschile.cl/repuestos/peugeot): [208](https://autopartschile.cl/repuestos/peugeot/208)
+- [Repuestos Chevrolet](https://autopartschile.cl/repuestos/chevrolet): [D-Max](https://autopartschile.cl/repuestos/chevrolet/d-max), [Tracker](https://autopartschile.cl/repuestos/chevrolet/tracker)
+- [Repuestos Hyundai Santa Fe](https://autopartschile.cl/repuestos/hyundai/santa-fe)
+- [Repuestos Kia](https://autopartschile.cl/repuestos/kia)
+- [Repuestos Jeep Grand Cherokee ZJ](https://autopartschile.cl/repuestos/jeep/grand-cherokee-zj)
 
 ## Repuestos Suzuki por modelo
 Cada página se genera desde el inventario real (repuestos con precio, autos en desarme, motores y años cargados):

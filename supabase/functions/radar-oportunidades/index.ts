@@ -77,7 +77,7 @@ Ubicación: ${item.address?.city_name ?? "?"}, ${item.address?.state_name ?? "?"
 
 Evalúa el score basándote en:
 - Cuán barato está vs. lo que valdrían sus repuestos por separado en el mercado chileno (motor, caja, planchadería, eléctrico, etc.)
-- Si la marca/modelo tiene demanda de repuestos conocida en Chile (Suzuki, Kia, Hyundai, Chevrolet tienen demanda muy probada; otras marcas evalúalas por volumen de parque circulante en Chile)
+- Si la marca/modelo tiene demanda de repuestos conocida en Chile (somos desarmaduría multimarca: evalúa toda marca por volumen de parque circulante en Chile, escasez del repuesto en desarmadurías y precio del repuesto nuevo; Suzuki, Kia, Hyundai y Chevrolet tienen demanda muy probada)
 - NO bajes el score por deuda, falta de papeles o siniestro — eso es irrelevante para desarme.
 - Sí menciona si el título sugiere "encargo por robo" o lenguaje que indique vehículo robado (categoría legal distinta, requiere que el comprador lo verifique él mismo antes de comprar).
 

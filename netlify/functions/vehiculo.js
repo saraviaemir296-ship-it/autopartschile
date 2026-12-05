@@ -74,6 +74,7 @@ exports.handler = async (event) => {
   const precios = ps.map((p) => Number(p.price_sale)).filter((n) => n > 0).sort((a, b) => a - b);
   const conLink = ps.filter((p) => p.slug);
   const marcaSlug = String(v.marca || '').toLowerCase() === 'suzuki';
+  const marcaUrl = v.marca ? (marcaSlug ? '/suzuki' : '/repuestos/' + String(v.marca).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) : '';
 
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Repuestos ' + nombre + (anios ? ' ' + anios : ''), url, description: desc,
@@ -88,7 +89,7 @@ exports.handler = async (event) => {
   ];
 
   const ssr = `<div id="ssr-veh">
-<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${marcaSlug ? ' › <a href="/suzuki">Repuestos Suzuki</a>' : ''} › ${esc(nombre)}</div>
+<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${marcaUrl ? ' › <a href="' + marcaUrl + '">Repuestos ' + esc(v.marca) + '</a>' : ''} › ${esc(nombre)}</div>
 <h1>Repuestos ${esc(nombre)}${anios ? ' ' + esc(anios) : ''} en desarme</h1>
 ${imgs[0] ? `<p><img src="${esc(imgs[0])}" alt="${esc(nombre)} en desarme" style="max-width:100%;border-radius:14px" width="900" height="600"></p>` : ''}
 <p>${esc(nombre)}${anios ? ' (' + esc(anios) + ')' : ''}${v.transmision ? ', transmisión ' + esc(v.transmision) : ''}, en desarme en Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length} repuestos usados originales con precio${precios.length ? ', desde ' + clp(precios[0]) : ''}. Envío a todo Chile o retiro en el local. Cotiza por WhatsApp al +56 9 5381 7335.</p>
