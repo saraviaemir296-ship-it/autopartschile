@@ -72,7 +72,7 @@ async function indice() {
   const desc = `Repuestos usados originales de ${nMarcas.slice(0, 8).join(', ')} y más. ${ps.length} piezas con precio. Desarmaduría multimarca en La Pintana con envío a todo Chile.`;
   const faq = [
     ['¿Qué marcas desarman?', `Somos una desarmaduría multimarca: compramos y desarmamos autos, camionetas y furgones de todas las marcas, del año 2008 en adelante. Hoy tenemos repuestos o vehículos en desarme de ${nMarcas.join(', ')}. El inventario cambia cada semana.`],
-    ['¿Compran autos para desarme?', 'Sí. Compramos vehículos 2008 en adelante, chocados, en panne o para desarme, de cualquier marca. Excepción: Jeep Grand Cherokee de cualquier año. Escríbenos por WhatsApp al +56 9 5381 7335 con fotos, patente y kilometraje.'],
+    ['¿Compran autos para desarme?', 'Sí. Compramos vehículos 2008 en adelante, chocados, en panne o para desarme, de cualquier marca. Excepción: las Jeep Grand Cherokee que ya tenemos en desarme siguen a la venta. Escríbenos por WhatsApp al +56 9 5381 7335 con fotos, patente y kilometraje.'],
     ...FAQ_COMUN,
   ];
   const ld = [
