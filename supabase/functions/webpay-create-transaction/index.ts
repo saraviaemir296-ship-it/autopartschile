@@ -48,7 +48,18 @@ function normalizeDelivery(delivery: any) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-Deno.serve(async (req: Request) => {
+// Dominios permitidos (cambio a desarmaduriasaravia.cl, dic-2026): se responde con el origen que llamó.
+const ORIGENES = ["https://autopartschile.cl", "https://www.autopartschile.cl", "https://desarmaduriasaravia.cl", "https://www.desarmaduriasaravia.cl"];
+const conOrigen = (req: Request, res: Response): Response => {
+  const o = req.headers.get("origin") || "";
+  if (ORIGENES.includes(o)) res.headers.set("Access-Control-Allow-Origin", o);
+  res.headers.append("Vary", "Origin");
+  return res;
+};
+
+Deno.serve(async (req: Request) => conOrigen(req, await atender(req)));
+
+async function atender(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return jsonRes({ error: "Method not allowed" }, 405);
 
@@ -208,4 +219,4 @@ Deno.serve(async (req: Request) => {
     console.error("webpay-create-transaction: error", err instanceof Error ? err.stack : JSON.stringify(err));
     return jsonRes({ error: "Error interno" }, 500);
   }
-});
+}

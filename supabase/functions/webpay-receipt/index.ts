@@ -49,7 +49,18 @@ function json(body: unknown, status = 200) {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-Deno.serve(async (req: Request) => {
+// Dominios permitidos (cambio a desarmaduriasaravia.cl, dic-2026): se responde con el origen que llamó.
+const ORIGENES = ["https://autopartschile.cl", "https://www.autopartschile.cl", "https://desarmaduriasaravia.cl", "https://www.desarmaduriasaravia.cl"];
+const conOrigen = (req: Request, res: Response): Response => {
+  const o = req.headers.get("origin") || "";
+  if (ORIGENES.includes(o)) res.headers.set("Access-Control-Allow-Origin", o);
+  res.headers.append("Vary", "Origin");
+  return res;
+};
+
+Deno.serve(async (req: Request) => conOrigen(req, await atender(req)));
+
+async function atender(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "GET") return json({ error: "method" }, 405);
 
@@ -89,4 +100,4 @@ Deno.serve(async (req: Request) => {
     response_code: tx.response_code ?? null,
     items: (items ?? []).map((i: any) => ({ name: i.name, quantity: i.quantity, unit_price: Number(i.unit_price), total_price: Number(i.total_price) })),
   });
-});
+}
