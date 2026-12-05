@@ -188,13 +188,57 @@ ${cta('Hola, necesito un repuesto para ' + sujeto + '.\nPatente: \nPieza que bus
 <div class="md-stats"><div><b>${ps.length}</b>repuestos publicados</div><div><b>${conFoto}</b>con foto</div>${vsActivos.length ? `<div><b>${vsActivos.length}</b>en desarme</div>` : ''}${precios.length ? `<div><b>${clp(precios[0])}</b>desde</div>` : ''}</div>
 ${tablaVeh}
 ${tablaVers}
-${tipos.length ? `<h2>${esc(sujeto)} por tipo de pieza</h2><div class="md-stats">${tipos.map(({ t, n }) => `<div><b>${n}</b>${esc(t.plural)}</div>`).join('')}</div>` : ''}
+${tipos.length ? `<h2>${esc(sujeto)} por tipo de pieza</h2><div class="md-models">${tipos.map(({ t, n }) => `<a href="/repuestos/${marcaSlug}/${modSlug}/${t.slug}">${esc(t.plural)} ${esc(sujeto)}<span>${n} ${t.fem ? 'publicada' : 'publicado'}${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''}
 ${lista.length ? `<h2>Repuestos ${esc(sujeto)} disponibles</h2><div class="md-grid">${lista.slice(0, 120).map(tarjeta).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se cotizan por WhatsApp: mándanos tu patente y la pieza.</p>`}
 ${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busca el resto en el catálogo</a> o pregúntanos por WhatsApp.</p>` : ''}
 ${faqHtml(faq)}
 <p style="margin-top:1.5rem">${otros.length ? `<a class="btn-primary" href="/repuestos/${marcaSlug}">Otros modelos ${esc(marca)}</a> ` : ''}<a class="btn-primary" href="/repuestos">Todas las marcas</a></p>
 <p class="md-upd">Página actualizada automáticamente desde nuestro inventario: ${hoy()}.</p>`;
   return page({ title, desc, url, ld, body, robots: ps.length || vsActivos.length ? 'index,follow' : 'noindex,follow' });
+}
+
+// /repuestos/<marca>/<modelo>/<pieza>: "motor audi a4 usado", "puerta peugeot 208".
+async function piezaPage(marcaSlug, modSlug, t) {
+  const { ps: todos, vs } = await datos(marcaSlug);
+  const ma = agrupar(todos, vs).get(marcaSlug);
+  const md = ma && ma.modelos.get(modSlug);
+  if (!md) return null;
+  const ps = md.ps.filter((p) => esPieza(t, p));
+  const sujeto = ma.nombre + ' ' + md.nombre;
+  const url = SITE + '/repuestos/' + marcaSlug + '/' + modSlug + '/' + t.slug;
+  const usad = t.fem ? 'usadas originales' : 'usados originales';
+  const lista = ps.filter((p) => realImgs(p.images).length).concat(ps.filter((p) => !realImgs(p.images).length));
+  const precios = ps.map((p) => Number(p.price_sale)).filter((n) => n > 0).sort((a, b) => a - b);
+  const rango = aniosRango(md.vs);
+  const title = `${t.plural} ${sujeto}${rango ? ' ' + rango : ''} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
+  const desc = `${ps.length} ${t.plural.toLowerCase()} ${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''}, sacad${t.fem ? 'as' : 'os'} de autos en desarme. ${t.electrica ? 'Se prueban antes de la entrega. ' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana.`;
+  const faq = [
+    [`¿Dónde comprar ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio.' : ''} Retiro en el local o envío a todo Chile.`],
+    [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Desde ${clp(precios[0])}${precios.length > 1 ? ' hasta ' + clp(precios[precios.length - 1]) : ''}, según la pieza y su estado.` : 'Cotiza por WhatsApp con tu patente.'],
+    ['¿Cómo sé si le sirve a mi auto?', `Cada ficha indica el vehículo de origen (modelo, motor y años)${ps.some((p) => p.oem_number) ? ' y el número de parte original (OEM) cuando está verificado' : ''}. Manda tu patente por WhatsApp al +56 9 5381 7335 y confirmamos antes de comprar.`],
+    ['¿Tiene garantía?', t.electrica ? 'Es una pieza eléctrica: venía funcionando en el vehículo, se prueba antes de la entrega y te mandamos video.' : 'Sí, garantía de funcionamiento de 7 días. Te enviamos fotos o video antes de comprar.'],
+  ];
+  const ld = [
+    { '@context': 'https://schema.org', ...STORE },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.plural + ' ' + sujeto + ' ' + usad, url, description: desc, isPartOf: { '@id': SITE + '/#store' },
+      about: { '@type': 'Car', name: sujeto, brand: { '@type': 'Brand', name: ma.nombre }, model: md.nombre },
+      mainEntity: { '@type': 'ItemList', numberOfItems: lista.length, itemListElement: lista.slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/repuesto/' + p.slug, name: p.name })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Repuestos por marca', item: SITE + '/repuestos' },
+      { '@type': 'ListItem', position: 3, name: 'Repuestos ' + ma.nombre, item: SITE + '/repuestos/' + marcaSlug },
+      { '@type': 'ListItem', position: 4, name: sujeto, item: SITE + '/repuestos/' + marcaSlug + '/' + modSlug },
+      { '@type': 'ListItem', position: 5, name: t.plural, item: url }] },
+    faqLd(faq),
+  ];
+  const body = `<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/repuestos">Repuestos por marca</a> › <a href="/repuestos/${marcaSlug}">${esc(ma.nombre)}</a> › <a href="/repuestos/${marcaSlug}/${modSlug}">${esc(md.nombre)}</a> › ${esc(t.plural)}</div>
+<h1>${esc(t.plural)} ${esc(sujeto)} ${usad}</h1>
+${cta('Hola, busco ' + t.uno.toLowerCase() + ' para ' + sujeto + '.\nPatente: ')}
+<p class="md-lead">${ps.length ? `Hay <b>${ps.length} ${esc(t.plural.toLowerCase())} ${esc(sujeto)}</b> ${t.fem ? 'publicadas' : 'publicados'}${precios.length ? ' desde <b>' + clp(precios[0]) + '</b>' : ''}` : `Cotiza ${esc(t.uno.toLowerCase())} ${esc(sujeto)} por WhatsApp`}: repuestos usados originales retirados de vehículos en desarme en Desarmaduría Saravia, La Pintana. Envío a todo Chile.</p>
+${lista.length ? `<div class="md-grid">${lista.slice(0, 120).map(tarjeta).join('')}</div>` : `<p class="md-lead">Ahora no hay ${t.fem ? 'publicadas' : 'publicados'}. Mándanos tu patente y te avisamos cuando ingrese uno a desarme.</p>`}
+${faqHtml(faq)}
+<p style="margin-top:1.5rem"><a class="btn-primary" href="/repuestos/${marcaSlug}/${modSlug}">Todos los repuestos ${esc(sujeto)}</a> <a class="btn-primary" href="/repuestos/${marcaSlug}">Otros modelos ${esc(ma.nombre)}</a></p>
+<p class="md-upd">Actualizado automáticamente desde nuestro inventario: ${hoy()}.</p>`;
+  return page({ title, desc, url, ld, body, robots: ps.length ? 'index,follow' : 'noindex,follow' });
 }
 
 // URLs para el sitemap y IndexNow: todas las marcas y modelos con algo publicado o en desarme.
@@ -206,6 +250,7 @@ async function urlsMultimarca() {
     const mods = [...ma.modelos.values()].filter((m) => m.ps.length || m.vs.some((v) => v.is_active));
     if (!mods.length) continue;
     out.push('/repuestos/' + ma.slug, ...mods.map((m) => '/repuestos/' + ma.slug + '/' + m.slug));
+    for (const m of mods) for (const t of PIEZAS) if (m.ps.some((p) => esPieza(t, p))) out.push('/repuestos/' + ma.slug + '/' + m.slug + '/' + t.slug);
   }
   return out;
 }
@@ -218,7 +263,9 @@ exports.handler = async (event) => {
     if (!parts.length) return { statusCode: 200, headers, body: await indice() };
     const [mk, md] = [slugify(parts[0]), parts[1] ? slugify(parts[1]) : ''];
     if (mk === 'suzuki') return go(md && M.MODELOS.some((m) => m.slug === md) ? '/suzuki/' + md : '/suzuki');
-    const html = md ? await modeloPage(mk, md) : await marcaPage(mk);
+    const pz = parts[2] ? PIEZAS.find((x) => x.slug === parts[2]) : null;
+    if (parts[2] && !pz) return go('/repuestos/' + mk + '/' + md);
+    const html = pz ? await piezaPage(mk, md, pz) : md ? await modeloPage(mk, md) : await marcaPage(mk);
     if (!html) return go(md ? '/repuestos/' + mk : '/repuestos');
     return { statusCode: 200, headers, body: html };
   } catch (e) {
