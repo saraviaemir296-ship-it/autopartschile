@@ -71,8 +71,8 @@ async function indice() {
   const title = 'Desarmaduría multimarca en Santiago: repuestos usados originales | Desarmaduría Saravia';
   const desc = `Repuestos usados originales de ${nMarcas.slice(0, 8).join(', ')} y más. ${ps.length} piezas con precio. Desarmaduría multimarca en La Pintana con envío a todo Chile.`;
   const faq = [
-    ['¿Qué marcas desarman?', `Somos una desarmaduría multimarca: compramos y desarmamos autos, camionetas y furgones de todas las marcas. Hoy tenemos repuestos o vehículos en desarme de ${nMarcas.join(', ')}. El inventario cambia cada semana.`],
-    ['¿Compran autos para desarme?', 'Sí. Compramos vehículos chocados, en panne o para desarme de cualquier marca. Escríbenos por WhatsApp al +56 9 5381 7335 con fotos, patente y kilometraje.'],
+    ['¿Qué marcas desarman?', `Somos una desarmaduría multimarca: compramos y desarmamos autos, camionetas y furgones de todas las marcas, del año 2008 en adelante. Hoy tenemos repuestos o vehículos en desarme de ${nMarcas.join(', ')}. El inventario cambia cada semana.`],
+    ['¿Compran autos para desarme?', 'Sí. Compramos vehículos 2008 en adelante, chocados, en panne o para desarme, de cualquier marca. Escríbenos por WhatsApp al +56 9 5381 7335 con fotos, patente y kilometraje.'],
     ...FAQ_COMUN,
   ];
   const ld = [
@@ -86,7 +86,7 @@ async function indice() {
   const body = `<div class="breadcrumb"><a href="/">Inicio</a> › Repuestos por marca</div>
 <h1>Desarmaduría multimarca: repuestos usados originales por marca y modelo</h1>
 ${cta('Hola, necesito un repuesto.\nMarca y modelo: \nPatente: \nPieza que busco: ')}
-<p class="md-lead">En <b>Desarmaduría Saravia</b> (Av. Lo Blanco 1072, La Pintana, Santiago) desarmamos vehículos de todas las marcas y vendemos sus repuestos usados originales. Hoy hay <b>${ps.length} piezas con precio</b> publicadas. Retiro en el local o envío a todo Chile.</p>
+<p class="md-lead">En <b>Desarmaduría Saravia</b> (Av. Lo Blanco 1072, La Pintana, Santiago) desarmamos vehículos de todas las marcas, 2008 en adelante, y vendemos sus repuestos usados originales. Hoy hay <b>${ps.length} piezas con precio</b> publicadas. Retiro en el local o envío a todo Chile.</p>
 <div class="md-models">${marcas.map((ma) => { const mods = [...ma.modelos.values()].filter(visible); const n = mods.reduce((s, md) => s + md.ps.length, 0); return `<a href="${ma.slug === 'suzuki' ? '/suzuki' : '/repuestos/' + ma.slug}">Repuestos ${esc(ma.nombre)}<span>${mods.map((md) => esc(md.nombre)).slice(0, 6).join(', ')}${n ? ' · ' + n + ' publicados' : ''}</span></a>`; }).join('')}</div>
 ${faqHtml(faq)}
 <p class="md-upd">Actualizado automáticamente desde nuestro inventario: ${hoy()}.</p>`;
