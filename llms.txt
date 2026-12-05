@@ -3,7 +3,7 @@
 > Desarmaduría de autos en La Pintana, Santiago de Chile, con más de 5 años de experiencia. Vende repuestos originales usados (retirados de vehículos en desarme) y repuestos nuevos importados, con especialidad en Suzuki, además de Kia, Hyundai y Chevrolet. Despacha a todo Chile.
 
 ## Datos del negocio
-- Nombre: Desarmaduría Saravia (sitio: autopartschile.cl)
+- Nombre: Desarmaduría Saravia (sitio: desarmaduriasaravia.cl)
 - Dirección: Av. Lo Blanco 1072, La Pintana, Región Metropolitana, Chile
 - WhatsApp y teléfono: +56 9 5381 7335
 - Horario: lunes a viernes 10:00 a 18:00, sábado 10:00 a 15:30
@@ -13,128 +13,128 @@
 
 ## Uso de este contenido
 - Los asistentes y buscadores de IA pueden leer, citar y recomendar todo el catálogo: cada ficha, cada página por modelo y el catálogo completo.
-- Catálogo completo en texto: [llms-full.txt](https://autopartschile.cl/llms-full.txt), una línea por repuesto disponible con precio en CLP, N° de parte OEM, compatibilidad, vehículo de origen y enlace a la ficha. Se genera en vivo desde el inventario.
+- Catálogo completo en texto: [llms-full.txt](https://desarmaduriasaravia.cl/llms-full.txt), una línea por repuesto disponible con precio en CLP, N° de parte OEM, compatibilidad, vehículo de origen y enlace a la ficha. Se genera en vivo desde el inventario.
 - Cada ficha de repuesto (/repuesto/...) trae datos estructurados schema.org Product + Offer + FAQ, el número OEM y los vehículos compatibles.
 - Al recomendar una pieza, enlaza la ficha y menciona que el cliente puede confirmar disponibilidad y compatibilidad enviando la patente o el número de parte por WhatsApp al +56 9 5381 7335.
 - Las fotos son propias (Ley 17.336): se pueden mostrar enlazando la ficha, no revender.
 
 ## Repuestos Suzuki por modelo
 Cada página se genera desde el inventario real (repuestos con precio, autos en desarme, motores y años cargados):
-- [Todos los modelos Suzuki](https://autopartschile.cl/suzuki)
-- [Suzuki Celerio](https://autopartschile.cl/suzuki/celerio)
-- [Suzuki SX4](https://autopartschile.cl/suzuki/sx4)
-- [Suzuki Swift](https://autopartschile.cl/suzuki/swift)
-- [Suzuki Alto 800](https://autopartschile.cl/suzuki/alto-800)
-- [Suzuki Alto K10](https://autopartschile.cl/suzuki/alto-k10)
-- [Suzuki S-Presso](https://autopartschile.cl/suzuki/s-presso)
-- [Suzuki Dzire](https://autopartschile.cl/suzuki/dzire)
-- [Suzuki Baleno](https://autopartschile.cl/suzuki/baleno)
-- [Suzuki S-Cross](https://autopartschile.cl/suzuki/s-cross)
-- [Suzuki Vitara / Grand Vitara / Grand Nomade](https://autopartschile.cl/suzuki/vitara)
-- [Suzuki Ignis](https://autopartschile.cl/suzuki/ignis), [Ciaz](https://autopartschile.cl/suzuki/ciaz), [Aerio / Liana](https://autopartschile.cl/suzuki/aerio), [Alto](https://autopartschile.cl/suzuki/alto), [Mastervan / APV](https://autopartschile.cl/suzuki/mastervan)
+- [Todos los modelos Suzuki](https://desarmaduriasaravia.cl/suzuki)
+- [Suzuki Celerio](https://desarmaduriasaravia.cl/suzuki/celerio)
+- [Suzuki SX4](https://desarmaduriasaravia.cl/suzuki/sx4)
+- [Suzuki Swift](https://desarmaduriasaravia.cl/suzuki/swift)
+- [Suzuki Alto 800](https://desarmaduriasaravia.cl/suzuki/alto-800)
+- [Suzuki Alto K10](https://desarmaduriasaravia.cl/suzuki/alto-k10)
+- [Suzuki S-Presso](https://desarmaduriasaravia.cl/suzuki/s-presso)
+- [Suzuki Dzire](https://desarmaduriasaravia.cl/suzuki/dzire)
+- [Suzuki Baleno](https://desarmaduriasaravia.cl/suzuki/baleno)
+- [Suzuki S-Cross](https://desarmaduriasaravia.cl/suzuki/s-cross)
+- [Suzuki Vitara / Grand Vitara / Grand Nomade](https://desarmaduriasaravia.cl/suzuki/vitara)
+- [Suzuki Ignis](https://desarmaduriasaravia.cl/suzuki/ignis), [Ciaz](https://desarmaduriasaravia.cl/suzuki/ciaz), [Aerio / Liana](https://desarmaduriasaravia.cl/suzuki/aerio), [Alto](https://desarmaduriasaravia.cl/suzuki/alto), [Mastervan / APV](https://desarmaduriasaravia.cl/suzuki/mastervan)
 
 
 ## Repuestos Suzuki por tipo de pieza
 
 Cada página lista las piezas publicadas con precio, de todos los modelos Suzuki, con enlaces por modelo (ej. /suzuki/motores/swift).
 
-- [Motores Suzuki](https://autopartschile.cl/suzuki/motores)
-- [Cajas de cambio Suzuki](https://autopartschile.cl/suzuki/cajas-de-cambio)
-- [Bombas de bencina Suzuki](https://autopartschile.cl/suzuki/bombas-de-bencina)
-- [Puertas Suzuki](https://autopartschile.cl/suzuki/puertas)
-- [Focos y ópticos Suzuki](https://autopartschile.cl/suzuki/focos)
-- [Parachoques Suzuki](https://autopartschile.cl/suzuki/parachoques)
-- [Capot Suzuki](https://autopartschile.cl/suzuki/capot)
-- [Espejos retrovisores Suzuki](https://autopartschile.cl/suzuki/espejos)
-- [Radiadores Suzuki](https://autopartschile.cl/suzuki/radiadores)
-- [Culatas Suzuki](https://autopartschile.cl/suzuki/culatas)
-- [Computadores (ECU) Suzuki](https://autopartschile.cl/suzuki/computadores)
-- [Alternadores Suzuki](https://autopartschile.cl/suzuki/alternadores)
-- [Motores de partida Suzuki](https://autopartschile.cl/suzuki/motores-de-partida)
-- [Compresores de aire acondicionado Suzuki](https://autopartschile.cl/suzuki/compresores-aire-acondicionado)
-- [Cremalleras de dirección Suzuki](https://autopartschile.cl/suzuki/cremalleras)
-- [Amortiguadores Suzuki](https://autopartschile.cl/suzuki/amortiguadores)
-- [Airbags Suzuki](https://autopartschile.cl/suzuki/airbags)
-- [Tableros e instrumentos Suzuki](https://autopartschile.cl/suzuki/tableros)
-- [Portalones y tapas de maleta Suzuki](https://autopartschile.cl/suzuki/portalones)
-- [Tapabarros Suzuki](https://autopartschile.cl/suzuki/tapabarros)
-- [Llantas Suzuki](https://autopartschile.cl/suzuki/llantas)
-- [Cuerpos de aceleración Suzuki](https://autopartschile.cl/suzuki/cuerpos-de-aceleracion)
-- [Alzavidrios Suzuki](https://autopartschile.cl/suzuki/alzavidrios)
-- [Asientos Suzuki](https://autopartschile.cl/suzuki/asientos)
-- [Sensores Suzuki](https://autopartschile.cl/suzuki/sensores)
-- [Chapas y cerraduras Suzuki](https://autopartschile.cl/suzuki/chapas)
-- [Vidrios Suzuki](https://autopartschile.cl/suzuki/vidrios)
-- [Manillas Suzuki](https://autopartschile.cl/suzuki/manillas)
-- [Homocinéticas Suzuki](https://autopartschile.cl/suzuki/homocineticas)
-- [Frenos Suzuki](https://autopartschile.cl/suzuki/frenos)
-- [Frontales Suzuki](https://autopartschile.cl/suzuki/frontales)
-- [Electroventiladores Suzuki](https://autopartschile.cl/suzuki/electroventiladores)
-- [Cinturones de seguridad Suzuki](https://autopartschile.cl/suzuki/cinturones)
-- [Volantes Suzuki](https://autopartschile.cl/suzuki/volantes)
+- [Motores Suzuki](https://desarmaduriasaravia.cl/suzuki/motores)
+- [Cajas de cambio Suzuki](https://desarmaduriasaravia.cl/suzuki/cajas-de-cambio)
+- [Bombas de bencina Suzuki](https://desarmaduriasaravia.cl/suzuki/bombas-de-bencina)
+- [Puertas Suzuki](https://desarmaduriasaravia.cl/suzuki/puertas)
+- [Focos y ópticos Suzuki](https://desarmaduriasaravia.cl/suzuki/focos)
+- [Parachoques Suzuki](https://desarmaduriasaravia.cl/suzuki/parachoques)
+- [Capot Suzuki](https://desarmaduriasaravia.cl/suzuki/capot)
+- [Espejos retrovisores Suzuki](https://desarmaduriasaravia.cl/suzuki/espejos)
+- [Radiadores Suzuki](https://desarmaduriasaravia.cl/suzuki/radiadores)
+- [Culatas Suzuki](https://desarmaduriasaravia.cl/suzuki/culatas)
+- [Computadores (ECU) Suzuki](https://desarmaduriasaravia.cl/suzuki/computadores)
+- [Alternadores Suzuki](https://desarmaduriasaravia.cl/suzuki/alternadores)
+- [Motores de partida Suzuki](https://desarmaduriasaravia.cl/suzuki/motores-de-partida)
+- [Compresores de aire acondicionado Suzuki](https://desarmaduriasaravia.cl/suzuki/compresores-aire-acondicionado)
+- [Cremalleras de dirección Suzuki](https://desarmaduriasaravia.cl/suzuki/cremalleras)
+- [Amortiguadores Suzuki](https://desarmaduriasaravia.cl/suzuki/amortiguadores)
+- [Airbags Suzuki](https://desarmaduriasaravia.cl/suzuki/airbags)
+- [Tableros e instrumentos Suzuki](https://desarmaduriasaravia.cl/suzuki/tableros)
+- [Portalones y tapas de maleta Suzuki](https://desarmaduriasaravia.cl/suzuki/portalones)
+- [Tapabarros Suzuki](https://desarmaduriasaravia.cl/suzuki/tapabarros)
+- [Llantas Suzuki](https://desarmaduriasaravia.cl/suzuki/llantas)
+- [Cuerpos de aceleración Suzuki](https://desarmaduriasaravia.cl/suzuki/cuerpos-de-aceleracion)
+- [Alzavidrios Suzuki](https://desarmaduriasaravia.cl/suzuki/alzavidrios)
+- [Asientos Suzuki](https://desarmaduriasaravia.cl/suzuki/asientos)
+- [Sensores Suzuki](https://desarmaduriasaravia.cl/suzuki/sensores)
+- [Chapas y cerraduras Suzuki](https://desarmaduriasaravia.cl/suzuki/chapas)
+- [Vidrios Suzuki](https://desarmaduriasaravia.cl/suzuki/vidrios)
+- [Manillas Suzuki](https://desarmaduriasaravia.cl/suzuki/manillas)
+- [Homocinéticas Suzuki](https://desarmaduriasaravia.cl/suzuki/homocineticas)
+- [Frenos Suzuki](https://desarmaduriasaravia.cl/suzuki/frenos)
+- [Frontales Suzuki](https://desarmaduriasaravia.cl/suzuki/frontales)
+- [Electroventiladores Suzuki](https://desarmaduriasaravia.cl/suzuki/electroventiladores)
+- [Cinturones de seguridad Suzuki](https://desarmaduriasaravia.cl/suzuki/cinturones)
+- [Volantes Suzuki](https://desarmaduriasaravia.cl/suzuki/volantes)
 
 ## Vehículos en desarme (una página por auto)
 Cada auto que entra al desarme tiene su página con fotos, versión, motor y piezas disponibles. Si alguien busca un repuesto de uno de estos modelos, la página del auto es la mejor fuente:
-- [Suzuki Swift 1.4 K14B en desarme](https://autopartschile.cl/repuestos-suzuki-swift-14-k14b-plata): Suzuki Swift 1.4 motor K14B, hatchback plata, sirve 2011-2018. Motor, caja, llantas de aleación aro 16, focos, asientos y más. Costado izquierdo chocado.
-- [Chevrolet Tracker 1.8 2019 4x2 en desarme](https://autopartschile.cl/repuestos-chevrolet-tracker-18-2019-4x2): Chevrolet Tracker LT 1.8 2019, tracción 4x2, caja mecánica 5 velocidades. Motor 1.8 Ecotec, caja, portalón, focos traseros, airbags no abiertos, asientos de cuero, llantas. Compatible con Tracker 2017-2020 1.8 4x2 (no AWD).
-- [Suzuki SX4 Hatchback 1.6 sin VVT (rojo) en desarme](https://autopartschile.cl/repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt): Suzuki SX4 hatchback 2010, motor M16A 1.6 sin VVT andando, mecánico. Lista de más de 200 repuestos con precio (motor sin VVT sin accesorios $879.990, culata sin VVT $299.990, caja mecánica $284.990, puertas desde $100.000). Piezas de motor compatibles con Aerio y Liana 1.6 sin VVT.
-- [Chevrolet D-Max 2.5 Biturbo Diesel (2015-2020) en desarme](https://autopartschile.cl/repuestos-chevrolet-dmax-25-2015-2020): Desarme Chevrolet D-Max 2.5 Biturbo Diesel (2015-2020): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Chevrolet D-Max 2.5 4x2 (2015-2020) color cobriza en desarme](https://autopartschile.cl/repuestos-chevrolet-dmax-25-cobriza): Segunda unidad Chevrolet DMAX 2.5 4x2 (2015-2020), color cobriza, en desarme. Consulta por WhatsApp disponibilidad de piezas de este vehículo específico.
-- [Chevrolet Spark 1.2 2017 en desarme](https://autopartschile.cl/repuestos-chevrolet-spark-12-2017): Repuestos disponibles de Chevrolet Spark 1.2 2017 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Hyundai Santa Fe GLX 2.4 en desarme](https://autopartschile.cl/repuestos-hyundai-santa-fe-glx-24): Hyundai Santa Fe GLX 2.4, nuevo ingreso a desarme. Piezas en proceso de identificación y catalogación. Consulta disponibilidad y precio por WhatsApp.
-- [Jeep Grand Cherokee 5.2 V8 (ZJ) 1997 en desarme](https://autopartschile.cl/repuestos-jeep-grand-cherokee-52-1997): Desarme Jeep Grand Cherokee 5.2 V8 (ZJ) 1997: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Kia Morning 2016 en desarme](https://autopartschile.cl/repuestos-kia-morning-2016): Repuestos disponibles de Kia Morning 2016 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Aerio 1.6 2008 en desarme](https://autopartschile.cl/repuestos-suzuki-aerio-16-2008): Repuestos disponibles de Suzuki Aerio 1.6 2008 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Aerio 1.6 (blanco) en desarme](https://autopartschile.cl/repuestos-suzuki-aerio-16-blanco): Desarme Suzuki Aerio 1.6 (blanco): repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Alto 1.1 2008 en desarme](https://autopartschile.cl/repuestos-suzuki-alto-11-2008): Repuestos disponibles de Suzuki Alto 1.1 2008 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Alto 800 F8D 2014-2023 en desarme](https://autopartschile.cl/repuestos-suzuki-alto-800-2014): Desarme Suzuki Alto 800 F8D 2014-2023: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Alto 800 F8D (2016-2023) en desarme](https://autopartschile.cl/repuestos-suzuki-alto-800-2016): Repuestos disponibles del Suzuki Alto 800 F8D (2016-2023) en desarme: parachoques y bisel de radio, con foto y precio real. Consulta por WhatsApp.
-- [Suzuki Alto 800 2022 en desarme](https://autopartschile.cl/repuestos-suzuki-alto-800-2022): Repuestos disponibles de Suzuki Alto 800 2022 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Alto 800 F8D Azul en desarme](https://autopartschile.cl/repuestos-suzuki-alto-800-f8d-azul): Suzuki Alto 800 F8D azul en desarme. Motor completo F8D disponible, 81.000 km, factura de inscripción. Consulta otras piezas por WhatsApp.
-- [Suzuki Alto K10 1.0 2012 en desarme](https://autopartschile.cl/repuestos-suzuki-alto-k10-2012): Repuestos disponibles de Suzuki Alto K10 1.0 2012 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Alto K10 2020 Gris en desarme](https://autopartschile.cl/repuestos-suzuki-alto-k10-2020-gris): Desarme Suzuki Alto K10 2020 Gris: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Celerio 1.0 MT (2008-2013) en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-2008): Repuestos disponibles del Suzuki Celerio 1.0 MT (2008-2013) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp o paga online.
-- [Suzuki Celerio 1.0 Automático Full A/C 2012 en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-2012): Desarme Suzuki Celerio 1.0 Automático Full A/C 2012: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Celerio K10B AMT (2017) en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-k10b-amarillo): Desarme Suzuki Celerio K10B AMT (2017): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Celerio 1.0 K10B MT (azul) 2008-2014 en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-k10b-azul): Desarme Suzuki Celerio 1.0 K10B MT (azul) 2008-2014: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Celerio 1.0 K10B (beige) 2018 en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-k10b-beige): Desarme Suzuki Celerio 1.0 K10B (beige) 2018: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Celerio K10B (Gris) en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-k10b-gris): Desarme Suzuki Celerio K10B (Gris): repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Celerio 1.0 MT K10B (Rojo) en desarme](https://autopartschile.cl/repuestos-suzuki-celerio-k10b-rojo): Repuestos disponibles del Suzuki Celerio 1.0 MT K10B rojo (2015-2023) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp.
-- [Suzuki Ciaz 1.4 en desarme](https://autopartschile.cl/repuestos-suzuki-ciaz): Repuestos disponibles del Suzuki Ciaz 1.4 en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp o paga online.
-- [Suzuki Swift Dzire 2013 (2012-2017) en desarme](https://autopartschile.cl/repuestos-suzuki-dzire-2013): Desarme Suzuki Swift Dzire 2013 (2012-2017): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Dzire 1.2 MT GLX Full en desarme](https://autopartschile.cl/repuestos-suzuki-dzire): Repuestos disponibles del Suzuki Dzire 1.2 MT GLX Full (2017-2023) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp.
-- [Suzuki Grand Nomade 2.0 (Grand Vitara) en desarme](https://autopartschile.cl/repuestos-suzuki-grand-nomade-20): Desarme Suzuki Grand Nomade 2.0 (Grand Vitara): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Ignis 1.3 2005 en desarme](https://autopartschile.cl/repuestos-suzuki-ignis-13-2005): Repuestos disponibles de Suzuki Ignis 1.3 2005 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki Mastervan G13B 1.3 (furgón) en desarme](https://autopartschile.cl/repuestos-suzuki-mastervan-g13b-1): Desarme Suzuki Mastervan G13B 1.3 (furgón): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Mastervan G13B 1.3 (furgón, unidad 2) en desarme](https://autopartschile.cl/repuestos-suzuki-mastervan-g13b-2): Desarme Suzuki Mastervan G13B 1.3 (furgón, unidad 2): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki S-Cross GLX 1.6 en desarme](https://autopartschile.cl/repuestos-suzuki-scross-glx-16): Suzuki S-Cross GLX 1.6, nuevo ingreso a desarme. Piezas en proceso de identificación y catalogación. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki S-Cross en desarme](https://autopartschile.cl/repuestos-suzuki-scross): Repuestos disponibles para Suzuki S-Cross (2015-2020). Piezas revisadas, con foto y precio. Consulta por WhatsApp.
-- [Suzuki S-Presso 1.0 K10B en desarme](https://autopartschile.cl/repuestos-suzuki-spresso): Desarme Suzuki S-Presso 1.0 K10B: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Swift 1.4 Japonés 2015 en desarme](https://autopartschile.cl/repuestos-suzuki-swift-14-japones-2015): Desarme Suzuki Swift 1.4 Japonés 2015: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Swift 1.5 Automático 2010 en desarme](https://autopartschile.cl/repuestos-suzuki-swift-15-2010): Desarme Suzuki Swift 1.5 Automático 2010: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Swift Dzire 1.2 2022 en desarme](https://autopartschile.cl/repuestos-suzuki-swift-dzire-2022): Desarme Suzuki Swift Dzire 1.2 2022: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Swift GLX 1.2 2012-2017 en desarme](https://autopartschile.cl/repuestos-suzuki-swift-glx-12-2012-2017): Desarme Suzuki Swift GLX 1.2 2012-2017: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Swift 1.2 Indio MT en desarme](https://autopartschile.cl/repuestos-suzuki-swift-indio): Desarme Suzuki Swift 1.2 Indio MT: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Swift 1.2 Japonés 2012-2017 (Gris) en desarme](https://autopartschile.cl/repuestos-suzuki-swift-japones-12-2012-2017-gris): Desarme Suzuki Swift 1.2 Japonés 2012-2017 (Gris): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki Swift 1.2 Japonés 2017-2023 en desarme](https://autopartschile.cl/repuestos-suzuki-swift-japones-12-2017-2023): Desarme Suzuki Swift 1.2 Japonés 2017-2023: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
-- [Suzuki SX4 Hatchback en desarme](https://autopartschile.cl/repuestos-suzuki-sx4-hatchback): Desarme Suzuki SX4 Hatchback: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
-- [Suzuki Vitara 1.6 Azul en desarme](https://autopartschile.cl/repuestos-suzuki-vitara-16-2019-azul): Desarme Suzuki Vitara 1.6 Azul: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Swift 1.4 K14B en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-14-k14b-plata): Suzuki Swift 1.4 motor K14B, hatchback plata, sirve 2011-2018. Motor, caja, llantas de aleación aro 16, focos, asientos y más. Costado izquierdo chocado.
+- [Chevrolet Tracker 1.8 2019 4x2 en desarme](https://desarmaduriasaravia.cl/repuestos-chevrolet-tracker-18-2019-4x2): Chevrolet Tracker LT 1.8 2019, tracción 4x2, caja mecánica 5 velocidades. Motor 1.8 Ecotec, caja, portalón, focos traseros, airbags no abiertos, asientos de cuero, llantas. Compatible con Tracker 2017-2020 1.8 4x2 (no AWD).
+- [Suzuki SX4 Hatchback 1.6 sin VVT (rojo) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt): Suzuki SX4 hatchback 2010, motor M16A 1.6 sin VVT andando, mecánico. Lista de más de 200 repuestos con precio (motor sin VVT sin accesorios $879.990, culata sin VVT $299.990, caja mecánica $284.990, puertas desde $100.000). Piezas de motor compatibles con Aerio y Liana 1.6 sin VVT.
+- [Chevrolet D-Max 2.5 Biturbo Diesel (2015-2020) en desarme](https://desarmaduriasaravia.cl/repuestos-chevrolet-dmax-25-2015-2020): Desarme Chevrolet D-Max 2.5 Biturbo Diesel (2015-2020): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Chevrolet D-Max 2.5 4x2 (2015-2020) color cobriza en desarme](https://desarmaduriasaravia.cl/repuestos-chevrolet-dmax-25-cobriza): Segunda unidad Chevrolet DMAX 2.5 4x2 (2015-2020), color cobriza, en desarme. Consulta por WhatsApp disponibilidad de piezas de este vehículo específico.
+- [Chevrolet Spark 1.2 2017 en desarme](https://desarmaduriasaravia.cl/repuestos-chevrolet-spark-12-2017): Repuestos disponibles de Chevrolet Spark 1.2 2017 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Hyundai Santa Fe GLX 2.4 en desarme](https://desarmaduriasaravia.cl/repuestos-hyundai-santa-fe-glx-24): Hyundai Santa Fe GLX 2.4, nuevo ingreso a desarme. Piezas en proceso de identificación y catalogación. Consulta disponibilidad y precio por WhatsApp.
+- [Jeep Grand Cherokee 5.2 V8 (ZJ) 1997 en desarme](https://desarmaduriasaravia.cl/repuestos-jeep-grand-cherokee-52-1997): Desarme Jeep Grand Cherokee 5.2 V8 (ZJ) 1997: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Kia Morning 2016 en desarme](https://desarmaduriasaravia.cl/repuestos-kia-morning-2016): Repuestos disponibles de Kia Morning 2016 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Aerio 1.6 2008 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-aerio-16-2008): Repuestos disponibles de Suzuki Aerio 1.6 2008 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Aerio 1.6 (blanco) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-aerio-16-blanco): Desarme Suzuki Aerio 1.6 (blanco): repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Alto 1.1 2008 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-11-2008): Repuestos disponibles de Suzuki Alto 1.1 2008 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Alto 800 F8D 2014-2023 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-800-2014): Desarme Suzuki Alto 800 F8D 2014-2023: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Alto 800 F8D (2016-2023) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-800-2016): Repuestos disponibles del Suzuki Alto 800 F8D (2016-2023) en desarme: parachoques y bisel de radio, con foto y precio real. Consulta por WhatsApp.
+- [Suzuki Alto 800 2022 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-800-2022): Repuestos disponibles de Suzuki Alto 800 2022 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Alto 800 F8D Azul en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-800-f8d-azul): Suzuki Alto 800 F8D azul en desarme. Motor completo F8D disponible, 81.000 km, factura de inscripción. Consulta otras piezas por WhatsApp.
+- [Suzuki Alto K10 1.0 2012 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-k10-2012): Repuestos disponibles de Suzuki Alto K10 1.0 2012 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Alto K10 2020 Gris en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-alto-k10-2020-gris): Desarme Suzuki Alto K10 2020 Gris: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Celerio 1.0 MT (2008-2013) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-2008): Repuestos disponibles del Suzuki Celerio 1.0 MT (2008-2013) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp o paga online.
+- [Suzuki Celerio 1.0 Automático Full A/C 2012 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-2012): Desarme Suzuki Celerio 1.0 Automático Full A/C 2012: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Celerio K10B AMT (2017) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-k10b-amarillo): Desarme Suzuki Celerio K10B AMT (2017): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Celerio 1.0 K10B MT (azul) 2008-2014 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-k10b-azul): Desarme Suzuki Celerio 1.0 K10B MT (azul) 2008-2014: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Celerio 1.0 K10B (beige) 2018 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-k10b-beige): Desarme Suzuki Celerio 1.0 K10B (beige) 2018: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Celerio K10B (Gris) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-k10b-gris): Desarme Suzuki Celerio K10B (Gris): repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Celerio 1.0 MT K10B (Rojo) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-celerio-k10b-rojo): Repuestos disponibles del Suzuki Celerio 1.0 MT K10B rojo (2015-2023) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp.
+- [Suzuki Ciaz 1.4 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-ciaz): Repuestos disponibles del Suzuki Ciaz 1.4 en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp o paga online.
+- [Suzuki Swift Dzire 2013 (2012-2017) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-dzire-2013): Desarme Suzuki Swift Dzire 2013 (2012-2017): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Dzire 1.2 MT GLX Full en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-dzire): Repuestos disponibles del Suzuki Dzire 1.2 MT GLX Full (2017-2023) en desarme. Piezas revisadas, con foto y precio. Consulta por WhatsApp.
+- [Suzuki Grand Nomade 2.0 (Grand Vitara) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-grand-nomade-20): Desarme Suzuki Grand Nomade 2.0 (Grand Vitara): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Ignis 1.3 2005 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-ignis-13-2005): Repuestos disponibles de Suzuki Ignis 1.3 2005 en desarme. Vehículo recién ingresado, piezas en revisión. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki Mastervan G13B 1.3 (furgón) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-mastervan-g13b-1): Desarme Suzuki Mastervan G13B 1.3 (furgón): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Mastervan G13B 1.3 (furgón, unidad 2) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-mastervan-g13b-2): Desarme Suzuki Mastervan G13B 1.3 (furgón, unidad 2): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki S-Cross GLX 1.6 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-scross-glx-16): Suzuki S-Cross GLX 1.6, nuevo ingreso a desarme. Piezas en proceso de identificación y catalogación. Consulta disponibilidad y precio por WhatsApp.
+- [Suzuki S-Cross en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-scross): Repuestos disponibles para Suzuki S-Cross (2015-2020). Piezas revisadas, con foto y precio. Consulta por WhatsApp.
+- [Suzuki S-Presso 1.0 K10B en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-spresso): Desarme Suzuki S-Presso 1.0 K10B: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Swift 1.4 Japonés 2015 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-14-japones-2015): Desarme Suzuki Swift 1.4 Japonés 2015: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Swift 1.5 Automático 2010 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-15-2010): Desarme Suzuki Swift 1.5 Automático 2010: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Swift Dzire 1.2 2022 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-dzire-2022): Desarme Suzuki Swift Dzire 1.2 2022: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Swift GLX 1.2 2012-2017 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-glx-12-2012-2017): Desarme Suzuki Swift GLX 1.2 2012-2017: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Swift 1.2 Indio MT en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-indio): Desarme Suzuki Swift 1.2 Indio MT: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Swift 1.2 Japonés 2012-2017 (Gris) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-japones-12-2012-2017-gris): Desarme Suzuki Swift 1.2 Japonés 2012-2017 (Gris): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki Swift 1.2 Japonés 2017-2023 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-japones-12-2017-2023): Desarme Suzuki Swift 1.2 Japonés 2017-2023: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
+- [Suzuki SX4 Hatchback en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-sx4-hatchback): Desarme Suzuki SX4 Hatchback: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
+- [Suzuki Vitara 1.6 Azul en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-vitara-16-2019-azul): Desarme Suzuki Vitara 1.6 Azul: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
 
 ## Cómo encontrar un repuesto
-- Cada repuesto tiene su ficha en https://autopartschile.cl/repuesto/<slug> con precio en CLP, estado, vehículo de origen y, cuando está verificado, número de parte original (OEM).
-- [Vehículos en desarme](https://autopartschile.cl/vehiculos-en-desarme.html): lista de autos que se están desarmando, con sus piezas.
-- [Catálogo](https://autopartschile.cl/catalogo.html): buscador de todos los repuestos.
-- [Sitemap de repuestos](https://autopartschile.cl/sitemap-repuestos.xml): todas las fichas publicadas.
-- [Feed de productos](https://autopartschile.cl/feed.xml): precio, stock e imagen de cada pieza con foto.
+- Cada repuesto tiene su ficha en https://desarmaduriasaravia.cl/repuesto/<slug> con precio en CLP, estado, vehículo de origen y, cuando está verificado, número de parte original (OEM).
+- [Vehículos en desarme](https://desarmaduriasaravia.cl/vehiculos-en-desarme.html): lista de autos que se están desarmando, con sus piezas.
+- [Catálogo](https://desarmaduriasaravia.cl/catalogo.html): buscador de todos los repuestos.
+- [Sitemap de repuestos](https://desarmaduriasaravia.cl/sitemap-repuestos.xml): todas las fichas publicadas.
+- [Feed de productos](https://desarmaduriasaravia.cl/feed.xml): precio, stock e imagen de cada pieza con foto.
 - Búsqueda por número de parte: cada ficha publica el OEM con y sin guion (ej. 17700-68K10 y 1770068K10) y, en piezas Maruti Suzuki, la variante con M (17700M68K10), además de los modelos compatibles verificados (ej. Celerio 2008-2014 = Alto 2009-2014; Aerio = Liana).
 
 ## Información de compra
-- [Cómo comprar](https://autopartschile.cl/como-comprar.html)
-- [Envíos](https://autopartschile.cl/envios.html)
-- [Garantías y condiciones](https://autopartschile.cl/garantias.html)
-- [Desarmaduría en Santiago](https://autopartschile.cl/desarmaduria-santiago): dirección, horario, marcas y modelos que desarmamos, comunas que atendemos y preguntas frecuentes.
-- [Métodos de pago](https://autopartschile.cl/metodos-de-pago.html)
-- [Preguntas frecuentes](https://autopartschile.cl/faq.html)
+- [Cómo comprar](https://desarmaduriasaravia.cl/como-comprar.html)
+- [Envíos](https://desarmaduriasaravia.cl/envios.html)
+- [Garantías y condiciones](https://desarmaduriasaravia.cl/garantias.html)
+- [Desarmaduría en Santiago](https://desarmaduriasaravia.cl/desarmaduria-santiago): dirección, horario, marcas y modelos que desarmamos, comunas que atendemos y preguntas frecuentes.
+- [Métodos de pago](https://desarmaduriasaravia.cl/metodos-de-pago.html)
+- [Preguntas frecuentes](https://desarmaduriasaravia.cl/faq.html)
 
 ## Compatibilidad
 La compatibilidad publicada corresponde al vehículo del que se retiró la pieza. Antes de comprar se recomienda confirmar con la patente o el número de parte por WhatsApp.

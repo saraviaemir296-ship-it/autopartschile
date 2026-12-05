@@ -7,7 +7,7 @@
 <link rel="icon" href="/img/favicon.png">
 <meta id="metaDescription" name="description" content="Repuesto original usado. Consulta disponibilidad y precio por WhatsApp.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" id="canonicalLink" href="https://autopartschile.cl/producto.html">
+<link rel="canonical" id="canonicalLink" href="https://desarmaduriasaravia.cl/producto.html">
 <link rel="stylesheet" href="/styles.css?v=20261203a">
 <style>
 .prod-detail{display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;margin-bottom:2.5rem;}
@@ -112,7 +112,7 @@ try {
   // versiones y se repartían la posición; esta página antigua ahora lleva a la oficial (Google lo toma como 301).
   if (p.slug) { location.replace('/repuesto/' + encodeURIComponent(p.slug)); return; }
 
-  var url = 'https://autopartschile.cl/producto?sku=' + encodeURIComponent(p.sku);
+  var url = 'https://desarmaduriasaravia.cl/producto?sku=' + encodeURIComponent(p.sku);
   var oem = (p.oem_number || (Array.isArray(p.tags) ? p.tags.join(', ') : '')) || 'No especificado';
   var priceFmt = '$' + Math.round(Number(p.price_sale)).toLocaleString('es-CL');
   var images = Array.isArray(p.images) && p.images.length ? p.images : ['/img/favicon.png'];
