@@ -1,4 +1,4 @@
-# autopartschile.cl · Desarmaduría Saravia
+# desarmaduriasaravia.cl · Desarmaduría Saravia
 # Buscadores y asistentes de IA (Google, Bing, ChatGPT, Claude, Gemini, Perplexity, Meta AI, Apple, Copilot): bienvenidos a todo el catálogo.
 # Catálogo legible para IA: /llms.txt (resumen) y /llms-full.txt (todas las piezas con precio, N° OEM y compatibilidad).
 # Solo quedan fuera el panel interno y los programas que copian sitios completos o revenden datos.
@@ -15,5 +15,5 @@ User-agent: Timpibot
 User-agent: ImagesiftBot
 Disallow: /
 
-Sitemap: https://autopartschile.cl/sitemap.xml
-Sitemap: https://autopartschile.cl/sitemap-repuestos.xml
+Sitemap: https://desarmaduriasaravia.cl/sitemap.xml
+Sitemap: https://desarmaduriasaravia.cl/sitemap-repuestos.xml

@@ -721,4 +721,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 .cdot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c,#999);margin-right:.45em;vertical-align:.05em}
 @media(max-width:600px){body:has(.header .btn-wa-header) .wa-float{display:none}}
+
+/* Buscador por auto en la portada (05-12-2026): Marca -> Modelo -> Año -> pieza */
+.hero-auto{display:grid;grid-template-columns:1fr 1fr 90px;gap:.5rem;margin:1rem 0 .8rem;max-width:560px}
+.hero-auto select,.hero-auto input{height:48px;border-radius:10px;border:1px solid #444;background:#fff;color:#111;font-size:16px;padding:0 .8rem;width:100%}
+.hero-auto input[name=q]{grid-column:1/-1}
+.hero-auto button{grid-column:1/-1;width:100%;justify-content:center;border:none;cursor:pointer}
+.hero-auto select:disabled{opacity:.7}
+.apc-more{display:block;margin:1.2rem auto 0;background:#111;color:#fff;border:none;padding:.8rem 1.4rem;border-radius:10px;font-weight:700;cursor:pointer}
 .header-brands .brand-saravia::after{content:none!important;display:none!important}

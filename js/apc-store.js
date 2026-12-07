@@ -79,6 +79,42 @@
       return g ? g : [st];
     });
   }
+  // Distancia de edición (Levenshtein) con tope: solo para corregir errores de tipeo cortos.
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  var VOCAB = null;
+  function vocab(items) {
+    if (VOCAB) return VOCAB;
+    var seen = {};
+    items.forEach(function (p) { p.search.split(/\s+/).forEach(function (w) { if (w.length >= 3 && !/^\d+$/.test(w)) seen[w] = 1; }); });
+    VOCAB = Object.keys(seen);
+    return VOCAB;
+  }
+  // Si una palabra buscada no aparece en ningún repuesto, se agregan las palabras del catálogo más parecidas.
+  function fixTypos(toks, items) {
+    var V = vocab(items), all = ' ' + V.join(' ') + ' ';
+    return toks.map(function (g) {
+      var known = g.some(function (w) { return all.indexOf(w) !== -1; });
+      if (known) return g;
+      var w = g[0]; if (w.length < 4) return g;
+      var max = w.length >= 7 ? 2 : 1, out = [];
+      for (var i = 0; i < V.length && out.length < 4; i++) if (lev(w, V[i], max) <= max) out.push(V[i]);
+      return out.length ? g.concat(out) : g;
+    });
+  }
   function qScore(p, toks) {
     var hit = 0, sc = 0;
     for (var i = 0; i < toks.length; i++) {
@@ -89,15 +125,17 @@
     return { hit: hit, sc: sc };
   }
   function normMake(m) { var p = plain(m); for (var i = 0; i < MAKES.length; i++) if (plain(MAKES[i]) === p) return MAKES[i]; return cap(m); }
+  // "Sx4" y "SX4" son el mismo modelo: se usa la escritura de la lista MODELS cuando calza.
+  function normModel(m) { var s0 = String(m || '').trim(), p = plain(s0); for (var i = 0; i < MODELS.length; i++) if (plain(MODELS[i]) === p) return MODELS[i]; return s0; }
 
   // Vehículo de cada pieza: primero la ficha del vehículo, si no, el texto de compatibilidad
   function vehiculo(p) {
     var v = p.vehiculos;
-    if (v && v.marca) return { marca: normMake(v.marca), modelo: String(v.modelo || '').trim(), desde: +v.anio_desde || null, hasta: +v.anio_hasta || +v.anio_desde || null, motor: v.motor || '' };
+    if (v && v.marca) return { marca: normMake(v.marca), modelo: normModel(v.modelo), desde: +v.anio_desde || null, hasta: +v.anio_hasta || +v.anio_desde || null, motor: v.motor || '' };
     var vc = p.vehicle_compatibility, txt = '';
     if (vc && typeof vc === 'object' && !Array.isArray(vc)) {
       var yr = String(vc.years || vc.year || '').match(/(\d{4})\D+(\d{4})|(\d{4})/);
-      return { marca: normMake(vc.make || ''), modelo: String(vc.model || '').trim(), desde: yr ? +(yr[1] || yr[3]) : null, hasta: yr ? +(yr[2] || yr[3]) : null, motor: vc.engine || '' };
+      return { marca: normMake(vc.make || ''), modelo: normModel(vc.model), desde: yr ? +(yr[1] || yr[3]) : null, hasta: yr ? +(yr[2] || yr[3]) : null, motor: vc.engine || '' };
     }
     if (Array.isArray(vc)) txt = vc.map(function (x) { return typeof x === 'string' ? x : [x.make, x.model, x.years].join(' '); }).join(' ');
     else txt = String(vc || '');
@@ -213,11 +251,13 @@
     return p.search.replace(/[^a-z0-9]/g, '').indexOf(a) !== -1;
   }
   function buscar(items, st) {
-    var pq = qParse(st.q), toks = pq.toks, y = +st.anio || pq.year, partial = false, relaxed = false;
+    var pq = qParse(st.q), toks = fixTypos(pq.toks, items), y = +st.anio || pq.year, partial = false, relaxed = false;
+    var first = toks.length ? toks[0] : null;
     var rows = items.filter(function (p) { return !st.cat || p.cat === st.cat; }).map(function (p) {
       var r = toks.length ? qScore(p, toks) : { hit: 0, sc: 0 }, veh = 0;
       if (st.marca) veh += p.v.marca === st.marca || p.search.indexOf(plain(st.marca)) !== -1 ? 1 : -9;
       if (st.modelo) veh += modelMatch(p, st.modelo) ? 2 : -9;
+      if (first && first.some(function (w) { return p.nameP.indexOf(w) === 0; })) r = { hit: r.hit, sc: r.sc + 4 };
       return { p: p, hit: r.hit, sc: r.sc, veh: veh, yf: yearFit(p, y) };
     });
     if (toks.length) {
@@ -284,6 +324,26 @@
     box.addEventListener('click', function (e) { if (e.target.closest('.apc-sug-all')) { close(); go(q.value); } });
     document.addEventListener('click', function (e) { if (!el.contains(e.target)) close(); });
     f.addEventListener('submit', function (e) { e.preventDefault(); close(); go(q.value); });
+  }
+
+  // Buscador por auto (portada): Marca -> Modelo -> Año -> "Ver repuestos de mi auto".
+  function autoFinder(el, items) {
+    function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }).sort(); }
+    var f = el.tagName === 'FORM' ? el : el.querySelector('form');
+    if (!f) return;
+    var sM = f.marca, sMo = f.modelo;
+    function fill(sel, vals, label) { sel.innerHTML = '<option value="">' + label + '</option>' + vals.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join(''); }
+    fill(sM, uniq(items.map(function (p) { return p.v.marca; })), 'Marca');
+    function models() { fill(sMo, uniq(items.filter(function (p) { return !sM.value || p.v.marca === sM.value; }).map(function (p) { return p.v.modelo; })), 'Modelo'); }
+    models(); sM.disabled = sMo.disabled = false;
+    sM.addEventListener('change', models);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var s = new URLSearchParams();
+      ['marca', 'modelo', 'anio', 'q'].forEach(function (k) { var v = (f[k].value || '').trim(); if (v) s.set(k, v); });
+      if (window.gtag) try { gtag('event', 'select_vehicle', { vehicle: [f.marca.value, f.modelo.value, f.anio.value].filter(Boolean).join(' ') }); } catch (x) {}
+      location.href = '/catalogo' + (s.toString() ? '?' + s : '') + '#resultados';
+    });
   }
 
   function catNav(el, items) {
@@ -379,7 +439,7 @@
     ['q', 'anio', 'marca', 'modelo', 'cat'].forEach(function (k) { state[k] = pr.get(k) || ''; });
     var n = {}; items.forEach(function (p) { n[p.cat] = (n[p.cat] || 0) + 1; });
     el.innerHTML = '<div class="apc-chips" role="group" aria-label="Categorías"></div>' +
-      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Opcional: solo ordena los resultados</small></span>' +
+      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Elige tu auto y te mostramos lo que le sirve</small></span>' +
       '<select name="marca" aria-label="Marca"><option value="">Marca</option></select>' +
       '<select name="modelo" aria-label="Modelo"><option value="">Modelo</option></select>' +
       '<input name="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año">' +
@@ -387,9 +447,16 @@
       '<div class="apc-results-head"><h2 id="apcTitle"></h2><span id="apcCount"></span></div>' +
       '<p class="apc-note" role="status" hidden></p>' +
       '<div class="apc-grid"></div>' +
+      '<button type="button" class="apc-btn apc-more" hidden>Ver más repuestos</button>' +
       '<div class="apc-empty" hidden><p><b>No tenemos ese repuesto publicado todavía.</b> Muchas piezas están en bodega sin publicar: escríbenos y te respondemos con foto y precio.</p>' +
       '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="#"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Preguntar por WhatsApp</a></div>';
-    var chips = el.querySelector('.apc-chips'), grid = el.querySelector('.apc-grid');
+    var chips = el.querySelector('.apc-chips'), grid = el.querySelector('.apc-grid'), more = el.querySelector('.apc-more'), PAGE = 48, shown = PAGE, lastRes = [];
+    function drawGrid() {
+      grid.innerHTML = lastRes.slice(0, shown).map(card).join('');
+      more.hidden = lastRes.length <= shown;
+      if (!more.hidden) more.textContent = 'Ver más repuestos (' + (lastRes.length - shown) + ' más)';
+    }
+    more.addEventListener('click', function () { shown += PAGE; drawGrid(); });
     var empty = el.querySelector('.apc-empty');
     function drawChips() {
       chips.innerHTML = '<button type="button" data-cat="" class="apc-chip' + (state.cat ? '' : ' on') + '">Todos <b>' + items.length + '</b></button>' +
@@ -436,7 +503,7 @@
     }
     function apply() {
       var r = buscar(items, state), res = r.res, partial = r.partial;
-      grid.innerHTML = res.map(card).join('');
+      lastRes = res; shown = PAGE; drawGrid();
       var veh = [state.marca, state.modelo, state.anio].filter(Boolean).join(' ');
       document.getElementById('apcTitle').textContent = (state.cat || (state.q ? (partial ? 'Lo más parecido a "' : 'Resultados para "') + state.q + '"' : 'Todos los repuestos')) + (veh ? ' · ' + veh : '');
       document.getElementById('apcCount').textContent = res.length + (res.length === 1 ? ' resultado' : ' resultados');
@@ -503,9 +570,17 @@
     [[cEl, 8], [rEl, 4]].forEach(function (x) {
       if (x[0] && !x[0].children.length) x[0].innerHTML = '<div class="apc-skel-grid" aria-hidden="true">' + new Array(x[1] + 1).join('<div class="apc-skel"><i></i><b></b><b></b></div>') + '</div>';
     });
+    // El buscador se ve al tiro, sin esperar el catálogo: si el cliente busca antes de que cargue, va a /catalogo?q=.
+    fEls.forEach(function (el) {
+      if (el.children.length) return;
+      el.innerHTML = '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto" action="/catalogo">' +
+        '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busca tu pieza: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza"></div>' +
+        '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
+    });
     load().then(function (items) {
       var cat = cEl ? catalog(cEl, items) : null;
       fEls.forEach(function (el) { finder(el, items, cat ? { onSearch: cat.set } : null); });
+      document.querySelectorAll('[data-apc-auto]').forEach(function (el) { autoFinder(el, items); });
       nEls.forEach(function (el) { catNav(el, items); });
       if (rEl) rows(rEl, items);
       if (pEl) promo(pEl, items);

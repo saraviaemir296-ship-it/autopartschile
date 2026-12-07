@@ -8,10 +8,10 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
  */
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const MERCHANT_NAME = "Desarmaduría Saravia (AutopartsChile)";
+const MERCHANT_NAME = "Desarmaduría Saravia";
 
 const CORS = {
-  "Access-Control-Allow-Origin": "https://autopartschile.cl",
+  "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Access-Control-Allow-Headers": "content-type",
 };
@@ -49,18 +49,29 @@ function json(body: unknown, status = 200) {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// Dominios permitidos (cambio a desarmaduriasaravia.cl, dic-2026): se responde con el origen que llamó.
-const ORIGENES = ["https://autopartschile.cl", "https://www.autopartschile.cl", "https://desarmaduriasaravia.cl", "https://www.desarmaduriasaravia.cl"];
-const conOrigen = (req: Request, res: Response): Response => {
-  const o = req.headers.get("origin") || "";
-  if (ORIGENES.includes(o)) res.headers.set("Access-Control-Allow-Origin", o);
-  res.headers.append("Vary", "Origin");
-  return res;
-};
+// Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
+// autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
+const ALLOWED_ORIGINS = new Set([
+  "https://desarmaduriasaravia.cl",
+  "https://www.desarmaduriasaravia.cl",
+  "https://autopartschile.cl",
+  "https://www.autopartschile.cl",
+]);
 
-Deno.serve(async (req: Request) => conOrigen(req, await atender(req)));
+// Devuelve el Origin real del navegador si está en la lista (CORS solo admite un origen por respuesta).
+function withAllowedOrigin(handler: (req: Request) => Promise<Response>) {
+  return async (req: Request): Promise<Response> => {
+    const res = await handler(req);
+    const origin = req.headers.get("origin") ?? "";
+    if (!ALLOWED_ORIGINS.has(origin)) return res;
+    const headers = new Headers(res.headers);
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.append("Vary", "Origin");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  };
+}
 
-async function atender(req: Request): Promise<Response> {
+Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "GET") return json({ error: "method" }, 405);
 
@@ -100,4 +111,4 @@ async function atender(req: Request): Promise<Response> {
     response_code: tx.response_code ?? null,
     items: (items ?? []).map((i: any) => ({ name: i.name, quantity: i.quantity, unit_price: Number(i.unit_price), total_price: Number(i.total_price) })),
   });
-}
+}));

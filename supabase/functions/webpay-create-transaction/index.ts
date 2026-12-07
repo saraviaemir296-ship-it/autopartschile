@@ -19,7 +19,7 @@ import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.
  */
 
 const CORS = {
-  "Access-Control-Allow-Origin": "https://autopartschile.cl",
+  "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -48,18 +48,29 @@ function normalizeDelivery(delivery: any) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Dominios permitidos (cambio a desarmaduriasaravia.cl, dic-2026): se responde con el origen que llamó.
-const ORIGENES = ["https://autopartschile.cl", "https://www.autopartschile.cl", "https://desarmaduriasaravia.cl", "https://www.desarmaduriasaravia.cl"];
-const conOrigen = (req: Request, res: Response): Response => {
-  const o = req.headers.get("origin") || "";
-  if (ORIGENES.includes(o)) res.headers.set("Access-Control-Allow-Origin", o);
-  res.headers.append("Vary", "Origin");
-  return res;
-};
+// Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
+// autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
+const ALLOWED_ORIGINS = new Set([
+  "https://desarmaduriasaravia.cl",
+  "https://www.desarmaduriasaravia.cl",
+  "https://autopartschile.cl",
+  "https://www.autopartschile.cl",
+]);
 
-Deno.serve(async (req: Request) => conOrigen(req, await atender(req)));
+// Devuelve el Origin real del navegador si está en la lista (CORS solo admite un origen por respuesta).
+function withAllowedOrigin(handler: (req: Request) => Promise<Response>) {
+  return async (req: Request): Promise<Response> => {
+    const res = await handler(req);
+    const origin = req.headers.get("origin") ?? "";
+    if (!ALLOWED_ORIGINS.has(origin)) return res;
+    const headers = new Headers(res.headers);
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.append("Vary", "Origin");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  };
+}
 
-async function atender(req: Request): Promise<Response> {
+Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return jsonRes({ error: "Method not allowed" }, 405);
 
@@ -219,4 +230,4 @@ async function atender(req: Request): Promise<Response> {
     console.error("webpay-create-transaction: error", err instanceof Error ? err.stack : JSON.stringify(err));
     return jsonRes({ error: "Error interno" }, 500);
   }
-}
+}));

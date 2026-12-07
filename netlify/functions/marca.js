@@ -105,7 +105,7 @@ async function marcaPage(slug) {
   const desc = `${n ? n + ' repuestos' : 'Repuestos'} usados originales ${ma.nombre}${precios.length ? ' desde ' + clp(precios[0]) : ''} (${mods.map((m) => m.nombre).join(', ')}). Desarmaduría en La Pintana, envío a todo Chile.`;
   const tipos = PIEZAS.map((t) => ({ t, n: ps.filter((p) => esPieza(t, p)).length })).filter((x) => x.n);
   const faq = [
-    [`¿Dónde comprar repuestos ${ma.nombre} usados en Santiago?`, `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana. ${n ? 'Hay ' + n + ' repuestos ' + ma.nombre + ' publicados con precio en autopartschile.cl/repuestos/' + slug + '.' : 'Cotízalos por WhatsApp con tu patente.'} Retiro en el local o envío a todo Chile.`],
+    [`¿Dónde comprar repuestos ${ma.nombre} usados en Santiago?`, `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana. ${n ? 'Hay ' + n + ' repuestos ' + ma.nombre + ' publicados con precio en desarmaduriasaravia.cl/repuestos/' + slug + '.' : 'Cotízalos por WhatsApp con tu patente.'} Retiro en el local o envío a todo Chile.`],
     [`¿Qué modelos ${ma.nombre} tienen?`, `Hemos desarmado: ${mods.map((m) => ma.nombre + ' ' + m.nombre + (aniosRango(m.vs) ? ' ' + aniosRango(m.vs) : '')).join('; ')}. Si tu modelo no aparece, escríbenos: el inventario cambia cada semana.`],
     ...FAQ_COMUN,
   ];
@@ -156,7 +156,7 @@ async function modeloPage(marcaSlug, modSlug) {
   const title = `Repuestos ${sujeto}${rango ? ' ' + rango : ''} usados originales${motores.length ? ' (' + motores.slice(0, 2).join(', ') + ')' : ''} | Desarmaduría Saravia`;
   const desc = `${ps.length ? ps.length + ' repuestos' : 'Repuestos'} usados originales de ${sujeto}${precios.length ? ' desde ' + clp(precios[0]) : ''}. ${vsActivos.length ? vsActivos.length + ' en desarme. ' : ''}Retiro en La Pintana o envío a todo Chile. Cotiza con tu patente.`;
   const faq = [
-    [`¿Dónde comprar repuestos usados de ${sujeto} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago). ${ps.length ? 'Hay ' + ps.length + ' repuestos usados originales de ' + sujeto + ' publicados con precio en autopartschile.cl/repuestos/' + marcaSlug + '/' + modSlug + '.' : 'Desarmamos ' + sujeto + ' y cotizamos sus repuestos por WhatsApp con tu patente.'} Retiro en el local o envío a todo Chile.`],
+    [`¿Dónde comprar repuestos usados de ${sujeto} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago). ${ps.length ? 'Hay ' + ps.length + ' repuestos usados originales de ' + sujeto + ' publicados con precio en desarmaduriasaravia.cl/repuestos/' + marcaSlug + '/' + modSlug + '.' : 'Desarmamos ' + sujeto + ' y cotizamos sus repuestos por WhatsApp con tu patente.'} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuestan los repuestos de ${sujeto}?`, precios.length ? `Los repuestos publicados de ${sujeto} van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según la pieza. Cada ficha muestra su precio en pesos chilenos.` : 'Cotiza por WhatsApp con tu patente y la pieza.'],
     [`¿Cómo sé si la pieza le sirve a mi ${sujeto}?`, `Cada repuesto indica el vehículo del que se retiró${motores.length ? ' (motor ' + motores.join(', ') + ')' : ''}${oems ? ' y, cuando está verificado, el número de parte original (OEM)' : ''}. Antes de comprar envía tu patente o el número de pieza por WhatsApp al +56 9 5381 7335 y confirmamos la compatibilidad.`],
     ...FAQ_COMUN,
