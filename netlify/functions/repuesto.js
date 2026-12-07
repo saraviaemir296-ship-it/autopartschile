@@ -15,6 +15,11 @@ const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
 const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? '' : '/') + u);
+
+// Foto liviana: /img/x.jpg -> /img/x-t.webp (480px) o -m.webp (1000px), creadas con scripts/miniaturas.py.
+// Si la miniatura no existe, onerror vuelve a la foto original.
+const mini = (u, s) => { const m = String(u || '').match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? `${m[1]}-${s}.webp` : u; };
+const imgAttrs = (u, s) => { const w = mini(u, s); return w === u ? `src="${esc(u)}"` : `src="${esc(w)}" onerror="this.onerror=null;this.src='${esc(u)}'"`; };
 const APCRef = require('./lib/apc-ref.js');
 const realImgs = (a) => (Array.isArray(a) ? a : []).filter((u) => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)).map(abs);
 const jsStr = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
@@ -238,8 +243,8 @@ ${HEADER}
 <section class="page-content"><div class="container">
 <div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${vehUrl ? ` › <a href="${esc(vehUrl)}">${esc(veh)}</a>` : ''} › ${esc(p.name)}</div>
 <div class="rp">
-<div><div class="rp-fotos ${imgs[0] ? 'rp-solo' : 'rp-solo-ref'}">${imgs[0] ? `<div><span class="rp-real-tag">Foto real del repuesto</span><div class="rp-main"><img id="rpImg" src="${esc(imgs[0])}" alt="${esc(h1)}"></div></div>` : refHtml}</div>${imgs[0] ? '' : '<p class="rp-ref-aviso">Aún no cargamos la foto real de esta pieza. Pídela por WhatsApp y te la mandamos antes de que compres.</p>'}
-${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img src="${esc(u)}" alt="${esc(h1)}" loading="lazy" data-full="${esc(u)}">`).join('')}</div>` : ''}</div>
+<div><div class="rp-fotos ${imgs[0] ? 'rp-solo' : 'rp-solo-ref'}">${imgs[0] ? `<div><span class="rp-real-tag">Foto real del repuesto</span><div class="rp-main"><img id="rpImg" ${imgAttrs(imgs[0], 'm')} alt="${esc(h1)}" fetchpriority="high" decoding="async" width="1000" height="750"></div></div>` : refHtml}</div>${imgs[0] ? '' : '<p class="rp-ref-aviso">Aún no cargamos la foto real de esta pieza. Pídela por WhatsApp y te la mandamos antes de que compres.</p>'}
+${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't')} alt="${esc(h1)}" loading="lazy" decoding="async" width="160" height="120" data-full="${esc(mini(u, 'm'))}" data-orig="${esc(u)}">`).join('')}</div>` : ''}</div>
 <div>
 <span class="rp-st ${sold ? 'no' : enVeh ? 'veh' : 'ok'}">${sold ? 'No disponible' : enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontado · listo para despacho'}</span>
 <h1>${esc(h1)}</h1>
@@ -273,7 +278,7 @@ ${WAFLOAT}
 (function(){
 var st=document.getElementById('rpSticky'),cta=document.querySelector('.rp-cta');if(st&&cta&&'IntersectionObserver' in window){document.body.classList.add('rp-has-sticky');new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0||!e[0].isIntersecting&&e[0].boundingClientRect.top>innerHeight)}).observe(cta);}
 var buy=document.getElementById('rpBuy');if(buy)buy.addEventListener('click',function(){if(window.apcCart){var inC=window.apcCart.get().some(function(x){return x.sku===${jsStr(p.sku)}});if(!inC)window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);}try{gtag('event','begin_checkout',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}location.href='/checkout';});
-var th=document.querySelector('.rp-th');if(th)th.addEventListener('click',function(e){var i=e.target.closest('img');if(i)document.getElementById('rpImg').src=i.getAttribute('data-full');});
+var th=document.querySelector('.rp-th');if(th)th.addEventListener('click',function(e){var i=e.target.closest('img');if(i){var m=document.getElementById('rpImg'),o=i.getAttribute('data-orig');m.onerror=function(){m.onerror=null;m.src=o;};m.src=i.getAttribute('data-full');}});
 var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(){if(!window.apcCart)return;window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);try{gtag('event','add_to_cart',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}b.textContent='✓ Agregado';setTimeout(function(){b.innerHTML='<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito'},1400);});
 })();
 </script>

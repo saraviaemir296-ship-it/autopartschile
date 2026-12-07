@@ -18,11 +18,11 @@ const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const CLIENT_ID = Deno.env.get("MELI_CLIENT_ID") ?? "";
 const CLIENT_SECRET = Deno.env.get("MELI_CLIENT_SECRET") ?? "";
-const SITE = "https://autopartschile.cl";
+const SITE = "https://desarmaduriasaravia.cl";
 const API = "https://api.mercadolibre.com";
 const LISTING_TYPES = ["free", "gold_special", "gold_pro"];
 const CORS = {
-  "Access-Control-Allow-Origin": "https://autopartschile.cl",
+  "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };

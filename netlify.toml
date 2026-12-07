@@ -308,3 +308,9 @@
   for = "/img/i.svg"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Fotos: el navegador las guarda 7 días (antes las revalidaba en cada visita).
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

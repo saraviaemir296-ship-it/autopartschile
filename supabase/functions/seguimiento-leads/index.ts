@@ -78,7 +78,7 @@ function diagnosticoPlantilla(lead: Lead, msgs: { direction: string; body: strin
   }
   if (et === "intencion_compra" || et === "pago_pendiente") {
     const mensaje = disponible
-      ? `${hola}${r!.nombre} sigue disponible a ${clp(r!.precio_final)}. Antes de pagar se lo mostramos por videollamada; queda reservado solo cuando el abono está recibido en nuestra cuenta. Puede pagar con tarjeta o Webpay en autopartschile.cl, o por transferencia a los RUT de autopartschile.cl/metodos-de-pago. ¿A qué hora le acomoda la videollamada?`
+      ? `${hola}${r!.nombre} sigue disponible a ${clp(r!.precio_final)}. Antes de pagar se lo mostramos por videollamada; queda reservado solo cuando el abono está recibido en nuestra cuenta. Puede pagar con tarjeta o Webpay en desarmaduriasaravia.cl, o por transferencia a los RUT de desarmaduriasaravia.cl/metodos-de-pago. ¿A qué hora le acomoda la videollamada?`
       : `${hola}sobre${pieza}${veh}: le confirmo disponibilidad y precio, y se lo mostramos por videollamada antes de pagar. ¿Lo sigue necesitando?`;
     return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y no se concretó el pago", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 24 };
   }

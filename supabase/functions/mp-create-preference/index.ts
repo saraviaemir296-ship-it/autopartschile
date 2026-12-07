@@ -6,7 +6,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const MP_ACCESS_TOKEN = Deno.env.get("MP_ACCESS_TOKEN")!;
-const SITE_URL = "https://autopartschile.cl";
+const SITE_URL = "https://desarmaduriasaravia.cl";
 
 function getServiceRoleKey(): string {
   const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");

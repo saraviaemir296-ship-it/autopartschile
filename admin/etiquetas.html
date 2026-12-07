@@ -101,8 +101,8 @@ function qr(url) { try { const q = qrcode(0, 'M'); q.addData(url); q.make(); ret
 const money = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 // La ficha interna funciona siempre (aunque la pieza no esté publicada o ya se haya vendido); la pública solo si está en la web.
 const destino = (p) => ($('dest').value === 'web' && p.is_active && p.slug)
-  ? 'https://autopartschile.cl/repuesto/' + p.slug
-  : 'https://autopartschile.cl/admin/producto.html?id=' + p.id;
+  ? 'https://desarmaduriasaravia.cl/repuesto/' + p.slug
+  : 'https://desarmaduriasaravia.cl/admin/producto.html?id=' + p.id;
 const precioTxt = (p) => (+p.price_sale > 0 ? money(+p.price_sale) : '$________');
 
 function labelA4(p) {
@@ -113,7 +113,7 @@ function labelA4(p) {
     '<div class="qr">' + qr(destino(p)) + '</div>' +
     '<div class="t">' + esc(shortName(p)) + '</div>' +
     '<div class="o">OEM: ' + (oem1(p) ? esc(oem1(p)) : '<span class="ln"></span>') + (p.ubicacion_fisica ? ' · 📍' + esc(p.ubicacion_fisica) : '') + '</div>' +
-    '<div class="f">Desarmaduría Saravia · autopartschile.cl</div>' +
+    '<div class="f">Desarmaduría Saravia · desarmaduriasaravia.cl</div>' +
     ($('precio').checked ? '<div class="p">' + precioTxt(p) + '</div>' : '') + '</div>';
 }
 // Ancho útil y letra máxima del código por formato: el código se achica si es largo para que se lea completo.
@@ -132,7 +132,7 @@ function blankA4() {
   return '<div class="lb"><div class="n" style="background:#fff;outline:.4mm solid #d6121c;outline-offset:-.4mm"></div>' +
     '<div class="m">AUTO:<br><span class="ln" style="width:22mm"></span><br>AÑO: <span class="ln" style="width:14mm"></span></div>' +
     '<div class="t" style="font-weight:400">Pieza: <span class="ln" style="width:48mm"></span></div>' +
-    '<div class="o">OEM: <span class="ln"></span></div><div class="f">Desarmaduría Saravia · autopartschile.cl</div><div class="p">$________</div></div>';
+    '<div class="o">OEM: <span class="ln"></span></div><div class="f">Desarmaduría Saravia · desarmaduriasaravia.cl</div><div class="p">$________</div></div>';
 }
 function blankTh() {
   return '<div class="lb"><div class="tx"><div class="t" style="font-weight:400">Pieza: <span class="ln" style="width:70%"></span></div><div class="v">Auto: <span class="ln" style="width:60%"></span></div><div class="o">OEM: <span class="ln" style="width:60%"></span></div></div></div>';

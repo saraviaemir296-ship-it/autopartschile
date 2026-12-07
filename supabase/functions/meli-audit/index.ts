@@ -6,7 +6,7 @@ const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const CLIENT_ID = Deno.env.get("MELI_CLIENT_ID") ?? "";
 const CLIENT_SECRET = Deno.env.get("MELI_CLIENT_SECRET") ?? "";
 const API = "https://api.mercadolibre.com";
-const CORS = { "Access-Control-Allow-Origin": "https://autopartschile.cl", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const CORS = { "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const admin = createClient(SB_URL, SERVICE, { auth: { persistSession: false } });
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 

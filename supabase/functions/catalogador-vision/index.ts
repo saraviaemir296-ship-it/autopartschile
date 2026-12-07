@@ -5,7 +5,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { autorizar, cerrarTarea, claudeJSON, db, fallarTarea, hayPropuestaPendiente, iniciarTarea, json, MODELO_RAPIDO, proponer } from "./agente.ts";
 
 const MAX = 15;
-const SITE = "https://autopartschile.cl";
+const SITE = "https://desarmaduriasaravia.cl";
 interface Lectura { numero_parte: string | null; confianza: "alta" | "media" | "baja"; donde: string; otros_numeros: string[]; marca_pieza: string | null; }
 
 Deno.serve(async (req) => {

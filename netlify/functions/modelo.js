@@ -58,6 +58,11 @@ const FICHAS = {
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
 const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? '' : '/') + u);
+
+// Foto liviana: /img/x.jpg -> /img/x-t.webp (480px) o -m.webp (1000px), creadas con scripts/miniaturas.py.
+// Si la miniatura no existe, onerror vuelve a la foto original.
+const mini = (u, s) => { const m = String(u || '').match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? `${m[1]}-${s}.webp` : u; };
+const imgAttrs = (u, s) => { const w = mini(u, s); return w === u ? `src="${esc(u)}"` : `src="${esc(w)}" onerror="this.onerror=null;this.src='${esc(u)}'"`; };
 const realImgs = (a) => (Array.isArray(a) ? a : []).filter((u) => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)).map(abs);
 const ldJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
@@ -230,7 +235,7 @@ ${versiones.map((v) => `<tr><td>Suzuki ${esc(v.modelo)}</td><td>${esc(v.motor ||
 
   const card = (p) => {
     const img = realImgs(p.images)[0];
-    return `<a class="md-card" href="/repuesto/${esc(p.slug)}"><div class="ph">${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">` : 'Foto por WhatsApp'}</div><div class="tx">${esc(p.name)}<b>${clp(p.price_sale)}</b></div></a>`;
+    return `<a class="md-card" href="/repuesto/${esc(p.slug)}"><div class="ph">${img ? `<img ${imgAttrs(img, 't')} alt="${esc(p.name)}" loading="lazy" decoding="async" width="480" height="360">` : 'Foto por WhatsApp'}</div><div class="tx">${esc(p.name)}<b>${clp(p.price_sale)}</b></div></a>`;
   };
 
   const body = `<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/suzuki">Repuestos Suzuki</a> › Suzuki ${esc(m.nombre)}</div>
@@ -261,7 +266,7 @@ const deModelo = (p, m) => m.pat.some((x) => String(modeloDeProd(p)).toLowerCase
 
 function tarjeta(p) {
   const img = realImgs(p.images)[0];
-  return `<a class="md-card" href="/repuesto/${esc(p.slug)}"><div class="ph">${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">` : 'Foto por WhatsApp'}</div><div class="tx">${esc(p.name)}<b>${clp(p.price_sale)}</b></div></a>`;
+  return `<a class="md-card" href="/repuesto/${esc(p.slug)}"><div class="ph">${img ? `<img ${imgAttrs(img, 't')} alt="${esc(p.name)}" loading="lazy" decoding="async" width="480" height="360">` : 'Foto por WhatsApp'}</div><div class="tx">${esc(p.name)}<b>${clp(p.price_sale)}</b></div></a>`;
 }
 
 async function pieza(t, m) {
@@ -404,4 +409,4 @@ exports.tieneCodigo = tieneCodigo;
 exports.motorDe = motorDe;
 
 // Compartido con marca.js (páginas multimarca).
-Object.assign(exports, { page, STORE, tarjeta, realImgs, clp, esc, anios, aniosRango, api, motorDe, SITE, WA, H, SUPABASE_URL });
+Object.assign(exports, { mini, imgAttrs, page, STORE, tarjeta, realImgs, clp, esc, anios, aniosRango, api, motorDe, SITE, WA, H, SUPABASE_URL });

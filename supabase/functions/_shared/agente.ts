@@ -25,7 +25,7 @@ export const NEGOCIO = {
   patio: "Guacolda 2050, La Pintana",
   whatsapp: "+56 9 5381 7335",
   whatsappLink: "https://wa.me/56953817335",
-  web: "https://autopartschile.cl",
+  web: "https://desarmaduriasaravia.cl",
   horario: "Lun–Vie 10:00–18:00, Sáb 10:00–15:30",
   // Política vigente (publicar-repuestos-marketplace, 12-nov-2026). Si Emir la cambia, se cambia aquí.
   garantiaMecanica: "garantía de funcionamiento 7 días",

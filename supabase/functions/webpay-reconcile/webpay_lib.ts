@@ -5,7 +5,7 @@
 import { createClient, SupabaseClient } from "jsr:@supabase/supabase-js@2";
 
 export const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-export const SITE_URL = "https://autopartschile.cl";
+export const SITE_URL = "https://desarmaduriasaravia.cl";
 const TX_PATH = "/rswebpaytransaction/api/webpay/v1.3/transactions";
 const TBK_TIMEOUT_MS = 15000;
 const STALE_CLAIM_MS = 2 * 60 * 1000;

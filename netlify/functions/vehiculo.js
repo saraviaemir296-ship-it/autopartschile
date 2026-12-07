@@ -19,6 +19,11 @@ const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
 const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? '' : '/') + u);
+
+// Foto liviana: /img/x.jpg -> /img/x-t.webp (480px) o -m.webp (1000px), creadas con scripts/miniaturas.py.
+// Si la miniatura no existe, onerror vuelve a la foto original.
+const mini = (u, s) => { const m = String(u || '').match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? `${m[1]}-${s}.webp` : u; };
+const imgAttrs = (u, s) => { const w = mini(u, s); return w === u ? `src="${esc(u)}"` : `src="${esc(w)}" onerror="this.onerror=null;this.src='${esc(u)}'"`; };
 const realImgs = (a) => (Array.isArray(a) ? a : []).filter((u) => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)).map(abs);
 
 let TEMPLATE = null;
@@ -91,7 +96,7 @@ exports.handler = async (event) => {
   const ssr = `<div id="ssr-veh">
 <div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${marcaUrl ? ' › <a href="' + marcaUrl + '">Repuestos ' + esc(v.marca) + '</a>' : ''} › ${esc(nombre)}</div>
 <h1>Repuestos ${esc(nombre)}${anios ? ' ' + esc(anios) : ''} en desarme</h1>
-${imgs[0] ? `<p><img src="${esc(imgs[0])}" alt="${esc(nombre)} en desarme" style="max-width:100%;border-radius:14px" width="900" height="600"></p>` : ''}
+${imgs[0] ? `<p><img ${imgAttrs(imgs[0], 'm')} alt="${esc(nombre)} en desarme" decoding="async" style="max-width:100%;border-radius:14px" width="900" height="600"></p>` : ''}
 <p>${esc(nombre)}${anios ? ' (' + esc(anios) + ')' : ''}${v.transmision ? ', transmisión ' + esc(v.transmision) : ''}, en desarme en Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length} repuestos usados originales con precio${precios.length ? ', desde ' + clp(precios[0]) : ''}. Envío a todo Chile o retiro en el local. Cotiza por WhatsApp al +56 9 5381 7335.</p>
 ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
 <h2>Repuestos disponibles</h2>

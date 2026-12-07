@@ -10,7 +10,7 @@ const CLIENT_SECRET = Deno.env.get("MELI_CLIENT_SECRET") ?? "";
 const TG_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN") ?? "";
 const TG_CHAT = Deno.env.get("TELEGRAM_CHAT_ID") ?? "";
 const API = "https://api.mercadolibre.com";
-const CORS = { "Access-Control-Allow-Origin": "https://autopartschile.cl", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const CORS = { "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const admin = createClient(SB_URL, SERVICE, { auth: { persistSession: false } });
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
   await admin.from("meli_questions").upsert(rows);
   for (const q of qs.filter((q) => !known.has(q.id) && q.status === "UNANSWERED")) {
     const p = byItem.get(q.item_id);
-    await notify(`❓ Pregunta nueva en Mercado Libre${p ? " — " + p.name : ""}:\n"${q.text}"\nResponde en autopartschile.cl/admin/mercadolibre.html`);
+    await notify(`❓ Pregunta nueva en Mercado Libre${p ? " — " + p.name : ""}:\n"${q.text}"\nResponde en desarmaduriasaravia.cl/admin/mercadolibre.html`);
   }
   return json({ ok: true, synced: rows.length });
 });

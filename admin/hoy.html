@@ -123,7 +123,7 @@ document.addEventListener('click', async (e) => {
     let msgErr = error ? 'No se pudo crear el acceso' : (data && data.error);
     if (error && error.context && typeof error.context.json === 'function') { try { msgErr = (await error.context.json()).error || msgErr; } catch {} }
     if (msgErr) { toast(msgErr); return; }
-    const texto = `Hola${nombre ? ' ' + nombre : ''}, este es tu acceso al sistema de Desarmaduría Saravia. Ábrelo antes de 1 hora y elige tu contraseña: ${data.link}\nDespués entras en https://autopartschile.cl/admin/login con tu correo (${data.email}) y esa contraseña.`;
+    const texto = `Hola${nombre ? ' ' + nombre : ''}, este es tu acceso al sistema de Desarmaduría Saravia. Ábrelo antes de 1 hora y elige tu contraseña: ${data.link}\nDespués entras en https://desarmaduriasaravia.cl/admin/login con tu correo (${data.email}) y esa contraseña.`;
     $('#empLink').innerHTML = `<div class="help" style="margin:.5rem 0"><b>Listo.</b> Manda este mensaje a ${esc(nombre || data.email)} (el link sirve una sola vez):</div><pre style="white-space:pre-wrap;word-break:break-all">${esc(texto)}</pre><div class="acts"><button class="btn" data-copiartxt="1">Copiar mensaje</button><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Enviar por WhatsApp</a></div>`;
     $('#empLink').dataset.texto = texto;
     $('#empEmail').value = ''; $('#empNombre').value = '';

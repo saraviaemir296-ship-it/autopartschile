@@ -10,9 +10,9 @@ const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const CLIENT_ID = Deno.env.get("MELI_CLIENT_ID") ?? "";
 const CLIENT_SECRET = Deno.env.get("MELI_CLIENT_SECRET") ?? "";
 const REDIRECT = `${SB_URL}/functions/v1/meli-oauth`;
-const ADMIN_PAGE = "https://autopartschile.cl/admin/mercadolibre.html";
+const ADMIN_PAGE = "https://desarmaduriasaravia.cl/admin/mercadolibre.html";
 const CORS = {
-  "Access-Control-Allow-Origin": "https://autopartschile.cl",
+  "Access-Control-Allow-Origin": "https://desarmaduriasaravia.cl",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
 };

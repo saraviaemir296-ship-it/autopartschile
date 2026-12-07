@@ -155,6 +155,13 @@
     return '';
   }
 
+  // Foto liviana generada por scripts/miniaturas.py; si no existe, vuelve a la original.
+  function imgAttrs(u, sz) {
+    var m = String(u || '').match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i);
+    if (!m) return 'src="' + esc(u) + '"';
+    return 'src="' + esc(m[1] + '-' + sz + '.webp') + '" onerror="this.onerror=null;this.src=\'' + esc(u) + '\'"';
+  }
+
   function money(n) { return '$' + Math.round(Number(n)).toLocaleString('es-CL'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function href(p) { return p.slug ? '/repuesto/' + encodeURIComponent(p.slug) : '/producto?sku=' + encodeURIComponent(p.sku); }
@@ -176,7 +183,12 @@
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { acc = acc.concat(rows); return rows.length < 1000 || off >= 20000 ? acc : page(off + 1000, acc); });
     }
-    cache = page(0, [])
+    // Primero la copia en caché de Netlify (no gasta transferencia de Supabase); si falla, directo a Supabase.
+    function viaCache() {
+      return fetch('/.netlify/functions/catalogo').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) { if (!Array.isArray(rows) || !rows.length) throw new Error('vacio'); return rows; });
+    }
+    cache = viaCache().catch(function () { return page(0, []); })
       .then(function (rows) {
         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
           var v = vehiculo(p);
@@ -218,7 +230,7 @@
 
   function card(p) {
     var img = p.img
-      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="320" height="240">'
+      ? '<img ' + imgAttrs(p.img, 't') + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="320" height="240">'
       : (window.APCRef ? APCRef.thumb(p) + '<small class="apc-ref-note">Imagen referencial · pide la foto real por WhatsApp</small>'
         : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pide la foto real por WhatsApp</small></div>');
     return '<article class="apc-card">' +
@@ -301,7 +313,7 @@
       box.innerHTML = list.length
         ? list.map(function (p, i) {
             return '<a role="option" id="' + uid + '-' + i + '" class="apc-sug-item" href="' + p.href + '">' +
-              (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="apc-sug-ph" aria-hidden="true"></span>') +
+              (p.img ? '<img ' + imgAttrs(p.img, 't') + ' alt="" loading="lazy" decoding="async" width="48" height="48">' : '<span class="apc-sug-ph" aria-hidden="true"></span>') +
               '<span class="apc-sug-txt"><b>' + esc(p.name) + '</b><small>' + esc(p.veh || 'Compatibilidad por confirmar') + '</small></span>' +
               '<span class="apc-sug-price">' + money(p.price) + '</span></a>';
           }).join('') + '<button type="button" class="apc-sug-all">Ver ' + (r.res.length === 1 ? 'el resultado' : 'los ' + r.res.length + ' resultados') + ' ›</button>'
@@ -407,7 +419,7 @@
         '<h2>' + PROMO_TXT[c][0] + '</h2><p>' + PROMO_TXT[c][1] + '</p>' +
         '<a class="apc-btn apc-btn-red" href="/catalogo?cat=' + encodeURIComponent(c) + '#resultados">Ver todo ›</a></div>' +
         '<div class="apc-slide-items">' + list.map(function (p) {
-          return '<a class="apc-slide-item" href="' + p.href + '"><span class="apc-slide-img"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></span>' +
+          return '<a class="apc-slide-item" href="' + p.href + '"><span class="apc-slide-img"><img ' + imgAttrs(p.img, 't') + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async"></span>' +
             '<span class="apc-slide-name">' + esc(p.veh || p.name) + '</span><span class="apc-slide-price">' + money(p.price) + '</span></a>';
         }).join('') + '</div></div>';
     });
