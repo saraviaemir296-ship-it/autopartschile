@@ -219,7 +219,7 @@ exports.handler = async (event) => {
 <meta name="robots" content="${sold ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large'}">
 <meta property="og:site_name" content="Desarmaduría Saravia"><meta property="og:type" content="product"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
 <meta property="product:price:amount" content="${price}"><meta property="product:price:currency" content="CLP">
-<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261208b">
+<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261208c">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TXKXWQCTZ1');gtag('event','view_item',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},item_name:${jsStr(p.name)},price:${price}}]});</script>
@@ -292,7 +292,7 @@ ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h
 ${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261208c" defer></script>
+<script src="/js/apc-store.js?v=20261208d" defer></script>
 <script src="/cart.js" defer></script>
 <script>
 (function(){

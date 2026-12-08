@@ -718,7 +718,11 @@
         '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza"></div>' +
         '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
     });
+    // Señal débil: si el catálogo tarda, la portada muestra accesos por marca en vez de quedar en blanco (08-12).
+    var hmEls = document.querySelectorAll('[data-apc-hm]'), hmLento = function () { hmEls.forEach(function (el) { el.classList.add('hm-lento'); }); };
+    var hmT = setTimeout(hmLento, 6000);
     load().then(function (items) {
+      clearTimeout(hmT);
       var cat = cEl ? catalog(cEl, items) : null;
       fEls.forEach(function (el) { finder(el, items, cat ? { onSearch: cat.set } : null); });
       document.querySelectorAll('[data-apc-auto]').forEach(function (el) { autoFinder(el, items); });
@@ -726,7 +730,7 @@
       document.querySelectorAll('[data-apc-hm]').forEach(function (el) { hm(el, items); });
       if (rEl) rows(rEl, items);
       if (pEl) promo(pEl, items);
-    }).catch(function () { if (cEl) fail(cEl); if (rEl) rEl.innerHTML = ''; if (pEl) pEl.innerHTML = ''; });
+    }).catch(function () { clearTimeout(hmT); hmLento(); if (cEl) fail(cEl); if (rEl) rEl.innerHTML = ''; if (pEl) pEl.innerHTML = ''; });
   }
   window.APCStore = { categoria: categoria, vehiculo: vehiculo };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

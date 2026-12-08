@@ -847,3 +847,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .hm-motores b{display:block;font-size:1.05rem;line-height:1.2}
   .hm-motores em{display:block;font-style:normal;color:#7ee2a0;font-weight:700;font-size:.82rem;margin-top:.25rem}
 }
+
+/* Portada móvil sin catálogo cargado (señal débil): accesos por marca */
+.hm-fb{display:none;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.4rem}.hm-lento .hm-skel{display:none}.hm-lento .hm-fb{display:grid}
+.hm-fb a{background:#fff;color:#111;border-radius:14px;padding:1rem .9rem;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.hm-fb a.hm-fb-todo{grid-column:span 2;background:var(--red);color:#fff;text-align:center}
