@@ -25,3 +25,27 @@ Regla: usado = original nuevo × factor de la categoría, redondeado a …990. S
 
 Sin precio original publicado (decide Emir): parabrisas, llanta, alerón, bandeja, parachoque trasero, volante, radiador, alternador, motor de partida, radio SMEG, ECU 9811545080, caja, motor completo, máscara, portalón, asientos.
 
+
+## Tanda 2 (carrocería, interior, eléctrico, frenos)
+
+Ojo: los precios de opisto son el "prix indicatif constructeur" (promedio del catálogo del fabricante), no tarifa oficial Peugeot.
+
+| Pieza | N° parte | Original nuevo | Factor | Usado sugerido | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| Espejo exterior derecho eléctrico | 1611240380 | $379.706 | 0.6 | **$227.990** | [opisto.fr prix indicatif 351,58 €](https://www.opisto.fr/fr/auto/fiche-produit/85506523/retroviseur-droit-peugeot-208-1-2019) | otro aviso 392 €; color cambia ref |
+| Manilla exterior (c/u) | 9101GH | $64.973 | 0.6 | **$38.990** | [opisto.fr 60,16 €](https://www.opisto.fr/fr/auto/fiche-produit/61175202/poignee-porte-avant-droit-peugeot-208-1-2018) |  |
+| Comando luces y limpia | 98154492ZD | $683.456 | 0.7 | **$477.990** | [opisto.fr 632,83 €](https://www.opisto.fr/fr/auto/fiche-produit/56663849/commodo-peugeot-208-1-2016) | aviso diésel; PureTech trae 96637157XT |
+| Cuadro de instrumentos | 9822633180 | $807.840 | 0.7 | **$564.990** | [opisto.fr 748 €](https://www.opisto.fr/fr/auto/pieces-occasion/compteur/peugeot/208-1-phase-2/page-1) | aviso VTi: validar |
+| Tablero (panel completo) | 16100355ZD | $3.649.741 | 0.55 | **$2.006.990** | [opisto.fr 3.379,39 € (otro 4.432,72 €)](https://www.opisto.fr/fr/auto/fiche-produit/88166471/tableau-de-bord-peugeot-208-1-2017) | probablemente conjunto con airbag y guantera |
+| Tapiz puerta delantera (c/u) | — | $96.606 | 0.55 | **$52.990** | [opisto.fr 89,45 €](https://www.opisto.fr/fr/auto/fiche-produit/36987595/garniture-porte-avant-droite-peugeot-208-1-2018) |  |
+| Vidrio puerta trasera (c/u) | 9673360880 | $97.718 | 0.6 | **$58.990** | [opisto.fr 90,48 €](https://www.opisto.fr/fr/auto/fiche-produit/37027301/vitre-arriere-droit-peugeot-208-1-2014) | aviso fase 1 |
+| Anclaje cinturón delantero | 96730206XT | $102.514 | 0.7 | **$71.990** | [opisto.fr 94,92 €](https://www.opisto.fr/fr/auto/fiche-produit/38211675/attache-ceinture-avant-droit-peugeot-208-1-2018) | solo hebilla |
+| Tapa de rueda 15" (c/u) | 96738463VT | $60.556 | 0.6 | **$35.990** | [augustin-group 56,07 €](https://augustin-group.com/p/hubcap-15-inch-original-ppe-7090168psa) | confirmar diseño |
+| Tercer stop | 6351HH | $166.900 | 0.65 | **$107.990** | [Astara Repuestos Express](https://www.store.repuestosexpress.cl/MLC-986406780-tercera-luz-de-freno-peugeot-208-active-2012-2019-_JM) | precio de extracto, no ficha |
+| Disco freno delantero (c/u) | 1629058880? | $75.525 | 0.5 | **$37.990** | [repuestossurchile.cl (juego $151.050, agotado)](https://www.repuestossurchile.cl/kit-frenos-delanteros-peugeot-208-originales) | OE no confirmado |
+
+Referencias Astara (original, Chile) que no calzan exacto: espejo izquierdo 208 1.2 VTi $309.990 (otra página $473.900), tapabarro derecho $230.900, capot $670.990.
+
+Sin precio original encontrado: bisagras, molduras, pisaderas, almas, cubrepolvos, frontal, travesaño, luneta, vidrio puerta delantera 5p, aleta, airbags, cinturones completos, tapiz trasero, consola, guantera, espejo interior, manillas interiores, chapas, asiento trasero, rueda de repuesto, BSI, ABS, módulo airbag, fusibles, chapa contacto, llave, sensores (O2, cigüeñal, levas, MAP, TPS, temperatura), motores limpia, alzavidrios, botonera, bocina, antena, intermitente, luz patente, cáliper, tambor, bomba freno, servofreno, pedales, freno de mano, cremallera, columna EPS, espirales, muñones, barra estabilizadora, eje trasero.
+
+Sitios bloqueados desde la sesión (faltan para completar): citrolidi.cl, repuestosexpress.cl (Astara), europartschile.cl, automotrizsya.cl, opisto.fr, augustin-group.com, partauto.fr, piecesdiscount24.fr, 7zap.com, partsouq.com.
