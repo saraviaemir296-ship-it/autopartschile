@@ -170,12 +170,14 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       }
     }
 
+    const patente = String(body.vehiculo?.patente ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || null;
     const contactNote = JSON.stringify({
       contacto_pedido: {
         nombre: [customerInput.first_name, customerInput.last_name].filter(Boolean).join(" ").slice(0, 200) || null,
         telefono: customerInput.phone ? String(customerInput.phone).slice(0, 30) : null,
         rut: customerInput.rut ? String(customerInput.rut).slice(0, 15) : null,
       },
+      vehiculo: { patente },
     });
 
     const { data: order, error: orderErr } = await supabase

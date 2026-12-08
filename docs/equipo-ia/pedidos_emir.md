@@ -13,7 +13,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 3 | Despacho económico **gratis en la Región Metropolitana en compras desde $40.000** | ✅ checkout, fichas, Envíos, IA de WhatsApp · 🔒 352 descripciones en la base de datos todavía dicen "sobre $50.000" |
 | 4 | Varias empresas para regiones con logo: Starken, Chilexpress, Blue Express, TVP y Varmontt | ✅ |
 | 5 | "Envío protegido" (video de la pieza y del embalaje, seguimiento por WhatsApp) | ✅ |
-| 6 | MCP o integración con Starken, Blue Express, Chilexpress, etc. | ⏳ investigando APIs reales |
+| 6 | MCP o integración con Starken, Blue Express, Chilexpress, etc. | ✅ investigado (docs/equipo-ia/envios_apis.md) · 🔒 se construye cuando Emir tenga las claves de Chilexpress y Starken Pro |
 
 ## Compra guiada
 
@@ -29,7 +29,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 
 | # | Pedido | Estado |
 |---|---|---|
-| 12 | Política de devoluciones profesional para repuestos usados (anti-abuso) | ⏳ |
+| 12 | Política de devoluciones profesional para repuestos usados (anti-abuso) | ✅ borrador en la rama (docs/equipo-ia/politica_devoluciones.md, /garantias, checkout con patente) · 🔒 Emir aprueba antes de publicar |
 
 ## Pendiente de Emir
 
@@ -37,3 +37,4 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 - Aprobar el cambio de las 352 descripciones ("sobre $50.000" → "desde $40.000").
 - Aprobar la subida de las funciones de Webpay y Mercado Pago (cobro del despacho, TVP y Varmontt).
 - "sí, publica" para pasar la rama a la web, solo después de subir las funciones.
+| 13 | Patente en el checkout y "¿Le sirve a tu auto?" en todas las fichas | ✅ |

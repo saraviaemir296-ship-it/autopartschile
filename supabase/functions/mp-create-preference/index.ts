@@ -183,6 +183,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       }
     }
 
+    const patente = String(body.vehiculo?.patente ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || null;
     const { data: order, error: orderErr } = await supabase
       .from("orders")
       .insert({
@@ -198,6 +199,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         delivery_method: delivery.method,
         shipping_status: delivery.shipping_status,
         shipping_address: delivery.shipping_address,
+        notes: patente ? JSON.stringify({ vehiculo: { patente } }) : null,
       })
       .select()
       .single();
