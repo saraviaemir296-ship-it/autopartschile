@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout | Desarmaduría Saravia</title>
 <link rel="icon" href="/img/favicon.png">
-<meta name="description" content="Finaliza tu compra de repuestos usados en Desarmaduría Saravia. Pago seguro con Webpay o Mercado Pago.">
+<meta name="description" content="Finalice su compra de repuestos usados en Desarmaduría Saravia. Pago seguro con Webpay o Mercado Pago.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://desarmaduriasaravia.cl/checkout">
 <link rel="stylesheet" href="/styles.css?v=20261208a">
@@ -24,6 +24,11 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-empty{text-align:center;padding:2.5rem 1rem}
 .co-empty a{color:var(--red);font-weight:700}
 .co-cart-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--gray-border);font-size:.9rem}
+.co-sug{margin-top:1rem;border-top:1px dashed var(--gray-border);padding-top:.9rem}.co-sug h3{font-size:.92rem;font-weight:800;margin:0 0 .15rem;color:var(--black)}.co-sug p.co-sug-sub{font-size:.8rem;color:#666;margin:0 0 .6rem}
+.co-sug-list{display:grid;gap:.5rem}.co-sug-it{display:flex;align-items:center;gap:.6rem;background:#fafafa;border:1px solid var(--gray-border);border-radius:10px;padding:.45rem .55rem}
+.co-sug-it img,.co-sug-it .ph{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:#eee}
+.co-sug-it .tx{flex:1;min-width:0;font-size:.82rem;line-height:1.3}.co-sug-it .tx a{color:var(--black);text-decoration:none;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.co-sug-it .tx b{color:var(--red);display:block;margin-top:.15rem}.co-sug-it .tx em{font-style:normal;color:#15803d;font-weight:700;font-size:.74rem}
+.co-sug-it button{flex:none;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;padding:.45rem .6rem;font-weight:800;font-size:.8rem;cursor:pointer}.co-sug-it button:disabled{border-color:#15803d;color:#15803d;cursor:default}
 .co-cart-row:last-child{border-bottom:none}
 .co-cart-row .qty{color:#777;font-size:.82rem}
 .co-cart-row .price{font-weight:800;color:var(--black)}
@@ -91,64 +96,65 @@ gtag('config', 'G-TXKXWQCTZ1');
 <section class="page-content"><div class="co-wrap">
 
 <div id="co-empty" class="co-empty" style="display:none">
-  <h1 style="font-size:1.3rem;font-weight:800;color:var(--black);margin-bottom:.6rem">Tu carrito está vacío</h1>
+  <h1 style="font-size:1.3rem;font-weight:800;color:var(--black);margin-bottom:.6rem">Su carrito está vacío</h1>
   <p style="color:#666;margin-bottom:1rem">Agrega repuestos desde el <a href="/catalogo">catálogo</a> o desde una página de <a href="/vehiculos-en-desarme">vehículo en desarme</a>.</p>
 </div>
 
 <form id="co-form" style="display:none">
-  <ol class="co-progress" id="co-progress" aria-label="Pasos de la compra"><li data-s="datos" class="active"><i>1</i>Tus datos</li><li data-s="entrega"><i>2</i>Entrega</li><li data-s="pago"><i>3</i>Pago</li></ol>
+  <ol class="co-progress" id="co-progress" aria-label="Pasos de la compra"><li data-s="datos" class="active"><i>1</i>Sus datos</li><li data-s="entrega"><i>2</i>Entrega</li><li data-s="pago"><i>3</i>Pago</li></ol>
 
   <div class="co-step">
-    <h2><span class="n">1</span>Tu pedido</h2>
+    <h2><span class="n">1</span>Su pedido</h2>
     <div id="co-cart-items"></div>
+    <div class="co-sug" id="co-sug" hidden><h3>Del mismo auto también tenemos</h3><p class="co-sug-sub">Piezas originales del mismo vehículo. Se agregan a este mismo pedido y viajan juntas.</p><div class="co-sug-list" id="co-sug-list"></div></div>
     <div class="co-free" id="co-free" style="display:none"><div class="co-free-txt" id="co-free-txt"></div><div class="co-free-bar"><span id="co-free-fill"></span></div></div>
   </div>
 
   <div class="co-step">
     <h2><span class="n">2</span>Datos del cliente</h2>
     <div class="co-row2">
-      <div class="co-field" data-field="first_name"><label for="co-first_name">Nombre</label><input id="co-first_name" type="text" name="first_name" autocomplete="given-name" required><p class="co-error-text">Ingresa tu nombre.</p></div>
-      <div class="co-field" data-field="last_name"><label for="co-last_name">Apellido</label><input id="co-last_name" type="text" name="last_name" autocomplete="family-name" required><p class="co-error-text">Ingresa tu apellido.</p></div>
+      <div class="co-field" data-field="first_name"><label for="co-first_name">Nombre</label><input id="co-first_name" type="text" name="first_name" autocomplete="given-name" required><p class="co-error-text">Ingrese su nombre.</p></div>
+      <div class="co-field" data-field="last_name"><label for="co-last_name">Apellido</label><input id="co-last_name" type="text" name="last_name" autocomplete="family-name" required><p class="co-error-text">Ingrese su apellido.</p></div>
     </div>
     <div class="co-field" data-field="rut"><label for="co-rut">RUT</label><input id="co-rut" type="text" name="rut" placeholder="12.345.678-9" autocomplete="off" autocapitalize="characters" required><p class="co-error-text">RUT inválido.</p></div>
     <div class="co-row2">
       <div class="co-field" data-field="email"><label for="co-email">Correo</label><input id="co-email" type="email" name="email" autocomplete="email" inputmode="email" required><p class="co-error-text">Correo inválido.</p></div>
-      <div class="co-field" data-field="phone"><label for="co-phone">Teléfono</label><input id="co-phone" type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" inputmode="tel" required><p class="co-error-text">Ingresa tu teléfono.</p></div>
+      <div class="co-field" data-field="phone"><label for="co-phone">Teléfono</label><input id="co-phone" type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" inputmode="tel" required><p class="co-error-text">Ingrese su teléfono.</p></div>
     </div>
     <div class="co-patente">
-      <p class="co-pat-tit"><svg class="i" aria-hidden="true"><use href="/img/i.svg#check"/></svg> <span><b>Te confirmamos que le sirve antes de enviarla.</b> Mándanos por WhatsApp una <b>foto del padrón</b> de tu auto y una <b>foto de tu pieza</b> donde se vea el número de parte (código OEM). Si te confirmamos que sirve y no sirve, te devolvemos todo, envío incluido.</span></p>
+      <p class="co-pat-tit"><svg class="i" aria-hidden="true"><use href="/img/i.svg#check"/></svg> <span><b>Le confirmamos que le sirve antes de enviarla.</b> Envíenos por WhatsApp una <b>foto del padrón</b> de su vehículo y una <b>foto de su pieza</b> donde se vea el número de parte (código OEM). Si le confirmamos que sirve y no sirve, le devolvemos todo, envío incluido.</span></p>
       <div class="co-field" data-field="vin"><label for="co-vin">N° de chasis (VIN) del padrón <span class="co-opt">(opcional)</span></label><input id="co-vin" type="text" name="vin" maxlength="17" placeholder="17 caracteres, ej: JS2YB41S085100000" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.05em"></div>
       <a class="co-pat-wa" href="https://wa.me/56953817335?text=Hola%2C%20les%20mando%20la%20foto%20del%20padr%C3%B3n%20y%20de%20mi%20pieza%20con%20el%20n%C3%BAmero%20de%20parte%20para%20confirmar%20compatibilidad." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg> Enviar fotos por WhatsApp</a>
     </div>
   </div>
 
   <div class="co-step">
-    <h2><span class="n">3</span>¿Cómo lo recibes?</h2>
+    <h2><span class="n">3</span>¿Cómo desea recibirlo?</h2>
     <label class="co-delivery-opt" id="opt-santiago">
       <input type="radio" name="delivery_opt" value="santiago">
-      <div><div class="label">Despacho en Santiago <span class="co-tag" id="co-tag-stgo">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>, o elige <b>económico</b> si no tienes apuro (2 a 4 días hábiles o el sábado). Valor fijo según tu comuna.</div></div>
+      <div><div class="label">Despacho en Santiago <span class="co-tag" id="co-tag-stgo">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>, o elija <b>económico</b> si no tiene apuro (2 a 4 días hábiles o el sábado). Valor fijo según su comuna.</div></div>
     </label>
     <label class="co-delivery-opt" id="opt-regiones">
       <input type="radio" name="delivery_opt" value="regiones">
-      <div><div class="label">Envío a regiones <span class="co-tag">flete al recibir</span></div><div class="desc">Sale el día hábil siguiente al pago. Eliges Starken, Chilexpress, Blue Express, TVP o Varmontt y pagas el flete al recibir.</div></div>
+      <div><div class="label">Envío a regiones <span class="co-tag">flete al recibir</span></div><div class="desc">Sale el día hábil siguiente al pago. Usted elige Starken, Chilexpress, Blue Express, TVP o Varmontt y paga el flete al recibir.</div></div>
     </label>
     <label class="co-delivery-opt" id="opt-pickup">
       <input type="radio" name="delivery_opt" value="pickup">
-      <div><div class="label">Retiro en La Pintana <span class="co-tag">$0</span></div><div class="desc">Av. Lo Blanco 1072 o Guacolda 2050. Te avisamos por WhatsApp cuando esté listo.</div></div>
+      <div><div class="label">Retiro en La Pintana <span class="co-tag">$0</span></div><div class="desc">Av. Lo Blanco 1072 o Guacolda 2050. Le avisamos por WhatsApp cuando esté listo.</div></div>
     </label>
     <input type="hidden" name="delivery_method" value="pickup">
 
     <div id="co-address-fields">
-      <p class="co-protegido"><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg><span><b>Envío protegido.</b> Antes de cerrar la caja grabamos la pieza y el embalaje, y te mandamos por WhatsApp el número de seguimiento y la foto del bulto.</span></p>
-      <div class="co-field co-only-santiago" data-field="comuna_rm"><label for="co-comuna-rm">Comuna</label><select id="co-comuna-rm" name="comuna_rm"><option value="">Selecciona tu comuna</option></select><p class="co-error-text">Elige tu comuna.</p></div>
-      <div class="co-field co-only-santiago" id="co-speed" style="display:none"><label>¿Cuándo lo necesitas?</label><div class="co-chips co-chips-2">
+      <p class="co-protegido"><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg><span><b>Envío protegido.</b> Antes de cerrar la caja grabamos la pieza y el embalaje, y le enviamos por WhatsApp el número de seguimiento y la foto del bulto.</span></p>
+      <div class="co-field co-only-santiago" data-field="comuna_rm"><label for="co-comuna-rm">Comuna</label><select id="co-comuna-rm" name="comuna_rm"><option value="">Seleccione su comuna</option></select><p class="co-error-text">Elija su comuna.</p></div>
+      <div class="co-field co-only-santiago" id="co-speed" style="display:none"><label>¿Cuándo lo necesita?</label><div class="co-chips co-chips-2">
           <label><input type="radio" name="modalidad" value="express"><span>Al otro día hábil<br><b id="co-fee-express"></b></span></label>
           <label id="co-eco-opt"><input type="radio" name="modalidad" value="economico" checked><span>Económico · 2 a 4 días o sábado<br><b id="co-fee-eco"></b></span></label>
       </div></div>
       <div class="co-only-regiones">
         <div class="co-row2">
-          <div class="co-field" data-field="region"><label for="co-region">Región</label><select id="co-region" name="region" autocomplete="address-level1"><option value="">Selecciona</option><option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option><option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option><option>Libertador General Bernardo O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option><option>Los Ríos</option><option>Los Lagos</option><option>Aysén del General Carlos Ibáñez del Campo</option><option>Magallanes y de la Antártica Chilena</option></select><p class="co-error-text">Elige tu región.</p></div>
-          <div class="co-field" data-field="comuna"><label for="co-comuna">Comuna o ciudad</label><input id="co-comuna" type="text" name="comuna" autocomplete="address-level2"><p class="co-error-text">Ingresa tu comuna.</p></div>
+          <div class="co-field" data-field="region"><label for="co-region">Región</label><select id="co-region" name="region" autocomplete="address-level1"><option value="">Selecciona</option><option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option><option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option><option>Libertador General Bernardo O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option><option>Los Ríos</option><option>Los Lagos</option><option>Aysén del General Carlos Ibáñez del Campo</option><option>Magallanes y de la Antártica Chilena</option></select><p class="co-error-text">Elija su región.</p></div>
+          <div class="co-field" data-field="comuna"><label for="co-comuna">Comuna o ciudad</label><input id="co-comuna" type="text" name="comuna" autocomplete="address-level2"><p class="co-error-text">Ingrese su comuna.</p></div>
         </div>
         <div class="co-field"><label>Empresa de envío</label><div class="co-chips">
           <label><input type="radio" name="carrier" value="starken" checked><img src="/img/envios/starken.png" alt="Starken" onerror="this.remove()"><span>Starken</span></label>
@@ -158,7 +164,7 @@ gtag('config', 'G-TXKXWQCTZ1');
           <label><input type="radio" name="carrier" value="varmontt"><img src="/img/envios/varmontt.png" alt="Varmontt" onerror="this.remove()"><span>Varmontt</span></label>
         </div></div>
       </div>
-      <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección (calle y número)</label><input id="co-direccion" type="text" name="direccion" placeholder="Ej: Av. Lo Blanco 1072" autocomplete="street-address"><p class="co-error-text">Ingresa calle y número.</p></div>
+      <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección (calle y número)</label><input id="co-direccion" type="text" name="direccion" placeholder="Ej: Av. Lo Blanco 1072" autocomplete="street-address"><p class="co-error-text">Ingrese calle y número.</p></div>
       <div class="co-row2">
         <div class="co-field"><label for="co-depto">Depto / Casa (opcional)</label><input id="co-depto" type="text" name="depto" autocomplete="address-line2"></div>
         <div class="co-field"><label for="co-ref">Referencia (opcional)</label><input id="co-ref" type="text" name="referencia" placeholder="Ej: portón negro"></div>
@@ -170,7 +176,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <h2><span class="n">4</span>Resumen</h2>
     <div class="co-summary-row"><span>Productos</span><span id="co-sum-products">$0</span></div>
     <div class="co-summary-row"><span>Despacho</span><span id="co-sum-shipping">$0</span></div>
-    <div class="co-summary-row save" id="co-sum-save" style="display:none"><span>Ahorras en despacho</span><span id="co-sum-save-v"></span></div>
+    <div class="co-summary-row save" id="co-sum-save" style="display:none"><span>Ahorra en despacho</span><span id="co-sum-save-v"></span></div>
     <div class="co-summary-row total"><span id="co-sum-total-label">Total</span><span id="co-sum-total">$0</span></div>
     <div class="co-disclaimer" id="co-disclaimer" style="display:none"></div>
   </div>
@@ -181,8 +187,8 @@ gtag('config', 'G-TXKXWQCTZ1');
     <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago" data-label="con Mercado Pago" data-logo="/img/pagos/mercado-pago-horizontal.svg"><span class="co-pay-logo"><img src="/img/pagos/mercado-pago-horizontal.svg" alt="Mercado Pago"></span><span>Pagar con Mercado Pago</span></button>
     <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn" data-label="con Webpay" data-logo="/img/pagos/webpay-plus-fondo-claro-t.webp"><span class="co-pay-logo"><img src="/img/pagos/webpay-plus-fondo-claro-t.webp" alt="Webpay Plus"></span><span>Pagar con Webpay Plus</span></button>
     <div class="co-trust"><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg>Pago seguro</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg>Envío protegido</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg>Foto y video antes de enviar</span></div>
-    <p class="co-webpay-note" id="co-webpay-note" style="display:none;font-size:.85rem;color:#888;text-align:center;margin:.4rem 0 0">&iquest;Prefieres Webpay o transferencia? <a href="https://wa.me/56953817335" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;text-decoration:none">Escr&iacute;benos por WhatsApp</a></p>
-    <p style="font-size:.85rem;color:#444;text-align:center;margin:.6rem 0 0">&iquest;Pagas por transferencia? Tienes <b>5% de descuento</b> en los productos. <a href="https://wa.me/56953817335?text=Hola%2C%20quiero%20pagar%20por%20transferencia" target="_blank" rel="noopener" style="color:#128C7E;font-weight:700">Escr&iacute;benos por WhatsApp</a></p>
+    <p class="co-webpay-note" id="co-webpay-note" style="display:none;font-size:.85rem;color:#888;text-align:center;margin:.4rem 0 0">&iquest;Prefiere Webpay o transferencia? <a href="https://wa.me/56953817335" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;text-decoration:none">Escr&iacute;banos por WhatsApp</a></p>
+    <p style="font-size:.85rem;color:#444;text-align:center;margin:.6rem 0 0">&iquest;Paga por transferencia? Tiene <b>5% de descuento</b> en los productos. <a href="https://wa.me/56953817335?text=Hola%2C%20quiero%20pagar%20por%20transferencia" target="_blank" rel="noopener" style="color:#128C7E;font-weight:700">Escr&iacute;banos por WhatsApp</a></p>
     <p class="co-global-error" id="co-global-error"></p>
     <div data-apc-pagos="compact"></div>
   </div>
@@ -374,11 +380,11 @@ gtag('config', 'G-TXKXWQCTZ1');
         sumShipping.textContent = f === 0 ? "Gratis" : formatPrice(f);
         sumTotal.textContent = formatPrice(subtotal + f);
         disclaimerEl.textContent = eco
-          ? "Despacho económico a " + comunaRM.value + ": llega en 2 a 4 días hábiles o el sábado, en nuestra ruta. Te avisamos el día por WhatsApp."
-          : "Despacho a " + comunaRM.value + ": llega al otro día hábil. Te avisamos por WhatsApp cuando salga.";
+          ? "Despacho económico a " + comunaRM.value + ": llega en 2 a 4 días hábiles o el sábado, en nuestra ruta. Le avisamos el día por WhatsApp."
+          : "Despacho a " + comunaRM.value + ": llega al otro día hábil. Le avisamos por WhatsApp cuando salga.";
       } else {
-        sumShipping.innerHTML = '<span class="tbc">Elige tu comuna</span>';
-        disclaimerEl.textContent = "Valor fijo según tu comuna. Llega al otro día hábil.";
+        sumShipping.innerHTML = '<span class="tbc">Elija su comuna</span>';
+        disclaimerEl.textContent = "Valor fijo según su comuna. Llega al otro día hábil.";
       }
     } else if (opt === "regiones") {
       var name = CARRIER_TXT[currentCarrier()] || "Starken";
@@ -386,9 +392,9 @@ gtag('config', 'G-TXKXWQCTZ1');
       disclaimerEl.textContent = "Enviamos por " + name + " el día hábil siguiente al pago. El flete lo pagas al recibir.";
     } else if (opt === "pickup") {
       sumShipping.textContent = "$0";
-      disclaimerEl.textContent = "Retiras en La Pintana. Te avisamos por WhatsApp cuando esté listo.";
+      disclaimerEl.textContent = "Retira en La Pintana. Le avisamos por WhatsApp cuando esté listo.";
     } else {
-      sumShipping.innerHTML = '<span class="tbc">Elige cómo lo recibes</span>';
+      sumShipping.innerHTML = '<span class="tbc">Elija cómo desea recibirlo</span>';
       disclaimerEl.style.display = "none";
     }
   }
@@ -438,7 +444,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     if (!validEmail(fd.get("email"))) { markInvalid("email"); ok = false; }
     if (!validPhone(fd.get("phone"))) { markInvalid("phone"); ok = false; }
     var opt = currentOpt();
-    if (!opt) { globalErrorEl.textContent = "Elige cómo quieres recibir tu pedido."; globalErrorEl.style.display = "block"; ok = false; }
+    if (!opt) { globalErrorEl.textContent = "Elija cómo desea recibir su pedido."; globalErrorEl.style.display = "block"; ok = false; }
     if (opt === "santiago" && typeof TARIFAS[fd.get("comuna_rm")] !== "number") { markInvalid("comuna_rm"); ok = false; }
     if (opt === "regiones") {
       if (!fd.get("region")) { markInvalid("region"); ok = false; }
@@ -596,8 +602,8 @@ gtag('config', 'G-TXKXWQCTZ1');
       fb.style.display = "block";
       fb.classList.toggle("won", won);
       document.getElementById("co-free-txt").innerHTML = won
-        ? "🎉 <b>¡Tienes despacho GRATIS en Santiago!</b> Llega en 2 a 4 días hábiles o el sábado."
-        : "Te faltan <b>" + formatPrice(GRATIS_DESDE - sub) + "</b> para despacho <b>GRATIS</b> en Santiago. <a href=\"/catalogo\">Ver más repuestos</a>";
+        ? "🎉 <b>¡Su despacho en Santiago es GRATIS!</b> Llega en 2 a 4 días hábiles o el sábado."
+        : "Le faltan <b>" + formatPrice(GRATIS_DESDE - sub) + "</b> para despacho <b>GRATIS</b> en Santiago. " + (document.getElementById("co-sug").hidden ? "<a href=\"/catalogo\">Ver más repuestos</a>" : "<a href=\"#co-sug\">Vea piezas del mismo auto</a>");
       document.getElementById("co-free-fill").style.width = Math.min(100, Math.round(sub / GRATIS_DESDE * 100)) + "%";
     }
     // Despacho y ahorro
@@ -662,6 +668,59 @@ gtag('config', 'G-TXKXWQCTZ1');
     new IntersectionObserver(function (es) {
       sticky.classList.toggle("on", !es[0].isIntersecting && formEl.style.display !== "none");
     }).observe(payStep);
+  })();
+
+  // Sugerencias del mismo vehículo: otras piezas reales y disponibles del auto de donde salió lo que está en el carrito.
+  (function sugerencias() {
+    var SB = "https://zlyforhywunqhitrdreo.supabase.co/rest/v1/";
+    var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw";
+    var H = { headers: { apikey: KEY, Authorization: "Bearer " + KEY } };
+    var box = document.getElementById("co-sug"), list = document.getElementById("co-sug-list");
+    var cart = getCart();
+    if (!box || !cart.length) return;
+    var q = function (s) { return '"' + String(s).replace(/["\\]/g, "") + '"'; };
+    var skus = cart.map(function (i) { return i.sku; });
+    var mini = function (u) { var m = String(u || "").match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? m[1] + "-t.webp" : u; };
+    fetch(SB + "products?select=vehiculo_id&sku=in.(" + skus.map(q).join(",") + ")", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+      var veh = rows.map(function (r) { return r.vehiculo_id; }).filter(function (v, i, a) { return v != null && a.indexOf(v) === i; });
+      if (!veh.length) return null;
+      return fetch(SB + "products?select=sku,name,slug,price_sale,images,part_status&is_active=eq.true&stock=gt.0&price_sale=gt.0&vehiculo_id=in.(" + veh.join(",") + ")&sku=not.in.(" + skus.map(q).join(",") + ")&order=price_sale.asc&limit=60", H).then(function (r) { return r.ok ? r.json() : []; });
+    }).then(function (items) {
+      if (!items || !items.length) return;
+      items = items.filter(function (p) { return p.part_status !== "vendida" && p.part_status !== "no_disponible" && p.slug; });
+      var foto = function (p) { return Array.isArray(p.images) ? p.images.filter(function (u) { return typeof u === "string" && u && !/favicon|placeholder|logo/i.test(u); })[0] : null; };
+      var sub = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+      var falta = isFinite(GRATIS_DESDE) ? GRATIS_DESDE - sub : 0;
+      // Primero las que tienen foto; entre ellas, si falta poco para el despacho gratis, las que lo completan.
+      items.sort(function (a, b) {
+        var fa = foto(a) ? 0 : 1, fb = foto(b) ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        if (falta > 0) { var ca = a.price_sale >= falta ? 0 : 1, cb = b.price_sale >= falta ? 0 : 1; if (ca !== cb) return ca - cb; }
+        return a.price_sale - b.price_sale;
+      });
+      items.slice(0, 3).forEach(function (p) {
+        var row = document.createElement("div"); row.className = "co-sug-it";
+        var u = foto(p), img;
+        if (u) { img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = mini(u); img.onerror = function () { img.onerror = null; img.src = u; }; }
+        else { img = document.createElement("span"); img.className = "ph"; }
+        var tx = document.createElement("div"); tx.className = "tx";
+        var a = document.createElement("a"); a.href = "/repuesto/" + encodeURIComponent(p.slug); a.target = "_blank"; a.rel = "noopener"; a.textContent = p.name;
+        var b = document.createElement("b"); b.textContent = formatPrice(p.price_sale);
+        tx.appendChild(a); tx.appendChild(b);
+        if (falta > 0 && p.price_sale >= falta) { var em = document.createElement("em"); em.textContent = "Con esta pieza su despacho en Santiago queda gratis"; tx.appendChild(em); }
+        var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "+ Agregar";
+        btn.addEventListener("click", function () {
+          var c = getCart();
+          if (!c.some(function (x) { return x.sku === p.sku; })) c.push({ sku: p.sku, name: p.name, price: Number(p.price_sale), qty: 1 });
+          if (window.apcCart && window.apcCart.save) window.apcCart.save(c); else try { localStorage.setItem("apc_cart_v1", JSON.stringify(c)); } catch (e) {}
+          btn.disabled = true; btn.textContent = "✓ Agregada";
+          try { gtag("event", "add_to_cart", { currency: "CLP", value: Number(p.price_sale), items: [{ item_id: p.sku, item_name: p.name, price: Number(p.price_sale), quantity: 1 }], origen: "checkout_mismo_auto" }); } catch (e) {}
+          renderCart(); updateSummary(); guide();
+        });
+        row.appendChild(img); row.appendChild(tx); row.appendChild(btn); list.appendChild(row);
+      });
+      if (list.children.length) { box.hidden = false; guide(); }
+    }).catch(function () {});
   })();
 
   renderCart();
