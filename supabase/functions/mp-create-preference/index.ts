@@ -149,6 +149,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       if (!q.ok) return json({ error: q.error }, 400);
       shipping = q.shipping;
       carrier = q.carrier;
+      if (q.carrier_nombre) (delivery.shipping_address as Record<string, unknown>).carrier_nombre = q.carrier_nombre;
       delivery.shipping_status = q.shipping_status;
       delivery.shipping_address.comuna = q.comuna;
       delivery.shipping_address.modalidad = q.modalidad;

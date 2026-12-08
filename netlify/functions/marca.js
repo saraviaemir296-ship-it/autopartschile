@@ -58,7 +58,7 @@ const faqHtml = (faq) => `<div class="md-faq" style="margin-top:2rem"><h2>Pregun
 const cta = (txt) => `<p class="md-cta"><a class="md-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Cotizar por WhatsApp con mi patente</a><a class="md-tel" href="tel:+${WA}">Llamar</a><span>Manda tu patente y la pieza. Respondemos Lun a Vie 10:00-18:00 y Sáb 10:00-15:30.</span></p>`;
 const FAQ_COMUN = [
   ['¿Los repuestos tienen garantía?', 'Sí: los repuestos mecánicos tienen garantía de funcionamiento de 7 días. Las piezas eléctricas y electrónicas se prueban antes de la entrega y te mandamos video. Antes de comprar te enviamos fotos o video de la pieza.'],
-  ['¿Hacen envíos a regiones?', 'Sí. Despachamos a todo Chile por Starken, Chilexpress o Blue Express. También se puede retirar en Av. Lo Blanco 1072, La Pintana, de lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:30.'],
+  ['¿Hacen envíos a regiones?', 'Sí. Despachamos a todo Chile por Starken, Chilexpress, Blue Express o TVP. También se puede retirar en Av. Lo Blanco 1072, La Pintana, de lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:30.'],
   ['¿Cómo pago?', 'Con Webpay (débito o crédito) en la web, Mercado Pago, transferencia o efectivo en el local.'],
 ];
 
