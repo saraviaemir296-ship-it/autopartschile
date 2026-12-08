@@ -123,7 +123,7 @@ type Carrier = typeof CARRIERS_POR_PAGAR[number];
 
 // Política publicada (aprobada por Emir 2026-12-08): en la RM, compras desde este monto tienen despacho
 // ECONÓMICO gratis (2 a 4 días hábiles o sábado). Al otro día hábil se paga la tarifa de la comuna.
-export const GRATIS_ECO_DESDE = 50000;
+export const GRATIS_ECO_DESDE = 40000;
 
 export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown, modalidadPedida?: unknown, subtotal = 0):
   { ok: true; modalidad: "express" | "economico" | "por_pagar"; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: Carrier | null; comuna: string } | { ok: false; error: string } {

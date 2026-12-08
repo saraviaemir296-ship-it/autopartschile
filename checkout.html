@@ -61,6 +61,17 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-pay-btn:disabled{opacity:.55;cursor:not-allowed}
 .co-global-error{color:#c0392b;font-size:.85rem;margin-top:.7rem;display:none;text-align:center}
 .co-hint{font-size:.78rem;color:#888;margin-top:-.4rem;margin-bottom:.9rem}
+.co-progress{list-style:none;display:flex;gap:.4rem;margin:0 0 1rem;padding:0;counter-reset:x}.co-progress li{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:#999;position:relative}.co-progress li::before{content:"";position:absolute;top:13px;left:calc(-50% + 16px);right:calc(50% + 16px);height:3px;border-radius:3px;background:var(--gray-border);transition:background .4s}.co-progress li:first-child::before{display:none}.co-progress li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--gray-border);color:#999;font-size:.8rem;transition:all .3s}.co-progress li.active{color:var(--black)}.co-progress li.active i{border-color:var(--red);color:var(--red)}.co-progress li.done{color:#1a8f3c}.co-progress li.done i{background:#1a8f3c;border-color:#1a8f3c;color:#fff;animation:coPop .45s}.co-progress li.done::before,.co-progress li.active::before{background:#1a8f3c}
+@keyframes coPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.co-step.done h2 .n{background:#1a8f3c;font-size:0;animation:coPop .45s}.co-step.done h2 .n::after{content:"✓";font-size:.85rem}
+.co-field.ok input,.co-field.ok select{border-color:#1a8f3c;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a8f3c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat right .6rem center/16px;padding-right:2rem}
+.co-field.ok select{background-position:right 1.6rem center}
+.co-free{margin-top:.9rem;background:#fff8e6;border:1px solid #f4dc9c;border-radius:10px;padding:.65rem .8rem;font-size:.84rem;color:#5c4400;line-height:1.35}.co-free a{color:var(--red);font-weight:700}.co-free-bar{height:8px;background:#f1e3bd;border-radius:8px;margin-top:.45rem;overflow:hidden}.co-free-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#1a8f3c);border-radius:8px;transition:width .7s cubic-bezier(.2,.8,.2,1)}.co-free.won{background:#effaf2;border-color:#bfe5c9;color:#1d4d2b}.co-free.won .co-free-bar span{background:#1a8f3c}.co-free.won .co-free-txt{animation:coPop .5s}
+.co-summary-row.save{color:#1a8f3c;font-weight:800}
+.co-pay-btn .i{width:16px;height:16px;vertical-align:-3px;margin-right:.3rem}
+.co-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem .9rem;margin:.2rem 0 .6rem;font-size:.75rem;color:#555}.co-trust span{display:inline-flex;align-items:center;gap:.25rem}.co-trust .i{width:14px;height:14px;color:#1a8f3c}
+.co-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--gray-border);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:.8rem}.co-sticky.on{display:flex}.co-sticky small{display:block;font-size:.72rem;color:#666}.co-sticky b{font-size:1.05rem}.co-sticky button{background:var(--red);color:#fff;border:none;border-radius:10px;padding:.7rem 1.1rem;font-weight:800;font-size:.92rem;cursor:pointer}
+@media(min-width:900px){.co-sticky{display:none!important}}
 </style>
 </head>
 <body>
@@ -83,10 +94,12 @@ gtag('config', 'G-TXKXWQCTZ1');
 </div>
 
 <form id="co-form" style="display:none">
+  <ol class="co-progress" id="co-progress" aria-label="Pasos de la compra"><li data-s="datos" class="active"><i>1</i>Tus datos</li><li data-s="entrega"><i>2</i>Entrega</li><li data-s="pago"><i>3</i>Pago</li></ol>
 
   <div class="co-step">
     <h2><span class="n">1</span>Tu pedido</h2>
     <div id="co-cart-items"></div>
+    <div class="co-free" id="co-free" style="display:none"><div class="co-free-txt" id="co-free-txt"></div><div class="co-free-bar"><span id="co-free-fill"></span></div></div>
   </div>
 
   <div class="co-step">
@@ -148,6 +161,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <h2><span class="n">4</span>Resumen</h2>
     <div class="co-summary-row"><span>Productos</span><span id="co-sum-products">$0</span></div>
     <div class="co-summary-row"><span>Despacho</span><span id="co-sum-shipping">$0</span></div>
+    <div class="co-summary-row save" id="co-sum-save" style="display:none"><span>Ahorras en despacho</span><span id="co-sum-save-v"></span></div>
     <div class="co-summary-row total"><span id="co-sum-total-label">Total</span><span id="co-sum-total">$0</span></div>
     <div class="co-disclaimer" id="co-disclaimer" style="display:none"></div>
   </div>
@@ -155,8 +169,9 @@ gtag('config', 'G-TXKXWQCTZ1');
   <div class="co-step">
     <h2><span class="n">5</span>Método de pago</h2>
     <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem;color:#333;margin:0 0 1rem;line-height:1.4"><input type="checkbox" name="acepta_usado" required style="margin-top:.2rem;flex-shrink:0"> <span>Entiendo que los repuestos son <b>usados</b> y que tienen <b>7 días de garantía</b>, excepto las piezas eléctricas y electrónicas, que no tienen garantía posventa. <a href="/garantias" target="_blank" rel="noopener" style="color:#D10B0C">Ver condiciones de venta</a></span></label>
-    <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago">Pagar con Mercado Pago &rarr;</button>
-    <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn">Pagar con Webpay Plus &rarr;</button>
+    <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago" data-label="con Mercado Pago"><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg><span>Pagar con Mercado Pago</span> &rarr;</button>
+    <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn" data-label="con Webpay"><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg><span>Pagar con Webpay Plus</span> &rarr;</button>
+    <div class="co-trust"><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg>Pago seguro</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg>Envío protegido</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg>Foto y video antes de enviar</span></div>
     <p class="co-webpay-note" id="co-webpay-note" style="display:none;font-size:.85rem;color:#888;text-align:center;margin:.4rem 0 0">&iquest;Prefieres Webpay o transferencia? <a href="https://wa.me/56953817335" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;text-decoration:none">Escr&iacute;benos por WhatsApp</a></p>
     <p style="font-size:.85rem;color:#444;text-align:center;margin:.6rem 0 0">&iquest;Pagas por transferencia? Tienes <b>5% de descuento</b> en los productos. <a href="https://wa.me/56953817335?text=Hola%2C%20quiero%20pagar%20por%20transferencia" target="_blank" rel="noopener" style="color:#128C7E;font-weight:700">Escr&iacute;benos por WhatsApp</a></p>
     <p class="co-global-error" id="co-global-error"></p>
@@ -164,13 +179,14 @@ gtag('config', 'G-TXKXWQCTZ1');
   </div>
 
 </form>
+<div class="co-sticky" id="co-sticky"><div><small id="co-sticky-lbl">Total</small><b id="co-sticky-total">$0</b></div><button type="button" id="co-sticky-btn">Continuar &rarr;</button></div>
 
 </div></section>
 
 <footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href='/catalogo'>Repuestos Suzuki</a></li><li><a href='/vehiculos-en-desarme'>Vehículos en Desarme</a></li><li><a href='/catalogo#kia'>Repuestos Kia</a></li><li><a href='/catalogo#hyundai'>Repuestos Hyundai</a></li><li><a href='/catalogo#chevrolet'>Repuestos Chevrolet</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href='/garantias'>Condiciones y Devoluciones</a></li><li><a href='/envios'>Envíos a Todo Chile</a></li><li><a href='/metodos-de-pago'>Métodos de Pago</a></li><li><a href='/como-comprar'>Cómo Comprar</a></li><li><a href='/por-que-elegirnos'>¿Por qué Elegirnos?</a></li><li><a href='/faq'>Preguntas Frecuentes</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p></div></div></footer>
 <a href="https://wa.me/56953817335?text=Hola%2C%20necesito%20cotizar%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
 <script src="/cart.js" defer></script>
-<script src="/js/tarifas-despacho.js?v=20261208c"></script>
+<script src="/js/tarifas-despacho.js?v=20261208d"></script>
 <script>
 (function () {
   "use strict";
@@ -540,11 +556,107 @@ gtag('config', 'G-TXKXWQCTZ1');
         globalErrorEl.style.display = "block";
         btns.forEach(function (b) { b.disabled = false; });
         clickedBtn.textContent = originalText;
+        guide();
       });
   });
 
+  // Guía de compra: pasos, barra de despacho gratis, checks verdes, total en el botón y barra fija.
+  var LOCK = '<svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg>';
+  function fieldOk(name, v) {
+    v = String(v || "").trim();
+    if (name === "rut") return validRut(v);
+    if (name === "email") return validEmail(v);
+    if (name === "phone") return validPhone(v);
+    if (name === "comuna_rm") return typeof TARIFAS[v] === "number";
+    if (name === "direccion") return v.length >= 4;
+    return v.length > 0;
+  }
+  var lastDone = {};
+  function guide() {
+    var cart = getCart();
+    if (!cart.length) return;
+    var sub = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+    var opt = currentOpt();
+    var fd = new FormData(formEl);
+    // Barra de despacho gratis (solo tiene sentido en Santiago)
+    var fb = document.getElementById("co-free");
+    if (opt === "regiones" || opt === "pickup" || !isFinite(GRATIS_DESDE)) fb.style.display = "none";
+    else {
+      var won = sub >= GRATIS_DESDE;
+      fb.style.display = "block";
+      fb.classList.toggle("won", won);
+      document.getElementById("co-free-txt").innerHTML = won
+        ? "🎉 <b>¡Tienes despacho GRATIS en Santiago!</b> Llega en 2 a 4 días hábiles o el sábado."
+        : "Te faltan <b>" + formatPrice(GRATIS_DESDE - sub) + "</b> para despacho <b>GRATIS</b> en Santiago. <a href=\"/catalogo\">Ver más repuestos</a>";
+      document.getElementById("co-free-fill").style.width = Math.min(100, Math.round(sub / GRATIS_DESDE * 100)) + "%";
+    }
+    // Despacho y ahorro
+    var ship = null, save = 0;
+    if (opt === "pickup" || opt === "regiones") ship = 0;
+    else if (opt === "santiago") {
+      var fee = TARIFAS[comunaRM.value], eco0 = TARIFAS_ECO[comunaRM.value];
+      if (typeof fee === "number") {
+        var gratis = sub >= GRATIS_DESDE;
+        var isEco = typeof eco0 === "number" && (gratis || eco0 < fee) && currentModalidad() === "economico";
+        ship = isEco ? (gratis ? 0 : eco0) : fee;
+        if (isEco && gratis) save = eco0;
+      }
+    }
+    var saveRow = document.getElementById("co-sum-save");
+    saveRow.style.display = save > 0 ? "flex" : "none";
+    document.getElementById("co-sum-save-v").textContent = formatPrice(save);
+    var total = ship === null ? null : sub + ship;
+    formEl.querySelectorAll(".co-pay-btn").forEach(function (b) {
+      if (b.disabled) return;
+      b.innerHTML = LOCK + "<span>Pagar " + (total !== null ? formatPrice(total) + " " : "") + b.getAttribute("data-label") + "</span> &rarr;";
+    });
+    // Checks verdes en cada campo bien llenado
+    ["first_name", "last_name", "rut", "email", "phone", "comuna_rm", "region", "comuna", "direccion"].forEach(function (k) {
+      var f = formEl.querySelector('[data-field="' + k + '"]');
+      if (f) f.classList.toggle("ok", fieldOk(k, fd.get(k)));
+    });
+    // Pasos
+    var datos = ["first_name", "last_name", "rut", "email", "phone"].every(function (k) { return fieldOk(k, fd.get(k)); });
+    var entrega = opt === "pickup" ||
+      (opt === "santiago" && fieldOk("comuna_rm", fd.get("comuna_rm")) && fieldOk("direccion", fd.get("direccion"))) ||
+      (opt === "regiones" && fieldOk("region", fd.get("region")) && fieldOk("comuna", fd.get("comuna")) && fieldOk("direccion", fd.get("direccion")));
+    var pago = !!fd.get("acepta_usado");
+    var st = { datos: datos, entrega: entrega, pago: pago }, firstOpen = null;
+    document.querySelectorAll("#co-progress li").forEach(function (li) {
+      var k = li.getAttribute("data-s");
+      li.classList.toggle("done", st[k]);
+      if (!st[k] && !firstOpen) firstOpen = k;
+      li.classList.toggle("active", firstOpen === k && !st[k]);
+    });
+    var steps = formEl.querySelectorAll(".co-step");
+    var map = [true, datos, entrega, total !== null, pago];
+    steps.forEach(function (el, i) { el.classList.toggle("done", !!map[i]); });
+    // Barra fija (móvil)
+    document.getElementById("co-sticky-total").textContent = formatPrice(total !== null ? total : sub);
+    document.getElementById("co-sticky-lbl").textContent = total === null ? "Productos" : (opt === "regiones" ? "Total (flete por pagar)" : "Total");
+    document.getElementById("co-sticky-btn").innerHTML = firstOpen ? "Continuar &rarr;" : "Ir a pagar &rarr;";
+    guide.target = firstOpen === "datos" ? steps[1] : firstOpen === "entrega" ? steps[2] : steps[4];
+  }
+  formEl.addEventListener("input", guide);
+  formEl.addEventListener("change", function () { setTimeout(guide, 0); });
+  document.getElementById("co-sticky-btn").addEventListener("click", function () {
+    var t = guide.target || formEl.querySelectorAll(".co-step")[4];
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    var inp = t.querySelector("input:not([type=hidden]):not([type=radio]):not([type=checkbox]),select");
+    if (inp && !inp.value) setTimeout(function () { inp.focus({ preventScroll: true }); }, 450);
+  });
+  (function () {
+    var sticky = document.getElementById("co-sticky");
+    var payStep = formEl.querySelectorAll(".co-step")[4];
+    if (!("IntersectionObserver" in window) || !payStep) return;
+    new IntersectionObserver(function (es) {
+      sticky.classList.toggle("on", !es[0].isIntersecting && formEl.style.display !== "none");
+    }).observe(payStep);
+  })();
+
   renderCart();
   updateSummary();
+  guide();
 })();
 </script>
 <script>(function(){var header=document.querySelector(".header");if(!header)return;var ticking=false;function onScroll(){if(!ticking){window.requestAnimationFrame(function(){header.classList.toggle("is-scrolled",window.scrollY>30);ticking=false;});ticking=true;}}window.addEventListener("scroll",onScroll,{passive:true});onScroll();})();</script>
