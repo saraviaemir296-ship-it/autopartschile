@@ -23,6 +23,19 @@
   status = 301
   force = true
 
+# 08-12: sin formulario de cotización (Emir pidió compra directa). La página antigua lleva al catálogo.
+[[redirects]]
+  from = "/cotizacion"
+  to = "/catalogo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cotizacion.html"
+  to = "/catalogo"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/repuestos-suzuki-swift-12-k12b-plata"
   to = "/repuestos-suzuki-swift-14-k14b-plata"

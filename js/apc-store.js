@@ -702,6 +702,10 @@
     var fEls = document.querySelectorAll('[data-apc-finder]'), nEls = document.querySelectorAll('[data-apc-catnav]');
     var rEl = document.querySelector('[data-apc-rows]'), cEl = document.querySelector('[data-apc-catalog]'), pEl = document.querySelector('[data-apc-promo]');
     document.querySelectorAll('[data-apc-ask]').forEach(askForm);
+    // 08-12: Emir pidió compra directa, sin formularios de cotización. Solo un aviso con enlace a WhatsApp.
+    document.querySelectorAll('[data-apc-nohay]').forEach(function (el) {
+      el.innerHTML = '<div class="apc-nohay"><p><b>¿No encuentra la pieza publicada?</b> Tenemos más repuestos en bodega de los que aparecen en la web. Consúltenos por WhatsApp con la marca, el modelo y el año de su vehículo.</p><a class="apc-btn apc-btn-wa-full" href="' + waLink('Hola, busco un repuesto que no encontré en la web: ') + '" target="_blank" rel="noopener"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>';
+    });
     if (!fEls.length && !nEls.length && !rEl && !cEl && !pEl) return;
     // Esqueleto mientras carga el catálogo (03-12-2026): la página no se ve vacía ni salta al llegar los datos.
     [[cEl, 8], [rEl, 4]].forEach(function (x) {
