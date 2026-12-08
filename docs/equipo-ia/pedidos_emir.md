@@ -27,12 +27,12 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 13 | Confirmar compatibilidad con **foto del padrón + foto de la pieza con su número de parte (OEM)**, no con patente: checkout (VIN opcional + botón para mandar las fotos por WhatsApp), todas las fichas y todo el sitio | ✅ |
 | 14 | **La patente no se publica**: fuera de todo texto público (sitio, llms.txt, ficha de marca, texto de Mercado Libre). Las 1.604 descripciones de productos que dicen "confirma con tu patente" quedan en `sql_quitar_patente_descripciones.sql` | ✅ sitio · ✅ base de datos (1.613 descripciones cambiadas el 08-12) |
 | 15 | Despacho gratis en la RM **sobre $40.000** en las descripciones de productos (antes $50.000) | ✅ 352 descripciones cambiadas el 08-12 (solo la frase de despacho, ningún precio) |
-| 16 | Portada en celular que guíe y den ganas de comprar, con textos formales: elegir marca → modelo con un toque (cifras reales y fotos), categorías con íconos, "Continuar con su vehículo", cinta de despacho gratis, etiquetas "Pieza única" y "Envío gratis en Santiago" en todas las tarjetas | ✅ en la rama, falta "sí, publica" |
+| 16 | Portada en celular que guíe y den ganas de comprar, con textos formales: elegir marca → modelo con un toque (cifras reales y fotos), categorías con íconos, "Continuar con su vehículo", cinta de despacho gratis, etiquetas "Pieza única" y "Envío gratis en Santiago" en todas las tarjetas | ✅ publicado 08-12 |
 | 17 | "Más de 30.000 repuestos en bodega" en la portada; categorías con recortes reales de nuestras piezas; autos solo con fotos de estudio (las del patio solo en desarme); 208, Expert y Grand Cherokee agregados; lista de autos por buscar en `autos_png_a_buscar.md` | ✅ en la rama · ⏳ autos que faltan (Emir) |
 | 18 | Categoría Motores destacada en la portada del celular ("Motores completos y de ensamble", cantidad y precio desde, datos reales); Jeep retirado hasta tener una foto mejor | ✅ en la rama · ⏳ foto Jeep (Emir) |
-| 19 | Logos oficiales de Webpay y Mercado Pago en la portada del celular (los mismos del checkout) | ✅ en la rama, falta "sí, publica" |
+| 19 | Logos oficiales de Webpay y Mercado Pago en la portada del celular (los mismos del checkout) | ✅ publicado 08-12 |
 | 20 | Más logos de tarjetas en la portada: Mastercard (logo oficial) + Visa, Débito, Crédito, Transferencia en texto. Logos de bancos NO (sugiere convenio que no existe). Visa oficial pendiente del formulario de Emir | ✅ en la rama · ⏳ formulario Visa (Emir) |
-| 21 | Preguntas frecuentes y Cómo comprar: quitar Khipu, Flow, MACH, Tenpo y Amex (no están en el checkout); dejar Webpay Plus, Mercado Pago, transferencia y efectivo | ✅ en la rama, falta "sí, publica" |
+| 21 | Preguntas frecuentes y Cómo comprar: quitar Khipu, Flow, MACH, Tenpo y Amex (no están en el checkout); dejar Webpay Plus, Mercado Pago, transferencia y efectivo | ✅ publicado 08-12 |
 
 ## Políticas
 
@@ -44,5 +44,5 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 
 - ¿Los precios son con IVA incluido o netos? (para las etiquetas)
 - Aprobar el cambio de las 352 descripciones ("sobre $50.000" → "desde $40.000").
-- Aprobar la subida de las funciones de Webpay y Mercado Pago (cobro del despacho, TVP y Varmontt).
-- "sí, publica" para pasar la rama a la web, solo después de subir las funciones.
+- ✅ Funciones de Webpay y Mercado Pago subidas (08-12). Falta: compra de prueba barata de Emir.
+- ✅ Web publicada (08-12, deploy 6b175e21).
