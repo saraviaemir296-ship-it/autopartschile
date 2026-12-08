@@ -115,12 +115,13 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     let shipping = 0;
     let carrier: string | null = null;
     if (delivery.method === "home_delivery") {
-      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier);
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad);
       if (!q.ok) return json({ error: q.error }, 400);
       shipping = q.shipping;
       carrier = q.carrier;
       delivery.shipping_status = q.shipping_status;
       delivery.shipping_address.comuna = q.comuna;
+      delivery.shipping_address.modalidad = q.modalidad;
     }
 
     const supabase = createClient(SUPABASE_URL, getServiceRoleKey(), { auth: { persistSession: false } });
@@ -212,7 +213,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const mpPayload = {
       items: [
         ...orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
-        ...(shipping > 0 ? [{ title: `Despacho a ${delivery.shipping_address.comuna}`, quantity: 1, unit_price: shipping, currency_id: "CLP" }] : []),
+        ...(shipping > 0 ? [{ title: `Despacho ${delivery.shipping_address.modalidad === "economico" ? "económico " : ""}a ${delivery.shipping_address.comuna}`, quantity: 1, unit_price: shipping, currency_id: "CLP" }] : []),
       ],
       payer: {
         email,

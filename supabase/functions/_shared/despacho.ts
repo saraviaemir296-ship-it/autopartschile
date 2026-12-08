@@ -56,6 +56,62 @@ export const TARIFAS_RM: Record<string, number> = {
  "Alhué": 129000
 };
 
+// Despacho económico (sin apuro): entrega en 2 a 4 días hábiles en nuestra ruta o el sábado.
+export const TARIFAS_RM_ECO: Record<string, number> = {
+ "La Pintana": 5000,
+ "El Bosque": 5000,
+ "San Bernardo": 6000,
+ "San Ramón": 6000,
+ "La Granja": 8000,
+ "La Cisterna": 8000,
+ "Puente Alto": 8000,
+ "La Florida": 9000,
+ "San Miguel": 9000,
+ "San Joaquín": 11000,
+ "Pirque": 11000,
+ "Lo Espejo": 11000,
+ "Macul": 11000,
+ "Calera de Tango": 12000,
+ "Padre Hurtado": 13000,
+ "Pedro Aguirre Cerda": 14000,
+ "Peñalolén": 14000,
+ "Cerrillos": 14000,
+ "Ñuñoa": 14000,
+ "Maipú": 15000,
+ "La Reina": 16000,
+ "Providencia": 17000,
+ "Las Condes": 17000,
+ "Estación Central": 17000,
+ "Santiago": 18000,
+ "Quinta Normal": 18000,
+ "Vitacura": 18000,
+ "Independencia": 18000,
+ "Peñaflor": 18000,
+ "Lo Prado": 19000,
+ "Recoleta": 20000,
+ "Pudahuel": 20000,
+ "Buin": 20000,
+ "Cerro Navia": 20000,
+ "Conchalí": 21000,
+ "Renca": 21000,
+ "Huechuraba": 22000,
+ "San José de Maipo": 23000,
+ "Lo Barnechea": 23000,
+ "Talagante": 24000,
+ "Paine": 24000,
+ "Quilicura": 25000,
+ "El Monte": 28000,
+ "Isla de Maipo": 32000,
+ "Lampa": 33000,
+ "Colina": 34000,
+ "Curacaví": 39000,
+ "Melipilla": 40000,
+ "María Pinto": 44000,
+ "Tiltil": 51000,
+ "San Pedro": 63000,
+ "Alhué": 78000
+};
+
 const norm = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 const POR_NORM = new Map(Object.entries(TARIFAS_RM).map(([c, v]) => [norm(c), { comuna: c, tarifa: v }]));
 
@@ -65,13 +121,14 @@ export function esRM(region: unknown) { return /metropolitana/.test(norm(region)
 export const CARRIERS_POR_PAGAR = ["starken", "chilexpress", "bluexpress"] as const;
 type Carrier = typeof CARRIERS_POR_PAGAR[number];
 
-export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown):
-  { ok: true; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: Carrier | null; comuna: string } | { ok: false; error: string } {
+export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown, modalidadPedida?: unknown):
+  { ok: true; modalidad: "express" | "economico" | "por_pagar"; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: Carrier | null; comuna: string } | { ok: false; error: string } {
   if (esRM(region)) {
     const hit = POR_NORM.get(norm(comuna));
     if (!hit) return { ok: false, error: "Comuna de la Región Metropolitana no reconocida" };
-    return { ok: true, shipping: hit.tarifa, shipping_status: "quoted", carrier: null, comuna: hit.comuna };
+    const eco = modalidadPedida === "economico" && TARIFAS_RM_ECO[hit.comuna] < hit.tarifa;
+    return { ok: true, modalidad: eco ? "economico" : "express", shipping: eco ? TARIFAS_RM_ECO[hit.comuna] : hit.tarifa, shipping_status: "quoted", carrier: null, comuna: hit.comuna };
   }
   const carrier: Carrier = (CARRIERS_POR_PAGAR as readonly string[]).includes(String(carrierPedido)) ? (carrierPedido as Carrier) : "starken";
-  return { ok: true, shipping: 0, shipping_status: "pending_quote", carrier, comuna: String(comuna ?? "").slice(0, 80) };
+  return { ok: true, modalidad: "por_pagar", shipping: 0, shipping_status: "pending_quote", carrier, comuna: String(comuna ?? "").slice(0, 80) };
 }

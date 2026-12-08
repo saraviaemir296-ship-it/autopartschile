@@ -44,6 +44,9 @@ gtag('config', 'G-TXKXWQCTZ1');
 #co-address-fields.show{display:block}
 .co-tag{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:800;color:var(--red);background:#fff0f0;border-radius:999px;padding:.1rem .5rem;vertical-align:middle}
 .co-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.co-chips label{display:flex;align-items:center;justify-content:center;gap:.3rem;border:1.5px solid var(--gray-border);border-radius:999px;padding:.45rem .3rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}.co-chips label:has(input:checked){border-color:var(--red);background:#fff6f6}.co-chips input{margin:0}
+.co-chips img{height:18px;width:auto;max-width:70px;object-fit:contain}.co-chips label:has(img) span{font-size:.72rem}
+.co-chips-2{grid-template-columns:1fr 1fr}.co-chips-2 label{position:relative}.co-chips-2 input{position:absolute;opacity:0;pointer-events:none}.co-chips-2 label{white-space:normal;text-align:center;border-radius:10px;padding:.5rem .4rem;line-height:1.25}.co-chips-2 b{color:var(--red)}
+#co-address-fields.is-santiago #co-speed.on{display:block!important}
 #co-address-fields .co-only-santiago,#co-address-fields .co-only-regiones{display:none}#co-address-fields.is-santiago .co-only-santiago,#co-address-fields.is-regiones .co-only-regiones{display:block}
 .co-summary-row{display:flex;justify-content:space-between;font-size:.9rem;padding:.4rem 0;color:#444}
 .co-summary-row.total{font-size:1.1rem;font-weight:800;color:var(--black);border-top:1px solid var(--gray-border);margin-top:.5rem;padding-top:.7rem}
@@ -102,7 +105,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <h2><span class="n">3</span>¿Cómo lo recibes?</h2>
     <label class="co-delivery-opt" id="opt-santiago">
       <input type="radio" name="delivery_opt" value="santiago">
-      <div><div class="label">Despacho en Santiago <span class="co-tag">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>. Valor fijo según tu comuna.</div></div>
+      <div><div class="label">Despacho en Santiago <span class="co-tag">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>, o elige <b>económico</b> si no tienes apuro (2 a 4 días hábiles o el sábado). Valor fijo según tu comuna.</div></div>
     </label>
     <label class="co-delivery-opt" id="opt-regiones">
       <input type="radio" name="delivery_opt" value="regiones">
@@ -116,15 +119,19 @@ gtag('config', 'G-TXKXWQCTZ1');
 
     <div id="co-address-fields">
       <div class="co-field co-only-santiago" data-field="comuna_rm"><label for="co-comuna-rm">Comuna</label><select id="co-comuna-rm" name="comuna_rm"><option value="">Selecciona tu comuna</option></select><p class="co-error-text">Elige tu comuna.</p></div>
+      <div class="co-field co-only-santiago" id="co-speed" style="display:none"><label>¿Cuándo lo necesitas?</label><div class="co-chips co-chips-2">
+          <label><input type="radio" name="modalidad" value="express" checked><span>Al otro día hábil<br><b id="co-fee-express"></b></span></label>
+          <label id="co-eco-opt"><input type="radio" name="modalidad" value="economico"><span>Económico · 2 a 4 días o sábado<br><b id="co-fee-eco"></b></span></label>
+      </div></div>
       <div class="co-only-regiones">
         <div class="co-row2">
           <div class="co-field" data-field="region"><label for="co-region">Región</label><select id="co-region" name="region" autocomplete="address-level1"><option value="">Selecciona</option><option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option><option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option><option>Libertador General Bernardo O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option><option>Los Ríos</option><option>Los Lagos</option><option>Aysén del General Carlos Ibáñez del Campo</option><option>Magallanes y de la Antártica Chilena</option></select><p class="co-error-text">Elige tu región.</p></div>
           <div class="co-field" data-field="comuna"><label for="co-comuna">Comuna o ciudad</label><input id="co-comuna" type="text" name="comuna" autocomplete="address-level2"><p class="co-error-text">Ingresa tu comuna.</p></div>
         </div>
         <div class="co-field"><label>Empresa de envío</label><div class="co-chips">
-          <label><input type="radio" name="carrier" value="starken" checked> Starken</label>
-          <label><input type="radio" name="carrier" value="chilexpress"> Chilexpress</label>
-          <label><input type="radio" name="carrier" value="bluexpress"> Blue Express</label>
+          <label><input type="radio" name="carrier" value="starken" checked><img src="/img/envios/starken.png" alt="" onerror="this.remove()"><span>Starken</span></label>
+          <label><input type="radio" name="carrier" value="chilexpress"><img src="/img/envios/chilexpress.png" alt="" onerror="this.remove()"><span>Chilexpress</span></label>
+          <label><input type="radio" name="carrier" value="bluexpress"><img src="/img/envios/bluexpress.png" alt="" onerror="this.remove()"><span>Blue Express</span></label>
         </div></div>
       </div>
       <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección (calle y número)</label><input id="co-direccion" type="text" name="direccion" placeholder="Ej: Av. Lo Blanco 1072" autocomplete="street-address"><p class="co-error-text">Ingresa calle y número.</p></div>
@@ -161,7 +168,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 <footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href='/catalogo'>Repuestos Suzuki</a></li><li><a href='/vehiculos-en-desarme'>Vehículos en Desarme</a></li><li><a href='/catalogo#kia'>Repuestos Kia</a></li><li><a href='/catalogo#hyundai'>Repuestos Hyundai</a></li><li><a href='/catalogo#chevrolet'>Repuestos Chevrolet</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href='/garantias'>Condiciones y Devoluciones</a></li><li><a href='/envios'>Envíos a Todo Chile</a></li><li><a href='/metodos-de-pago'>Métodos de Pago</a></li><li><a href='/como-comprar'>Cómo Comprar</a></li><li><a href='/por-que-elegirnos'>¿Por qué Elegirnos?</a></li><li><a href='/faq'>Preguntas Frecuentes</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p></div></div></footer>
 <a href="https://wa.me/56953817335?text=Hola%2C%20necesito%20cotizar%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
 <script src="/cart.js" defer></script>
-<script src="/js/tarifas-despacho.js?v=20261208a"></script>
+<script src="/js/tarifas-despacho.js?v=20261208b"></script>
 <script>
 (function () {
   "use strict";
@@ -279,6 +286,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   // Entrega: 3 opciones (santiago / regiones / pickup). La tarifa de Santiago viene de
   // /js/tarifas-despacho.js solo para mostrarla; el cobro real lo calcula el servidor.
   var TARIFAS = window.APC_TARIFAS_RM || {};
+  var TARIFAS_ECO = window.APC_TARIFAS_RM_ECO || {};
   var DKEY = "apc_checkout_delivery";
   var comunaRM = document.getElementById("co-comuna-rm");
   var regionSel = document.getElementById("co-region");
@@ -297,6 +305,10 @@ gtag('config', 'G-TXKXWQCTZ1');
   function currentDeliveryMethod() {
     var o = currentOpt();
     return o === "santiago" || o === "regiones" ? "home_delivery" : "pickup";
+  }
+  function currentModalidad() {
+    var c = formEl.querySelector('input[name="modalidad"]:checked');
+    return c ? c.value : "express";
   }
   function currentCarrier() {
     var c = formEl.querySelector('input[name="carrier"]:checked');
@@ -319,10 +331,22 @@ gtag('config', 'G-TXKXWQCTZ1');
     disclaimerEl.style.display = "block";
     if (opt === "santiago") {
       var fee = TARIFAS[comunaRM.value];
+      var feeEco = TARIFAS_ECO[comunaRM.value];
+      var speedBox = document.getElementById("co-speed");
+      var hayEco = typeof feeEco === "number" && feeEco < fee;
+      speedBox.classList.toggle("on", typeof fee === "number");
+      document.getElementById("co-eco-opt").style.display = hayEco ? "" : "none";
+      if (!hayEco) formEl.querySelector('input[name="modalidad"][value="express"]').checked = true;
       if (typeof fee === "number") {
-        sumShipping.textContent = formatPrice(fee);
-        sumTotal.textContent = formatPrice(subtotal + fee);
-        disclaimerEl.textContent = "Despacho a " + comunaRM.value + ": llega al otro día hábil. Te avisamos por WhatsApp cuando salga.";
+        document.getElementById("co-fee-express").textContent = formatPrice(fee);
+        document.getElementById("co-fee-eco").textContent = hayEco ? formatPrice(feeEco) : "";
+        var eco = hayEco && currentModalidad() === "economico";
+        var f = eco ? feeEco : fee;
+        sumShipping.textContent = formatPrice(f);
+        sumTotal.textContent = formatPrice(subtotal + f);
+        disclaimerEl.textContent = eco
+          ? "Despacho económico a " + comunaRM.value + ": llega en 2 a 4 días hábiles o el sábado, en nuestra ruta. Te avisamos el día por WhatsApp."
+          : "Despacho a " + comunaRM.value + ": llega al otro día hábil. Te avisamos por WhatsApp cuando salga.";
       } else {
         sumShipping.innerHTML = '<span class="tbc">Elige tu comuna</span>';
         disclaimerEl.textContent = "Valor fijo según tu comuna. Llega al otro día hábil.";
@@ -342,14 +366,14 @@ gtag('config', 'G-TXKXWQCTZ1');
 
   formEl.addEventListener("change", function (e) {
     var n = e.target && e.target.name;
-    if (n === "delivery_opt" || n === "carrier" || n === "comuna_rm" || n === "region") updateSummary();
+    if (n === "delivery_opt" || n === "carrier" || n === "modalidad" || n === "comuna_rm" || n === "region") updateSummary();
   });
 
   // Recordar la entrega de la compra anterior (menos campos que llenar).
   function saveDelivery(fd) {
     try {
       var d = {};
-      ["delivery_opt", "comuna_rm", "region", "comuna", "carrier", "direccion", "depto", "referencia"].forEach(function (k) { d[k] = fd.get(k) || ""; });
+      ["delivery_opt", "comuna_rm", "region", "comuna", "carrier", "modalidad", "direccion", "depto", "referencia"].forEach(function (k) { d[k] = fd.get(k) || ""; });
       localStorage.setItem(DKEY, JSON.stringify(d));
     } catch (e) {}
   }
@@ -360,7 +384,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       var el = formEl.querySelector('[name="' + k + '"]');
       if (el && d[k]) el.value = d[k];
     });
-    ["delivery_opt", "carrier"].forEach(function (k) {
+    ["delivery_opt", "carrier", "modalidad"].forEach(function (k) {
       if (!d[k]) return;
       var r = formEl.querySelector('input[name="' + k + '"][value="' + d[k] + '"]');
       if (r) r.checked = true;
@@ -464,6 +488,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       delivery.depto = fd.get("depto") || null;
       delivery.referencia = fd.get("referencia") || null;
       if (opt === "regiones") delivery.carrier = currentCarrier();
+      if (opt === "santiago") delivery.modalidad = currentModalidad();
     }
     saveDelivery(fd);
 
