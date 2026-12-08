@@ -1,11 +1,11 @@
 # Peugeot 208 1.2 PureTech 2015-2019 (P208PT) — listado pieza por pieza
 
-Plateado, mecánico 5 velocidades, bencina, tracción delantera, sin turbo, 5 puertas. **Choque frontal.**
+Plateado, mecánico 5 velocidades, bencina, tracción delantera, sin turbo, 5 puertas. Frontal completo en buen estado (lata, radiador, condensador).
 
 Cómo llenarlo: en cada pieza anota **¿Está? (sí/no)**, **estado** y **precio**. Lo que tú no pongas no se publica.
 
 - ✅ = ya está en la web con ese precio (confirmado por Emir el 08-12-2026).
-- 💥 = zona del choque: revisar si sirve.
+- "Bueno" en Estado = zona frontal revisada por Emir el 08-12-2026: toda la lata, radiador y condensador sirven.
 
 
 ## Motor
@@ -47,13 +47,13 @@ Cómo llenarlo: en cada pieza anota **¿Está? (sí/no)**, **estado** y **precio
 
 | # | Pieza | ¿Está? | Estado | Precio |
 |---|---|---|---|---|
-| 26 | 💥 Radiador | | | |
-| 27 | 💥 Electroventilador | | | |
+| 26 | Radiador | | Bueno | |
+| 27 | Electroventilador | | Bueno | |
 | 28 | Bomba de agua | | | |
 | 29 | Depósito de refrigerante | | | |
 | 30 | Mangueras de radiador | | | |
 | 31 | Compresor de aire acondicionado | | | |
-| 32 | 💥 Condensador | | | |
+| 32 | Condensador | | Bueno | |
 | 33 | Evaporador | | | |
 | 34 | Caja calefactor | | | |
 | 35 | Motor ventilador calefacción | | | |
@@ -100,7 +100,7 @@ Cómo llenarlo: en cada pieza anota **¿Está? (sí/no)**, **estado** y **precio
 | 66 | Alzavidrios trasero izquierdo | | | |
 | 67 | Alzavidrios trasero derecho | | | |
 | 68 | Botonera alzavidrios | | | |
-| 69 | 💥 Bocina | | | |
+| 69 | Bocina | | Bueno | |
 | 70 | Radio con pantalla táctil | ✅ | | $200.000 |
 | 71 | Antena | | | |
 
@@ -108,33 +108,33 @@ Cómo llenarlo: en cada pieza anota **¿Está? (sí/no)**, **estado** y **precio
 
 | # | Pieza | ¿Está? | Estado | Precio |
 |---|---|---|---|---|
-| 72 | 💥 Foco delantero izquierdo | | | |
-| 73 | 💥 Foco delantero derecho | | | |
+| 72 | Foco delantero izquierdo | | Bueno | |
+| 73 | Foco delantero derecho | | Bueno | |
 | 74 | Foco trasero izquierdo | ✅ | | $130.000 |
 | 75 | Foco trasero derecho | | | |
-| 76 | 💥 Neblinero izquierdo | | | |
-| 77 | 💥 Neblinero derecho | | | |
+| 76 | Neblinero izquierdo | | Bueno | |
+| 77 | Neblinero derecho | | Bueno | |
 | 78 | Tercer stop | | | |
-| 79 | 💥 Intermitente izquierdo | | | |
-| 80 | 💥 Intermitente derecho | | | |
+| 79 | Intermitente izquierdo | | Bueno | |
+| 80 | Intermitente derecho | | Bueno | |
 | 81 | Luz de patente | | | |
 
 ## Carrocería
 
 | # | Pieza | ¿Está? | Estado | Precio |
 |---|---|---|---|---|
-| 82 | 💥 Parachoques delantero | | | |
+| 82 | Parachoques delantero | | Bueno | |
 | 83 | Parachoques trasero | | | |
-| 84 | 💥 Capot | | | |
-| 85 | 💥 Tapabarro izquierdo | | | |
-| 86 | 💥 Tapabarro derecho | | | |
+| 84 | Capot | | Bueno | |
+| 85 | Tapabarro izquierdo | | Bueno | |
+| 86 | Tapabarro derecho | | Bueno | |
 | 87 | Puerta delantera izquierdo | ✅ | | $230.000 completa / $190.000 pelada |
 | 88 | Puerta delantera derecho | | | |
 | 89 | Puerta trasera izquierdo | ✅ | | $230.000 completa / $190.000 pelada |
 | 90 | Puerta trasera derecho | | | |
 | 91 | Portalón | | | |
-| 92 | 💥 Máscara / parrilla | | | |
-| 93 | 💥 Frontal / tapa radiador | | | |
+| 92 | Máscara / parrilla | | Bueno | |
+| 93 | Frontal / tapa radiador | | Bueno | |
 | 94 | Espejo exterior izquierdo | ✅ | | $125.000 |
 | 95 | Espejo exterior derecho | | | |
 | 96 | Manilla exterior izquierdo | | | |
@@ -142,18 +142,18 @@ Cómo llenarlo: en cada pieza anota **¿Está? (sí/no)**, **estado** y **precio
 | 98 | Bisagras | | | |
 | 99 | Molduras | | | |
 | 100 | Pisaderas | | | |
-| 101 | 💥 Refuerzo parachoques | | | |
-| 102 | 💥 Cubrepolvo / guardafango interior izquierdo | | | |
-| 103 | 💥 Cubrepolvo / guardafango interior derecho | | | |
+| 101 | Refuerzo parachoques | | Bueno | |
+| 102 | Cubrepolvo / guardafango interior izquierdo | | Bueno | |
+| 103 | Cubrepolvo / guardafango interior derecho | | Bueno | |
 | 104 | Techo | | | |
-| 105 | 💥 Punta de chasis | | | |
-| 106 | 💥 Travesaño | | | |
+| 105 | Punta de chasis | | Bueno | |
+| 106 | Travesaño | | Bueno | |
 
 ## Vidrios
 
 | # | Pieza | ¿Está? | Estado | Precio |
 |---|---|---|---|---|
-| 107 | 💥 Parabrisas | | | |
+| 107 | Parabrisas | | Bueno | |
 | 108 | Luneta trasera | | | |
 | 109 | Vidrio puerta delantera izquierdo | | | |
 | 110 | Vidrio puerta delantera derecho | | | |
