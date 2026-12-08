@@ -108,6 +108,16 @@ exports.handler = async (event) => {
   const warrantyText = p.warranty || 'Sin garantía (repuesto usado)';
   // Sin garantía no siempre es pieza eléctrica: los espejos (carrocería) también se venden sin garantía posventa.
   const elecNoWarranty = !hasWarranty && !/espejo|carrocer/i.test(p.warranty || '');
+  // Señales para cerrar la compra: solo datos reales de la ficha y políticas vigentes.
+  const stockN = Number(p.stock) || 0;
+  const cierre = [];
+  if (stockN === 1) cierre.push(['Queda 1 unidad: es pieza usada, cuando se vende no vuelve.', true]);
+  else if (stockN > 1 && stockN <= 3) cierre.push([`Quedan ${stockN} unidades.`, true]);
+  if (imgs[0]) cierre.push(['Las fotos son de esta misma pieza, no de catálogo.']);
+  if (elecNoWarranty) cierre.push(['Se prueba antes de la entrega y te mandamos video.']);
+  else if (hasWarranty) cierre.push([warrantyText + '.']);
+  cierre.push([price >= 50000 ? 'Despacho GRATIS en Santiago (2 a 4 días hábiles o sábado). ¿Lo necesitas mañana? Al otro día hábil desde $5.000.' : 'Santiago: al otro día hábil desde $5.000, o económico más barato. Regiones: envío por pagar.']);
+  cierre.push(['Pago seguro con Webpay o Mercado Pago. Transferencia: 5% de descuento.']);
   const comp = p.vehicle_compatibility && typeof p.vehicle_compatibility === 'object' && !Array.isArray(p.vehicle_compatibility) ? p.vehicle_compatibility : null;
   const also = alsoList(comp);
   const compMain = comp && comp.make && comp.model ? [comp.make, comp.model, comp.engine, comp.transmission, comp.years].filter(Boolean).join(' ') : '';
@@ -230,7 +240,9 @@ exports.handler = async (event) => {
 .rp h1{font-size:1.5rem;line-height:1.2;margin:.4rem 0 .6rem}.rp-price{font-size:2rem;font-weight:800;color:var(--red);margin:.4rem 0}
 .rp-st{display:inline-block;font-size:.8rem;font-weight:700;padding:.25rem .6rem;border-radius:6px}.rp-st.ok{background:#e8f9ee;color:#15803d}.rp-st.veh{background:#fff4d6;color:#8a5a00}.rp-st.no{background:#eee;color:#666}
 .rp-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.rp-cta a,.rp-cta button{flex:1;min-width:170px;text-align:center;border:none;border-radius:10px;padding:.9rem 1rem;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none}
-.rp-add{background:var(--red);color:#fff}.rp-wa{background:#25D366;color:#fff}
+.rp-add{background:#fff;color:var(--red);border:2px solid var(--red)!important}.rp-wa{background:#25D366;color:#fff}
+.rp-cta .rp-buy{flex-basis:100%;background:var(--red);color:#fff;font-size:1.1rem;padding:1.05rem 1rem;box-shadow:0 6px 18px rgba(209,11,12,.25)}
+.rp-cierre{list-style:none;padding:0;margin:-.3rem 0 1rem;display:grid;gap:.35rem}.rp-cierre li{font-size:.86rem;color:#333;line-height:1.35;display:flex;gap:.45rem;align-items:flex-start}.rp-cierre li::before{content:"✓";color:#1a8f3c;font-weight:900}.rp-cierre li.urg{color:#b45309;font-weight:700}.rp-cierre li.urg::before{content:"●";color:#d97706}
 .rp-sticky{display:none}@media(max-width:760px){.rp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;align-items:center;gap:.5rem;padding:.55rem .75rem calc(.55rem + env(safe-area-inset-bottom));background:#111;color:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .2s}.rp-sticky.on{transform:none}.rp-sticky b{font-size:1.15rem;margin-right:auto}.rp-sticky a,.rp-sticky button{border:none;border-radius:8px;padding:.7rem .9rem;font-weight:700;font-size:.95rem;color:#fff;text-decoration:none;cursor:pointer}.rp-sticky .rs-buy{background:var(--red)}.rp-sticky .rs-wa{background:#25D366}body.rp-has-sticky .wa-float{bottom:5.2rem}}
 .rp-facts{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}.rp-facts th{text-align:left;color:#666;font-weight:600;padding:.45rem .4rem;width:38%;border-bottom:1px solid #eee}.rp-facts td{padding:.45rem .4rem;border-bottom:1px solid #eee}
 .rp-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem;margin-top:.8rem}.rp-rel a{background:#fff;border-radius:12px;padding:.6rem;text-decoration:none;color:#111;box-shadow:0 1px 6px rgba(0,0,0,.06);font-size:.85rem;font-weight:700}.rp-rel b{display:block;color:var(--red);margin-top:.3rem}
@@ -250,15 +262,16 @@ ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't
 <h1>${esc(h1)}</h1>
 <div class="rp-price">${clp(price)}</div>
 <p class="rp-resumen" style="color:#333;margin:0 0 .4rem;line-height:1.5">${esc(resumenIa)}</p>
-<div class="rp-cta">${sold ? '' : '<button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
+<div class="rp-cta">${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
 <a class="rp-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>
+${sold ? '' : `<ul class="rp-cierre">${cierre.map((x) => `<li${x[1] ? ' class="urg"' : ''}>${esc(x[0])}</li>`).join('')}</ul>`}
 <button type="button" class="apc-fav rp-fav" data-sku="${esc(p.sku)}" aria-pressed="false" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> <span>Guardar en favoritos</span></button>
 ${sold ? '' : `<div data-apc-oferta data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
 <div class="rp-trust">
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#shield></use></svg> Compra protegida</b><span>Pago con Webpay o Mercado Pago en la web, o en el local. Confirmamos stock y compatibilidad antes de despachar.</span></div>
 ${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica: sin garantía posventa</b><span>Se prueba antes de la entrega. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía posventa</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
-<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>A todo Chile con el transportista que prefieras, o retiro en La Pintana.</span></div>
-<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Medios de pago</b><span>Webpay, Mercado Pago o transferencia</span></div>
+<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $50.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress o Blue Express por pagar. Retiro gratis en La Pintana.</span></div>
+<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Medios de pago</b><span>Webpay, Mercado Pago o transferencia (5% de descuento en los productos)</span></div>
 </div>
 <a class="rp-google" href="https://www.google.com/maps?cid=17947887919721508836" target="_blank" rel="noopener"><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Ver opiniones de clientes en Google</a>
 <table class="rp-facts">${facts.map(([k, x]) => `<tr><th>${esc(k)}</th><td>${esc(x)}</td></tr>`).join('')}</table>
@@ -269,7 +282,7 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 </div>
 ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h2><div class="rp-rel">${related.map((r) => `<a href="/repuesto/${esc(r.slug)}">${esc(r.name)}<b>${clp(r.price_sale)}</b></a>`).join('')}</div>${vehUrl ? `<p style="margin-top:1rem"><a href="${esc(vehUrl)}" class="btn-primary">Ver todos los repuestos de este auto →</a></p>` : ''}` : ''}
 </div></section>
-${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}</b><button type="button" class="rs-buy" id="rpBuy">Comprar</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
+${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
 <script src="/js/apc-store.js?v=20261205b" defer></script>
@@ -277,7 +290,8 @@ ${WAFLOAT}
 <script>
 (function(){
 var st=document.getElementById('rpSticky'),cta=document.querySelector('.rp-cta');if(st&&cta&&'IntersectionObserver' in window){document.body.classList.add('rp-has-sticky');new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0||!e[0].isIntersecting&&e[0].boundingClientRect.top>innerHeight)}).observe(cta);}
-var buy=document.getElementById('rpBuy');if(buy)buy.addEventListener('click',function(){if(window.apcCart){var inC=window.apcCart.get().some(function(x){return x.sku===${jsStr(p.sku)}});if(!inC)window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);}try{gtag('event','begin_checkout',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}location.href='/checkout';});
+function buyNow(){if(window.apcCart){var inC=window.apcCart.get().some(function(x){return x.sku===${jsStr(p.sku)}});if(!inC)window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);}try{gtag('event','begin_checkout',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}location.href='/checkout';}
+['rpBuy','rpBuyMain'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',buyNow);});
 var th=document.querySelector('.rp-th');if(th)th.addEventListener('click',function(e){var i=e.target.closest('img');if(i){var m=document.getElementById('rpImg'),o=i.getAttribute('data-orig');m.onerror=function(){m.onerror=null;m.src=o;};m.src=i.getAttribute('data-full');}});
 var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(){if(!window.apcCart)return;window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);try{gtag('event','add_to_cart',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}b.textContent='✓ Agregado';setTimeout(function(){b.innerHTML='<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito'},1400);});
 })();

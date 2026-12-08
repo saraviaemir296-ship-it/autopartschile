@@ -105,7 +105,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <h2><span class="n">3</span>¿Cómo lo recibes?</h2>
     <label class="co-delivery-opt" id="opt-santiago">
       <input type="radio" name="delivery_opt" value="santiago">
-      <div><div class="label">Despacho en Santiago <span class="co-tag">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>, o elige <b>económico</b> si no tienes apuro (2 a 4 días hábiles o el sábado). Valor fijo según tu comuna.</div></div>
+      <div><div class="label">Despacho en Santiago <span class="co-tag" id="co-tag-stgo">desde $5.000</span></div><div class="desc">Llega <b>al otro día hábil</b>, o elige <b>económico</b> si no tienes apuro (2 a 4 días hábiles o el sábado). Valor fijo según tu comuna.</div></div>
     </label>
     <label class="co-delivery-opt" id="opt-regiones">
       <input type="radio" name="delivery_opt" value="regiones">
@@ -120,8 +120,8 @@ gtag('config', 'G-TXKXWQCTZ1');
     <div id="co-address-fields">
       <div class="co-field co-only-santiago" data-field="comuna_rm"><label for="co-comuna-rm">Comuna</label><select id="co-comuna-rm" name="comuna_rm"><option value="">Selecciona tu comuna</option></select><p class="co-error-text">Elige tu comuna.</p></div>
       <div class="co-field co-only-santiago" id="co-speed" style="display:none"><label>¿Cuándo lo necesitas?</label><div class="co-chips co-chips-2">
-          <label><input type="radio" name="modalidad" value="express" checked><span>Al otro día hábil<br><b id="co-fee-express"></b></span></label>
-          <label id="co-eco-opt"><input type="radio" name="modalidad" value="economico"><span>Económico · 2 a 4 días o sábado<br><b id="co-fee-eco"></b></span></label>
+          <label><input type="radio" name="modalidad" value="express"><span>Al otro día hábil<br><b id="co-fee-express"></b></span></label>
+          <label id="co-eco-opt"><input type="radio" name="modalidad" value="economico" checked><span>Económico · 2 a 4 días o sábado<br><b id="co-fee-eco"></b></span></label>
       </div></div>
       <div class="co-only-regiones">
         <div class="co-row2">
@@ -168,7 +168,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 <footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href='/catalogo'>Repuestos Suzuki</a></li><li><a href='/vehiculos-en-desarme'>Vehículos en Desarme</a></li><li><a href='/catalogo#kia'>Repuestos Kia</a></li><li><a href='/catalogo#hyundai'>Repuestos Hyundai</a></li><li><a href='/catalogo#chevrolet'>Repuestos Chevrolet</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href='/garantias'>Condiciones y Devoluciones</a></li><li><a href='/envios'>Envíos a Todo Chile</a></li><li><a href='/metodos-de-pago'>Métodos de Pago</a></li><li><a href='/como-comprar'>Cómo Comprar</a></li><li><a href='/por-que-elegirnos'>¿Por qué Elegirnos?</a></li><li><a href='/faq'>Preguntas Frecuentes</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p></div></div></footer>
 <a href="https://wa.me/56953817335?text=Hola%2C%20necesito%20cotizar%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
 <script src="/cart.js" defer></script>
-<script src="/js/tarifas-despacho.js?v=20261208b"></script>
+<script src="/js/tarifas-despacho.js?v=20261208c"></script>
 <script>
 (function () {
   "use strict";
@@ -287,6 +287,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   // /js/tarifas-despacho.js solo para mostrarla; el cobro real lo calcula el servidor.
   var TARIFAS = window.APC_TARIFAS_RM || {};
   var TARIFAS_ECO = window.APC_TARIFAS_RM_ECO || {};
+  var GRATIS_DESDE = window.APC_GRATIS_ECO_DESDE || Infinity;
   var DKEY = "apc_checkout_delivery";
   var comunaRM = document.getElementById("co-comuna-rm");
   var regionSel = document.getElementById("co-region");
@@ -320,6 +321,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     var subtotal = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
     var opt = currentOpt();
     sumProducts.textContent = formatPrice(subtotal);
+    document.getElementById("co-tag-stgo").textContent = subtotal >= GRATIS_DESDE ? "gratis en 2 a 4 días" : "desde $5.000";
     ["santiago", "regiones", "pickup"].forEach(function (k) {
       document.getElementById("opt-" + k).classList.toggle("selected", opt === k);
     });
@@ -333,16 +335,16 @@ gtag('config', 'G-TXKXWQCTZ1');
       var fee = TARIFAS[comunaRM.value];
       var feeEco = TARIFAS_ECO[comunaRM.value];
       var speedBox = document.getElementById("co-speed");
-      var hayEco = typeof feeEco === "number" && feeEco < fee;
-      speedBox.classList.toggle("on", typeof fee === "number");
-      document.getElementById("co-eco-opt").style.display = hayEco ? "" : "none";
-      if (!hayEco) formEl.querySelector('input[name="modalidad"][value="express"]').checked = true;
+      var gratis = subtotal >= GRATIS_DESDE;
+      var hayEco = typeof feeEco === "number" && (gratis || feeEco < fee);
+      if (gratis) feeEco = 0;
+      speedBox.classList.toggle("on", typeof fee === "number" && hayEco);
       if (typeof fee === "number") {
         document.getElementById("co-fee-express").textContent = formatPrice(fee);
-        document.getElementById("co-fee-eco").textContent = hayEco ? formatPrice(feeEco) : "";
+        document.getElementById("co-fee-eco").textContent = hayEco ? (feeEco === 0 ? "GRATIS" : formatPrice(feeEco)) : "";
         var eco = hayEco && currentModalidad() === "economico";
         var f = eco ? feeEco : fee;
-        sumShipping.textContent = formatPrice(f);
+        sumShipping.textContent = f === 0 ? "Gratis" : formatPrice(f);
         sumTotal.textContent = formatPrice(subtotal + f);
         disclaimerEl.textContent = eco
           ? "Despacho económico a " + comunaRM.value + ": llega en 2 a 4 días hábiles o el sábado, en nuestra ruta. Te avisamos el día por WhatsApp."

@@ -28,13 +28,18 @@ export function esRM(region: unknown) {{ return /metropolitana/.test(norm(region
 export const CARRIERS_POR_PAGAR = ["starken", "chilexpress", "bluexpress"] as const;
 type Carrier = typeof CARRIERS_POR_PAGAR[number];
 
-export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown, modalidadPedida?: unknown):
+// Política publicada (aprobada por Emir 2026-12-08): en la RM, compras desde este monto tienen despacho
+// ECONÓMICO gratis (2 a 4 días hábiles o sábado). Al otro día hábil se paga la tarifa de la comuna.
+export const GRATIS_ECO_DESDE = 50000;
+
+export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown, modalidadPedida?: unknown, subtotal = 0):
   {{ ok: true; modalidad: "express" | "economico" | "por_pagar"; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: Carrier | null; comuna: string }} | {{ ok: false; error: string }} {{
   if (esRM(region)) {{
     const hit = POR_NORM.get(norm(comuna));
     if (!hit) return {{ ok: false, error: "Comuna de la Región Metropolitana no reconocida" }};
-    const eco = modalidadPedida === "economico" && TARIFAS_RM_ECO[hit.comuna] < hit.tarifa;
-    return {{ ok: true, modalidad: eco ? "economico" : "express", shipping: eco ? TARIFAS_RM_ECO[hit.comuna] : hit.tarifa, shipping_status: "quoted", carrier: null, comuna: hit.comuna }};
+    const gratis = Number(subtotal) >= GRATIS_ECO_DESDE;
+    const eco = modalidadPedida === "economico" && (gratis || TARIFAS_RM_ECO[hit.comuna] < hit.tarifa);
+    return {{ ok: true, modalidad: eco ? "economico" : "express", shipping: eco ? (gratis ? 0 : TARIFAS_RM_ECO[hit.comuna]) : hit.tarifa, shipping_status: "quoted", carrier: null, comuna: hit.comuna }};
   }}
   const carrier: Carrier = (CARRIERS_POR_PAGAR as readonly string[]).includes(String(carrierPedido)) ? (carrierPedido as Carrier) : "starken";
   return {{ ok: true, modalidad: "por_pagar", shipping: 0, shipping_status: "pending_quote", carrier, comuna: String(comuna ?? "").slice(0, 80) }};
@@ -43,5 +48,6 @@ export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?
 (R / 'js/tarifas-despacho.js').write_text(f'''/* GENERADO por scripts/gen_tarifas.py. Solo para mostrar el valor: el cobro real lo calcula el servidor. */
 window.APC_TARIFAS_RM = {json.dumps(t, ensure_ascii=False)};
 window.APC_TARIFAS_RM_ECO = {json.dumps(eco, ensure_ascii=False)};
+window.APC_GRATIS_ECO_DESDE = 50000;
 ''')
 print(len(t), 'comunas')

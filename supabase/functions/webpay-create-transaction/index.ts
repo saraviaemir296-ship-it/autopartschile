@@ -96,17 +96,6 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (delivery.method === "home_delivery" && (!delivery.shipping_address.region || !delivery.shipping_address.comuna || !delivery.shipping_address.direccion)) {
       return jsonRes({ error: "Faltan datos de despacho (región/comuna/dirección)" }, 400);
     }
-    let shipping = 0;
-    let carrier: string | null = null;
-    if (delivery.method === "home_delivery") {
-      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad);
-      if (!q.ok) return jsonRes({ error: q.error }, 400);
-      shipping = q.shipping;
-      carrier = q.carrier;
-      delivery.shipping_status = q.shipping_status;
-      delivery.shipping_address.comuna = q.comuna;
-      delivery.shipping_address.modalidad = q.modalidad;
-    }
 
     // Sumar cantidades por SKU.
     const qtyBySku = new Map<string, number>();
@@ -138,6 +127,18 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       if (!unit || unit <= 0) return jsonRes({ error: `Producto sin precio válido: ${sku}` }, 400);
       orderItems.push({ product_id: p.id, sku: p.sku, name: p.name, quantity: qty, unit_price: unit, total_price: unit * qty });
       subtotal += unit * qty;
+    }
+
+    let shipping = 0;
+    let carrier: string | null = null;
+    if (delivery.method === "home_delivery") {
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad, subtotal);
+      if (!q.ok) return jsonRes({ error: q.error }, 400);
+      shipping = q.shipping;
+      carrier = q.carrier;
+      delivery.shipping_status = q.shipping_status;
+      delivery.shipping_address.comuna = q.comuna;
+      delivery.shipping_address.modalidad = q.modalidad;
     }
 
     // Cliente: reutilizar si existe (sin modificarlo); crear si es nuevo.
