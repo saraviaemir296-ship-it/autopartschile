@@ -44,7 +44,8 @@ gtag('config', 'G-TXKXWQCTZ1');
 #co-address-fields.show{display:block}
 .co-tag{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:800;color:var(--red);background:#fff0f0;border-radius:999px;padding:.1rem .5rem;vertical-align:middle}
 .co-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.co-chips label{display:flex;align-items:center;justify-content:center;gap:.3rem;border:1.5px solid var(--gray-border);border-radius:999px;padding:.45rem .3rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}.co-chips label:has(input:checked){border-color:var(--red);background:#fff6f6}.co-chips input{margin:0}
-.co-chips img{height:18px;width:auto;max-width:70px;object-fit:contain}.co-chips label:has(img) span{font-size:.72rem}
+.co-chips img{height:22px;width:auto;max-width:100%;object-fit:contain;border-radius:4px}.co-chips label:has(img) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.co-chips label{position:relative}
+.co-protegido{display:flex;gap:.5rem;align-items:flex-start;background:#effaf2;border:1px solid #bfe5c9;border-radius:10px;padding:.6rem .75rem;margin:0 0 .9rem;font-size:.82rem;line-height:1.4;color:#1d4d2b}.co-protegido .i{width:18px;height:18px;flex:none;color:#1a8f3c;margin-top:1px}
 .co-chips-2{grid-template-columns:1fr 1fr}.co-chips-2 label{position:relative}.co-chips-2 input{position:absolute;opacity:0;pointer-events:none}.co-chips-2 label{white-space:normal;text-align:center;border-radius:10px;padding:.5rem .4rem;line-height:1.25}.co-chips-2 b{color:var(--red)}
 #co-address-fields.is-santiago #co-speed.on{display:block!important}
 #co-address-fields .co-only-santiago,#co-address-fields .co-only-regiones{display:none}#co-address-fields.is-santiago .co-only-santiago,#co-address-fields.is-regiones .co-only-regiones{display:block}
@@ -118,6 +119,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     <input type="hidden" name="delivery_method" value="pickup">
 
     <div id="co-address-fields">
+      <p class="co-protegido"><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg><span><b>Envío protegido.</b> Antes de cerrar la caja grabamos la pieza y el embalaje, y te mandamos por WhatsApp el número de seguimiento y la foto del bulto.</span></p>
       <div class="co-field co-only-santiago" data-field="comuna_rm"><label for="co-comuna-rm">Comuna</label><select id="co-comuna-rm" name="comuna_rm"><option value="">Selecciona tu comuna</option></select><p class="co-error-text">Elige tu comuna.</p></div>
       <div class="co-field co-only-santiago" id="co-speed" style="display:none"><label>¿Cuándo lo necesitas?</label><div class="co-chips co-chips-2">
           <label><input type="radio" name="modalidad" value="express"><span>Al otro día hábil<br><b id="co-fee-express"></b></span></label>
@@ -129,9 +131,9 @@ gtag('config', 'G-TXKXWQCTZ1');
           <div class="co-field" data-field="comuna"><label for="co-comuna">Comuna o ciudad</label><input id="co-comuna" type="text" name="comuna" autocomplete="address-level2"><p class="co-error-text">Ingresa tu comuna.</p></div>
         </div>
         <div class="co-field"><label>Empresa de envío</label><div class="co-chips">
-          <label><input type="radio" name="carrier" value="starken" checked><img src="/img/envios/starken.png" alt="" onerror="this.remove()"><span>Starken</span></label>
-          <label><input type="radio" name="carrier" value="chilexpress"><img src="/img/envios/chilexpress.png" alt="" onerror="this.remove()"><span>Chilexpress</span></label>
-          <label><input type="radio" name="carrier" value="bluexpress"><img src="/img/envios/bluexpress.png" alt="" onerror="this.remove()"><span>Blue Express</span></label>
+          <label><input type="radio" name="carrier" value="starken" checked><img src="/img/envios/starken.png" alt="Starken" onerror="this.remove()"><span>Starken</span></label>
+          <label><input type="radio" name="carrier" value="chilexpress"><img src="/img/envios/chilexpress.png" alt="Chilexpress" onerror="this.remove()"><span>Chilexpress</span></label>
+          <label><input type="radio" name="carrier" value="bluexpress"><img src="/img/envios/bluexpress.png" alt="Blue Express" onerror="this.remove()"><span>Blue Express</span></label>
         </div></div>
       </div>
       <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección (calle y número)</label><input id="co-direccion" type="text" name="direccion" placeholder="Ej: Av. Lo Blanco 1072" autocomplete="street-address"><p class="co-error-text">Ingresa calle y número.</p></div>

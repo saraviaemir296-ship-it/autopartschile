@@ -117,6 +117,7 @@ exports.handler = async (event) => {
   if (elecNoWarranty) cierre.push(['Se prueba antes de la entrega y te mandamos video.']);
   else if (hasWarranty) cierre.push([warrantyText + '.']);
   cierre.push([price >= 50000 ? 'Despacho GRATIS en Santiago (2 a 4 días hábiles o sábado). ¿Lo necesitas mañana? Al otro día hábil desde $5.000.' : 'Santiago: al otro día hábil desde $5.000, o económico más barato. Regiones: envío por pagar.']);
+  cierre.push([price > 300000 ? 'Envío protegido: grabamos la pieza y el embalaje antes de cerrar la caja, te mandamos el seguimiento por WhatsApp y a regiones viaja con valor declarado.' : 'Envío protegido: grabamos la pieza y el embalaje antes de cerrar la caja y te mandamos el seguimiento y la foto del bulto por WhatsApp.']);
   cierre.push(['Pago seguro con Webpay o Mercado Pago. Transferencia: 5% de descuento.']);
   const comp = p.vehicle_compatibility && typeof p.vehicle_compatibility === 'object' && !Array.isArray(p.vehicle_compatibility) ? p.vehicle_compatibility : null;
   const also = alsoList(comp);
