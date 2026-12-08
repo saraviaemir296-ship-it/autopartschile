@@ -66,7 +66,7 @@ function alsoList(comp) {
 exports.handler = async (event) => {
   const slug = decodeURIComponent((event.path || '').replace(/^.*\/repuesto\//, '').replace(/\/$/, ''));
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
-  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
+  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at,metadata&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
   if (!p) return notFound();
   let v = null;
@@ -94,6 +94,11 @@ exports.handler = async (event) => {
     ? `<figure class="rp-ref"><span class="rp-ref-tag">Foto de referencia</span><img src="${esc(refFoto.image_url)}" alt="${esc('Foto de referencia del N° de parte ' + oemTok + ' (no es la unidad en venta)')}" loading="lazy"><figcaption><b>Foto de referencia del mismo N° de parte.</b> No es la unidad que vendemos. ${esc(refDatos)}<br>Foto: ${esc(refFoto.autor || '')} · <a href="${esc(refFoto.licencia_url || refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.licencia || 'licencia libre')}</a> · <a href="${esc(refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.fuente || 'fuente')}</a></figcaption></figure>`
     : `<figure class="rp-ref"><span class="rp-ref-tag">Imagen referencial</span><img class="rp-ref-ilu" src="${ref.src}" alt="${esc(ref.alt)}" loading="lazy" width="600" height="600"><figcaption><b>Ilustración del tipo de pieza: ${esc(ref.etiqueta)}.</b> No es la foto del repuesto real. ${esc(refDatos)}</figcaption></figure>`;
   const price = Math.round(Number(p.price_sale) || 0);
+  // Contraste con el original nuevo (metadata.precio_nuevo_cl, cargado por Emir): solo si es al menos 15% más caro.
+  const md = p.metadata && typeof p.metadata === 'object' ? p.metadata : {};
+  const nuevoCl = Math.round(Number(md.precio_nuevo_cl) || 0);
+  const ahorro = nuevoCl > price * 1.15 && price > 0 ? nuevoCl - price : 0;
+  const ahorroPct = ahorro ? Math.round((ahorro / nuevoCl) * 100) : 0;
   const sold = p.part_status === 'vendida' || p.part_status === 'no_disponible' || !(p.stock > 0) || !(price > 0);
   const enVeh = p.part_status === 'en_vehiculo';
   const url = SITE + '/repuesto/' + p.slug;
@@ -236,7 +241,7 @@ exports.handler = async (event) => {
 .rp-ref-aviso{font-size:.85rem;color:#444;background:#fff8e1;border:1px solid #f1d98a;border-radius:8px;padding:.5rem .7rem;margin:.6rem 0 0}
 @media(max-width:640px){.rp-fotos{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 .rp-th{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}.rp-th img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer}
-.rp h1{font-size:1.5rem;line-height:1.2;margin:.4rem 0 .6rem}.rp-price{font-size:2rem;font-weight:800;color:var(--red);margin:.4rem 0}
+.rp h1{font-size:1.5rem;line-height:1.2;margin:.4rem 0 .6rem}.rp-price{font-size:2rem;font-weight:800;color:var(--red);margin:.4rem 0}.rp-nuevo{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline;margin:-.2rem 0 .7rem;font-size:.95rem}.rp-nuevo b{opacity:.8}.rp-ahorro{background:#e7f6ec;color:#146c2e;font-weight:700;padding:.1rem .5rem;border-radius:6px}.rp-nuevo small{flex-basis:100%;opacity:.7;font-size:.78rem}
 .rp-st{display:inline-block;font-size:.8rem;font-weight:700;padding:.25rem .6rem;border-radius:6px}.rp-st.ok{background:#e8f9ee;color:#15803d}.rp-st.veh{background:#fff4d6;color:#8a5a00}.rp-st.no{background:#eee;color:#666}
 .rp-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.rp-cta a,.rp-cta button{flex:1;min-width:170px;text-align:center;border:none;border-radius:10px;padding:.9rem 1rem;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none}
 .rp-add{background:#fff;color:var(--red);border:2px solid var(--red)!important}.rp-wa{background:#25D366;color:#fff}
@@ -264,7 +269,7 @@ ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't
 <div>
 <span class="rp-st ${sold ? 'no' : enVeh ? 'veh' : 'ok'}">${sold ? 'No disponible' : enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontado · listo para despacho'}</span>
 <h1>${esc(h1)}</h1>
-<div class="rp-price">${clp(price)}</div>${!sold && stockN === 1 ? '<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Única unidad.</b> Es una pieza usada: cuando se vende, no vuelve. Se la queda quien pague primero.</span></div>' : !sold && stockN > 1 && stockN <= 3 ? `<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Quedan ${stockN} unidades.</b></span></div>` : ''}
+<div class="rp-price">${clp(price)}</div>${ahorro && !sold ? `<div class="rp-nuevo"><span>Original nuevo: <b>${clp(nuevoCl)}</b></span><span class="rp-ahorro">Usted ahorra ${clp(ahorro)} (${ahorroPct}%)</span><small>Referencia: precio del mismo repuesto original nuevo en tiendas de repuestos originales. No es un precio anterior nuestro.</small></div>` : ''}${!sold && stockN === 1 ? '<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Única unidad.</b> Es una pieza usada: cuando se vende, no vuelve. Se la queda quien pague primero.</span></div>' : !sold && stockN > 1 && stockN <= 3 ? `<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Quedan ${stockN} unidades.</b></span></div>` : ''}
 ${sold || !(price > 0) ? '' : (price >= 40000 ? '<div class="rp-free won"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span><b>Despacho GRATIS en Santiago</b> · 2 a 4 días hábiles o sábado</span></div>' : `<div class="rp-free"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span>Agrega <b>${clp(40000 - price)}</b> más y el despacho en Santiago es <b>GRATIS</b></span></div>`)}
 <div class="rp-cta">${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
 <a class="rp-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>
