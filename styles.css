@@ -765,8 +765,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 
 /* ---- Portada móvil guiada: marca → modelo, categorías (08-12-2026) ---- */
-.hm{display:none}
-@media (max-width:760px){
+/* 08-12: la portada guiada se usa en todos los anchos (antes solo celular) */
+@media all{
   .hm{display:block;background:#f4f5f7;padding-bottom:.4rem}
   .hm-dark{background:linear-gradient(180deg,#0d0f12,#1a1e24);padding-bottom:1.2rem!important}
   .hm-light{padding-top:.2rem!important}
@@ -839,7 +839,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   @keyframes hmPulse{50%{opacity:.5}}
 }
 @media (prefers-reduced-motion:reduce){.hm-anim{animation:none}}
-@media (max-width:760px){
+@media all{
   .hm-motores{display:flex;align-items:center;gap:.8rem;background:linear-gradient(120deg,#1b1f25,#2b3038);border-radius:16px;padding:.8rem 1rem;margin:1.1rem 0 .2rem;text-decoration:none;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .12s}
   .hm-motores:active{transform:scale(.98)}
   .hm-motores img{width:40%;max-width:150px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -851,3 +851,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Portada móvil sin catálogo cargado (señal débil): accesos por marca */
 .hm-fb{display:none;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.4rem}.hm-lento .hm-skel{display:none}.hm-lento .hm-fb{display:grid}
 .hm-fb a{background:#fff;color:#111;border-radius:14px;padding:1rem .9rem;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.hm-fb a.hm-fb-todo{grid-column:span 2;background:var(--red);color:#fff;text-align:center}
+
+/* Portada guiada en tablet y computador (08-12-2026): mismo flujo que el celular, adaptado al ancho */
+@media (min-width:761px){
+  .hm-cinta{font-size:.9rem;padding:.6rem 1rem}
+  .hm-in{padding:2rem max(1rem,calc((100% - var(--max)) / 2 + 1rem)) 0}
+  .hm-in.hm-dark{padding-bottom:2rem!important}
+  .hm-tit{font-size:2.3rem}
+  .hm-sub{font-size:1.05rem;max-width:720px}
+  .hm-lbl{font-size:1.05rem}
+  .hm-marcas,.hm-skel{grid-template-columns:repeat(4,1fr);gap:.9rem}
+  .hm-marca{padding:1.1rem 1rem}
+  .hm-marca.hm-foto{grid-column:span 1;min-height:120px;padding:1rem 48% 1rem 1rem}
+  .hm-marca.hm-foto img{width:52%}
+  .hm-marca:hover,.hm-modelo:hover,.hm-cat:hover,.hm-motores:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .hm-modelos{grid-template-columns:repeat(4,1fr);gap:.9rem}
+  .hm-modelo img{height:84px}
+  .hm-light{padding-bottom:1.5rem}
+  .hm-motores{max-width:760px;padding:1rem 1.4rem}
+  .hm-motores b{font-size:1.3rem}
+  .hm-cats{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.7rem}
+  .hm-cat{padding:.9rem .5rem .8rem}
+  .hm-cat img{height:84px}
+  .hm-cat b{font-size:.88rem}
+  .hm-cat small{font-size:.76rem}
+  .hm-pagos{max-width:560px}
+  .hm-fb{grid-template-columns:repeat(4,1fr)}.hm-fb a.hm-fb-todo{grid-column:span 4}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .hm-marcas,.hm-modelos,.hm-skel{grid-template-columns:repeat(3,1fr)}
+}

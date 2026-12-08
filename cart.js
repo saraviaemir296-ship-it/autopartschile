@@ -356,6 +356,70 @@
     }
   }, true);
 
+
+  // ---------- Píxel de Meta (08-12) ----------
+  // Se apaga solo mientras META_PIXEL_ID esté vacío. Cuando Emir cree el píxel en el Administrador
+  // de eventos, se pega aquí el número (solo dígitos) y queda activo en todo el sitio.
+  // No duplica código: copia a Meta los mismos eventos que ya van a GA4 (incluido el view_item
+  // que la ficha manda antes de que cargue este archivo, y el purchase que receipt.js manda solo
+  // cuando el servidor confirma el pago).
+  var META_PIXEL_ID = "";
+  var META_MAP = {
+    view_item: "ViewContent",
+    add_to_cart: "AddToCart",
+    begin_checkout: "InitiateCheckout",
+    add_payment_info: "AddPaymentInfo",
+    generate_lead: "Contact",
+    purchase: "Purchase"
+  };
+  function metaParams(p) {
+    p = p || {};
+    var items = Array.isArray(p.items) ? p.items : [];
+    var out = { currency: p.currency || "CLP", value: Math.round(Number(p.value) || 0) };
+    var ids = items.map(function (i) { return String(i.item_id || ""); }).filter(Boolean);
+    if (ids.length) { out.content_ids = ids; out.content_type = "product"; }
+    if (items.length) out.num_items = items.reduce(function (n, i) { return n + (Number(i.quantity) || 1); }, 0);
+    if (items.length === 1 && items[0].item_name) out.content_name = String(items[0].item_name);
+    return out;
+  }
+  function metaSend(name, params) {
+    var ev = META_MAP[name];
+    if (!ev || typeof window.fbq !== "function") return;
+    try {
+      var opts = (ev === "Purchase" && params && params.transaction_id) ? { eventID: String(params.transaction_id) } : undefined;
+      if (ev === "Contact") window.fbq("track", "Contact", {}, opts);
+      else window.fbq("track", ev, metaParams(params), opts);
+    } catch (e) {}
+  }
+  function initMetaPixel() {
+    if (!/^\d{6,20}$/.test(META_PIXEL_ID)) return;
+    if (/^\/(admin|cuenta)/.test(location.pathname)) return;
+    if (!window.fbq) {
+      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      var t = document.createElement("script");
+      t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(t);
+    }
+    window.fbq("init", META_PIXEL_ID);
+    window.fbq("track", "PageView");
+    // Eventos que GA4 recibió antes de que cargara este archivo (p. ej. view_item de la ficha).
+    var dl = window.dataLayer || [];
+    for (var i = 0; i < dl.length; i++) {
+      var a = dl[i];
+      if (a && a[0] === "event" && typeof a[1] === "string") metaSend(a[1], a[2]);
+    }
+    // Desde ahora, cada gtag("event", ...) también va a Meta.
+    var orig = window.gtag;
+    window.gtag = function () {
+      if (arguments[0] === "event") metaSend(arguments[1], arguments[2]);
+      if (typeof orig === "function") return orig.apply(this, arguments);
+      (window.dataLayer = window.dataLayer || []).push(arguments);
+    };
+  }
+  try { initMetaPixel(); } catch (e) {}
+
   window.apcTrack = { rememberPurchase: rememberPurchase, track: track, cartEvent: cartEvent, gaItems: gaItems };
 
   function loadScript(src) {
