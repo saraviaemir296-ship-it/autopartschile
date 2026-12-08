@@ -26,6 +26,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 11 | Asistente con IA en el sitio | ⏳ |
 | 13 | Confirmar compatibilidad con **foto del padrón + foto de la pieza con su número de parte (OEM)**, no con patente: checkout (VIN opcional + botón para mandar las fotos por WhatsApp), todas las fichas y todo el sitio | ✅ |
 | 14 | **La patente no se publica**: fuera de todo texto público (sitio, llms.txt, ficha de marca, texto de Mercado Libre). Las 1.604 descripciones de productos que dicen "confirma con tu patente" quedan en `sql_quitar_patente_descripciones.sql` | ✅ sitio · ✅ base de datos (1.613 descripciones cambiadas el 08-12) |
+| 15 | Despacho gratis en la RM **sobre $40.000** en las descripciones de productos (antes $50.000) | ✅ 352 descripciones cambiadas el 08-12 (solo la frase de despacho, ningún precio) |
 
 ## Políticas
 
