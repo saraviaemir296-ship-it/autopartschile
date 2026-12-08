@@ -193,7 +193,7 @@
         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
           var v = vehiculo(p);
           return {
-            sku: p.sku, name: p.name, slug: p.slug, price: Number(p.price_sale), img: realImg(p),
+            sku: p.sku, name: p.name, slug: p.slug, price: Number(p.price_sale), img: realImg(p), stock: Number(p.stock) || 0,
             cat: categoria(p.category, p.name), v: v, veh: vehTxt(v), href: href(p),
             nameP: plain(p.name), search: plain([p.sku, p.name, p.category, vehTxt(v), v.motor, p.brand, p.oem_number, (p.tags || []).join(' '),
               (p.vehicle_compatibility && Array.isArray(p.vehicle_compatibility.also) ? p.vehicle_compatibility.also.join(' ') : '')].join(' ')).replace(/[-.\/·]/g, ' ') + ' ' + plain(p.oem_number || '').replace(/[^a-z0-9]/g, '')
@@ -240,6 +240,9 @@
       '<h3 class="apc-card-name"><a href="' + p.href + '">' + esc(p.name) + '</a></h3>' +
       '<p class="apc-card-veh">' + (p.veh ? esc(p.veh) : 'Compatibilidad por confirmar') + '</p>' +
       '<p class="apc-card-price">' + money(p.price) + '</p>' +
+      // Señales reales: pieza usada de una sola unidad y despacho gratis en Santiago sobre $40.000.
+      ((p.stock === 1 || p.price >= 40000) ? '<p class="apc-card-tags">' + (p.stock === 1 ? '<span class="apc-tag-unica">Pieza única</span>' : '') +
+        (p.price >= 40000 ? '<span class="apc-tag-envio">Envío gratis Santiago</span>' : '') + '</p>' : '') +
       '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + p.href + '">Ver repuesto</a>' +
       '<a class="apc-btn apc-btn-wa" target="_blank" rel="noopener" href="' + waLink('Hola, me interesa: ' + p.name + (p.veh ? ' (' + p.veh + ')' : '') + ' — ' + money(p.price) + ' [' + p.sku + ']. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg></a></div>' +
       '</div></article>';
@@ -296,7 +299,7 @@
     var pr = new URLSearchParams(location.search), uid = 'apcSug' + Math.random().toString(36).slice(2, 7);
     el.innerHTML =
       '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto">' +
-      '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busca tu pieza: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
+      '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
       '<div class="apc-sug" id="' + uid + '" role="listbox" hidden></div></div>' +
       '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
     var f = el.querySelector('form'), q = f.q, box = el.querySelector('.apc-sug'), sel = -1, timer;
@@ -349,12 +352,103 @@
     function models() { fill(sMo, uniq(items.filter(function (p) { return !sM.value || p.v.marca === sM.value; }).map(function (p) { return p.v.modelo; })), 'Modelo'); }
     models(); sM.disabled = sMo.disabled = false;
     sM.addEventListener('change', models);
+    // Guía: cuántas piezas hay para el auto elegido, auto recordado y modelos más buscados (02 dic: "guiar más al cliente").
+    var btn = f.querySelector('[type=submit]'), btnTxt = btn ? btn.textContent : '';
+    var info = el.parentNode ? el.parentNode.querySelector('[data-apc-auto-info]') : null;
+    function cuenta() {
+      var n = items.filter(function (p) { return (!sM.value || p.v.marca === sM.value) && (!sMo.value || p.v.modelo === sMo.value); }).length;
+      if (btn) btn.textContent = sM.value ? 'Ver ' + n + ' repuestos' + (sMo.value ? ' de ' + sMo.value : ' ' + sM.value) : btnTxt;
+      f.dispatchEvent(new CustomEvent('apc-auto-paso', { detail: { paso: sMo.value ? 1 : 0, n: n } }));
+    }
+    sM.addEventListener('change', cuenta); sMo.addEventListener('change', cuenta);
+    var mio = null; try { mio = JSON.parse(localStorage.getItem('apcMiAuto') || 'null'); } catch (x) {}
+    if (info) {
+      var cnt = {}; items.forEach(function (p) { if (p.v.marca && p.v.modelo) { var k = p.v.marca + '|' + p.v.modelo; cnt[k] = (cnt[k] || 0) + 1; } });
+      var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 5);
+      var h = '';
+      if (mio && mio.marca && cnt[mio.marca + '|' + mio.modelo]) {
+        var qs = new URLSearchParams({ marca: mio.marca, modelo: mio.modelo }); if (mio.anio) qs.set('anio', mio.anio);
+        h += '<a class="apc-mio" href="/catalogo?' + qs + '#resultados"><b>¿Seguimos con tu ' + esc(mio.modelo) + (mio.anio ? ' ' + esc(mio.anio) : '') + '?</b> Ver sus ' + cnt[mio.marca + '|' + mio.modelo] + ' repuestos →</a>';
+      }
+      if (top.length) h += '<p class="apc-top"><span>Más buscados:</span>' + top.map(function (k) {
+        var a = k.split('|'); return '<a href="/catalogo?' + new URLSearchParams({ marca: a[0], modelo: a[1] }) + '#resultados">' + esc(a[1]) + ' <b>' + cnt[k] + '</b></a>';
+      }).join('') + '</p>';
+      info.innerHTML = h;
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      try { if (f.marca.value) localStorage.setItem('apcMiAuto', JSON.stringify({ marca: f.marca.value, modelo: f.modelo.value, anio: (f.anio.value || '').trim() })); } catch (x) {}
       var s = new URLSearchParams();
       ['marca', 'modelo', 'anio', 'q'].forEach(function (k) { var v = (f[k].value || '').trim(); if (v) s.set(k, v); });
       if (window.gtag) try { gtag('event', 'select_vehicle', { vehicle: [f.marca.value, f.modelo.value, f.anio.value].filter(Boolean).join(' ') }); } catch (x) {}
       location.href = '/catalogo' + (s.toString() ? '?' + s : '') + '#resultados';
+    });
+  }
+
+  // ---------- Portada móvil guiada (08-12-2026) ----------
+  // Marca → modelo con un toque, categorías con íconos y cifras reales del inventario. Textos formales (usted).
+  var FOTO_MODELO = [[/vitara/, '/img/hero/hero-suzuki-vitara-cut-v3.webp'], [/swift(?!.*dzire)/, '/img/hero/hero-suzuki-swift-cut-v3.webp'],
+    [/alto k10/, '/img/hero/hero-suzuki-alto-k10-cut-v3.webp'], [/d-?max/, '/img/hero/hero-isuzu-dmax-cut-v3.webp'],
+    [/santa fe/, '/img/hero/hero-hyundai-santa-fe-cut-v3.webp']];
+  function fotoModelo(m) { var x = plain(m); for (var i = 0; i < FOTO_MODELO.length; i++) if (FOTO_MODELO[i][0].test(x)) return FOTO_MODELO[i][1]; return ''; }
+  function hm(el, items) {
+    var marcas = {}, modelos = {}, cats = {};
+    items.forEach(function (p) {
+      cats[p.cat] = (cats[p.cat] || 0) + 1;
+      if (!p.v.marca) return;
+      marcas[p.v.marca] = (marcas[p.v.marca] || 0) + 1;
+      if (p.v.modelo) { var k = p.v.marca + '|' + p.v.modelo; modelos[k] = (modelos[k] || 0) + 1; }
+    });
+    var listaM = Object.keys(marcas).sort(function (a, b) { return marcas[b] - marcas[a]; });
+    var mio = null; try { mio = JSON.parse(localStorage.getItem('apcMiAuto') || 'null'); } catch (x) {}
+    function url(o) { return '/catalogo?' + new URLSearchParams(o) + '#resultados'; }
+    function rep(n) { return n.toLocaleString('es-CL') + (n === 1 ? ' repuesto' : ' repuestos'); }
+    function vib() { try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
+    var sigue = (mio && mio.marca && modelos[mio.marca + '|' + mio.modelo])
+      ? '<a class="hm-sigue" href="' + url({ marca: mio.marca, modelo: mio.modelo }) + '"><span><small>Continuar con su vehículo</small><b>' + esc(mio.marca + ' ' + mio.modelo) + '</b></span><em>' + rep(modelos[mio.marca + '|' + mio.modelo]) + ' <svg class="i" aria-hidden="true"><use href="/img/i.svg#arrow"></use></svg></em></a>' : '';
+    var catsTop = CATS.filter(function (c) { return cats[c[0]] && c[0] !== 'Otros repuestos'; })
+      .sort(function (a, b) { return cats[b[0]] - cats[a[0]]; }).slice(0, 8);
+    el.innerHTML =
+      '<p class="hm-cinta"><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"></use></svg> Despacho gratuito en Santiago sobre $40.000</p>' +
+      '<div class="hm-in hm-dark">' +
+      '<h2 class="hm-tit">Encuentre el repuesto para su vehículo</h2>' +
+      '<p class="hm-sub"><b>' + items.length.toLocaleString('es-CL') + ' repuestos originales</b> disponibles hoy, con fotografía real y precio publicado.</p>' +
+      sigue +
+      '<div class="hm-paso" data-hm-paso>' +
+      '<p class="hm-lbl"><span>1</span> Seleccione la marca de su vehículo</p>' +
+      '<div class="hm-marcas">' + listaM.slice(0, 8).map(function (m) {
+        return '<button type="button" class="hm-marca" data-marca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></button>';
+      }).join('') + (listaM.slice(0, 8).length % 2 ? '<a class="hm-marca hm-marca-todo" href="/catalogo#resultados"><b>Todas las marcas</b><small>Catálogo completo</small></a>' : '') + '</div></div></div>' +
+      '<div class="hm-in hm-light">' +
+      '<p class="hm-lbl hm-lbl2">O explore por tipo de repuesto</p>' +
+      '<div class="hm-cats">' + catsTop.map(function (c) {
+        return '<a class="hm-cat" href="' + url({ cat: c[0] }) + '">' + ICON[c[0]] + '<b>' + esc(c[0].replace(/ y .*/, '')) + '</b><small>' + rep(cats[c[0]]) + '</small></a>';
+      }).join('') + '</div>' +
+      '<ul class="hm-conf"><li><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"></use></svg>Pago seguro con Webpay y Mercado Pago</li>' +
+      '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"></use></svg>Fotografía y video de su pieza antes del envío</li>' +
+      '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"></use></svg>Dos locales en La Pintana, Santiago</li></ul>' +
+      '</div>';
+    var paso = el.querySelector('[data-hm-paso]'), inicial = paso.innerHTML;
+    function verMarcas() { paso.innerHTML = inicial; paso.classList.remove('hm-anim'); void paso.offsetWidth; paso.classList.add('hm-anim'); }
+    function verModelos(m) {
+      var mods = Object.keys(modelos).filter(function (k) { return k.indexOf(m + '|') === 0; }).sort(function (a, b) { return modelos[b] - modelos[a]; });
+      paso.innerHTML = '<p class="hm-lbl"><span class="ok">✓</span> ' + esc(m) + ' <button type="button" class="hm-volver" data-hm-volver>Cambiar marca</button></p>' +
+        '<p class="hm-lbl"><span>2</span> Seleccione el modelo</p>' +
+        '<div class="hm-modelos">' + mods.map(function (k) {
+          var mo = k.split('|')[1], f = fotoModelo(mo);
+          return '<a class="hm-modelo' + (f ? ' hm-foto' : '') + '" data-mo="' + esc(mo) + '" href="' + url({ marca: m, modelo: mo }) + '">' +
+            (f ? '<img src="' + f + '" alt="" loading="lazy" width="120" height="70">' : '') +
+            '<b>' + esc(mo) + '</b><small>' + rep(modelos[k]) + '</small></a>';
+        }).join('') +
+        '<a class="hm-modelo hm-todos" href="' + url({ marca: m }) + '"><b>Ver todo ' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></a></div>';
+      paso.classList.remove('hm-anim'); void paso.offsetWidth; paso.classList.add('hm-anim');
+      if (window.gtag) try { gtag('event', 'hm_marca', { marca: m }); } catch (x) {}
+    }
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('.hm-marca'); if (b) { vib(); verModelos(b.dataset.marca); paso.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('[data-hm-volver]')) { vib(); verMarcas(); return; }
+      var mo = e.target.closest('.hm-modelo[data-mo]');
+      if (mo) { vib(); try { var mm = new URL(mo.href).searchParams; localStorage.setItem('apcMiAuto', JSON.stringify({ marca: mm.get('marca'), modelo: mm.get('modelo'), anio: '' })); } catch (x) {} }
     });
   }
 
@@ -586,7 +680,7 @@
     fEls.forEach(function (el) {
       if (el.children.length) return;
       el.innerHTML = '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto" action="/catalogo">' +
-        '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busca tu pieza: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza"></div>' +
+        '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza"></div>' +
         '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
     });
     load().then(function (items) {
@@ -594,6 +688,7 @@
       fEls.forEach(function (el) { finder(el, items, cat ? { onSearch: cat.set } : null); });
       document.querySelectorAll('[data-apc-auto]').forEach(function (el) { autoFinder(el, items); });
       nEls.forEach(function (el) { catNav(el, items); });
+      document.querySelectorAll('[data-apc-hm]').forEach(function (el) { hm(el, items); });
       if (rEl) rows(rEl, items);
       if (pEl) promo(pEl, items);
     }).catch(function () { if (cEl) fail(cEl); if (rEl) rEl.innerHTML = ''; if (pEl) pEl.innerHTML = ''; });

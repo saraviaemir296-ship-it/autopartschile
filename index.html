@@ -28,7 +28,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-TXKXWQCTZ1');
 </script>
-<link rel="stylesheet" href="/styles.css?v=20261203a">
+<link rel="stylesheet" href="/styles.css?v=20261208a">
 <style>
 /* === Hero Editorial Premium (negro/blanco/rojo) === */
 .hero-rotator{position:relative;width:100%;overflow:hidden;background:#0a0a0a;min-height:clamp(480px,60vw,680px);opacity:0;animation:heroFadeIn .8s ease forwards;}
@@ -160,6 +160,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 .seo-text-home h2{font-size:1.15rem;color:#111;margin-bottom:.6rem;}
 .seo-text-home p{font-size:.9rem;color:#555;line-height:1.65;max-width:900px;}
 </style>
+<style>@media (max-width:760px){.apc-catnav{display:none}}</style>
 </head>
 <body>
 
@@ -197,6 +198,10 @@ gtag('config', 'G-TXKXWQCTZ1');
 <div class="apc-finder-bar"><div class="container" data-apc-finder></div></div>
 <nav class="apc-catnav" aria-label="Repuestos por tipo de pieza"><div class="container" data-apc-catnav></div></nav>
 
+<section class="hm" data-apc-hm aria-label="Buscar repuestos por vehículo">
+<p class="hm-cinta">Despacho gratuito en Santiago sobre $40.000</p>
+<div class="hm-in"><h2 class="hm-tit">Encuentre el repuesto para su vehículo</h2><p class="hm-sub">Repuestos originales con fotografía real y precio publicado.</p><div class="hm-skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</section>
 <section class="hero-rotator" id="heroRotator" aria-roledescription="carrusel" aria-label="Vehículos de referencia">
 <h1 class="hero-rotator-h1-sr">Desarmaduría Saravia en Av. Lo Blanco, La Pintana (Santiago): comprar un repuesto usado no debería ser una apuesta. Desarmaduría multimarca: repuestos usados originales de autos 2008 en adelante, con procedencia acreditada.</h1>
 <div class="hero-inner">
@@ -204,7 +209,12 @@ gtag('config', 'G-TXKXWQCTZ1');
 <span class="hero-eyebrow">Desarmaduría Saravia</span>
 <h2 class="hero-headline">Repuestos usados originales<br>de todas las marcas</h2>
 <p class="hero-stat"><b>2 locales</b> en La Pintana · despacho a todo Chile</p>
-<p class="hero-subtext">Autos 2008 en adelante: Suzuki, Chevrolet, Hyundai, Kia, Audi, Peugeot, Jeep y más. Busca tu auto, mira foto y precio, y compra con Webpay o retira en el local.</p>
+<p class="hero-subtext">Autos 2008 en adelante: Suzuki, Chevrolet, Hyundai, Kia, Audi, Peugeot, Jeep y más.</p>
+<ol class="hero-pasos" aria-label="Cómo comprar en 3 pasos">
+<li class="on" data-paso="0"><b>1</b> Elige tu auto</li>
+<li data-paso="1"><b>2</b> Mira foto y precio</li>
+<li data-paso="2"><b>3</b> Paga seguro y te lo enviamos</li>
+</ol>
 <form class="hero-auto" data-apc-auto role="search" aria-label="Buscar repuestos por auto">
 <select name="marca" aria-label="Marca" disabled><option value="">Marca</option></select>
 <select name="modelo" aria-label="Modelo" disabled><option value="">Modelo</option></select>
@@ -212,9 +222,15 @@ gtag('config', 'G-TXKXWQCTZ1');
 <input name="q" type="search" placeholder="¿Qué pieza? (opcional)" aria-label="Pieza que buscas">
 <button type="submit" class="btn-hero-primary">Ver repuestos de mi auto</button>
 </form>
+<div class="hero-auto-info" data-apc-auto-info></div>
+<ul class="hero-beneficios" aria-label="Beneficios">
+<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"/></svg> Despacho <b>gratis en Santiago</b> sobre $40.000</li>
+<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#card"/></svg> Pago seguro Webpay o Mercado Pago</li>
+<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg> Foto y video de tu pieza antes de enviar</li>
+</ul>
 <div class="hero-cta-row">
 <a href="https://wa.me/56953817335?text=Hola%2C%20quiero%20cotizar%20mi%20repuesto" class="btn-hero-outline" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Cotizar por WhatsApp</a>
-<a href="/vende-tu-auto" class="btn-hero-outline">Vende tu auto chocado</a>
+<a href="/vende-tu-auto" class="btn-hero-outline hero-vende">Vende tu auto chocado</a>
 </div>
 </div>
 <div class="hero-right" id="heroStage">
@@ -278,6 +294,22 @@ gtag('config', 'G-TXKXWQCTZ1');
 </section>
 
 <!-- NUEVOS INGRESOS A DESARME. Las 3 tarjetas de abajo son el respaldo (sin JavaScript y mientras carga). El script consulta la tabla vehiculos (is_active + en_desarme + con foto, orden fecha_ingreso) y muestra los 3 últimos: reutiliza la tarjeta de aquí si el slug coincide y arma una nueva si el auto no está. Al ingresar un auto: agregar su tarjeta aquí con data-slug y data-fecha iguales a la base y foto limpia /img/repuestos/<carpeta>/ingreso.jpg (640x640, sin texto). -->
+<section class="apc-rows-wrap" id="repuestos-destacados">
+<div class="container">
+<h2 class="apc-rows-title">Repuestos disponibles hoy</h2>
+<p class="apc-rows-sub">Piezas disponibles en nuestra bodega, con fotografía y precio publicado.</p>
+<div data-apc-promo></div>
+<div data-apc-rows></div>
+<div class="apc-trust" aria-label="Por qué comprar aquí">
+<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"/></svg></i><span><b>Desarmaduría con local</b><small>Av. Lo Blanco 1072 y Guacolda 2050, La Pintana. Puedes venir a ver la pieza.</small></span></div>
+<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"/></svg></i><span><b>Despacho a todo Chile</b><small>Con el transportista que prefieras: Starken, Chilexpress, Blue Express, TVP o Varmontt. Gratis en Santiago sobre $40.000.</small></span></div>
+<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#globe"/></svg></i><span><b>Envíos al extranjero</b><small>Despachamos por DHL y aceptamos pago internacional.</small></span></div>
+<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#card"/></svg></i><span><b>Pago seguro</b><small>Webpay, Mercado Pago o transferencia. <a href="/garantias" style="color:var(--red);font-weight:700">Ver condiciones</a></small></span></div>
+</div>
+<div data-apc-ask></div>
+</div>
+</section>
+
 <section class="ing-section" id="nuevos-ingresos" aria-labelledby="ingTitle">
 <div class="container">
 <div class="ing-head">
@@ -458,21 +490,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 })();
 </script>
 
-<section class="apc-rows-wrap" id="repuestos-destacados">
-<div class="container">
-<h2 class="apc-rows-title">Repuestos disponibles hoy</h2>
-<p class="apc-rows-sub">Piezas reales de nuestra bodega, con precio publicado. Desliza cada fila o entra a "Ver todo".</p>
-<div data-apc-promo></div>
-<div data-apc-rows></div>
-<div class="apc-trust" aria-label="Por qué comprar aquí">
-<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"/></svg></i><span><b>Desarmaduría con local</b><small>Av. Lo Blanco 1072 y Guacolda 2050, La Pintana. Puedes venir a ver la pieza.</small></span></div>
-<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"/></svg></i><span><b>Despacho a todo Chile</b><small>Con el transportista que prefieras: Starken, Chilexpress, Blue Express u otro.</small></span></div>
-<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#globe"/></svg></i><span><b>Envíos al extranjero</b><small>Despachamos por DHL y aceptamos pago internacional.</small></span></div>
-<div><i aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/img/i.svg#card"/></svg></i><span><b>Pago seguro</b><small>Webpay, Mercado Pago o transferencia. <a href="/garantias" style="color:var(--red);font-weight:700">Ver condiciones</a></small></span></div>
-</div>
-<div data-apc-ask></div>
-</div>
-</section>
+
 
 
 
@@ -1331,7 +1349,11 @@ gtag('config', 'G-TXKXWQCTZ1');
 </script>
 
 <script src="/js/apc-ref.js?v=20261124" defer></script>
-<script src="/js/apc-store.js?v=20261207a" defer></script>
+<script src="/js/apc-store.js?v=20261208a" defer></script>
+<script>
+(function(){var f=document.querySelector('.hero-auto');if(!f)return;var li=document.querySelectorAll('.hero-pasos li');
+f.addEventListener('apc-auto-paso',function(e){var p=e.detail.paso;li.forEach(function(x,i){x.classList.toggle('on',i<=p);x.classList.toggle('done',i<p);});});})();
+</script>
 <script src="/cart.js" defer></script>
 
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
