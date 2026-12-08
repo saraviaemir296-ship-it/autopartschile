@@ -38,6 +38,8 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 24 | Checkout: "Del mismo auto también tenemos" (hasta 3 piezas, prioriza las que completan el despacho gratis) + textos en usted | ✅ publicado 08-12 |
 | 25 | Compra directa: sin formularios de cotización; "Cotizar" → "Consultar por WhatsApp" en 70 páginas; /cotizacion redirige al catálogo; aviso simple "¿No encuentra la pieza?" con WhatsApp | ✅ publicado 08-12 (deploy 6b176545) |
 | 26 | Ofertas en piezas que no se mueven: 123 con foto y 60+ días. Falta % y fecha | ⏳ Emir |
+| 27 | Compra directa en todo el sitio: Cómo comprar, home, FAQ y páginas por marca/modelo pasan de "cotiza" a comprar en línea, en usted. FAQ alineada con Garantías (sin retracto, multimarca, plazos) | ✅ publicado 08-12 |
+| 28 | Pruebas Webpay 24/24 OK y política de devoluciones en usted | ✅ publicado 08-12 |
 
 ## Políticas
 

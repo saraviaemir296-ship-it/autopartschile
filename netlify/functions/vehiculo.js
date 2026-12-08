@@ -97,7 +97,7 @@ exports.handler = async (event) => {
 <div class="breadcrumb"><a href="/">Inicio</a> › <a href="/vehiculos-en-desarme">Vehículos en Desarme</a>${marcaUrl ? ' › <a href="' + marcaUrl + '">Repuestos ' + esc(v.marca) + '</a>' : ''} › ${esc(nombre)}</div>
 <h1>Repuestos ${esc(nombre)}${anios ? ' ' + esc(anios) : ''} en desarme</h1>
 ${imgs[0] ? `<p><img ${imgAttrs(imgs[0], 'm')} alt="${esc(nombre)} en desarme" decoding="async" style="max-width:100%;border-radius:14px" width="900" height="600"></p>` : ''}
-<p>${esc(nombre)}${anios ? ' (' + esc(anios) + ')' : ''}${v.transmision ? ', transmisión ' + esc(v.transmision) : ''}, en desarme en Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length} repuestos usados originales con precio${precios.length ? ', desde ' + clp(precios[0]) : ''}. Envío a todo Chile o retiro en el local. Cotiza por WhatsApp al +56 9 5381 7335.</p>
+<p>${esc(nombre)}${anios ? ' (' + esc(anios) + ')' : ''}${v.transmision ? ', transmisión ' + esc(v.transmision) : ''}, en desarme en Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length} repuestos usados originales con precio${precios.length ? ', desde ' + clp(precios[0]) : ''}. Envío a todo Chile o retiro en el local. Compre en línea o consulte por WhatsApp al +56 9 5381 7335.</p>
 ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
 <h2>Repuestos disponibles</h2>
 <ul>${ps.slice(0, 200).map((p) => `<li>${p.slug ? `<a href="/repuesto/${esc(p.slug)}">${esc(p.name)}</a>` : esc(p.name)} — ${clp(p.price_sale)}</li>`).join('')}</ul>
