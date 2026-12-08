@@ -28,6 +28,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 14 | **La patente no se publica**: fuera de todo texto público (sitio, llms.txt, ficha de marca, texto de Mercado Libre). Las 1.604 descripciones de productos que dicen "confirma con tu patente" quedan en `sql_quitar_patente_descripciones.sql` | ✅ sitio · ✅ base de datos (1.613 descripciones cambiadas el 08-12) |
 | 15 | Despacho gratis en la RM **sobre $40.000** en las descripciones de productos (antes $50.000) | ✅ 352 descripciones cambiadas el 08-12 (solo la frase de despacho, ningún precio) |
 | 16 | Portada en celular que guíe y den ganas de comprar, con textos formales: elegir marca → modelo con un toque (cifras reales y fotos), categorías con íconos, "Continuar con su vehículo", cinta de despacho gratis, etiquetas "Pieza única" y "Envío gratis en Santiago" en todas las tarjetas | ✅ en la rama, falta "sí, publica" |
+| 17 | "Más de 30.000 repuestos en bodega" en la portada; categorías con recortes reales de nuestras piezas; autos solo con fotos de estudio (las del patio solo en desarme); 208, Expert y Grand Cherokee agregados; lista de autos por buscar en `autos_png_a_buscar.md` | ✅ en la rama · ⏳ autos que faltan (Emir) |
 
 ## Políticas
 

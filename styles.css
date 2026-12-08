@@ -809,10 +809,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .hm-anim{animation:hmIn .28s ease-out}
   @keyframes hmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .hm-lbl2{color:#111;margin-top:1rem}
-  .hm-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+  .hm-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .hm-cat img{width:100%;height:64px;object-fit:contain;margin-bottom:.15rem;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+  .hm-cats .hm-cat-todo{background:var(--red);border-color:var(--red);color:#fff;justify-content:center}
+  .hm-cats .hm-cat-todo small{color:#ffe1e1}
+  .hm-marcas{grid-auto-flow:dense}
+  .hm-marca.hm-foto{grid-column:span 2;min-height:96px;padding:1rem 52% 1rem 1rem;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(110deg,#fff 45%,#eef1f4)}
+  .hm-marca.hm-foto b{font-size:1.25rem}
+  .hm-marca.hm-foto small{font-size:.82rem}
+  .hm-marca.hm-foto img{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:50%;height:auto;max-height:88%;object-fit:contain}
+  .hm-marca.hm-foto::after{display:none}
   .hm-cat{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:.6rem .25rem .5rem;text-align:center;text-decoration:none;color:#111;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:transform .12s}
   .hm-cat .i{width:26px;height:26px;color:var(--red)}
-  .hm-cat b{font-size:.68rem;font-weight:700;line-height:1.15}
+  .hm-cat b{font-size:.74rem;font-weight:800;line-height:1.15}
   .hm-cat small{font-size:.66rem;color:#6b7480;font-weight:700}
   .hm-conf{list-style:none;padding:0;margin:1rem 0 .4rem;display:grid;gap:.4rem}
   .hm-conf li{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:#33404d;font-weight:600}

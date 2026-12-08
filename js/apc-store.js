@@ -387,10 +387,15 @@
 
   // ---------- Portada móvil guiada (08-12-2026) ----------
   // Marca → modelo con un toque, categorías con íconos y cifras reales del inventario. Textos formales (usted).
-  var FOTO_MODELO = [[/vitara/, '/img/hero/hero-suzuki-vitara-cut-v3.webp'], [/swift(?!.*dzire)/, '/img/hero/hero-suzuki-swift-cut-v3.webp'],
-    [/alto k10/, '/img/hero/hero-suzuki-alto-k10-cut-v3.webp'], [/d-?max/, '/img/hero/hero-isuzu-dmax-cut-v3.webp'],
-    [/santa fe/, '/img/hero/hero-hyundai-santa-fe-cut-v3.webp']];
-  function fotoModelo(m) { var x = plain(m); for (var i = 0; i < FOTO_MODELO.length; i++) if (FOTO_MODELO[i][0].test(x)) return FOTO_MODELO[i][1]; return ''; }
+  // Autos: solo imágenes de estudio (las fotos del patio van únicamente en la sección de desarme). Al llegar más PNG, agregarlos aquí.
+  var FOTO_MODELO = [[/vitara/, 'vitara'], [/swift(?!.*dzire)/, 'swift'], [/alto k10/, 'alto-k10'], [/d-?max/, 'dmax'], [/santa fe/, 'santa-fe'],
+    [/\b208\b/, 'peugeot-208'], [/expert/, 'peugeot-expert'], [/grand cherokee/, 'jeep-grand-cherokee-zj']];
+  var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208', jeep: 'jeep-grand-cherokee-zj' };
+  // Categorías: recortes reales de piezas de nuestra bodega.
+  var FOTO_CAT = { 'Eléctrico y electrónica': 'electrico', 'Motores y componentes': 'motor', 'Carrocería': 'carroceria', 'Frenos': 'frenos',
+    'Ópticos y focos': 'opticos', 'Cajas de cambio y transmisión': 'caja', 'Combustible': 'combustible', 'Vidrios y alzavidrios': 'vidrios',
+    'Suspensión y ejes': 'suspension', 'Airbags y seguridad': 'airbag', 'Espejos': 'espejos' };
+  function fotoModelo(m) { var x = plain(m); for (var i = 0; i < FOTO_MODELO.length; i++) if (FOTO_MODELO[i][0].test(x)) return '/img/autos/' + FOTO_MODELO[i][1] + '.webp'; return ''; }
   function hm(el, items) {
     var marcas = {}, modelos = {}, cats = {};
     items.forEach(function (p) {
@@ -406,24 +411,25 @@
     function vib() { try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
     var sigue = (mio && mio.marca && modelos[mio.marca + '|' + mio.modelo])
       ? '<a class="hm-sigue" href="' + url({ marca: mio.marca, modelo: mio.modelo }) + '"><span><small>Continuar con su vehículo</small><b>' + esc(mio.marca + ' ' + mio.modelo) + '</b></span><em>' + rep(modelos[mio.marca + '|' + mio.modelo]) + ' <svg class="i" aria-hidden="true"><use href="/img/i.svg#arrow"></use></svg></em></a>' : '';
-    var catsTop = CATS.filter(function (c) { return cats[c[0]] && c[0] !== 'Otros repuestos'; })
+    var catsTop = CATS.filter(function (c) { return cats[c[0]] && FOTO_CAT[c[0]]; })
       .sort(function (a, b) { return cats[b[0]] - cats[a[0]]; }).slice(0, 8);
     el.innerHTML =
       '<p class="hm-cinta"><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"></use></svg> Despacho gratuito en Santiago sobre $40.000</p>' +
       '<div class="hm-in hm-dark">' +
       '<h2 class="hm-tit">Encuentre el repuesto para su vehículo</h2>' +
-      '<p class="hm-sub"><b>' + items.length.toLocaleString('es-CL') + ' repuestos originales</b> disponibles hoy, con fotografía real y precio publicado.</p>' +
+      '<p class="hm-sub"><b>Más de 30.000 repuestos originales</b> en bodega. ' + items.length.toLocaleString('es-CL') + ' ya publicados con fotografía y precio; incorporamos nuevas piezas cada día.</p>' +
       sigue +
       '<div class="hm-paso" data-hm-paso>' +
       '<p class="hm-lbl"><span>1</span> Seleccione la marca de su vehículo</p>' +
       '<div class="hm-marcas">' + listaM.slice(0, 8).map(function (m) {
-        return '<button type="button" class="hm-marca" data-marca="' + esc(m) + '"><b>' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></button>';
+        var fm = FOTO_MARCA[plain(m)];
+        return '<button type="button" class="hm-marca' + (fm ? ' hm-foto' : '') + '" data-marca="' + esc(m) + '">' + (fm ? '<img src="/img/autos/' + fm + '.webp" alt="" width="120" height="70">' : '') + '<b>' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></button>';
       }).join('') + (listaM.slice(0, 8).length % 2 ? '<a class="hm-marca hm-marca-todo" href="/catalogo#resultados"><b>Todas las marcas</b><small>Catálogo completo</small></a>' : '') + '</div></div></div>' +
       '<div class="hm-in hm-light">' +
       '<p class="hm-lbl hm-lbl2">O explore por tipo de repuesto</p>' +
       '<div class="hm-cats">' + catsTop.map(function (c) {
-        return '<a class="hm-cat" href="' + url({ cat: c[0] }) + '">' + ICON[c[0]] + '<b>' + esc(c[0].replace(/ y .*/, '')) + '</b><small>' + rep(cats[c[0]]) + '</small></a>';
-      }).join('') + '</div>' +
+        return '<a class="hm-cat" href="' + url({ cat: c[0] }) + '"><img src="/img/categorias/' + FOTO_CAT[c[0]] + '.webp" alt="" loading="lazy" width="110" height="84"><b>' + esc(c[0].replace(/ y .*/, '')) + '</b><small>' + rep(cats[c[0]]) + '</small></a>';
+      }).join('') + '<a class="hm-cat hm-cat-todo" href="/catalogo#resultados"><b>Todas las categorías</b><small>Ver catálogo</small></a></div>' +
       '<ul class="hm-conf"><li><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"></use></svg>Pago seguro con Webpay y Mercado Pago</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"></use></svg>Fotografía y video de su pieza antes del envío</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"></use></svg>Dos locales en La Pintana, Santiago</li></ul>' +
