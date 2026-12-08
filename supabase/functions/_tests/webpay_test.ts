@@ -66,7 +66,7 @@ async function t(name: string, fn: () => Promise<void>) {
 await t("aprobado: completa, descuenta stock, avisa, comprobante con clave", async () => {
   reset(); script = [{ match: /tok50$/, method: "PUT", respond: J(200, AUTH) }];
   const loc = await confirmGet("token_ws=tok50");
-  assert(loc === `https://autopartschile.cl/pago-exitoso.html?order=50&k=${KEY}`, "redirect " + loc);
+  assert(loc === `https://desarmaduriasaravia.cl/pago-exitoso.html?order=50&k=${KEY}`, "redirect " + loc);
   assert(o().status === "completed" && o().webpay_status === "AUTHORIZED", "status " + o().status);
   assert(o().review_reason === null && o().commit_claimed_at === null, "limpio");
   assert(db.tables.products[0].stock === 0, "stock");
@@ -237,7 +237,7 @@ await t("retorno por POST (form-urlencoded) funciona", async () => {
 await t("token desconocido: fallido sin datos", async () => {
   reset();
   const loc = await confirmGet("token_ws=nope");
-  assert(loc === "https://autopartschile.cl/pago-fallido.html", "redirect " + loc);
+  assert(loc === "https://desarmaduriasaravia.cl/pago-fallido.html", "redirect " + loc);
 });
 
 await t("reconciliador: cancela órdenes abandonadas >30 min y respeta las recientes", async () => {
