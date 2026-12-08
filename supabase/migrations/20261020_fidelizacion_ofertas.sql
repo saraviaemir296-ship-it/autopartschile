@@ -29,8 +29,8 @@ language plpgsql security definer set search_path = public as $$
 declare p record; recientes int;
 begin
   if tg_op = 'INSERT' then
-    select name, price_sale, is_active, deleted_at into p from products where sku = new.sku limit 1;
-    if not found or not p.is_active or p.deleted_at is not null then
+    select name, price_sale, is_active, deleted_at, stock into p from products where sku = new.sku limit 1;
+    if not found or not p.is_active or p.deleted_at is not null or coalesce(p.stock,0) <= 0 then
       raise exception 'Este repuesto no está disponible para ofertas';
     end if;
     if p.price_sale is null or p.price_sale <= 0 then
@@ -45,7 +45,7 @@ begin
     select count(*) into recientes from ofertas_clientes
       where telefono = new.telefono and created_at > now() - interval '1 hour';
     if recientes >= 5 then
-      raise exception 'Demasiadas ofertas seguidas. Inténtalo más tarde';
+      raise exception 'Demasiadas ofertas seguidas. Inténtelo más tarde';
     end if;
     new.product_name := p.name;
     new.precio_publicado := round(p.price_sale);
@@ -62,6 +62,7 @@ drop trigger if exists trg_ofertas_clientes_validar on public.ofertas_clientes;
 create trigger trg_ofertas_clientes_validar before insert or update on public.ofertas_clientes
   for each row execute function public.ofertas_clientes_validar();
 
+drop policy if exists ofertas_insert on public.ofertas_clientes;
 create policy ofertas_insert on public.ofertas_clientes for insert to anon, authenticated
   with check (user_id is null or user_id = (select auth.uid()));
 create policy ofertas_ver_propias on public.ofertas_clientes for select to authenticated

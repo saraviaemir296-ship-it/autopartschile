@@ -28,7 +28,7 @@
     var m = /"message"\s*:\s*"([^"]+)"/.exec(t || "");
     var s = m ? m[1] : "";
     if (/mínima|menor al precio|no está disponible|no tiene precio|Demasiadas/.test(s)) return s + ".";
-    return "No pudimos enviar tu oferta. Inténtalo de nuevo o escríbenos por WhatsApp.";
+    return "No pudimos enviar su oferta. Inténtelo de nuevo o escríbanos por WhatsApp.";
   }
 
   var css =
@@ -68,7 +68,7 @@
   }
 
   function openModal(d) {
-    var price = Number(d.price), min = Math.ceil(price * MIN), s = session();
+    var price = Number(d.price), min = Math.ceil(price * MIN / 1000) * 1000, s = session();
     var prof = {};
     try { prof = JSON.parse(localStorage.getItem("apc_checkout_customer") || "{}"); } catch (e) {}
     var u = s && s.user ? s.user : null, md = (u && u.user_metadata) || {};
@@ -82,11 +82,11 @@
     ov.innerHTML =
       '<div class="apo-m" role="dialog" aria-modal="true" aria-labelledby="apo-t">' +
       '<button class="apo-x" type="button" aria-label="Cerrar">&times;</button>' +
-      '<h3 id="apo-t">Haz tu oferta</h3><p class="s">' + esc(d.name) + "<br>Precio publicado: <b>" + clp(price) + "</b></p>" +
-      '<form novalidate><label for="apo-monto">Tu oferta (CLP)</label>' +
+      '<h3 id="apo-t">Haga su oferta</h3><p class="s">' + esc(d.name) + "<br>Precio publicado: <b>" + clp(price) + "</b></p>" +
+      '<form novalidate><label for="apo-monto">Su oferta (CLP)</label>' +
       '<input id="apo-monto" name="monto" inputmode="numeric" autocomplete="off" required placeholder="' + clp(Math.round(price * 0.9 / 100) * 100) + '">' +
       (picks.length ? '<div class="apo-q">' + picks.map(function (v) { return '<button type="button" data-v="' + v + '">' + clp(v) + "</button>"; }).join("") + "</div>" : "") +
-      '<p class="apo-hint">Ofertas razonables: desde ' + clp(min) + " (70% del precio). Te respondemos por WhatsApp.</p>" +
+      '<p class="apo-hint">Ofertas razonables: desde ' + clp(min) + " (70% del precio). Le respondemos por WhatsApp.</p>" +
       '<label for="apo-nombre">Nombre</label><input id="apo-nombre" name="nombre" autocomplete="name" required maxlength="100" value="' + esc(nombre) + '">' +
       '<label for="apo-tel">WhatsApp</label><input id="apo-tel" name="tel" type="tel" autocomplete="tel" required maxlength="30" placeholder="+56 9 …" value="' + esc(tel) + '">' +
       '<label for="apo-mail">Correo (opcional)</label><input id="apo-mail" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(mail) + '">' +
@@ -113,11 +113,11 @@
       var monto = parseInt(inp.value.replace(/\D/g, ""), 10) || 0;
       var telv = f.tel.value.trim(), nom = f.nombre.value.trim();
       m.className = "apo-msg err";
-      if (!monto) { m.textContent = "Escribe cuánto ofreces."; return inp.focus(); }
-      if (monto >= price) { m.textContent = "Tu oferta debe ser menor al precio publicado. Si quieres comprarlo a ese precio, usa Agregar al carrito."; return inp.focus(); }
+      if (!monto) { m.textContent = "Escriba cuánto ofrece."; return inp.focus(); }
+      if (monto >= price) { m.textContent = "Su oferta debe ser menor al precio publicado. Si desea comprarlo a ese precio, use Agregar al carrito."; return inp.focus(); }
       if (monto < min) { m.textContent = "La oferta mínima para este repuesto es " + clp(min) + "."; return inp.focus(); }
-      if (nom.length < 2) { m.textContent = "Escribe tu nombre."; return f.nombre.focus(); }
-      if (telv.replace(/\D/g, "").length < 8) { m.textContent = "Escribe un WhatsApp válido para responderte."; return f.tel.focus(); }
+      if (nom.length < 2) { m.textContent = "Escriba su nombre."; return f.nombre.focus(); }
+      if (telv.replace(/\D/g, "").length < 8) { m.textContent = "Escriba un WhatsApp válido para responderle."; return f.tel.focus(); }
       var btn = f.querySelector(".apo-send"); btn.disabled = true; m.className = "apo-msg ok"; m.textContent = "Enviando…";
       var cur = session();
       var row = { sku: d.sku, monto: monto, nombre: nom, telefono: telv, email: f.email.value.trim() || null, mensaje: f.mensaje.value.trim() || null, user_id: cur && cur.user ? cur.user.id : null };
@@ -126,7 +126,7 @@
           if (r.ok) {
             if (window.gtag) try { gtag("event", "generate_lead", { method: "oferta", value: monto, currency: "CLP", item_id: d.sku }); } catch (x) {}
             f.innerHTML = '<p class="apo-msg ok" style="font-size:1rem">✓ ¡Oferta enviada por ' + clp(monto) + "!</p>" +
-              '<p class="s" style="margin-top:.5rem">La revisamos y te respondemos por WhatsApp al ' + esc(telv) + ". Mientras tanto el repuesto sigue a la venta: si otro cliente lo compra antes, te avisamos." +
+              '<p class="s" style="margin-top:.5rem">La revisamos y le respondemos por WhatsApp al ' + esc(telv) + ". Mientras tanto el repuesto sigue a la venta: si otro cliente lo compra antes, le avisamos." +
               (cur ? ' Puedes ver el estado en <a href="/cuenta">Mi cuenta</a>.' : "") + "</p>" +
               '<a class="apo-send" style="display:block;text-align:center;text-decoration:none;background:#25D366" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
               encodeURIComponent("Hola, acabo de ofertar " + clp(monto) + " por " + d.name + " (" + d.sku + ") en la web.") + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Avisar por WhatsApp</a>';
@@ -134,7 +134,7 @@
           }
           return r.text().then(function (t) { btn.disabled = false; m.className = "apo-msg err"; m.textContent = errMsg(t); });
         })
-        .catch(function () { btn.disabled = false; m.className = "apo-msg err"; m.textContent = "Sin conexión. Inténtalo de nuevo."; });
+        .catch(function () { btn.disabled = false; m.className = "apo-msg err"; m.textContent = "Sin conexión. Inténtelo de nuevo."; });
     };
   }
 
@@ -144,7 +144,7 @@
     var s = session();
     if (!s) {
       box.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#lock></use></svg> <b>Precio socio disponible</b> para este repuesto. " +
-        (nivel === "tarjeta" ? 'Exclusivo con <a href="/tarjeta-saravia">Tarjeta Saravia</a>.' : '<a href="/cuenta">Crea tu cuenta gratis o ingresa</a> para verlo.');
+        (nivel === "tarjeta" ? 'Exclusivo con <a href="/tarjeta-saravia">Tarjeta Saravia</a>.' : '<a href="/cuenta">Cree su cuenta gratis o ingrese</a> para verlo.');
       el.appendChild(box);
       return;
     }

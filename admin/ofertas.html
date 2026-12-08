@@ -99,10 +99,10 @@ async function load() {
     const pct = o.precio_publicado ? Math.round(o.monto / o.precio_publicado * 100) : null;
     const cls = pct >= 90 ? 'p-hi' : pct >= 80 ? 'p-mid' : 'p-lo';
     const prod = o.product_name || o.sku;
-    const txt = o.estado === 'aceptada' ? `Hola ${o.nombre}, te escribimos de Desarmaduría Saravia: ¡aceptamos tu oferta de ${clp(o.monto)} por ${prod}! ¿Cómo prefieres pagar y recibirlo?`
-      : o.estado === 'contraoferta' && o.contraoferta ? `Hola ${o.nombre}, gracias por tu oferta por ${prod}. Te lo podemos dejar en ${clp(o.contraoferta)}. ¿Te sirve?`
-      : o.estado === 'rechazada' ? `Hola ${o.nombre}, gracias por tu oferta por ${prod}. Por ahora no podemos bajar a ${clp(o.monto)}; el precio es ${clp(o.precio_publicado)}.`
-      : `Hola ${o.nombre}, te escribimos de Desarmaduría Saravia por tu oferta de ${clp(o.monto)} por ${prod}.`;
+    const txt = o.estado === 'aceptada' ? `Hola ${o.nombre}, le escribimos de Desarmaduría Saravia: aceptamos su oferta de ${clp(o.monto)} por ${prod}. ¿Prefiere retirar en La Pintana o que se lo enviemos? Le mandamos los datos de pago.`
+      : o.estado === 'contraoferta' && o.contraoferta ? `Hola ${o.nombre}, gracias por su oferta por ${prod}. Se lo podemos dejar en ${clp(o.contraoferta)}. ¿Le acomoda?`
+      : o.estado === 'rechazada' ? `Hola ${o.nombre}, gracias por su oferta por ${prod}. Por ahora no podemos bajar a ${clp(o.monto)}; el precio es ${clp(o.precio_publicado)}.`
+      : `Hola ${o.nombre}, le escribimos de Desarmaduría Saravia por su oferta de ${clp(o.monto)} por ${prod}.`;
     return `<div class="card of" data-id="${o.id}">
       <h3>${esc(prod)} <span class="tag t-${o.estado}">${o.estado}</span></h3>
       <div class="meta"><span class="big">${clp(o.monto)}</span>${pct ? `<span class="pct ${cls}">${pct}% del precio</span>` : ''} · precio web ${o.precio_publicado ? clp(o.precio_publicado) : '—'} · SKU ${esc(o.sku)}<br>

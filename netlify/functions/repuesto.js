@@ -301,6 +301,7 @@ ${FOOTER}
 ${WAFLOAT}
 <script src="/js/apc-store.js?v=20261208f" defer></script>
 <script src="/cart.js" defer></script>
+<script src="/js/apc-oferta.js?v=20261208a" defer></script>
 <script>
 (function(){
 var st=document.getElementById('rpSticky'),cta=document.querySelector('.rp-cta');if(st&&cta&&'IntersectionObserver' in window){document.body.classList.add('rp-has-sticky');new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0||!e[0].isIntersecting&&e[0].boundingClientRect.top>innerHeight)}).observe(cta);}
