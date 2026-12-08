@@ -66,7 +66,7 @@ function alsoList(comp) {
 exports.handler = async (event) => {
   const slug = decodeURIComponent((event.path || '').replace(/^.*\/repuesto\//, '').replace(/\/$/, ''));
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
-  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at,metadata&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
+  const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
   if (!p) return notFound();
   let v = null;
@@ -95,6 +95,8 @@ exports.handler = async (event) => {
     : `<figure class="rp-ref"><span class="rp-ref-tag">Imagen referencial</span><img class="rp-ref-ilu" src="${ref.src}" alt="${esc(ref.alt)}" loading="lazy" width="600" height="600"><figcaption><b>Ilustración del tipo de pieza: ${esc(ref.etiqueta)}.</b> No es la foto del repuesto real. ${esc(refDatos)}</figcaption></figure>`;
   const price = Math.round(Number(p.price_sale) || 0);
   // Contraste con el original nuevo (metadata.precio_nuevo_cl, cargado por Emir): solo si es al menos 15% más caro.
+  // OJO (8-dic): metadata NO es legible por el sitio público (trae VIN, precios internos). Mientras no exista una columna pública
+  // para el precio del original nuevo, el contraste queda apagado; incluir metadata en el select deja TODAS las fichas en 404.
   const md = p.metadata && typeof p.metadata === 'object' ? p.metadata : {};
   const nuevoCl = Math.round(Number(md.precio_nuevo_cl) || 0);
   const ahorro = nuevoCl > price * 1.15 && price > 0 ? nuevoCl - price : 0;
