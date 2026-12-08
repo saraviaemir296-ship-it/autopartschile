@@ -90,3 +90,57 @@ Cruce con tandas anteriores:
 - Bomba de bencina 9674466680: Europa $207.112. En Chile $313.120.
 
 Sin precio original todavía: parabrisas, portalón, alerón, luneta, vidrio puerta del, panel frontal, chapas, alzavidrio izq y traseros, airbags, espejo interior, consola, bandeja, cremallera, columna EPS, muñón, espiral, barra estabilizadora, eje trasero, cáliper, tambor, bomba de freno, servo, ABS, BSI, motor limpia del y tras, bocina, antena, sensor cigüeñal, múltiple admisión, volante motor, paliers.
+
+## Tanda 5 (tiendas Chile, original/genuino)
+
+Precios en Chile con IVA. Donde una pieza ya estaba en otra tanda, se indica cuál manda.
+
+| Pieza | N° parte | Original nuevo | Factor | Usado sugerido | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| Sensor de oxígeno | 9673438580 | $173.490 | 0.7 | **$120.990** | [emgi](https://emgi.cl/products/sensor-oxigeno-original-peugeot-208-308-2008-c3-c4-c-elysee-1-2) | reemplaza el de Europa ($131.728) |
+| Sensor árbol de levas | 9688725080 | $50.880 | 0.7 | **$35.990** | [emgi](https://emgi.cl/products/original-9688725080-sensor-eje-levas-peugeot-citroen-1-2-thp) | sin stock en la tienda |
+| Motor de partida | 5802Z8 | $297.570 | 0.7 | **$207.990** | [emgi](https://emgi.cl/products/motor-partida-peugeot-208-2008-3008-5008-partner) | ⚠ confirmar con VIN; reemplaza Europa |
+| Tapa de válvulas (sin turbo) | 9811067580 | $244.110 | 0.7 | **$170.990** | [emgi](https://emgi.cl/products/tapa-valvula-peugeot-208-citroen-c3-1-2-vti) | calza mejor que 9808923780 de tanda 3 |
+| Cárter motor | 9834236780 | $34.628 | 0.7 | **$23.990** | [europartschile](https://www.europartschile.cl/repuesto/9834236780) |  |
+| Soporte motor central | 9688824180 | $35.900 | 0.7 | **$24.990** | [citrolidi](https://citrolidi.cl/products/soporte-motor-central-original-peugeot-208-2008-citroen-c3-1-2-bencina) |  |
+| Soporte motor trasero | 1806A6 | $26.900 | 0.7 | **$18.990** | [citrolidi](https://citrolidi.cl/products/soporte-motor-central-original-peugeot-301-208-citroen-celysee) |  |
+| Volante motor | 9872431680 | $446.300 | 0.7 | **$311.990** | [emgi](https://emgi.cl/products/volante-motor-peugeot-208-2008-3008-corsa-1-2) | ⚠ fichas apuntan a turbo |
+| Kit de embrague | 1611284980/1611266580/205315 | $229.890 | 0.7 | **$160.990** | [emgi](https://emgi.cl/products/kit-embrague-peugeot-208-308-2008-3008-citroen-c3-c4-1-3) | reemplaza $200.000 de tanda 3 |
+| Bomba de embrague | 9676535380 | $83.000 | 0.7 | **$57.990** | [emgi](https://emgi.cl/products/cilindro-emisor-de-embrague-peugeot-2008-207-208-citroen-c3) |  |
+| Bombín de embrague | 2182E2 | $40.900 | 0.7 | **$28.990** | [citrolidi](https://citrolidi.cl/products/cilindro-receptor-embrague-original-peugeot-208-2008-citroen-c3) | reemplaza 2182.E1 de tanda 3 |
+| Manguera radiador | 9853184480 | $24.286 | 0.6 | **$14.990** | [europartschile](https://www.europartschile.cl/repuesto/9853184480) | ⚠ puede ser 2019+ |
+| Tubo refrigerante | 9834388280 | $22.000 | 0.6 | **$12.990** | [eparts](https://eparts.cl/products/tubo-refrigerante-original-peugeot-208-308-2008-3008-citroen-c3-c4-1-2) | ⚠ puede ser 2019+ |
+| Panel frontal (soporte radiador) | 9809080880 | $109.520 | 0.6 | **$65.990** | [eparts](https://eparts.cl/products/soporte-frontal-radiador-original-peugeot-208-2008-citroen-c3-aircross) |  |
+| Cubre cárter | 7013GL | $135.900 | 0.6 | **$81.990** | [emgi](https://emgi.cl/products/cubre-carter-original-peugeot-208-2008-ds3-2012-a-201) |  |
+| Llave con mando | 1617020980 | $147.724 | 0.7 | **$102.990** | [eparts](https://eparts.cl/products/llave-mando-a-distancia-original-peugeot-208308-508-200883008-5008-expert-partner-rifter-traveller) | ⚠ confirmar tipo de llave |
+
+## Tanda 6 (tiendas Europa, OE PSA, piezas que faltaban)
+
+1 € = $1.080.
+
+| Pieza | N° parte | Original nuevo | Factor | Usado sugerido | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| Cáliper delantero izq | 1617292080 | $148.586 | 0.5 | **$73.990** | [partauto](https://www.partauto.fr/oem/1617292080) |  |
+| Cáliper delantero der | 1617292180 | $174.107 | 0.5 | **$86.990** | [partauto](https://www.partauto.fr/oem/1617292180) |  |
+| Tambor trasero c/u | 424746 | $176.634 | 0.5 | **$87.990** | [partauto](https://www.partauto.fr/oem/424746) | con o sin rodamiento |
+| Bomba de freno | 4601R9 | $255.053 | 0.5 | **$127.990** | [lespiecesautopro](https://lespiecesautopro.com/autres-pieces-automobiles/ots-4601r9/) | ⚠ catálogo dice 4601R6 |
+| Sensor cigüeñal | 9675226780 | $27.335 | 0.7 | **$18.990** | [partauto](https://www.partauto.fr/oem/9675226780) |  |
+| Múltiple de admisión | 9673063980 | $230.148 | 0.7 | **$160.990** | [partauto](https://www.partauto.fr/oem/9673063980) | ⚠ ficha dice HM01 |
+| Palier izquierdo | 1608732680 | $181.818 | 0.7 | **$126.990** | [partauto](https://www.partauto.fr/oem/1608732680) |  |
+| Palier derecho | 9801388680 | $327.672 | 0.7 | **$228.990** | [partauto](https://www.partauto.fr/oem/9801388680) |  |
+| Muñón delantero izq | 1607557480 | $240.851 | 0.55 | **$131.990** | [partauto](https://www.partauto.fr/oem/1607557480) |  |
+| Muñón delantero der | 1607557580 | $252.580 | 0.55 | **$138.990** | [partauto](https://www.partauto.fr/oem/1607557580) |  |
+| Bocina | 9673824080 | $61.517 | 0.7 | **$42.990** | [partauto](https://www.partauto.fr/oem/9673824080) |  |
+| Antena (varilla + base) | 6587J0 / 9674768980 | $39.226 | 0.7 | **$26.990** | [partauto](https://www.partauto.fr/oem/9674768980) |  |
+| Motor limpiaparabrisas (mecanismo) | 9815497780 | $225.104 | 0.7 | **$157.990** | [partauto](https://www.partauto.fr/oem/9815497780) | no dice si trae motor |
+| Alzavidrio delantero izq | 9816402180 | $215.222 | 0.6 | **$128.990** | [partauto](https://www.partauto.fr/oem/9816402180) | fase 2, 5 puertas |
+| Alzavidrio delantero der | 9816402080 | $245.398 | 0.6 | **$146.990** | [partauto](https://www.partauto.fr/oem/9816402080) | reemplaza 9811338080 de tanda 4 |
+| Alzavidrio trasero der | 9816402280 | $242.309 | 0.6 | **$144.990** | [partauto](https://www.partauto.fr/oem/9816402280) |  |
+| Espejo interior | 8153LN | $90.720 | 0.6 | **$53.990** | [lespiecesautopro](https://lespiecesautopro.com/marques-vehicules/peugeot/208-3-portes/2012-a-2015-208-3-portes/retro-noir-interieur-208-308-3008-508-i-308-ii-ds3-ds4-i-8153ln/) |  |
+| Parachoque trasero (parte de arriba) | 1607254580 | $305.575 | 0.55 | **$167.990** | [partauto](https://www.partauto.fr/oem/1607254580) | sin sensores |
+| Parachoque delantero fase 2 | 1613478880 | $708.026 | 0.55 | **$388.990** | [augustin](https://augustin-group.com/p/front-bumper-psa-oe-7880705psa) | el de tanda 1 era fase 1 |
+| Panel exterior puerta trasera | 9671895880 | $338.580 | 0.6 | **$202.990** | [lespiecesautopro](https://lespiecesautopro.com/carrosserie-2/ots-9671895880/) |  |
+
+Catalizador: emgi lo tiene en $624.340 (sin stock), más alto que repuestossurchile ($565.000).
+
+Sin precio original todavía: parabrisas, luneta, vidrio puerta delantera, portalón, alerón de techo, airbags, consola, bandeja, cremallera, columna EPS, espiral, barra estabilizadora, eje trasero, servofreno, ABS, BSI, motor limpia luneta, alzavidrio trasero izq, radio/pantalla, ECU, caja de cambios, asientos.
