@@ -30,6 +30,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 16 | Portada en celular que guíe y den ganas de comprar, con textos formales: elegir marca → modelo con un toque (cifras reales y fotos), categorías con íconos, "Continuar con su vehículo", cinta de despacho gratis, etiquetas "Pieza única" y "Envío gratis en Santiago" en todas las tarjetas | ✅ en la rama, falta "sí, publica" |
 | 17 | "Más de 30.000 repuestos en bodega" en la portada; categorías con recortes reales de nuestras piezas; autos solo con fotos de estudio (las del patio solo en desarme); 208, Expert y Grand Cherokee agregados; lista de autos por buscar en `autos_png_a_buscar.md` | ✅ en la rama · ⏳ autos que faltan (Emir) |
 | 18 | Categoría Motores destacada en la portada del celular ("Motores completos y de ensamble", cantidad y precio desde, datos reales); Jeep retirado hasta tener una foto mejor | ✅ en la rama · ⏳ foto Jeep (Emir) |
+| 19 | Logos oficiales de Webpay y Mercado Pago en la portada del celular (los mismos del checkout) | ✅ en la rama, falta "sí, publica" |
 
 ## Políticas
 

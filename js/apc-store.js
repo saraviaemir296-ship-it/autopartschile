@@ -433,6 +433,8 @@
       '<div class="hm-cats">' + catsTop.map(function (c) {
         return '<a class="hm-cat" href="' + url({ cat: c[0] }) + '"><img src="/img/categorias/' + FOTO_CAT[c[0]] + '.webp" alt="" loading="lazy" width="110" height="84"><b>' + esc(c[0].replace(/ y .*/, '')) + '</b><small>' + rep(cats[c[0]]) + '</small></a>';
       }).join('') + '<a class="hm-cat hm-cat-todo" href="/catalogo#resultados"><b>Todas las categorías</b><small>Ver catálogo</small></a></div>' +
+      '<div class="hm-pagos" aria-label="Medios de pago"><span class="hm-pago"><img src="/img/pagos/webpay-plus-fondo-claro-t.webp" alt="Webpay Plus de Transbank" loading="lazy" height="26"></span>' +
+      '<span class="hm-pago"><img src="/img/pagos/mercado-pago-horizontal.svg" alt="Mercado Pago" loading="lazy" height="32"></span></div>' +
       '<ul class="hm-conf"><li><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"></use></svg>Pago seguro con Webpay y Mercado Pago</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"></use></svg>Fotografía y video de su pieza antes del envío</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"></use></svg>Dos locales en La Pintana, Santiago</li></ul>' +

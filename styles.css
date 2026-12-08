@@ -823,7 +823,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .hm-cat .i{width:26px;height:26px;color:var(--red)}
   .hm-cat b{font-size:.74rem;font-weight:800;line-height:1.15}
   .hm-cat small{font-size:.66rem;color:#6b7480;font-weight:700}
-  .hm-conf{list-style:none;padding:0;margin:1rem 0 .4rem;display:grid;gap:.4rem}
+  .hm-pagos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.1rem 0 0}
+  .hm-pago{background:#fff;border:1px solid #e3e7ec;border-radius:12px;height:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+  .hm-pago img{display:block;width:auto;max-width:85%}
+  .hm-pago:first-child img{height:28px}.hm-pago:last-child img{height:46px}
+  .hm-conf{list-style:none;padding:0;margin:.8rem 0 .4rem;display:grid;gap:.4rem}
   .hm-conf li{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:#33404d;font-weight:600}
   .hm-conf .i{width:18px;height:18px;color:#1a8f3c;flex:none}
   .hm-skel{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem}
