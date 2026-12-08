@@ -33,6 +33,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 19 | Logos oficiales de Webpay y Mercado Pago en la portada del celular (los mismos del checkout) | ✅ publicado 08-12 |
 | 20 | Más logos de tarjetas en la portada: Mastercard (logo oficial) + Visa, Débito, Crédito, Transferencia en texto. Logos de bancos NO (sugiere convenio que no existe). Visa oficial pendiente del formulario de Emir | ✅ en la rama · ⏳ formulario Visa (Emir) |
 | 21 | Preguntas frecuentes y Cómo comprar: quitar Khipu, Flow, MACH, Tenpo y Amex (no están en el checkout); dejar Webpay Plus, Mercado Pago, transferencia y efectivo | ✅ publicado 08-12 |
+| 22 | Ficha del repuesto: guía "Cómo comprar en 3 pasos" (confirmar compatibilidad → pagar en línea → retirar o recibir), todos los textos al cliente en usted y sin preguntas frecuentes repetidas en la descripción | ✅ publicado 08-12 (deploy 6b175f7b) |
 
 ## Políticas
 
