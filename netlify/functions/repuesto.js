@@ -111,9 +111,7 @@ exports.handler = async (event) => {
   // Señales para cerrar la compra: solo datos reales de la ficha y políticas vigentes.
   const stockN = Number(p.stock) || 0;
   const cierre = [];
-  if (stockN === 1) cierre.push(['Queda 1 unidad: es pieza usada, cuando se vende no vuelve.', true]);
-  else if (stockN > 1 && stockN <= 3) cierre.push([`Quedan ${stockN} unidades.`, true]);
-  if (imgs[0]) cierre.push(['Las fotos son de esta misma pieza, no de catálogo.']);
+    if (imgs[0]) cierre.push(['Las fotos son de esta misma pieza, no de catálogo.']);
   if (elecNoWarranty) cierre.push(['Se prueba antes de la entrega y le enviamos un video de la prueba.']);
   else if (hasWarranty) cierre.push([warrantyText + '.']);
   cierre.push([price >= 40000 ? 'Despacho GRATIS en Santiago (2 a 4 días hábiles o sábado). ¿Lo necesita mañana? Al otro día hábil desde $5.000.' : 'Santiago: al otro día hábil desde $5.000, o económico más barato. Regiones: envío por pagar.']);
@@ -254,6 +252,7 @@ exports.handler = async (event) => {
 .rp-fav{position:static;width:auto;height:auto;border-radius:8px;padding:.55rem .9rem;gap:.4rem;font-size:.9rem;font-weight:700;color:#555;box-shadow:none;border:1.5px solid #ddd;background:#fff}.rp-fav.on{color:var(--red);border-color:var(--red)}
 .rp-trust{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0}.rp-trust div{background:#f7f7f7;border-radius:10px;padding:.65rem .75rem;display:flex;flex-direction:column;gap:.15rem}.rp-trust b{font-size:.85rem}.rp-trust span{font-size:.78rem;color:#555;line-height:1.35}.rp-trust a{color:var(--red);font-weight:700}
 .rp-pasos{padding:.75rem .85rem;margin:0 0 1rem;background:#fff;border:1px solid #e3e7ec;border-radius:12px}.rp-pasos ol{list-style:none;counter-reset:p;padding:0;margin:.5rem 0 0;display:grid;gap:.55rem}.rp-pasos-t{font-weight:800;font-size:.92rem;margin:0 0 .1rem}.rp-pasos li{counter-increment:p;display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;line-height:1.4;color:#33404d}.rp-pasos li::before{content:counter(p);flex:none;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}.rp-pasos b{color:#111}.rp-pasos a{color:var(--red);font-weight:700}
+.rp-unica{display:flex;align-items:center;gap:.45rem;font-size:.86rem;color:#9a3412;background:#fff1e6;border:1px solid #fbc9a4;border-radius:10px;padding:.5rem .7rem;margin:.1rem 0 .6rem;line-height:1.35}.rp-unica b{color:#7c2d12}.rp-unica-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ea580c;animation:rpPulse 1.4s ease-in-out infinite}@keyframes rpPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){.rp-unica-dot{animation:none}}.rp-sticky small{display:block;font-size:.68rem;font-weight:700;color:#fdba74}
 .rp-google{display:inline-block;font-weight:700;font-size:.88rem;color:#111;text-decoration:underline;margin-bottom:.4rem}
 </style></head><body>
 ${HEADER}
@@ -265,7 +264,7 @@ ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't
 <div>
 <span class="rp-st ${sold ? 'no' : enVeh ? 'veh' : 'ok'}">${sold ? 'No disponible' : enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontado · listo para despacho'}</span>
 <h1>${esc(h1)}</h1>
-<div class="rp-price">${clp(price)}</div>
+<div class="rp-price">${clp(price)}</div>${!sold && stockN === 1 ? '<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Única unidad.</b> Es una pieza usada: cuando se vende, no vuelve. Se la queda quien pague primero.</span></div>' : !sold && stockN > 1 && stockN <= 3 ? `<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Quedan ${stockN} unidades.</b></span></div>` : ''}
 ${sold || !(price > 0) ? '' : (price >= 40000 ? '<div class="rp-free won"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span><b>Despacho GRATIS en Santiago</b> · 2 a 4 días hábiles o sábado</span></div>' : `<div class="rp-free"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span>Agrega <b>${clp(40000 - price)}</b> más y el despacho en Santiago es <b>GRATIS</b></span></div>`)}
 <div class="rp-cta">${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
 <a class="rp-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>
@@ -290,7 +289,7 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 </div>
 ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h2><div class="rp-rel">${related.map((r) => `<a href="/repuesto/${esc(r.slug)}">${esc(r.name)}<b>${clp(r.price_sale)}</b></a>`).join('')}</div>${vehUrl ? `<p style="margin-top:1rem"><a href="${esc(vehUrl)}" class="btn-primary">Ver todos los repuestos de este auto →</a></p>` : ''}` : ''}
 </div></section>
-${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
+${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
 <script src="/js/apc-store.js?v=20261208a" defer></script>
