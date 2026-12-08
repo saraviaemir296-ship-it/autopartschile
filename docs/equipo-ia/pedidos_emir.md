@@ -32,6 +32,7 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 18 | Categoría Motores destacada en la portada del celular ("Motores completos y de ensamble", cantidad y precio desde, datos reales); Jeep retirado hasta tener una foto mejor | ✅ en la rama · ⏳ foto Jeep (Emir) |
 | 19 | Logos oficiales de Webpay y Mercado Pago en la portada del celular (los mismos del checkout) | ✅ en la rama, falta "sí, publica" |
 | 20 | Más logos de tarjetas en la portada: Mastercard (logo oficial) + Visa, Débito, Crédito, Transferencia en texto. Logos de bancos NO (sugiere convenio que no existe). Visa oficial pendiente del formulario de Emir | ✅ en la rama · ⏳ formulario Visa (Emir) |
+| 21 | Preguntas frecuentes y Cómo comprar: quitar Khipu, Flow, MACH, Tenpo y Amex (no están en el checkout); dejar Webpay Plus, Mercado Pago, transferencia y efectivo | ✅ en la rama, falta "sí, publica" |
 
 ## Políticas
 
