@@ -827,6 +827,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .hm-pago{background:#fff;border:1px solid #e3e7ec;border-radius:12px;height:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(16,24,40,.06)}
   .hm-pago img{display:block;width:auto;max-width:85%}
   .hm-pago:first-child img{height:28px}.hm-pago:last-child img{height:46px}
+  .hm-tarjetas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 0}
+  .hm-tj{background:#fff;border:1px solid #e3e7ec;border-radius:8px;height:32px;padding:0 .6rem;display:flex;align-items:center;font-size:.74rem;font-weight:700;color:#33404d}
+  .hm-tj-logo img{display:block;height:20px;width:auto}
   .hm-conf{list-style:none;padding:0;margin:.8rem 0 .4rem;display:grid;gap:.4rem}
   .hm-conf li{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:#33404d;font-weight:600}
   .hm-conf .i{width:18px;height:18px;color:#1a8f3c;flex:none}

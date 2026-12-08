@@ -435,6 +435,8 @@
       }).join('') + '<a class="hm-cat hm-cat-todo" href="/catalogo#resultados"><b>Todas las categorías</b><small>Ver catálogo</small></a></div>' +
       '<div class="hm-pagos" aria-label="Medios de pago"><span class="hm-pago"><img src="/img/pagos/webpay-plus-fondo-claro-t.webp" alt="Webpay Plus de Transbank" loading="lazy" height="26"></span>' +
       '<span class="hm-pago"><img src="/img/pagos/mercado-pago-horizontal.svg" alt="Mercado Pago" loading="lazy" height="32"></span></div>' +
+      '<div class="hm-tarjetas"><span class="hm-tj hm-tj-logo"><img src="/img/pagos/mastercard-symbol.svg" alt="Mastercard" loading="lazy" height="22"></span>' +
+      '<span class="hm-tj">Visa</span><span class="hm-tj">Débito</span><span class="hm-tj">Crédito</span><span class="hm-tj">Transferencia</span></div>' +
       '<ul class="hm-conf"><li><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"></use></svg>Pago seguro con Webpay y Mercado Pago</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"></use></svg>Fotografía y video de su pieza antes del envío</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"></use></svg>Dos locales en La Pintana, Santiago</li></ul>' +
