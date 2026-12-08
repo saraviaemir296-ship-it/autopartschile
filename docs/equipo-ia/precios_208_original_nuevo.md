@@ -64,3 +64,29 @@ Sitios bloqueados desde la sesión (faltan para completar): citrolidi.cl, repues
 
 Motor nuevo 1.2 EB2 ref 1654511180 (Argentina) en repuestossurchile.cl: $2.500.000 (otras fichas $2.600.000 y $3.500.000). No dice "original": solo referencia.
 Sin precio original: culata, block, cigüeñal, levas, cárter, múltiples, cuerpo de aceleración, soportes, polea, bomba de aceite, volante motor, bomba de embrague, piolas, palanca, paliers, homocinética, mangueras, evaporador, calefacción, estanque, inyectores, riel, canister, tapa bencina, silenciador, escape.
+
+## Tanda 4 (tiendas Europa, repuesto genuino PSA)
+
+Precios en euros convertidos a 1 € = $1.080. Son precios de Europa (con IVA europeo) y en Chile el original suele costar más, así que el usado sugerido queda conservador.
+
+| Pieza | N° parte | Original nuevo | Factor | Usado sugerido | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| Radiador de agua | 1330Q5 | $224.554 | 0.6 | **$134.990** | [partauto OE](https://www.partauto.fr/oem/1330Q5) | confirmar con/sin A/C |
+| Alternador | 9806007480 | $311.083 | 0.7 | **$217.990** | [partauto OE](https://www.partauto.fr/oem/9806007480) | ver si tiene Stop&Start |
+| Motor de partida | 5802Z8 | $279.601 | 0.7 | **$195.990** | [partauto OE](https://www.partauto.fr/oem/5802Z8) | ⚠ ref no 100% confirmada para EB2F |
+| Alma parachoque delantero | 9672807980 | $271.750 | 0.55 | **$148.990** | [lespiecesautopro](https://lespiecesautopro.com/augustin-group-origine/traverse-avant-oe-psa-9672807980-ref-9672807980-piece-origine/) | augustin $316.570 |
+| Parrilla central negra | 9810920180 | $178.697 | 0.55 | **$97.990** | [augustin](https://augustin-group.com/p/radiator-grille-front-bumper-middle-black-original-psa-6473020psa) | ⚠ fase 1 o 2 sin confirmar (alt. 9672794380 $153.198) |
+| Parachoque trasero parte inferior (difusor) | 1607259880 | $156.892 | 0.55 | **$85.990** | [partauto OE](https://www.partauto.fr/oem/1607259880) | NO es el parachoque completo |
+| Refuerzo parachoque trasero | 1607271980 | $83.257 | 0.55 | **$45.990** | [augustin](https://augustin-group.com/p/reinforcement-rear-bumper-original-psa-6473395psa) | |
+| Llanta aleación 16" c/u | 98081375XC | $375.613 | 0.6 | **$224.990** | [augustin](https://augustin-group.com/p/alloy-wheel-16-inch-psa-oe-7080188psa) | ⚠ revisar diseño; 15" sin precio |
+| Alzavidrio delantero derecho | 9811338080 | $279.904 | 0.6 | **$167.990** | [augustin](https://augustin-group.com/p/door-window-guide-front-right-7360628psa) | no dice si trae motor |
+| Sensor de oxígeno | 9673438580 | $131.728 | 0.7 | **$91.990** | [partauto OE](https://www.partauto.fr/oem/9673438580) | augustin $320.198 |
+| Inyector c/u | 9676017480 | $158.188 | 0.65 | **$102.990** | [lespiecesautopro](https://lespiecesautopro.com/autres-pieces-automobiles/ots-9676017480/) | partauto $51.829 parece precio viejo |
+| Cuerpo de aceleración | 9842632980 | $229.889 | 0.7 | **$160.990** | [partauto OE](https://www.partauto.fr/oem/9842632980) | reemplaza 9673622380 |
+
+Cruce con tandas anteriores:
+- Catalizador 9672883980: Europa $899.046 (augustin, dice Euro 5). Se mantiene el de Chile ($565.000).
+- Bomba de agua: Europa 9846882380 $91.670–$174.031. Se mantiene la de Chile ($121.890).
+- Bomba de bencina 9674466680: Europa $207.112. En Chile $313.120.
+
+Sin precio original todavía: parabrisas, portalón, alerón, luneta, vidrio puerta del, panel frontal, chapas, alzavidrio izq y traseros, airbags, espejo interior, consola, bandeja, cremallera, columna EPS, muñón, espiral, barra estabilizadora, eje trasero, cáliper, tambor, bomba de freno, servo, ABS, BSI, motor limpia del y tras, bocina, antena, sensor cigüeñal, múltiple admisión, volante motor, paliers.
