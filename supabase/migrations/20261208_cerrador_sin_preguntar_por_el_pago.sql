@@ -1,4 +1,4 @@
--- PENDIENTE: requiere autorización de Emir (cambia la definición de una función = DDL). NO aplicada.
+-- Aplicada en producción el 08-12 con autorización de Emir ("haz un chequeo verificado después de cada cambio").
 -- 08-12 (Emir, video TikTok): no preguntar "¿pudo hacer el pago?". Se pregunta qué le falta para decidir
 -- y se ofrece resolver esa duda. Mismo método que 20261204: reemplaza solo el texto en la definición vigente;
 -- si el texto no está, falla entera y no cambia nada.
