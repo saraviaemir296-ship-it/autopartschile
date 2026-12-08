@@ -27,7 +27,7 @@
   function errMsg(t) {
     var m = /"message"\s*:\s*"([^"]+)"/.exec(t || "");
     var s = m ? m[1] : "";
-    if (/mínima|menor al precio|no está disponible|no tiene precio|Demasiadas/.test(s)) return s + ".";
+    if (/mínima|menor al precio|no está disponible|no tiene precio|Demasiadas|Ya hizo|WhatsApp válido/.test(s)) return s.replace(/\.$/, "") + ".";
     return "No pudimos enviar su oferta. Inténtelo de nuevo o escríbanos por WhatsApp.";
   }
 
@@ -86,7 +86,7 @@
       '<form novalidate><label for="apo-monto">Su oferta (CLP)</label>' +
       '<input id="apo-monto" name="monto" inputmode="numeric" autocomplete="off" required placeholder="' + clp(Math.round(price * 0.9 / 100) * 100) + '">' +
       (picks.length ? '<div class="apo-q">' + picks.map(function (v) { return '<button type="button" data-v="' + v + '">' + clp(v) + "</button>"; }).join("") + "</div>" : "") +
-      '<p class="apo-hint">Ofertas razonables: desde ' + clp(min) + " (70% del precio). Le respondemos por WhatsApp.</p>" +
+      '<p class="apo-hint">Oferta mínima: ' + clp(min) + " (70% del precio). Le respondemos por WhatsApp.</p>" +
       '<label for="apo-nombre">Nombre</label><input id="apo-nombre" name="nombre" autocomplete="name" required maxlength="100" value="' + esc(nombre) + '">' +
       '<label for="apo-tel">WhatsApp</label><input id="apo-tel" name="tel" type="tel" autocomplete="tel" required maxlength="30" placeholder="+56 9 …" value="' + esc(tel) + '">' +
       '<label for="apo-mail">Correo (opcional)</label><input id="apo-mail" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(mail) + '">' +
@@ -120,18 +120,19 @@
       if (telv.replace(/\D/g, "").length < 8) { m.textContent = "Escriba un WhatsApp válido para responderle."; return f.tel.focus(); }
       var btn = f.querySelector(".apo-send"); btn.disabled = true; m.className = "apo-msg ok"; m.textContent = "Enviando…";
       var cur = session();
-      var row = { sku: d.sku, monto: monto, nombre: nom, telefono: telv, email: f.email.value.trim() || null, mensaje: f.mensaje.value.trim() || null, user_id: cur && cur.user ? cur.user.id : null };
-      fetch(URL_ + "/rest/v1/ofertas_clientes", { method: "POST", headers: Object.assign(headers(cur && cur.access_token), { Prefer: "return=minimal" }), body: JSON.stringify(row) })
+      var row = { p_sku: d.sku, p_monto: monto, p_nombre: nom, p_telefono: telv, p_email: f.email.value.trim() || null, p_mensaje: f.mensaje.value.trim() || null };
+      fetch(URL_ + "/rest/v1/rpc/oferta_crear", { method: "POST", headers: headers(cur && cur.access_token), body: JSON.stringify(row) })
         .then(function (r) {
-          if (r.ok) {
+          if (r.ok) return r.json().then(function (res) {
+            var o = (res && res[0]) || {}, link = "/oferta?t=" + encodeURIComponent(o.token || "");
+            try { var L = JSON.parse(localStorage.getItem("apc_ofertas") || "[]"); L.unshift({ t: o.token, sku: d.sku, n: d.name, m: monto, at: Date.now() }); localStorage.setItem("apc_ofertas", JSON.stringify(L.slice(0, 20))); } catch (x) {}
             if (window.gtag) try { gtag("event", "generate_lead", { method: "oferta", value: monto, currency: "CLP", item_id: d.sku }); } catch (x) {}
-            f.innerHTML = '<p class="apo-msg ok" style="font-size:1rem">✓ ¡Oferta enviada por ' + clp(monto) + "!</p>" +
-              '<p class="s" style="margin-top:.5rem">La revisamos y le respondemos por WhatsApp al ' + esc(telv) + ". Mientras tanto el repuesto sigue a la venta: si otro cliente lo compra antes, le avisamos." +
-              (cur ? ' Puedes ver el estado en <a href="/cuenta">Mi cuenta</a>.' : "") + "</p>" +
-              '<a class="apo-send" style="display:block;text-align:center;text-decoration:none;background:#25D366" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
-              encodeURIComponent("Hola, acabo de ofertar " + clp(monto) + " por " + d.name + " (" + d.sku + ") en la web.") + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Avisar por WhatsApp</a>';
-            return;
-          }
+            var auto = o.estado === "aceptada";
+            f.innerHTML = '<p class="apo-msg ok" style="font-size:1rem">✓ ' + (auto ? "¡Oferta aceptada! Puede pagar " + clp(o.precio_final || monto) + " ahora." : "¡Oferta enviada por " + clp(monto) + "!") + "</p>" +
+              (auto ? "" : '<p class="s" style="margin-top:.5rem">Le respondemos en menos de 24 h hábiles. Si la aceptamos, tendrá 48 horas para pagar con Webpay o Mercado Pago al precio de su oferta. Mientras tanto el repuesto sigue a la venta.</p>') +
+              '<a class="apo-send" style="display:block;text-align:center;text-decoration:none" href="' + link + '">' + (auto ? "Pagar ahora" : "Ver el estado de mi oferta") + "</a>" +
+              '<p class="s" style="margin-top:.6rem;font-size:.8rem">Guarde este enlace: <a href="' + link + '">' + location.host + esc(link) + "</a></p>";
+          });
           return r.text().then(function (t) { btn.disabled = false; m.className = "apo-msg err"; m.textContent = errMsg(t); });
         })
         .catch(function () { btn.disabled = false; m.className = "apo-msg err"; m.textContent = "Sin conexión. Inténtelo de nuevo."; });

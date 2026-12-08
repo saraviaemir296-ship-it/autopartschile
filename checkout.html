@@ -299,7 +299,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       var row = document.createElement("div");
       row.className = "co-cart-row";
       var nameSpan = document.createElement("span");
-      nameSpan.textContent = it.name + " ";
+      nameSpan.textContent = it.name + (it.offer ? " (precio de su oferta) " : " ");
       var qtySpan = document.createElement("span");
       qtySpan.className = "qty";
       qtySpan.textContent = "x" + it.qty;
@@ -528,7 +528,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     saveDelivery(fd);
 
     var payload = {
-      items: cart.map(function (it) { return { sku: it.sku, quantity: it.qty }; }),
+      items: cart.map(function (it) { return it.offer ? { sku: it.sku, quantity: 1, offer_token: it.offer } : { sku: it.sku, quantity: it.qty }; }),
       customer: customer,
       delivery: delivery,
       vehiculo: { vin: String(fd.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17) || null },

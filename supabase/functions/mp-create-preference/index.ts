@@ -3,6 +3,7 @@
 // El error 500 devuelve un mensaje genérico; el detalle queda en los logs.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
+import { preciosOferta } from "../_shared/ofertas.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -102,7 +103,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
   try {
     const body = await req.json();
-    const items: Array<{ sku: string; quantity?: number }> = body.items ?? [];
+    const items: Array<{ sku: string; quantity?: number; offer_token?: string }> = body.items ?? [];
     const customerInput = body.customer ?? {};
     const delivery = normalizeDelivery(body.delivery);
     const email = String(customerInput.email ?? "").trim().toLowerCase().slice(0, 254);
@@ -127,6 +128,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (!products || products.length === 0) return json({ error: "Productos no encontrados" }, 404);
 
     const productBySku = new Map(products.map((p) => [p.sku, p]));
+    const ofertas = await preciosOferta(supabase, items);
     const orderItems: Array<{ product_id: number; sku: string; name: string; quantity: number; unit_price: number; total_price: number }> = [];
     let subtotal = 0;
 
@@ -135,7 +137,8 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       if (!p || p.is_active === false) return json({ error: `Producto no disponible: ${it.sku}` }, 400);
       const qty = Math.max(1, Number(it.quantity) || 1);
       if (typeof p.stock === "number" && p.stock < qty) return json({ error: `Sin stock suficiente: ${it.sku}` }, 400);
-      const unitPrice = Number(p.price_sale);
+      if (ofertas.has(p.sku) && qty > 1) return json({ error: `La oferta aceptada vale para 1 unidad: ${it.sku}` }, 400);
+      const unitPrice = ofertas.get(p.sku) ?? Number(p.price_sale);
       if (!unitPrice || unitPrice <= 0) return json({ error: `Producto sin precio válido: ${it.sku}` }, 400);
       const totalPrice = unitPrice * qty;
       subtotal += totalPrice;

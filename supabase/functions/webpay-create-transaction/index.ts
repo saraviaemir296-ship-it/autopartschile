@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
+import { preciosOferta } from "../_shared/ofertas.ts";
 
 /**
  * AutopartsChile — Webpay Plus: crea la orden y la transacción en Transbank.
@@ -86,7 +87,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
   try {
     const body = await req.json();
-    const rawItems: Array<{ sku: string; quantity?: number }> = Array.isArray(body.items) ? body.items : [];
+    const rawItems: Array<{ sku: string; quantity?: number; offer_token?: string }> = Array.isArray(body.items) ? body.items : [];
     const customerInput = body.customer ?? {};
     const delivery = normalizeDelivery(body.delivery);
 
@@ -115,6 +116,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (prodErr) throw prodErr;
 
     const bySku = new Map((products ?? []).map((p: any) => [p.sku, p]));
+    const ofertas = await preciosOferta(supabase, rawItems);
     const orderItems: Array<{ product_id: number; sku: string; name: string; quantity: number; unit_price: number; total_price: number }> = [];
     let subtotal = 0;
     for (const [sku, qty] of qtyBySku) {
@@ -123,7 +125,8 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       if (isProd && sku.startsWith("QA-")) return jsonRes({ error: `Producto no disponible: ${sku}` }, 400);
       if (qty > 99) return jsonRes({ error: `Cantidad inválida: ${sku}` }, 400);
       if (typeof p.stock === "number" && p.stock < qty) return jsonRes({ error: `Sin stock suficiente: ${sku}` }, 400);
-      const unit = Number(p.price_sale);
+      if (ofertas.has(sku) && qty > 1) return jsonRes({ error: `La oferta aceptada vale para 1 unidad: ${sku}` }, 400);
+      const unit = ofertas.get(sku) ?? Number(p.price_sale);
       if (!unit || unit <= 0) return jsonRes({ error: `Producto sin precio válido: ${sku}` }, 400);
       orderItems.push({ product_id: p.id, sku: p.sku, name: p.name, quantity: qty, unit_price: unit, total_price: unit * qty });
       subtotal += unit * qty;

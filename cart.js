@@ -28,12 +28,16 @@
     return (cart || getCart()).reduce(function (n, it) { return n + it.price * it.qty; }, 0);
   }
 
-  function addToCart(sku, name, price, qty) {
+  // offer: token de una oferta aceptada (estilo eBay). El servidor valida el precio con ese token.
+  function addToCart(sku, name, price, qty, offer) {
     qty = qty || 1;
     var cart = getCart();
     var existing = cart.find(function (it) { return it.sku === sku; });
-    if (existing) {
-      existing.qty += qty;
+    if (offer) {
+      cart = cart.filter(function (it) { return it.sku !== sku; });
+      cart.push({ sku: sku, name: name, price: price, qty: 1, offer: offer });
+    } else if (existing) {
+      if (!existing.offer) existing.qty += qty;
     } else {
       cart.push({ sku: sku, name: name, price: price, qty: qty });
     }
@@ -48,7 +52,7 @@
     qty = Math.max(1, Math.floor(qty) || 1);
     var cart = getCart();
     var it = cart.find(function (x) { return x.sku === sku; });
-    if (it) it.qty = qty;
+    if (it) it.qty = it.offer ? 1 : qty;
     saveCart(cart);
   }
 
@@ -211,7 +215,7 @@
         row.innerHTML =
           '<div class="apc-item-info">' +
           "<h4>" + escapeHtml(it.name) + "</h4>" +
-          '<p class="apc-item-price">' + formatPrice(it.price) + "</p>" +
+          '<p class="apc-item-price">' + formatPrice(it.price) + (it.offer ? ' <span style="color:#1a8f3c;font-size:.75rem">· precio de su oferta</span>' : "") + "</p>" +
           '<div class="apc-item-qty">' +
           '<button type="button" class="apc-qty-btn apc-qty-minus">-</button>' +
           '<span class="apc-qty-val">' + it.qty + "</span>" +
