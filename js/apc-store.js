@@ -388,7 +388,8 @@
   // ---------- Portada móvil guiada (08-12-2026) ----------
   // Marca → modelo con un toque, categorías con íconos y cifras reales del inventario. Textos formales (usted).
   // Autos: solo imágenes de estudio (las fotos del patio van únicamente en la sección de desarme). Al llegar más PNG, agregarlos aquí.
-  var FOTO_MODELO = [[/vitara/, 'vitara'], [/swift(?!.*dzire)/, 'swift'], [/alto k10/, 'alto-k10'], [/d-?max/, 'dmax'], [/santa fe/, 'santa-fe'],
+  var FOTO_MODELO = [[/vitara/, 'vitara'], [/swift dzire/, 'swift-dzire'], [/dzire/, 'dzire'], [/swift(?!.*dzire)/, 'swift'], [/alto k10/, 'alto-k10'],
+    [/^alto( 800)?$/, 'alto'], [/celerio/, 'celerio'], [/ciaz/, 'ciaz'], [/s-?cross/, 's-cross'], [/sx4/, 'sx4'], [/s-?presso/, 's-presso'], [/aerio/, 'aerio'], [/d-?max/, 'dmax'], [/santa fe/, 'santa-fe'],
     [/\b208\b/, 'peugeot-208'], [/expert/, 'peugeot-expert'], [/\ba4\b/, 'audi-a4'], [/picanto/, 'kia-picanto']];
   var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208', audi: 'audi-a4', kia: 'kia-picanto' };
   // Categorías: recortes reales de piezas de nuestra bodega.
