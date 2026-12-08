@@ -7,7 +7,7 @@ Cómo deben venir (igual que las que mandaste del 208, Expert y Grand Cherokee):
 - La generación correcta (los años de la lista).
 
 ## Ya están en la portada
-Suzuki Swift 2011-2017 · Suzuki Vitara 2015+ · Suzuki Alto K10 · Chevrolet D-Max 2015-2020 · Hyundai Santa Fe 2010-2012 · Peugeot 208 2015-2019 · Peugeot Expert · Jeep Grand Cherokee ZJ 1993-1998
+Suzuki Swift 2011-2017 · Suzuki Vitara 2015+ · Suzuki Alto K10 · Chevrolet D-Max 2015-2020 · Hyundai Santa Fe 2010-2012 · Peugeot 208 2015-2019 · Peugeot Expert
 
 ## Por buscar (ordenado por cantidad de repuestos publicados)
 | # | Auto | Años | Repuestos | Dónde aparece |
@@ -27,5 +27,6 @@ Suzuki Swift 2011-2017 · Suzuki Vitara 2015+ · Suzuki Alto K10 · Chevrolet D-
 | 13 | Suzuki Aerio | 2002-2007 | 1 | Modelo |
 | 14 | Suzuki Baleno | 2016-2022 | 1 | Modelo |
 | 15 | Suzuki Swift 2018-2024 (opcional, para la generación nueva) | 2018-2024 | — | Modelo |
+| 16 | **Jeep Grand Cherokee ZJ** (reemplazo: la foto anterior se retiró) | 1993-1998 | 1 | **Marca Jeep** y modelo |
 
 Las más importantes son la 1, 2 y 3: suman 691 repuestos y son las que más se tocan.

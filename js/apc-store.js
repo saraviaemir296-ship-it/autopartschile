@@ -389,8 +389,8 @@
   // Marca → modelo con un toque, categorías con íconos y cifras reales del inventario. Textos formales (usted).
   // Autos: solo imágenes de estudio (las fotos del patio van únicamente en la sección de desarme). Al llegar más PNG, agregarlos aquí.
   var FOTO_MODELO = [[/vitara/, 'vitara'], [/swift(?!.*dzire)/, 'swift'], [/alto k10/, 'alto-k10'], [/d-?max/, 'dmax'], [/santa fe/, 'santa-fe'],
-    [/\b208\b/, 'peugeot-208'], [/expert/, 'peugeot-expert'], [/grand cherokee/, 'jeep-grand-cherokee-zj']];
-  var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208', jeep: 'jeep-grand-cherokee-zj' };
+    [/\b208\b/, 'peugeot-208'], [/expert/, 'peugeot-expert']];
+  var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208' };
   // Categorías: recortes reales de piezas de nuestra bodega.
   var FOTO_CAT = { 'Eléctrico y electrónica': 'electrico', 'Motores y componentes': 'motor', 'Carrocería': 'carroceria', 'Frenos': 'frenos',
     'Ópticos y focos': 'opticos', 'Cajas de cambio y transmisión': 'caja', 'Combustible': 'combustible', 'Vidrios y alzavidrios': 'vidrios',
@@ -411,6 +411,7 @@
     function vib() { try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
     var sigue = (mio && mio.marca && modelos[mio.marca + '|' + mio.modelo])
       ? '<a class="hm-sigue" href="' + url({ marca: mio.marca, modelo: mio.modelo }) + '"><span><small>Continuar con su vehículo</small><b>' + esc(mio.marca + ' ' + mio.modelo) + '</b></span><em>' + rep(modelos[mio.marca + '|' + mio.modelo]) + ' <svg class="i" aria-hidden="true"><use href="/img/i.svg#arrow"></use></svg></em></a>' : '';
+    var motores = items.filter(function (p) { return p.cat === 'Motores y componentes' && /^motor\b/i.test(p.name); });
     var catsTop = CATS.filter(function (c) { return cats[c[0]] && FOTO_CAT[c[0]]; })
       .sort(function (a, b) { return cats[b[0]] - cats[a[0]]; }).slice(0, 8);
     el.innerHTML =
@@ -426,6 +427,8 @@
         return '<button type="button" class="hm-marca' + (fm ? ' hm-foto' : '') + '" data-marca="' + esc(m) + '">' + (fm ? '<img src="/img/autos/' + fm + '.webp" alt="" width="120" height="70">' : '') + '<b>' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></button>';
       }).join('') + (listaM.slice(0, 8).length % 2 ? '<a class="hm-marca hm-marca-todo" href="/catalogo#resultados"><b>Todas las marcas</b><small>Catálogo completo</small></a>' : '') + '</div></div></div>' +
       '<div class="hm-in hm-light">' +
+      (motores.length ? '<a class="hm-motores" href="' + url({ q: 'motor', cat: 'Motores y componentes' }) + '"><img src="/img/categorias/motor.webp" alt="" loading="lazy" width="150" height="110">' +
+        '<span><small>Destacado</small><b>Motores completos y de ensamble</b><em>' + motores.length + ' motores · desde ' + money(Math.min.apply(null, motores.map(function (p) { return p.price; }))) + '</em></span></a>' : '') +
       '<p class="hm-lbl hm-lbl2">O explore por tipo de repuesto</p>' +
       '<div class="hm-cats">' + catsTop.map(function (c) {
         return '<a class="hm-cat" href="' + url({ cat: c[0] }) + '"><img src="/img/categorias/' + FOTO_CAT[c[0]] + '.webp" alt="" loading="lazy" width="110" height="84"><b>' + esc(c[0].replace(/ y .*/, '')) + '</b><small>' + rep(cats[c[0]]) + '</small></a>';
