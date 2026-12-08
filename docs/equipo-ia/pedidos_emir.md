@@ -34,6 +34,10 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 20 | Más logos de tarjetas en la portada: Mastercard (logo oficial) + Visa, Débito, Crédito, Transferencia en texto. Logos de bancos NO (sugiere convenio que no existe). Visa oficial pendiente del formulario de Emir | ✅ en la rama · ⏳ formulario Visa (Emir) |
 | 21 | Preguntas frecuentes y Cómo comprar: quitar Khipu, Flow, MACH, Tenpo y Amex (no están en el checkout); dejar Webpay Plus, Mercado Pago, transferencia y efectivo | ✅ publicado 08-12 |
 | 22 | Ficha del repuesto: guía "Cómo comprar en 3 pasos" (confirmar compatibilidad → pagar en línea → retirar o recibir), todos los textos al cliente en usted y sin preguntas frecuentes repetidas en la descripción | ✅ publicado 08-12 (deploy 6b175f7b) |
+| 23 | Urgencia real: aviso "Única unidad" junto al precio y en la barra fija (sin relojes falsos) | ✅ publicado 08-12 |
+| 24 | Checkout: "Del mismo auto también tenemos" (hasta 3 piezas, prioriza las que completan el despacho gratis) + textos en usted | ✅ publicado 08-12 |
+| 25 | Compra directa: sin formularios de cotización; "Cotizar" → "Consultar por WhatsApp" en 70 páginas; /cotizacion redirige al catálogo; aviso simple "¿No encuentra la pieza?" con WhatsApp | ✅ publicado 08-12 (deploy 6b176545) |
+| 26 | Ofertas en piezas que no se mueven: 123 con foto y 60+ días. Falta % y fecha | ⏳ Emir |
 
 ## Políticas
 
