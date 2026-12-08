@@ -6,7 +6,7 @@
 // propuesta pendiente para la conversación, la salta.
 // Reglas (skill seguimiento-leads-ventas): nunca inventar precio/stock/compatibilidad; precio solo
 // el de v_repuestos con precio_estado='fijado'; garantía según política; tono chileno, corto;
-// tras 3 seguimientos sin respuesta proponer cerrar como cliente_dejo_de_responder.
+// tras 2 seguimientos (24 h y 72 h) sin respuesta proponer cerrar como cliente_dejo_de_responder.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {
   ANTHROPIC_KEY, autorizar, cerrarTarea, claudeJSON, clp, db, enHorario, fallarTarea, garantiaPara,
@@ -38,6 +38,8 @@ REGLAS DURAS:
 - Si te paso un repuesto con precio, puedes nombrarlo con su precio. Piezas eléctricas o electrónicas: nunca escribas "garantía"; di que se prueba antes de la entrega y se manda video.
 - Nunca confirmes pagos ni prometas costo de envío.
 - Reserva (04-12, Emir): una pieza queda reservada SOLO cuando el abono está recibido en la cuenta. Nunca ofrezcas ni prometas reservar ("¿se lo reservo?", "se lo dejo reservado hasta mañana"). Antes del pago, ofrece mostrar la pieza por videollamada o enviar un video.
+- Nunca preguntes "¿ya pudo pagar?" ni "¿pudo hacer el pago?": presiona y no destraba nada. Pregunta qué le falta para decidir (si le sirve a su auto, el estado de la pieza, el envío o la forma de pago) y ofrece resolver esa duda.
+- Segundo seguimiento (ya hubo 1): corto, sin presionar, con salida fácil: "¿lo sigue necesitando o lo dejamos hasta aquí?". Nada de escasez inventada.
 - Si el cliente ya recibió ${MAX_SEGUIMIENTOS} o más seguimientos sin responder, recomienda cerrar como perdido (accion=cerrar_perdido, motivo_perdida=cliente_dejo_de_responder) y deja mensaje vacío.
 - Si el cliente escribió último y nadie le respondió, la acción es enviar_mensaje respondiendo lo que preguntó, no "hacer seguimiento".
 - Firma implícita: el mensaje lo envía Emir desde el WhatsApp del local; no firmes como IA.
@@ -70,17 +72,22 @@ function diagnosticoPlantilla(lead: Lead, msgs: { direction: string; body: strin
   if (seguimientos >= MAX_SEGUIMIENTOS) return { etapa_real: "sin_respuesta", por_que_no_cerro: `${seguimientos} seguimientos sin respuesta`, accion: "cerrar_perdido", motivo_perdida: "cliente_dejo_de_responder", mensaje: "", siguiente_contacto_horas: 0 };
   if (clienteEscribioUltimo) return { etapa_real: "nuevo", por_que_no_cerro: "el cliente escribió último y nadie le respondió", accion: "esperar", motivo_perdida: null, mensaje: "", siguiente_contacto_horas: 4 };
   const et = lead.etapa_detalle;
+  // 08-dic (Emir): el seguimiento pregunta por la duda que frena la decisión, nunca "¿ya pudo pagar?".
+  // Toque 2 = salida fácil ("¿lo dejamos hasta aquí?"); después se propone cerrar como perdido.
+  const segundo = seguimientos >= 1;
+  const queLe = disponible ? ` ${r!.nombre}` : pieza;
+  const salida = `${hola}no le quiero insistir con${queLe}${veh}: ¿lo sigue necesitando o lo dejamos hasta aquí? Si más adelante lo busca, me escribe.`;
   if (et === "cotizacion_enviada" || et === "cotizacion_vista" || et === "negociacion" || et === "esperando_decision") {
-    const mensaje = disponible
-      ? `${hola}¿pudo ver la cotización de ${r!.nombre}? Quedó en ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. ¿Se lo mostramos por videollamada?`
-      : `${hola}¿pudo ver la cotización de${pieza}${veh}? Si todavía lo necesita, le confirmo disponibilidad y precio al tiro. ¿Lo sigue buscando?`;
-    return { etapa_real: "cotizado", por_que_no_cerro: "recibió la cotización y no respondió", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 48 };
+    const mensaje = segundo ? salida : disponible
+      ? `${hola}le recuerdo la cotización de ${r!.nombre}: quedó en ${clp(r!.precio_final)}, original y ${garantiaCliente(r!.nombre, r!.categoria)}. ¿Le quedó alguna duda: si le sirve a su auto, el estado de la pieza o el envío?`
+      : `${hola}sobre la cotización de${pieza}${veh}: ¿le quedó alguna duda: si le sirve a su auto, el estado de la pieza o el envío?`;
+    return { etapa_real: "cotizado", por_que_no_cerro: "recibió la cotización y no respondió", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: segundo ? 72 : 24 };
   }
   if (et === "intencion_compra" || et === "pago_pendiente") {
-    const mensaje = disponible
-      ? `${hola}${r!.nombre} sigue disponible a ${clp(r!.precio_final)}. Antes de pagar se lo mostramos por videollamada; queda reservado solo cuando el abono está recibido en nuestra cuenta. Puede pagar con tarjeta o Webpay en desarmaduriasaravia.cl, o por transferencia a los RUT de desarmaduriasaravia.cl/metodos-de-pago. ¿A qué hora le acomoda la videollamada?`
-      : `${hola}sobre${pieza}${veh}: le confirmo disponibilidad y precio, y se lo mostramos por videollamada antes de pagar. ¿Lo sigue necesitando?`;
-    return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y no se concretó el pago", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: 24 };
+    const mensaje = segundo ? salida : disponible
+      ? `${hola}sobre ${r!.nombre} (${clp(r!.precio_final)}): ¿qué le falta para decidir? Si es confirmar que le sirve, verla por videollamada o el envío, lo vemos al tiro. Puede pagar con tarjeta en desarmaduriasaravia.cl o por transferencia.`
+      : `${hola}sobre${pieza}${veh}: ¿qué le falta para decidir? Si es confirmar que le sirve, verla por videollamada o el envío, lo vemos al tiro.`;
+    return { etapa_real: "intencion_compra", por_que_no_cerro: "quiso comprar y algo frenó el pago (duda no resuelta)", accion: "enviar_mensaje", motivo_perdida: null, mensaje, siguiente_contacto_horas: segundo ? 72 : 24 };
   }
   if (et === "calificacion" || et === "necesidad_identificada" || et === "consulta_disponibilidad") return { etapa_real: "calificando", por_que_no_cerro: "faltan datos del auto para confirmar la pieza", accion: "enviar_mensaje", motivo_perdida: null, mensaje: `${hola}para confirmarle${pieza}${veh}, ¿me manda la patente, el VIN o una foto del número de parte?`, siguiente_contacto_horas: 48 };
   if (et === "cotizacion_solicitada" || et === "cotizacion_en_preparacion") {
