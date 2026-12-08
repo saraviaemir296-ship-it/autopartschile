@@ -50,19 +50,24 @@ Para todas: 25 a 60 años, público Advantage+ abierto, sin intereses. Ubicacion
 
 ## Anuncio 2 · Cajas de cambio (Campaña A, WhatsApp)
 
-- **Formato:** carrusel 4:5, una caja por tarjeta (foto real + modelo + precio).
-- **Link del sitio:**
+- **Formato:** carrusel 4:5. Tarjetas listas en `docs/anuncios/carruseles/` (1080×1350):
+  `cajas-1-sx4.jpg`, `cajas-2-swift.jpg`, `cajas-3-ciaz.jpg`.
+- **Link de cada tarjeta** (a su ficha):
+  - SX4: `https://desarmaduriasaravia.cl/repuesto/caja-de-cambios-mecanica-suzuki-sx4-m16a-1-6-2006-2015-sx40515-021?utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio`
+  - Swift: `https://desarmaduriasaravia.cl/repuesto/caja-de-cambios-mecanica-suzuki-swift-1-4-k14b-2011-2018?utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio`
+  - Ciaz: `https://desarmaduriasaravia.cl/repuesto/caja-de-cambios-mecanica-suzuki-ciaz-1-4-2018?utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio`
+- **Link general** (si usa uno solo):
   `https://desarmaduriasaravia.cl/catalogo?cat=Cajas%20de%20cambio%20y%20transmisi%C3%B3n&utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio#resultados`
 
-| Tarjeta | Pieza | Precio |
-|---|---|---|
-| 1 | Caja mecánica 5 vel. Suzuki Ciaz 1.4 2018 | $494.990 |
-| 2 | Caja mecánica 5 vel. Chevrolet Tracker 1.8 2019 | $516.990 |
-| 3 | Caja Suzuki Alto K10 / Celerio K10B 1.0 2015-2023 (N° 24711-84M00 / 3MT3) | $389.990 |
-| 4 | Caja automática con convertidor Suzuki Celerio 1.0 2008-2013 | $389.990 |
-| 5 | Caja automática 4x4 Hyundai Santa Fe 2.4 2010-2012 (A6MF2) | $819.990 |
+| Tarjeta | Pieza | Precio | Stock |
+|---|---|---|---|
+| 1 | Caja mecánica 5 vel. Suzuki SX4 1.6 M16A 4x2 2006-2015 | $294.990 | 2 |
+| 2 | Caja mecánica 5 vel. Suzuki Swift 1.4 K14B 2011-2018 | $494.990 | 1 |
+| 3 | Caja mecánica 5 vel. Suzuki Ciaz 1.4 2018 | $494.990 | 1 |
 
-Todas con stock 1 (la del Celerio K10B tiene 2) y con foto en la ficha.
+> **Antes de lanzar:** en el sitio, las fichas de las cajas SX4 y Swift no tienen ninguna foto, y la del Ciaz 2018 muestra el auto en vez de la caja. Las fotos ya están en el sitio; falta conectarlas a cada ficha.
+
+Otras cajas con stock, sin foto limpia para anuncio: Tracker 1.8 2019 ($516.990, la foto es la palanca), Celerio K10B ($389.990), Celerio automática ($389.990; su promo dice $439.990), Santa Fe 4x4 automática ($819.990; su 2ª foto es un motor, no la caja), Ciaz 1.4 CIAZ-001 ($450.000; su promo dice $694.990).
 
 **Texto principal:**
 > Cajas de cambio originales, sacadas de autos en desarme. Piezas únicas, se venden una vez.
@@ -94,7 +99,7 @@ Cremalleras con stock hoy:
 | Cremallera Suzuki Swift 1.4 K14B 2011-2017 (código 71L6) | $179.990 | 7 |
 | Cremallera Audi A4 B7 2.0 TFSI 2005-2008 | $194.990 | 0 |
 
-**Imagen:** use las fotos de la cremallera del Swift K14B. **No use** la foto de la cremallera completa del Celerio: tiene escrito "$104.990" y en el sitio vale $100.000.
+**Imagen:** `docs/anuncios/carruseles/cremallera-swift.jpg` (cremallera del Swift K14B, $179.990). **No use** la foto de la cremallera completa del Celerio: tiene escrito "$104.990" y en el sitio vale $100.000.
 
 **Texto principal:**
 > ¿Su dirección está dura o con juego? Cremalleras de dirección originales desde $100.000.
@@ -109,7 +114,7 @@ Cremalleras con stock hoy:
 
 ## Anuncio 4 · Computadores de motor (ECU) (Campaña B)
 
-- **Formato:** carrusel 4:5. Cada tarjeta con foto real, código y N° de parte.
+- **Formato:** carrusel 4:5. Tarjetas listas: `docs/anuncios/carruseles/ecu-1-swift.jpg`, `ecu-2-ciaz.jpg`, `ecu-3-sx4.jpg` (sin la palabra garantía). Kit Celerio y Kia Cerato no tienen foto limpia: van solo en texto o se omiten.
 - **Sin la palabra "garantía".**
 - **Link:**
   `https://desarmaduriasaravia.cl/catalogo?cat=El%C3%A9ctrico%20y%20electr%C3%B3nica&utm_source=meta&utm_medium=paid&utm_campaign=ecu#resultados`
