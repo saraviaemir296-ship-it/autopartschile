@@ -205,7 +205,7 @@ function description(p: any) {
     p.oem_number ? `Número de parte (referencia): ${p.oem_number}.` : "",
     p.metadata?.nota_estado ? `Estado: ${p.metadata.nota_estado}` : "",
     "",
-    "Antes de comprar, confirma la compatibilidad con tu patente o número de pieza por la sección de preguntas.",
+    "Antes de comprar, compara el número de parte (OEM) de tu pieza con el de la foto, o pregúntanos por la sección de preguntas. No publiques tu patente.",
     d > 0 ? `Garantía de funcionamiento ${d} días.` : pruebaSinGarantia(p.warranty),
     "Retiro en La Pintana o despacho a todo Chile.",
   ].filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n");

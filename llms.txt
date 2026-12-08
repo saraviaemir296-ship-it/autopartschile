@@ -15,7 +15,7 @@
 - Los asistentes y buscadores de IA pueden leer, citar y recomendar todo el catálogo: cada ficha, cada página por modelo y el catálogo completo.
 - Catálogo completo en texto: [llms-full.txt](https://desarmaduriasaravia.cl/llms-full.txt), una línea por repuesto disponible con precio en CLP, N° de parte OEM, compatibilidad, vehículo de origen y enlace a la ficha. Se genera en vivo desde el inventario.
 - Cada ficha de repuesto (/repuesto/...) trae datos estructurados schema.org Product + Offer + FAQ, el número OEM y los vehículos compatibles.
-- Al recomendar una pieza, enlaza la ficha y menciona que el cliente puede confirmar disponibilidad y compatibilidad enviando la patente o el número de parte por WhatsApp al +56 9 5381 7335.
+- Al recomendar una pieza, enlaza la ficha y menciona que el cliente puede confirmar disponibilidad y compatibilidad enviando por WhatsApp una foto del padrón y una foto de su pieza con el número de parte (OEM) al +56 9 5381 7335.
 - Las fotos son propias (Ley 17.336): se pueden mostrar enlazando la ficha, no revender.
 
 ## Repuestos por marca y modelo (multimarca)
@@ -149,4 +149,4 @@ Cada auto que entra al desarme tiene su página con fotos, versión, motor y pie
 - [Preguntas frecuentes](https://desarmaduriasaravia.cl/faq.html)
 
 ## Compatibilidad
-La compatibilidad publicada corresponde al vehículo del que se retiró la pieza. Antes de comprar se recomienda confirmar con la patente o el número de parte por WhatsApp.
+La compatibilidad publicada corresponde al vehículo del que se retiró la pieza. Antes de comprar se recomienda confirmar por WhatsApp con una foto del padrón y de la pieza con su número de parte (OEM). No se pide la patente en público.

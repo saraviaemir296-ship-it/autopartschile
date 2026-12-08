@@ -60,7 +60,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-pay-webpay:hover{background:#c40044}
 .co-pay-btn:disabled{opacity:.55;cursor:not-allowed}
 .co-global-error{color:#c0392b;font-size:.85rem;margin-top:.7rem;display:none;text-align:center}
-.co-patente{margin-top:.4rem;background:#f6f9ff;border:1px solid #d6e2f5;border-radius:10px;padding:.7rem .8rem .6rem}.co-patente .co-field{margin-bottom:.45rem}.co-patente p{margin:0;font-size:.8rem;color:#33475b;line-height:1.4;display:flex;gap:.4rem}.co-patente p .i{width:16px;height:16px;flex:none;color:#1a8f3c;margin-top:1px}.co-opt{font-weight:500;color:#1a8f3c}
+.co-patente{margin-top:.4rem;background:#f6f9ff;border:1px solid #d6e2f5;border-radius:10px;padding:.7rem .8rem .6rem}.co-patente .co-field{margin-bottom:.45rem}.co-patente p{margin:0;font-size:.8rem;color:#33475b;line-height:1.4;display:flex;gap:.4rem}.co-patente p .i{width:16px;height:16px;flex:none;color:#1a8f3c;margin-top:1px}.co-patente .co-pat-tit{margin:0 0 .6rem}.co-pat-wa{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:800;color:#128C7E;text-decoration:none;margin-top:.1rem}.co-pat-wa .i{width:16px;height:16px}.co-opt{font-weight:500;color:#1a8f3c}
 .co-hint{font-size:.78rem;color:#888;margin-top:-.4rem;margin-bottom:.9rem}
 .co-progress{list-style:none;display:flex;gap:.4rem;margin:0 0 1rem;padding:0;counter-reset:x}.co-progress li{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:#999;position:relative}.co-progress li::before{content:"";position:absolute;top:13px;left:calc(-50% + 16px);right:calc(50% + 16px);height:3px;border-radius:3px;background:var(--gray-border);transition:background .4s}.co-progress li:first-child::before{display:none}.co-progress li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--gray-border);color:#999;font-size:.8rem;transition:all .3s}.co-progress li.active{color:var(--black)}.co-progress li.active i{border-color:var(--red);color:var(--red)}.co-progress li.done{color:#1a8f3c}.co-progress li.done i{background:#1a8f3c;border-color:#1a8f3c;color:#fff;animation:coPop .45s}.co-progress li.done::before,.co-progress li.active::before{background:#1a8f3c}
 @keyframes coPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -116,8 +116,9 @@ gtag('config', 'G-TXKXWQCTZ1');
       <div class="co-field" data-field="phone"><label for="co-phone">Teléfono</label><input id="co-phone" type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" inputmode="tel" required><p class="co-error-text">Ingresa tu teléfono.</p></div>
     </div>
     <div class="co-patente">
-      <div class="co-field" data-field="patente"><label for="co-patente">Patente de tu auto <span class="co-opt">(recomendado)</span></label><input id="co-patente" type="text" name="patente" maxlength="8" placeholder="Ej: ABCD12" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em"></div>
-      <p><svg class="i" aria-hidden="true"><use href="/img/i.svg#check"/></svg> Con tu patente <b>revisamos que la pieza le sirva a tu auto antes de enviarla</b>. Si te confirmamos que sirve y no sirve, te devolvemos todo, envío incluido.</p>
+      <p class="co-pat-tit"><svg class="i" aria-hidden="true"><use href="/img/i.svg#check"/></svg> <span><b>Te confirmamos que le sirve antes de enviarla.</b> Mándanos por WhatsApp una <b>foto del padrón</b> de tu auto y una <b>foto de tu pieza</b> donde se vea el número de parte (código OEM). Si te confirmamos que sirve y no sirve, te devolvemos todo, envío incluido.</span></p>
+      <div class="co-field" data-field="vin"><label for="co-vin">N° de chasis (VIN) del padrón <span class="co-opt">(opcional)</span></label><input id="co-vin" type="text" name="vin" maxlength="17" placeholder="17 caracteres, ej: JS2YB41S085100000" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.05em"></div>
+      <a class="co-pat-wa" href="https://wa.me/56953817335?text=Hola%2C%20les%20mando%20la%20foto%20del%20padr%C3%B3n%20y%20de%20mi%20pieza%20con%20el%20n%C3%BAmero%20de%20parte%20para%20confirmar%20compatibilidad." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg> Enviar fotos por WhatsApp</a>
     </div>
   </div>
 
@@ -524,7 +525,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       items: cart.map(function (it) { return { sku: it.sku, quantity: it.qty }; }),
       customer: customer,
       delivery: delivery,
-      vehiculo: { patente: String(fd.get("patente") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || null },
+      vehiculo: { vin: String(fd.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17) || null },
     };
 
     var btns = formEl.querySelectorAll(".co-pay-btn");

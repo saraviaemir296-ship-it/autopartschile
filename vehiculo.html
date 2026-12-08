@@ -208,8 +208,8 @@ function renderVehiculo() {
     '<div id="repuestos" class="parts-head reveal"><div><h2>Repuestos disponibles</h2><p id="partsSub">Cargando repuestos…</p></div></div>' +
     '<div class="parts-tools"><input id="pq" class="parts-search" type="search" placeholder="Busca tu pieza: alternador, puerta, foco…" autocomplete="off"><div class="sys-pills" id="pills"></div></div>' +
     '<div id="plist"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>' +
-    '<div class="no-part reveal"><div><h3>¿No ves la pieza que buscas?</h3><p>Puede que aún esté en el auto o recién desarmada. Mándanos el nombre de la pieza y tu patente, y te confirmamos stock y precio.</p></div>' +
-      '<a class="btn-primary" target="_blank" rel="noopener" data-lead="no_esta" href="' + waLink('Hola, busco una pieza que no vi en la web.\nAuto: ' + title + ' ' + years + '\nPieza: \nPatente: ') + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>';
+    '<div class="no-part reveal"><div><h3>¿No ves la pieza que buscas?</h3><p>Puede que aún esté en el auto o recién desarmada. Mándanos el nombre de la pieza y foto del padrón y del número de parte de tu pieza, y te confirmamos stock y precio.</p></div>' +
+      '<a class="btn-primary" target="_blank" rel="noopener" data-lead="no_esta" href="' + waLink('Hola, busco una pieza que no vi en la web.\nAuto: ' + title + ' ' + years + '\nPieza: \nN° de parte de mi pieza (o foto del padrón): ') + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>';
 
   var thumbs = document.getElementById('thumbs');
   if (thumbs) thumbs.addEventListener('click', function(e){

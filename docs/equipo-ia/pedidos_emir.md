@@ -24,6 +24,8 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 | 9 | Logos de Webpay y Mercado Pago al momento de pagar | ✅ dentro de los botones de pago |
 | 10 | Mejor tipografía del resumen de la ficha | ✅ más chico, en recuadro, 3 líneas con "Leer más" y debajo del botón de compra |
 | 11 | Asistente con IA en el sitio | ⏳ |
+| 13 | Confirmar compatibilidad con **foto del padrón + foto de la pieza con su número de parte (OEM)**, no con patente: checkout (VIN opcional + botón para mandar las fotos por WhatsApp), todas las fichas y todo el sitio | ✅ |
+| 14 | **La patente no se publica**: fuera de todo texto público (sitio, llms.txt, ficha de marca, texto de Mercado Libre). Las 1.604 descripciones de productos que dicen "confirma con tu patente" quedan en `sql_quitar_patente_descripciones.sql` | ✅ sitio · ⏳ base de datos (espera tu OK) |
 
 ## Políticas
 
@@ -37,4 +39,3 @@ Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque toda
 - Aprobar el cambio de las 352 descripciones ("sobre $50.000" → "desde $40.000").
 - Aprobar la subida de las funciones de Webpay y Mercado Pago (cobro del despacho, TVP y Varmontt).
 - "sí, publica" para pasar la rama a la web, solo después de subir las funciones.
-| 13 | Patente en el checkout y "¿Le sirve a tu auto?" en todas las fichas | ✅ |
