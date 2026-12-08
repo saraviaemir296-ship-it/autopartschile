@@ -648,16 +648,17 @@
 
   function askForm(el) {
     el.innerHTML = '<form class="apc-ask" novalidate><div class="apc-ask-head"><h2>¿No encuentras tu repuesto?</h2>' +
-      '<p>Tenemos más piezas en bodega de las que están publicadas. Déjanos los datos y te respondemos por WhatsApp con foto y precio. No te confirmamos una pieza hasta revisar stock y compatibilidad.</p></div>' +
+      '<p>Tenemos más piezas en bodega de las que están publicadas. Déjenos los datos y le respondemos por WhatsApp con foto y precio. Si hoy no la tenemos, le avisamos cuando llegue un vehículo que la traiga. No confirmamos una pieza hasta revisar stock y compatibilidad.</p></div>' +
       '<div class="apc-ask-grid">' +
-      '<label>Tu nombre<input name="nombre" autocomplete="given-name" required></label>' +
-      '<label>Repuesto que buscas *<input name="pieza" required placeholder="Ej: foco delantero derecho"></label>' +
+      '<label>Su nombre<input name="nombre" autocomplete="given-name" required></label>' +
+      '<label>Su WhatsApp (para avisarle)<input name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label>' +
+      '<label>Repuesto que busca *<input name="pieza" required placeholder="Ej: foco delantero derecho"></label>' +
       '<label>Marca *<input name="marca" required placeholder="Suzuki"></label>' +
       '<label>Modelo *<input name="modelo" required placeholder="Celerio"></label>' +
       '<label>Año *<input name="anio" inputmode="numeric" required placeholder="2012"></label>' +
       '<label>Motor / versión<input name="motor" placeholder="1.0 mecánico"></label>' +
-      '<label>Código OEM (si lo tienes)<input name="oem"></label>' +
-      '<label class="apc-ask-wide">Comentario<textarea name="nota" rows="2" placeholder="Si tienes foto de la pieza o del padrón, la mandas en el chat"></textarea></label>' +
+      '<label>Código OEM (si lo tiene)<input name="oem"></label>' +
+      '<label class="apc-ask-wide">Comentario<textarea name="nota" rows="2" placeholder="Si tiene foto de la pieza o del padrón, envíela en el chat"></textarea></label>' +
       '<input name="web" tabindex="-1" autocomplete="off" class="apc-hp" aria-hidden="true">' +
       '</div><p class="apc-ask-msg" role="status"></p><button class="apc-btn apc-btn-wa-full" type="submit"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Enviar consulta por WhatsApp</button></form>';
     var f = el.querySelector('form'), msg = el.querySelector('.apc-ask-msg');
@@ -665,11 +666,28 @@
       e.preventDefault();
       if (f.web.value) return; // anti-spam simple
       var miss = ['pieza', 'marca', 'modelo', 'anio'].filter(function (k) { return !f[k].value.trim(); });
-      if (miss.length) { msg.textContent = 'Completa repuesto, marca, modelo y año para poder buscarlo.'; msg.className = 'apc-ask-msg err'; f[miss[0]].focus(); return; }
+      if (miss.length) { msg.textContent = 'Complete repuesto, marca, modelo y año para poder buscarlo.'; msg.className = 'apc-ask-msg err'; f[miss[0]].focus(); return; }
       var t = 'Hola' + (f.nombre.value ? ', soy ' + f.nombre.value.trim() : '') + '. Busco: ' + f.pieza.value.trim() +
         '\nVehículo: ' + [f.marca.value, f.modelo.value, f.anio.value, f.motor.value].map(function (x) { return x.trim(); }).filter(Boolean).join(' ') +
         (f.oem.value.trim() ? '\nOEM: ' + f.oem.value.trim() : '') + (f.nota.value.trim() ? '\n' + f.nota.value.trim() : '');
-      msg.textContent = 'Abriendo WhatsApp con tu consulta…'; msg.className = 'apc-ask-msg ok';
+      msg.textContent = 'Abriendo WhatsApp con su consulta…'; msg.className = 'apc-ask-msg ok';
+      // Lista de espera: queda registrada aunque el cliente no envíe el WhatsApp (sirve para avisarle y para decidir qué auto comprar).
+      try {
+        var fono = f.fono.value.trim(), veh = [f.marca.value, f.modelo.value, f.anio.value, f.motor.value].map(function (x) { return x.trim(); }).filter(Boolean).join(' ');
+        var nom = f.nombre.value.trim();
+        fetch(URL_ + '/rest/v1/quote_requests', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            name: (nom.length >= 2 ? nom : 'Cliente web').slice(0, 100),
+            phone: fono.replace(/[^\d+]/g, '').length >= 8 ? fono.slice(0, 20) : null,
+            vehicle: veh.slice(0, 200) || null,
+            part_needed: f.pieza.value.trim().slice(0, 300),
+            comment: ('[avisar si llega] ' + (f.oem.value.trim() ? 'OEM ' + f.oem.value.trim() + '. ' : '') + f.nota.value.trim()).slice(0, 500),
+            page_url: 'https://autopartschile.cl' + location.pathname
+          })
+        }).catch(function () {});
+      } catch (x) {}
       if (window.gtag) try { gtag('event', 'generate_lead', { method: 'form_no_encuentro' }); } catch (x) {}
       window.open(waLink(t), '_blank', 'noopener');
     });

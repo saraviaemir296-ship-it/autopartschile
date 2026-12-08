@@ -1026,7 +1026,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
       if(!link) return;
       var productName = getProductName(link);
-      var pageUrl = location.href;
+      var pageUrl = 'https://autopartschile.cl' + location.pathname; // la tabla solo acepta el dominio antiguo (redirige 301 al nuevo con la misma ruta)
       getGeo().then(function(geo){
         try{
           fetch(SUPABASE_URL + '/rest/v1/quote_events', {
@@ -1349,7 +1349,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 </script>
 
 <script src="/js/apc-ref.js?v=20261124" defer></script>
-<script src="/js/apc-store.js?v=20261208a" defer></script>
+<script src="/js/apc-store.js?v=20261208b" defer></script>
 <script>
 (function(){var f=document.querySelector('.hero-auto');if(!f)return;var li=document.querySelectorAll('.hero-pasos li');
 f.addEventListener('apc-auto-paso',function(e){var p=e.detail.paso;li.forEach(function(x,i){x.classList.toggle('on',i<=p);x.classList.toggle('done',i<p);});});})();
