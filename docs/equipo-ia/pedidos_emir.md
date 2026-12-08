@@ -1,0 +1,39 @@
+# Pedidos de Emir: listado y estado
+
+Se actualiza cada vez que Emir pide algo. Estados: ✅ listo en la rama · 🌐 publicado · ⏳ en curso · 🔒 espera aprobación o datos de Emir.
+
+Todo lo de la ficha de repuesto se aplica a **todos los productos**, porque todas las fichas salen de la misma plantilla (`netlify/functions/repuesto.js`).
+
+## Envíos y despacho
+
+| # | Pedido | Estado |
+|---|---|---|
+| 1 | Despacho en Santiago al otro día hábil, con valor por comuna | ✅ |
+| 2 | Opción más barata sin apuro (ruta o sábado) | ✅ |
+| 3 | Despacho económico **gratis en la Región Metropolitana en compras desde $40.000** | ✅ checkout, fichas, Envíos, IA de WhatsApp · 🔒 352 descripciones en la base de datos todavía dicen "sobre $50.000" |
+| 4 | Varias empresas para regiones con logo: Starken, Chilexpress, Blue Express, TVP y Varmontt | ✅ |
+| 5 | "Envío protegido" (video de la pieza y del embalaje, seguimiento por WhatsApp) | ✅ |
+| 6 | MCP o integración con Starken, Blue Express, Chilexpress, etc. | ⏳ investigando APIs reales |
+
+## Compra guiada
+
+| # | Pedido | Estado |
+|---|---|---|
+| 7 | "Comprar ahora" y señales para cerrar la compra en la ficha | ✅ |
+| 8 | Checkout guiado: pasos, barra de despacho gratis, checks verdes, total en el botón, barra fija en el celular | ✅ |
+| 9 | Logos de Webpay y Mercado Pago al momento de pagar | ✅ dentro de los botones de pago |
+| 10 | Mejor tipografía del resumen de la ficha | ✅ más chico, en recuadro, 3 líneas con "Leer más" y debajo del botón de compra |
+| 11 | Asistente con IA en el sitio | ⏳ |
+
+## Políticas
+
+| # | Pedido | Estado |
+|---|---|---|
+| 12 | Política de devoluciones profesional para repuestos usados (anti-abuso) | ⏳ |
+
+## Pendiente de Emir
+
+- ¿Los precios son con IVA incluido o netos? (para las etiquetas)
+- Aprobar el cambio de las 352 descripciones ("sobre $50.000" → "desde $40.000").
+- Aprobar la subida de las funciones de Webpay y Mercado Pago (cobro del despacho, TVP y Varmontt).
+- "sí, publica" para pasar la rama a la web, solo después de subir las funciones.

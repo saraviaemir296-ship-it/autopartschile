@@ -44,7 +44,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 #co-address-fields.show{display:block}
 .co-tag{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:800;color:var(--red);background:#fff0f0;border-radius:999px;padding:.1rem .5rem;vertical-align:middle}
 .co-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem}.co-chips label{display:flex;align-items:center;justify-content:center;gap:.3rem;border:1.5px solid var(--gray-border);border-radius:999px;padding:.45rem .3rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}.co-chips label:has(input:checked){border-color:var(--red);background:#fff6f6}.co-chips input{margin:0}
-.co-chips img{height:22px;width:auto;max-width:100%;object-fit:contain;border-radius:4px}.co-chips label:has(img) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.co-chips label{position:relative}
+.co-chips img{height:22px;width:auto;max-width:100%;object-fit:contain;border-radius:4px}.co-chips label:has(img) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.co-chips label{position:relative}.co-chips label:last-child:nth-child(odd):not(:first-child){grid-column:span 2}
 .co-protegido{display:flex;gap:.5rem;align-items:flex-start;background:#effaf2;border:1px solid #bfe5c9;border-radius:10px;padding:.6rem .75rem;margin:0 0 .9rem;font-size:.82rem;line-height:1.4;color:#1d4d2b}.co-protegido .i{width:18px;height:18px;flex:none;color:#1a8f3c;margin-top:1px}
 .co-chips-2{grid-template-columns:1fr 1fr}.co-chips-2 label{position:relative}.co-chips-2 input{position:absolute;opacity:0;pointer-events:none}.co-chips-2 label{white-space:normal;text-align:center;border-radius:10px;padding:.5rem .4rem;line-height:1.25}.co-chips-2 b{color:var(--red)}
 #co-address-fields.is-santiago #co-speed.on{display:block!important}
@@ -68,6 +68,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-field.ok select{background-position:right 1.6rem center}
 .co-free{margin-top:.9rem;background:#fff8e6;border:1px solid #f4dc9c;border-radius:10px;padding:.65rem .8rem;font-size:.84rem;color:#5c4400;line-height:1.35}.co-free a{color:var(--red);font-weight:700}.co-free-bar{height:8px;background:#f1e3bd;border-radius:8px;margin-top:.45rem;overflow:hidden}.co-free-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#1a8f3c);border-radius:8px;transition:width .7s cubic-bezier(.2,.8,.2,1)}.co-free.won{background:#effaf2;border-color:#bfe5c9;color:#1d4d2b}.co-free.won .co-free-bar span{background:#1a8f3c}.co-free.won .co-free-txt{animation:coPop .5s}
 .co-summary-row.save{color:#1a8f3c;font-weight:800}
+.co-pay-btn{display:flex!important;align-items:center;justify-content:center;gap:.6rem;min-height:54px}.co-pay-logo{background:#fff;border-radius:7px;padding:.25rem .45rem;display:inline-flex;align-items:center;flex:none}.co-pay-logo img{height:22px;width:auto;display:block}
 .co-pay-btn .i{width:16px;height:16px;vertical-align:-3px;margin-right:.3rem}
 .co-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem .9rem;margin:.2rem 0 .6rem;font-size:.75rem;color:#555}.co-trust span{display:inline-flex;align-items:center;gap:.25rem}.co-trust .i{width:14px;height:14px;color:#1a8f3c}
 .co-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--gray-border);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:.8rem}.co-sticky.on{display:flex}.co-sticky small{display:block;font-size:.72rem;color:#666}.co-sticky b{font-size:1.05rem}.co-sticky button{background:var(--red);color:#fff;border:none;border-radius:10px;padding:.7rem 1.1rem;font-weight:800;font-size:.92rem;cursor:pointer}
@@ -123,7 +124,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     </label>
     <label class="co-delivery-opt" id="opt-regiones">
       <input type="radio" name="delivery_opt" value="regiones">
-      <div><div class="label">Envío a regiones <span class="co-tag">flete al recibir</span></div><div class="desc">Sale el día hábil siguiente al pago. Eliges Starken, Chilexpress, Blue Express o TVP y pagas el flete al recibir.</div></div>
+      <div><div class="label">Envío a regiones <span class="co-tag">flete al recibir</span></div><div class="desc">Sale el día hábil siguiente al pago. Eliges Starken, Chilexpress, Blue Express, TVP o Varmontt y pagas el flete al recibir.</div></div>
     </label>
     <label class="co-delivery-opt" id="opt-pickup">
       <input type="radio" name="delivery_opt" value="pickup">
@@ -148,6 +149,7 @@ gtag('config', 'G-TXKXWQCTZ1');
           <label><input type="radio" name="carrier" value="chilexpress"><img src="/img/envios/chilexpress.png" alt="Chilexpress" onerror="this.remove()"><span>Chilexpress</span></label>
           <label><input type="radio" name="carrier" value="bluexpress"><img src="/img/envios/bluexpress.png" alt="Blue Express" onerror="this.remove()"><span>Blue Express</span></label>
           <label><input type="radio" name="carrier" value="tvp"><img src="/img/envios/tvp.png" alt="TVP" onerror="this.remove()"><span>TVP</span></label>
+          <label><input type="radio" name="carrier" value="varmontt"><img src="/img/envios/varmontt.png" alt="Varmontt" onerror="this.remove()"><span>Varmontt</span></label>
         </div></div>
       </div>
       <div class="co-field" data-field="direccion"><label for="co-direccion">Dirección (calle y número)</label><input id="co-direccion" type="text" name="direccion" placeholder="Ej: Av. Lo Blanco 1072" autocomplete="street-address"><p class="co-error-text">Ingresa calle y número.</p></div>
@@ -170,8 +172,8 @@ gtag('config', 'G-TXKXWQCTZ1');
   <div class="co-step">
     <h2><span class="n">5</span>Método de pago</h2>
     <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem;color:#333;margin:0 0 1rem;line-height:1.4"><input type="checkbox" name="acepta_usado" required style="margin-top:.2rem;flex-shrink:0"> <span>Entiendo que los repuestos son <b>usados</b> y que tienen <b>7 días de garantía</b>, excepto las piezas eléctricas y electrónicas, que no tienen garantía posventa. <a href="/garantias" target="_blank" rel="noopener" style="color:#D10B0C">Ver condiciones de venta</a></span></label>
-    <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago" data-label="con Mercado Pago"><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg><span>Pagar con Mercado Pago</span> &rarr;</button>
-    <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn" data-label="con Webpay"><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg><span>Pagar con Webpay Plus</span> &rarr;</button>
+    <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago" data-label="con Mercado Pago" data-logo="/img/pagos/mercado-pago-horizontal.svg"><span class="co-pay-logo"><img src="/img/pagos/mercado-pago-horizontal.svg" alt="Mercado Pago"></span><span>Pagar con Mercado Pago</span></button>
+    <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn" data-label="con Webpay" data-logo="/img/pagos/webpay-plus-fondo-claro-t.webp"><span class="co-pay-logo"><img src="/img/pagos/webpay-plus-fondo-claro-t.webp" alt="Webpay Plus"></span><span>Pagar con Webpay Plus</span></button>
     <div class="co-trust"><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg>Pago seguro</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg>Envío protegido</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg>Foto y video antes de enviar</span></div>
     <p class="co-webpay-note" id="co-webpay-note" style="display:none;font-size:.85rem;color:#888;text-align:center;margin:.4rem 0 0">&iquest;Prefieres Webpay o transferencia? <a href="https://wa.me/56953817335" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;text-decoration:none">Escr&iacute;benos por WhatsApp</a></p>
     <p style="font-size:.85rem;color:#444;text-align:center;margin:.6rem 0 0">&iquest;Pagas por transferencia? Tienes <b>5% de descuento</b> en los productos. <a href="https://wa.me/56953817335?text=Hola%2C%20quiero%20pagar%20por%20transferencia" target="_blank" rel="noopener" style="color:#128C7E;font-weight:700">Escr&iacute;benos por WhatsApp</a></p>
@@ -316,7 +318,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     o.textContent = c + " — " + formatPrice(TARIFAS[c]);
     comunaRM.appendChild(o);
   });
-  var CARRIER_TXT = { starken: "Starken", chilexpress: "Chilexpress", bluexpress: "Blue Express", tvp: "TVP" };
+  var CARRIER_TXT = { starken: "Starken", chilexpress: "Chilexpress", bluexpress: "Blue Express", tvp: "TVP", varmontt: "Varmontt" };
 
   function currentOpt() {
     var c = formEl.querySelector('input[name="delivery_opt"]:checked');
@@ -609,7 +611,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     var total = ship === null ? null : sub + ship;
     formEl.querySelectorAll(".co-pay-btn").forEach(function (b) {
       if (b.disabled) return;
-      b.innerHTML = LOCK + "<span>Pagar " + (total !== null ? formatPrice(total) + " " : "") + b.getAttribute("data-label") + "</span> &rarr;";
+      b.innerHTML = '<span class="co-pay-logo"><img src="' + b.getAttribute("data-logo") + '" alt=""></span><span>' + LOCK + "Pagar " + (total !== null ? formatPrice(total) : b.getAttribute("data-label")) + "</span>";
     });
     // Checks verdes en cada campo bien llenado
     ["first_name", "last_name", "rut", "email", "phone", "comuna_rm", "region", "comuna", "direccion"].forEach(function (k) {

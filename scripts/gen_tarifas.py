@@ -13,7 +13,7 @@ body_eco = json.dumps(eco, ensure_ascii=False, indent=1)
 body = json.dumps(t, ensure_ascii=False, indent=1)
 (R / 'supabase/functions/_shared/despacho.ts').write_text(f'''// GENERADO por scripts/gen_tarifas.py desde docs/equipo-ia/tarifas_despacho.json. No editar a mano.
 // Despacho propio en la Región Metropolitana, tarifa por comuna (aprobada por Emir 2026-12-08).
-// Fuera de la RM: por pagar (Starken, Chilexpress, Blue Express o TVP, elige el cliente), shipping 0.
+// Fuera de la RM: por pagar (Starken, Chilexpress, Blue Express, TVP o Varmontt, elige el cliente), shipping 0.
 export const TARIFAS_RM: Record<string, number> = {body};
 
 // Despacho económico (sin apuro): entrega en 2 a 4 días hábiles en nuestra ruta o el sábado.
@@ -25,10 +25,10 @@ const POR_NORM = new Map(Object.entries(TARIFAS_RM).map(([c, v]) => [norm(c), {{
 export function esRM(region: unknown) {{ return /metropolitana/.test(norm(region)); }}
 
 /** Devuelve el cobro de despacho calculado en el servidor (nunca se confía en el navegador). */
-export const CARRIERS_POR_PAGAR = ["starken", "chilexpress", "bluexpress", "tvp"] as const;
-// La tabla orders solo acepta starken|dhl|chilexpress|bluexpress|otro: TVP se guarda como "otro" + carrier_nombre.
-const CARRIER_BD: Record<string, string> = {{ tvp: "otro" }};
-const CARRIER_NOMBRE: Record<string, string> = {{ starken: "Starken", chilexpress: "Chilexpress", bluexpress: "Blue Express", tvp: "TVP" }};
+export const CARRIERS_POR_PAGAR = ["starken", "chilexpress", "bluexpress", "tvp", "varmontt"] as const;
+// La tabla orders solo acepta starken|dhl|chilexpress|bluexpress|otro: TVP y Varmontt se guardan como "otro" + carrier_nombre.
+const CARRIER_BD: Record<string, string> = {{ tvp: "otro", varmontt: "otro" }};
+const CARRIER_NOMBRE: Record<string, string> = {{ starken: "Starken", chilexpress: "Chilexpress", bluexpress: "Blue Express", tvp: "TVP", varmontt: "Varmontt" }};
 type Carrier = typeof CARRIERS_POR_PAGAR[number];
 
 // Política publicada (aprobada por Emir 2026-12-08): en la RM, compras desde este monto tienen despacho
