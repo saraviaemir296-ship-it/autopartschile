@@ -9,8 +9,11 @@ async function get(u, opt) { try { const t0 = Date.now(); const r = await fetch(
     check(r.s === 200, `${u} → ${r.s} (${r.t} ms)`);
     if (r.s === 200 && r.t > 8000) check(false, `${u} demora ${r.t} ms`);
   }
-  const sm = await get(SITE + '/sitemap.xml');
+  // Las fichas están en sitemap-repuestos.xml (función en vivo), no en sitemap.xml.
+  // Si no aparece ninguna, es falla: antes esta prueba se saltaba en silencio.
+  const sm = await get(SITE + '/sitemap-repuestos.xml');
   const ficha = (sm.b.match(/<loc>([^<]*\/repuesto\/[^<]+)<\/loc>/) || [])[1];
+  check(Boolean(ficha), `sitemap-repuestos.xml trae fichas (${sm.s})`);
   if (ficha) { const r = await get(ficha); check(r.s === 200 && /Comprar ahora/i.test(r.b), 'una ficha real carga con "Comprar ahora"'); }
   const old = await get('https://autopartschile.cl/', { redirect: 'manual' });
   check([200, 301, 302, 308].includes(old.s), `autopartschile.cl responde (${old.s})`);
