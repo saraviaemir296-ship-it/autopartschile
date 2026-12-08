@@ -99,7 +99,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     let shipping = 0;
     let carrier: string | null = null;
     if (delivery.method === "home_delivery") {
-      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna);
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier);
       if (!q.ok) return jsonRes({ error: q.error }, 400);
       shipping = q.shipping;
       carrier = q.carrier;

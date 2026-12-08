@@ -1,6 +1,6 @@
 // GENERADO por scripts/gen_tarifas.py desde docs/equipo-ia/tarifas_despacho.json. No editar a mano.
 // Despacho propio en la Región Metropolitana, tarifa por comuna (aprobada por Emir 2026-12-08).
-// Fuera de la RM: Starken por pagar (el cliente paga el flete al recibir), shipping 0.
+// Fuera de la RM: por pagar (Starken, Chilexpress o Blue Express, elige el cliente), shipping 0.
 export const TARIFAS_RM: Record<string, number> = {
  "La Pintana": 5000,
  "El Bosque": 8000,
@@ -62,12 +62,16 @@ const POR_NORM = new Map(Object.entries(TARIFAS_RM).map(([c, v]) => [norm(c), { 
 export function esRM(region: unknown) { return /metropolitana/.test(norm(region)); }
 
 /** Devuelve el cobro de despacho calculado en el servidor (nunca se confía en el navegador). */
-export function cotizarDespacho(region: unknown, comuna: unknown):
-  { ok: true; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: "starken" | null; comuna: string } | { ok: false; error: string } {
+export const CARRIERS_POR_PAGAR = ["starken", "chilexpress", "bluexpress"] as const;
+type Carrier = typeof CARRIERS_POR_PAGAR[number];
+
+export function cotizarDespacho(region: unknown, comuna: unknown, carrierPedido?: unknown):
+  { ok: true; shipping: number; shipping_status: "quoted" | "pending_quote"; carrier: Carrier | null; comuna: string } | { ok: false; error: string } {
   if (esRM(region)) {
     const hit = POR_NORM.get(norm(comuna));
     if (!hit) return { ok: false, error: "Comuna de la Región Metropolitana no reconocida" };
     return { ok: true, shipping: hit.tarifa, shipping_status: "quoted", carrier: null, comuna: hit.comuna };
   }
-  return { ok: true, shipping: 0, shipping_status: "pending_quote", carrier: "starken", comuna: String(comuna ?? "").slice(0, 80) };
+  const carrier: Carrier = (CARRIERS_POR_PAGAR as readonly string[]).includes(String(carrierPedido)) ? (carrierPedido as Carrier) : "starken";
+  return { ok: true, shipping: 0, shipping_status: "pending_quote", carrier, comuna: String(comuna ?? "").slice(0, 80) };
 }
