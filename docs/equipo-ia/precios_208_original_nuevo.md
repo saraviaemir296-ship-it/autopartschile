@@ -49,3 +49,18 @@ Referencias Astara (original, Chile) que no calzan exacto: espejo izquierdo 208 
 Sin precio original encontrado: bisagras, molduras, pisaderas, almas, cubrepolvos, frontal, travesaño, luneta, vidrio puerta delantera 5p, aleta, airbags, cinturones completos, tapiz trasero, consola, guantera, espejo interior, manillas interiores, chapas, asiento trasero, rueda de repuesto, BSI, ABS, módulo airbag, fusibles, chapa contacto, llave, sensores (O2, cigüeñal, levas, MAP, TPS, temperatura), motores limpia, alzavidrios, botonera, bocina, antena, intermitente, luz patente, cáliper, tambor, bomba freno, servofreno, pedales, freno de mano, cremallera, columna EPS, espirales, muñones, barra estabilizadora, eje trasero.
 
 Sitios bloqueados desde la sesión (faltan para completar): citrolidi.cl, repuestosexpress.cl (Astara), europartschile.cl, automotrizsya.cl, opisto.fr, augustin-group.com, partauto.fr, piecesdiscount24.fr, 7zap.com, partsouq.com.
+
+## Tanda 3 (motor, caja, refrigeración, combustible)
+
+| Pieza | N° parte | Original nuevo | Factor | Usado sugerido | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| Bomba de agua | 9846882780 | $121.890 | 0.6 | **$72.990** | [emgi.cl](https://emgi.cl/products/original-9846882780-bomba-agua) | dice 1.2 82hp sin turbo |
+| Catalizador | — | $565.000 | 0.65 | **$366.990** | [repuestossurchile.cl](https://www.repuestossurchile.cl/catalizador-peugeot-208-12-eb2-genuino) | dice 208 1.2 EB2 genuino |
+| Kit de embrague | — | $200.000 | 0.7 | **$139.990** | [repuestossurchile.cl](https://www.repuestossurchile.cl/kit-de-embrague-para-peugeot-208-12-2013-2018) | dice original 208 1.2 2013-2018 |
+| Bomba de bencina (módulo) | 9674466680 | $313.120 | 0.65 | **$203.990** | [emgi.cl](https://emgi.cl/products/bomba-bencina-original-peugeot-c3-208-2008-301-1-2-vti) | 1.2 VTi = mismo EB2F |
+| Tapa de válvulas | 9808923780 | $136.864 | 0.7 | **$95.990** | [eparts.cl](https://eparts.cl/products/tapa-valvula-original-peugeot-208-308-2008-citroen-c3-aircross-c4-cactus-opel-crossland-x-grandland-x-1-2-vti-1-2-thp) | confirmar con VIN |
+| Depósito de refrigerante | 9800777280 | $37.900 | 0.6 | **$22.990** | [emgi.cl (eparts $17.000 con tapa)](https://emgi.cl/products/deposito-agua-radiador-peugeot-301-207-208-2008-c3-c4-elysee) |  |
+| Bombín de embrague | 2182.E1 | $32.100 | 0.7 | **$21.990** | [emgi.cl](https://emgi.cl/products/cilindro-receptor-de-embrague-original-psa-citroen-peugeot) | confirmar caja 5 vel |
+
+Motor nuevo 1.2 EB2 ref 1654511180 (Argentina) en repuestossurchile.cl: $2.500.000 (otras fichas $2.600.000 y $3.500.000). No dice "original": solo referencia.
+Sin precio original: culata, block, cigüeñal, levas, cárter, múltiples, cuerpo de aceleración, soportes, polea, bomba de aceite, volante motor, bomba de embrague, piolas, palanca, paliers, homocinética, mangueras, evaporador, calefacción, estanque, inyectores, riel, canister, tapa bencina, silenciador, escape.
