@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
+import { cotizarDespacho } from "../_shared/despacho.ts";
 
 /**
  * AutopartsChile — Webpay Plus: crea la orden y la transacción en Transbank.
@@ -15,7 +16,8 @@ import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.
  *  - Cantidades por producto se suman antes de validar stock (líneas repetidas).
  *  - Productos internos "QA-" no se pueden comprar en producción.
  *  - Un cliente existente no se sobrescribe; los datos de contacto del pedido van en notes.
- *  - shipping siempre 0: el despacho a domicilio se cotiza aparte (shipping_status 'pending_quote').
+ *  - Despacho (2026-12-08): en la RM se cobra la tarifa por comuna calculada aquí (_shared/despacho.ts),
+ *    shipping_status 'quoted'; fuera de la RM va Starken por pagar (shipping 0, 'pending_quote').
  */
 
 const CORS = {
@@ -30,11 +32,11 @@ function jsonRes(body: unknown, status: number) {
 
 function normalizeDelivery(delivery: any) {
   const method: "pickup" | "home_delivery" = delivery && delivery.method === "home_delivery" ? "home_delivery" : "pickup";
-  if (method === "pickup") return { method, shipping_status: "none", shipping_address: {} as Record<string, unknown> };
+  if (method === "pickup") return { method, shipping_status: "none" as string, shipping_address: {} as Record<string, unknown> };
   const s = (v: unknown, n: number) => (v == null || v === "" ? null : String(v).slice(0, n));
   return {
     method,
-    shipping_status: "pending_quote",
+    shipping_status: "pending_quote" as string,
     shipping_address: {
       region: s(delivery?.region, 80),
       comuna: s(delivery?.comuna, 80),
@@ -93,6 +95,16 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (!email || email.length > 254 || !EMAIL_RE.test(email)) return jsonRes({ error: "email requerido" }, 400);
     if (delivery.method === "home_delivery" && (!delivery.shipping_address.region || !delivery.shipping_address.comuna || !delivery.shipping_address.direccion)) {
       return jsonRes({ error: "Faltan datos de despacho (región/comuna/dirección)" }, 400);
+    }
+    let shipping = 0;
+    let carrier: string | null = null;
+    if (delivery.method === "home_delivery") {
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna);
+      if (!q.ok) return jsonRes({ error: q.error }, 400);
+      shipping = q.shipping;
+      carrier = q.carrier;
+      delivery.shipping_status = q.shipping_status;
+      delivery.shipping_address.comuna = q.comuna;
     }
 
     // Sumar cantidades por SKU.
@@ -170,8 +182,9 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         status: "pending",
         source: "direct",
         subtotal,
-        shipping: 0,
-        total: subtotal,
+        shipping,
+        total: subtotal + shipping,
+        carrier,
         currency: "CLP",
         payment_method: "webpay",
         webpay_env: env.name,
@@ -192,7 +205,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const buyOrder = `APC${order.id}`.slice(0, 26);
     const sessionId = crypto.randomUUID().replace(/-/g, "");
-    const amount = Math.round(subtotal);
+    const amount = Math.round(subtotal + shipping);
 
     const { error: preErr } = await supabase.from("orders").update({ webpay_buy_order: buyOrder, webpay_session_id: sessionId, webpay_status: "creating" }).eq("id", order.id);
     if (preErr) {

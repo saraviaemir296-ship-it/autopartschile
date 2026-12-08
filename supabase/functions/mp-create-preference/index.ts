@@ -2,6 +2,7 @@
 // Cliente: se reutiliza si ya existe y se crea si es nuevo, igual que webpay-create-transaction.
 // El error 500 devuelve un mensaje genérico; el detalle queda en los logs.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { cotizarDespacho } from "../_shared/despacho.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -45,10 +46,11 @@ const CORS = {
 };
 
 // delivery.method: 'pickup' (retiro en tienda, $0) o 'home_delivery' (despacho a domicilio, costo se cotiza después).
-// NUNCA se inventa ni se cobra un costo de despacho: shipping siempre queda en 0 y shipping_status en 'pending_quote'.
+// Despacho (2026-12-08): en la RM se cobra la tarifa por comuna calculada en el servidor (_shared/despacho.ts);
+// fuera de la RM va Starken por pagar (shipping 0, 'pending_quote'). Nunca se usa un monto enviado por el navegador.
 function normalizeDelivery(delivery: any): {
   method: "pickup" | "home_delivery";
-  shipping_status: "none" | "pending_quote";
+  shipping_status: "none" | "pending_quote" | "quoted";
   shipping_address: Record<string, unknown>;
 } {
   const method = delivery && delivery.method === "home_delivery" ? "home_delivery" : "pickup";
@@ -110,6 +112,16 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (delivery.method === "home_delivery" && (!delivery.shipping_address.region || !delivery.shipping_address.comuna || !delivery.shipping_address.direccion)) {
       return json({ error: "Faltan datos de despacho (región/comuna/dirección)" }, 400);
     }
+    let shipping = 0;
+    let carrier: string | null = null;
+    if (delivery.method === "home_delivery") {
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna);
+      if (!q.ok) return json({ error: q.error }, 400);
+      shipping = q.shipping;
+      carrier = q.carrier;
+      delivery.shipping_status = q.shipping_status;
+      delivery.shipping_address.comuna = q.comuna;
+    }
 
     const supabase = createClient(SUPABASE_URL, getServiceRoleKey(), { auth: { persistSession: false } });
 
@@ -168,7 +180,6 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       }
     }
 
-    // shipping SIEMPRE 0: no existe tarifa automática (ver /envios). El despacho queda 'pending_quote'.
     const { data: order, error: orderErr } = await supabase
       .from("orders")
       .insert({
@@ -176,8 +187,9 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         status: "pending",
         source: "direct",
         subtotal,
-        shipping: 0,
-        total: subtotal,
+        shipping,
+        total: subtotal + shipping,
+        carrier,
         currency: "CLP",
         payment_method: "mercadopago",
         delivery_method: delivery.method,
@@ -198,7 +210,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     }
 
     const mpPayload = {
-      items: orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
+      items: [
+        ...orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
+        ...(shipping > 0 ? [{ title: `Despacho a ${delivery.shipping_address.comuna}`, quantity: 1, unit_price: shipping, currency_id: "CLP" }] : []),
+      ],
       payer: {
         email,
         name: customerInput.first_name ? String(customerInput.first_name).slice(0, 100) : undefined,
