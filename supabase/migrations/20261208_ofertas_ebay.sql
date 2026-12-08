@@ -6,7 +6,7 @@
 
 create table if not exists public.ofertas_config (
   id int primary key default 1 check (id = 1),
-  minimo_pct int not null default 70 check (minimo_pct between 1 and 99),
+  minimo_pct int not null default 80 check (minimo_pct between 1 and 99),
   auto_aceptar_pct int check (auto_aceptar_pct is null or auto_aceptar_pct between 1 and 99),
   horas_vigencia int not null default 48 check (horas_vigencia between 1 and 240),
   max_ofertas_por_pieza int not null default 3 check (max_ofertas_por_pieza between 1 and 10),
@@ -94,7 +94,7 @@ begin
     raise exception 'Este repuesto no está disponible para ofertas';
   end if;
   if p.price_sale is null or p.price_sale <= 0 then raise exception 'Este repuesto no tiene precio publicado'; end if;
-  minimo_v := ceil(p.price_sale * cfg.minimo_pct / 100.0);
+  minimo_v := ceil(p.price_sale * cfg.minimo_pct / 100.0 / 1000.0) * 1000; -- redondeado a miles, igual que el sitio
   if p_monto is null or p_monto >= p.price_sale then raise exception 'La oferta debe ser menor al precio publicado'; end if;
   if p_monto < minimo_v then raise exception 'La oferta mínima para este repuesto es $%', to_char(minimo_v, 'FM999G999G999'); end if;
   tel := regexp_replace(coalesce(p_telefono, ''), '[^0-9+]', '', 'g');
@@ -158,6 +158,12 @@ end $$;
 revoke all on function public.oferta_crear(text, int, text, text, text, text) from public;
 revoke all on function public.oferta_ver(uuid) from public;
 revoke all on function public.oferta_responder(uuid, boolean) from public;
+-- % mínimo público (el sitio lo muestra en el botón)
+create or replace function public.ofertas_minimo_pct() returns int
+language sql stable security definer set search_path = public as $$
+  select coalesce((select minimo_pct from ofertas_config where id = 1), 80);
+$$;
+grant execute on function public.ofertas_minimo_pct() to anon, authenticated;
 grant execute on function public.oferta_crear(text, int, text, text, text, text) to anon, authenticated;
 grant execute on function public.oferta_ver(uuid) to anon, authenticated;
 grant execute on function public.oferta_responder(uuid, boolean) to anon, authenticated;

@@ -1,6 +1,6 @@
 /* "Hacer una oferta" + "Precio socio" en cada repuesto.
  * Se activa en cualquier elemento [data-apc-oferta] con data-sku, data-name y data-price.
- * Reglas (las valida también la base de datos): oferta >= 70% y < precio publicado.
+ * Reglas (las valida también la base de datos): oferta >= 80% y < precio publicado.
  * Requiere la migración supabase/migrations/20261020_fidelizacion_ofertas.sql. */
 (function () {
   "use strict";
@@ -10,7 +10,8 @@
   var URL_ = "https://zlyforhywunqhitrdreo.supabase.co";
   var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw";
   var WA = "56953817335";
-  var MIN = 0.7;
+  var MIN = 0.8; // mismo % que ofertas_config.minimo_pct (servidor)
+  function minOf(price) { return Math.ceil(price * MIN / 1000) * 1000; }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function clp(n) { return "$" + Math.round(Number(n)).toLocaleString("es-CL"); }
@@ -35,6 +36,8 @@
     ".apo{margin-top:.7rem;display:flex;flex-direction:column;gap:.55rem}" +
     ".apo-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1.5px solid #111;background:#fff;color:#111;border-radius:10px;padding:.7rem 1rem;font-weight:800;font-size:.95rem;cursor:pointer;transition:background .2s,color .2s}" +
     ".apo-btn:hover{background:#111;color:#fff}" +
+    ".apo-btn .apo-desde{display:inline;font-weight:600;font-size:.8rem;opacity:.75}" +
+    ".apo-min{margin:.4rem 0 .6rem;padding:.55rem .75rem;border-radius:8px;background:#fff7e6;border:1px solid #f3c56b;color:#7a4b00;font-size:.92rem}.apo-min small{color:#7a5a20}" +
     ".apo-socio{border:1.5px dashed #D10B0C;border-radius:10px;padding:.65rem .85rem;font-size:.9rem;background:#fff7f7}" +
     ".apo-socio b{color:#D10B0C}.apo-socio a{color:#111;font-weight:800}" +
     ".apo-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem}" +
@@ -68,14 +71,14 @@
   }
 
   function openModal(d) {
-    var price = Number(d.price), min = Math.ceil(price * MIN / 1000) * 1000, s = session();
+    var price = Number(d.price), min = minOf(price), s = session();
     var prof = {};
     try { prof = JSON.parse(localStorage.getItem("apc_checkout_customer") || "{}"); } catch (e) {}
     var u = s && s.user ? s.user : null, md = (u && u.user_metadata) || {};
     var nombre = md.nombre || [prof.first_name, prof.last_name].filter(Boolean).join(" ");
     var tel = md.telefono || prof.phone || "";
     var mail = (u && u.email) || prof.email || "";
-    var picks = [0.95, 0.9, 0.85].map(function (f) { return Math.round(price * f / 100) * 100; }).filter(function (v) { return v >= min && v < price; });
+    var picks = [0.95, 0.9].map(function (f) { return Math.round(price * f / 1000) * 1000; }).concat([min]).filter(function (v, i, a) { return v >= min && v < price && a.indexOf(v) === i; });
 
     var ov = document.createElement("div");
     ov.className = "apo-ov";
@@ -84,9 +87,9 @@
       '<button class="apo-x" type="button" aria-label="Cerrar">&times;</button>' +
       '<h3 id="apo-t">Haga su oferta</h3><p class="s">' + esc(d.name) + "<br>Precio publicado: <b>" + clp(price) + "</b></p>" +
       '<form novalidate><label for="apo-monto">Su oferta (CLP)</label>' +
-      '<input id="apo-monto" name="monto" inputmode="numeric" autocomplete="off" required placeholder="' + clp(Math.round(price * 0.9 / 100) * 100) + '">' +
+      '<input id="apo-monto" name="monto" inputmode="numeric" autocomplete="off" required placeholder="Desde ' + clp(min) + '">' +
       (picks.length ? '<div class="apo-q">' + picks.map(function (v) { return '<button type="button" data-v="' + v + '">' + clp(v) + "</button>"; }).join("") + "</div>" : "") +
-      '<p class="apo-hint">Oferta mínima: ' + clp(min) + " (70% del precio). Le respondemos por WhatsApp.</p>" +
+      '<p class="apo-min">Oferta mínima: <b>' + clp(min) + '</b><br><small>Ofertas más bajas no se reciben. Le respondemos por WhatsApp.</small></p>' +
       '<label for="apo-nombre">Nombre</label><input id="apo-nombre" name="nombre" autocomplete="name" required maxlength="100" value="' + esc(nombre) + '">' +
       '<label for="apo-tel">WhatsApp</label><input id="apo-tel" name="tel" type="tel" autocomplete="tel" required maxlength="30" placeholder="+56 9 …" value="' + esc(tel) + '">' +
       '<label for="apo-mail">Correo (opcional)</label><input id="apo-mail" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(mail) + '">' +
@@ -172,11 +175,22 @@
       el.setAttribute("data-apo", "1");
       el.classList.add("apo");
       var b = document.createElement("button");
-      b.type = "button"; b.className = "apo-btn"; b.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta";
+      b.type = "button"; b.className = "apo-btn"; b.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta <small class=apo-desde>desde " + clp(minOf(d.price)) + "</small>";
       b.onclick = function () { openModal(d); };
       el.appendChild(b);
+      loadMinPct().then(function () { var t = b.querySelector(".apo-desde"); if (t) t.textContent = "desde " + clp(minOf(d.price)); });
       loadSociosSkus().then(function (map) { if (map[d.sku]) socioBox(el, d, map[d.sku]); });
     });
+  }
+
+  var minPct = null;
+  function loadMinPct() {
+    if (minPct) return minPct;
+    minPct = fetch(URL_ + "/rest/v1/rpc/ofertas_minimo_pct", { method: "POST", headers: headers(), body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) { v = Number(v); if (v >= 1 && v <= 99) MIN = v / 100; })
+      .catch(function () {});
+    return minPct;
   }
 
   function init() {
