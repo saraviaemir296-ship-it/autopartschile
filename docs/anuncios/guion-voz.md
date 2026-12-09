@@ -1,5 +1,7 @@
 # Guion de voz en off — anuncios 5, 6 y 7
 
+Los videos ya traen efectos de sonido y una base rítmica suave. La voz va encima.
+
 Voz de mujer, acento chileno, cercana pero clara. Se le habla al cliente de "usted".
 Cada línea calza con lo que aparece en pantalla en ese momento (segundos aproximados).
 
@@ -8,16 +10,18 @@ Cada línea calza con lo que aparece en pantalla en ese momento (segundos aproxi
 - Leer cada línea, dejar 2 segundos de silencio y pasar a la siguiente. Si una sale mal, repetirla entera.
 - Mandar el audio tal cual: se corta, se limpia y se calza al video después.
 
-## Anuncio 7 — Visite, consulte y compre (23 s)
+## Anuncio 7 — Visite, consulte y compre (28 s)
 | Seg. | En pantalla | Voz |
 |---|---|---|
-| 0–2,6 | Gancho | ¿Anda buscando un repuesto? Véalo en nuestra web. |
-| 2,6–6,7 | Autos en desarme | Aquí están los autos que estamos desarmando, con fotos reales. |
-| 6,7–10,5 | Marca y modelo | Elija la marca y el modelo de su auto. |
-| 10,5–15,9 | Foto y precio | Vea la foto real de la pieza y el precio, sin sorpresas. |
-| 15,9–17,6 | WhatsApp | ¿Tiene dudas? Escríbanos por WhatsApp. |
-| 17,6–20,5 | Carrito | Y cómprelo online, con Webpay o Mercado Pago. |
-| 20,5–23 | Logo | Desarmaduría Saravia. Repuestos multimarca. |
+| 0–2,6 | Gancho | ¿Busca su repuesto? Véalo en nuestra web. |
+| 2,6–5,8 | Autos en desarme | Estos son los autos que estamos desarmando. |
+| 5,8–8,8 | Marca y modelo | Elija la marca y el modelo de su auto… |
+| 8,8–12,8 | Foto y precio | …y vea la foto real de la pieza, con su precio. |
+| 12,8–14,4 | WhatsApp | ¿Dudas? Escríbanos por WhatsApp. |
+| 14,4–19,5 | Carro y datos | Agréguelo al carro, complete sus datos y el despacho se calcula solo. |
+| 19,5–22,6 | Pago | Pague con Webpay o Mercado Pago… ¡y listo! |
+| 22,6–25,9 | Embalaje y casa | Lo embalamos y se lo mandamos a su casa. |
+| 25,9–28,4 | Logo | Desarmaduría Saravia. Busque su repuesto. |
 
 ## Anuncio 6 — Compra sin moverse (18 s)
 | Seg. | En pantalla | Voz |
