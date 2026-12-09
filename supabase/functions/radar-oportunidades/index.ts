@@ -90,10 +90,15 @@ Devuelve SOLO un JSON (sin markdown, sin texto adicional) con este formato exact
       "Content-Type": "application/json",
       "x-api-key": ANTHROPIC_API_KEY,
       "anthropic-version": "2023-06-01",
+      // Si el modelo declina por seguridad, la API reintenta sola con otro modelo.
+      "anthropic-beta": "server-side-fallback-2026-07-01",
     },
     body: JSON.stringify({
-      model: "claude-sonnet-4-6",
-      max_tokens: 300,
+      model: "claude-sonnet-5-5",
+      fallbacks: "default",
+      // El razonamiento interno cuenta dentro de max_tokens: margen para que no corte el JSON.
+      max_tokens: 2300,
+      output_config: { effort: "low" },
       messages: [{ role: "user", content: prompt }],
     }),
   });
@@ -104,7 +109,10 @@ Devuelve SOLO un JSON (sin markdown, sin texto adicional) con este formato exact
   }
 
   const data = await res.json();
-  const text = data.content?.[0]?.text ?? "{}";
+  if (data?.stop_reason === "refusal") return { score: 0, analisis: "Claude declinó analizar esta publicación" };
+  // La respuesta puede empezar con bloques de razonamiento: se leen solo los bloques de texto.
+  const text = (Array.isArray(data?.content) ? data.content : [])
+    .filter((b: { type?: string }) => b?.type === "text").map((b: { text?: string }) => b.text ?? "").join("") || "{}";
   try {
     const clean = text.replace(/```json|```/g, "").trim();
     const parsed = JSON.parse(clean);

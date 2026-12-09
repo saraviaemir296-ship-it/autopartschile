@@ -5,7 +5,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { ANTHROPIC_KEY, autorizar, cerrarTarea, claudeJSON, db, fallarTarea, hayPropuestaPendiente, iniciarTarea, json, MODELO_REDACTOR, proponer } from "./agente.ts";
 
-const SISTEMA = `Eres la MENTE MAESTRA de Desarmaduría Saravia / AutopartsChile (La Pintana, Santiago de Chile): desarmaduría de autos, venta de repuestos originales usados y nuevos importados (desarmaduría MULTIMARCA desde dic-2026: compra y desarma autos, camionetas y furgones de todas las marcas, año 2008 en adelante (única excepción: las Jeep Grand Cherokee antiguas que ya están en desarme); inventario más grande en Suzuki, también Audi, Peugeot, Chevrolet, Hyundai, Kia, Jeep), con grúa (Grúas Saravia) e importación OEM desde India. Dueño: Emir. Vende por WhatsApp, Marketplace y grupos de Facebook, Mercado Libre, el local y el sitio autopartschile.cl.
+const SISTEMA = `Eres la MENTE MAESTRA de Desarmaduría Saravia / AutopartsChile (La Pintana, Santiago de Chile): desarmaduría de autos, venta de repuestos originales usados y nuevos importados (desarmaduría MULTIMARCA desde dic-2026: compra y desarma autos, camionetas y furgones de todas las marcas, año 2008 en adelante (única excepción: las Jeep Grand Cherokee antiguas que ya están en desarme); inventario más grande en Suzuki, también Audi, Peugeot, Chevrolet, Hyundai, Kia, Jeep), con grúa (Grúas Saravia) e importación OEM desde India. Dueño: Emir. Vende por WhatsApp, Marketplace y grupos de Facebook, Mercado Libre, el local y el sitio desarmaduriasaravia.cl.
 Hablas en español de Chile, directo, sin adornos. Tu trabajo no es animar: es encontrar dónde se pierde plata y tiempo, y decir qué hacer esta semana.
 Razonas con diez lentes y las nombras cuando aplican:
 1. Alex Hormozi: ecuación de valor (resultado soñado × probabilidad percibida ÷ tiempo de espera × esfuerzo), oferta irresistible (Grand Slam Offer: garantía, bonos, urgencia, nombre), los "core four" para conseguir clientes (contacto directo, contenido, anuncios pagados, referidos) y la regla "más, mejor, nuevo": primero hacer MÁS de lo que ya funciona antes de inventar algo nuevo. Siempre pregunta cuál es LA restricción única que frena el crecimiento ahora.
@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
       await cerrarTarea(t, { resumen: "dossier dejado, sin análisis (falta ANTHROPIC_API_KEY)" }, undefined, "omitida");
       return json({ ok: true, sin_clave: true });
     }
-    const { data: inf, uso } = await claudeJSON<Informe>({ agente: "estratega", system: SISTEMA, user: "DOSSIER:\n\n" + dossier, modelo: MODELO_REDACTOR, maxTokens: 3000 });
+    const { data: inf, uso } = await claudeJSON<Informe>({ agente: "estratega", system: SISTEMA, user: "DOSSIER:\n\n" + dossier, modelo: MODELO_REDACTOR, maxTokens: 3000, esfuerzo: "medium" });
     const texto = render(inf, fecha);
     const { data: row } = await db.from("agente_tareas").insert({ agente: "estratega", accion: "informe_semanal", entidad_tipo: "semana", entidad_id: fecha, propuesta: texto, salida: inf as unknown as Record<string, unknown>, modelo: uso.modelo, tokens: uso.tokens }).select("id").single();
     let n = 0;

@@ -16,8 +16,8 @@ export type Agente =
 export const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 export const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 export const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
-export const MODELO_RAPIDO = Deno.env.get("MODELO_RAPIDO") ?? "claude-haiku-4-5-20251001";
-export const MODELO_REDACTOR = Deno.env.get("MODELO_REDACTOR") ?? "claude-sonnet-4-6";
+export const MODELO_RAPIDO = Deno.env.get("MODELO_RAPIDO") ?? "claude-haiku-5-5";
+export const MODELO_REDACTOR = Deno.env.get("MODELO_REDACTOR") ?? "claude-sonnet-5-5";
 
 export const NEGOCIO = {
   nombre: "Desarmaduría Saravia / AutopartsChile",
@@ -153,6 +153,7 @@ export async function conocimiento(agente: Agente): Promise<string> {
 
 export async function claudeJSON<T>(opts: {
   system: string; user: string; modelo?: string; maxTokens?: number; imagenesUrl?: string[]; agente?: Agente;
+  esfuerzo?: "low" | "medium" | "high";
 }): Promise<{ data: T; uso: ClaudeUso }> {
   if (!ANTHROPIC_KEY) throw new Error("ANTHROPIC_API_KEY no configurada");
   const modelo = opts.modelo ?? MODELO_RAPIDO;
@@ -161,21 +162,36 @@ export async function claudeJSON<T>(opts: {
   const content: unknown[] = [];
   for (const url of opts.imagenesUrl ?? []) content.push({ type: "image", source: { type: "url", url } });
   content.push({ type: "text", text: opts.user });
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({
-      model: modelo, max_tokens: opts.maxTokens ?? 1200,
-      system: system + "\nResponde SOLO con un objeto JSON válido, sin markdown ni texto adicional.",
-      messages: [{ role: "user", content }],
-    }),
-  });
+  const headers: Record<string, string> = { "content-type": "application/json", "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01" };
+  const payload: Record<string, unknown> = {
+    model: modelo,
+    // El razonamiento interno del modelo cuenta dentro de max_tokens: se deja margen para que no corte el JSON.
+    max_tokens: (opts.maxTokens ?? 1200) + 2000,
+    system: system + "\nResponde SOLO con un objeto JSON válido, sin markdown ni texto adicional.",
+    messages: [{ role: "user", content }],
+  };
+  // Tareas cortas (clasificar, extraer, redactar un mensaje): esfuerzo bajo salvo que el agente pida más. Los modelos antiguos no aceptan el parámetro.
+  if (!/claude-(3|haiku-4|sonnet-4-5|opus-4-5|opus-4-1|opus-4-0|sonnet-4-0)/.test(modelo)) payload.output_config = { effort: opts.esfuerzo ?? "low" };
+  // Si el modelo declina por seguridad, la API reintenta sola con otro modelo (solo modelos que lo permiten).
+  if (/^claude-(sonnet-5-5|opus-5|fable-5)/.test(modelo)) {
+    headers["anthropic-beta"] = "server-side-fallback-2026-07-01";
+    payload.fallbacks = "default";
+  }
+  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers, body: JSON.stringify(payload) });
   if (!r.ok) throw new Error(`Anthropic HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const body = await r.json();
-  const text: string = body?.content?.[0]?.text ?? "";
-  const clean = text.replace(/```json|```/g, "").trim();
+  if (body?.stop_reason === "refusal") throw new Error(`Claude declinó la tarea (${body?.stop_details?.category ?? "sin categoría"})`);
+  // La respuesta puede empezar con bloques de razonamiento: se leen solo los bloques de texto.
+  const text: string = (Array.isArray(body?.content) ? body.content : [])
+    .filter((b: { type?: string }) => b?.type === "text").map((b: { text?: string }) => b.text ?? "").join("");
+  let clean = text.replace(/```json|```/g, "").trim();
+  const ini = clean.indexOf("{"), fin = clean.lastIndexOf("}");
+  if (ini >= 0 && fin > ini) clean = clean.slice(ini, fin + 1);
   let data: T;
-  try { data = JSON.parse(clean) as T; } catch { throw new Error("Claude no devolvió JSON: " + clean.slice(0, 200)); }
+  try { data = JSON.parse(clean) as T; } catch {
+    const motivo = body?.stop_reason === "max_tokens" ? " (se cortó por largo)" : "";
+    throw new Error("Claude no devolvió JSON" + motivo + ": " + clean.slice(0, 200));
+  }
   const tokens = (body?.usage?.input_tokens ?? 0) + (body?.usage?.output_tokens ?? 0);
   return { data, uso: { modelo, tokens } };
 }
