@@ -28,8 +28,11 @@ export const NEGOCIO = {
   web: "https://desarmaduriasaravia.cl",
   horario: "Lun–Vie 10:00–18:00, Sáb 10:00–15:30",
   // Política vigente (publicar-repuestos-marketplace, 12-nov-2026). Si Emir la cambia, se cambia aquí.
+  // 09-dic: el texto de piezas eléctricas/electrónicas NO lleva la palabra "garantía" (regla de Emir): al cliente
+  // se le dice que se prueba antes de la entrega y se le envía video. Quien arme una frase con estos textos debe
+  // rotularla "Condición de venta: ...", nunca "Garantía: ...".
   garantiaMecanica: "garantía de funcionamiento 7 días",
-  garantiaElectrica: "sin garantía posventa (pieza eléctrica/electrónica); se prueba antes de la entrega con video",
+  garantiaElectrica: "se prueba antes de la entrega y se le envía video (pieza eléctrica/electrónica)",
 };
 
 export const db: SupabaseClient = createClient(SB_URL, SERVICE_KEY, { auth: { persistSession: false } });
@@ -138,10 +141,90 @@ export async function hayPropuestaPendiente(agente: Agente, accion: string, enti
   return (count ?? 0) > 0;
 }
 
-// ---------------------------------------------------------------- Claude
-export interface ClaudeUso { modelo: string; tokens: number; }
+// ---------------------------------------------------------------- Medidor y freno de gasto de IA
+// Tabla agente_uso_ia + funciones agente_uso_registrar / agente_uso_hoy (migración 20261209_agente_uso_ia.sql).
+// Si la migración todavía no está aplicada, el RPC falla y aquí se trata como "0 usados / no registrar":
+// la corrida sigue igual.
+export const TOPE_TOKENS_DIA = (() => {
+  const n = Number(Deno.env.get("TOPE_TOKENS_DIA"));
+  return Number.isFinite(n) && n > 0 ? n : 600_000;
+})();
 
-/** Pide a Claude un JSON y lo valida. Lanza error si la API falla o la respuesta no es JSON. */
+/** Se lanza ANTES de llamar a la API cuando el día (hora de Chile) ya gastó el tope de tokens. */
+export class TopeIAError extends Error {
+  usados: number; tope: number;
+  constructor(usados: number, tope: number) {
+    super(`Tope diario de IA alcanzado: ${usados} de ${tope} tokens`);
+    this.name = "TopeIAError"; this.usados = usados; this.tope = tope;
+  }
+}
+/** ¿El error es el freno de gasto diario? El llamador puede seguir por plantilla en vez de fallar. */
+export function esTopeIA(e: unknown): boolean {
+  return e instanceof TopeIAError || (e instanceof Error && e.name === "TopeIAError");
+}
+
+/** Tokens de IA gastados hoy por todos los agentes (entrada + salida + caché). 0 si no se puede leer. */
+export async function usoIAHoy(): Promise<number> {
+  try {
+    const { data, error } = await db.rpc("agente_uso_hoy");
+    if (error) return 0;
+    const n = Number(data);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch { return 0; }
+}
+
+export interface UsoIntento { modelo: string; entrada: number; salida: number; cache_lectura: number; cache_escritura: number; }
+const nTok = (v: unknown) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n) : 0; };
+const leerUsage = (u: Record<string, unknown> | null | undefined) => ({
+  entrada: nTok(u?.input_tokens), salida: nTok(u?.output_tokens),
+  cache_lectura: nTok(u?.cache_read_input_tokens), cache_escritura: nTok(u?.cache_creation_input_tokens),
+});
+export const totalTokens = (u: { entrada: number; salida: number; cache_lectura: number; cache_escritura: number }) =>
+  u.entrada + u.salida + u.cache_lectura + u.cache_escritura;
+
+/** Uso real de una respuesta de /v1/messages, por intento. `input_tokens` es solo lo NO cacheado: el total del
+ *  prompt es input + cache_read + cache_creation. Si hubo reintento en otro modelo (fallback), `usage.iterations`
+ *  trae un renglón por intento y el `usage` de arriba cubre solo el intento que respondió. */
+// deno-lint-ignore no-explicit-any
+export function usoDeRespuesta(body: any, modeloPedido: string): UsoIntento[] {
+  const servido = typeof body?.model === "string" && body.model ? body.model : modeloPedido;
+  const arriba: UsoIntento = { modelo: servido, ...leerUsage(body?.usage) };
+  const its: unknown[] = Array.isArray(body?.usage?.iterations) ? body.usage.iterations : [];
+  // deno-lint-ignore no-explicit-any
+  const porIntento: UsoIntento[] = its.map((it: any) => ({
+    modelo: typeof it?.model === "string" && it.model ? it.model : it?.type === "fallback_message" ? servido : modeloPedido,
+    ...leerUsage(it),
+  })).filter((x) => totalTokens(x) > 0);
+  const sumaIntentos = porIntento.reduce((s, x) => s + totalTokens(x), 0);
+  const lista = porIntento.length && sumaIntentos >= totalTokens(arriba) ? porIntento : [arriba];
+  // El modelo rápido cobra otra tarifa cuando el prompt pasa de 100 mil tokens: se anota aparte para estimar bien.
+  return lista.map((x) => /^claude-haiku-5-5/.test(x.modelo) && x.entrada + x.cache_lectura + x.cache_escritura > 100_000
+    ? { ...x, modelo: x.modelo + ":mas100k" } : x);
+}
+
+/** Suma el uso al medidor del día. Nunca bota la corrida: si falla, solo deja aviso en el log. */
+async function registrarUsoIA(agente: string, intentos: UsoIntento[]): Promise<void> {
+  for (const u of intentos) {
+    if (totalTokens(u) <= 0) continue;
+    try {
+      const { error } = await db.rpc("agente_uso_registrar", {
+        p_agente: agente, p_modelo: u.modelo, p_entrada: u.entrada, p_salida: u.salida,
+        p_cache_lectura: u.cache_lectura, p_cache_escritura: u.cache_escritura,
+      });
+      if (error) console.warn("[uso_ia] no se registró el uso:", error.message);
+    } catch (e) { console.warn("[uso_ia] no se registró el uso:", e instanceof Error ? e.message : String(e)); }
+  }
+}
+
+// ---------------------------------------------------------------- Claude
+/** `tokens` = entrada + salida + caché leída + caché escrita, de todos los intentos (lo que mide el tope diario). */
+export interface ClaudeUso {
+  modelo: string; tokens: number;
+  entrada?: number; salida?: number; cache_lectura?: number; cache_escritura?: number;
+  /** Modelo que respondió de verdad (distinto de `modelo` solo si la API reintentó en otro). */
+  modelo_servido?: string;
+}
+
 /** Conocimiento del negocio que viene de las skills de Emir (tabla conocimiento_agentes). Se cachea por corrida. */
 const conocimientoCache = new Map<string, string>();
 export async function conocimiento(agente: Agente): Promise<string> {
@@ -151,14 +234,24 @@ export async function conocimiento(agente: Agente): Promise<string> {
   conocimientoCache.set(agente, txt); return txt;
 }
 
+/** Pide a Claude un JSON y lo valida. Lanza error si la API falla o la respuesta no es JSON;
+ *  lanza TopeIAError (ver esTopeIA) sin llamar a la API si el día ya gastó TOPE_TOKENS_DIA. */
 export async function claudeJSON<T>(opts: {
   system: string; user: string; modelo?: string; maxTokens?: number; imagenesUrl?: string[]; agente?: Agente;
   esfuerzo?: "low" | "medium" | "high";
+  /** Corta la llamada si la API no responde en este plazo (ms). Sin valor, espera lo que tarde. */
+  timeoutMs?: number;
 }): Promise<{ data: T; uso: ClaudeUso }> {
   if (!ANTHROPIC_KEY) throw new Error("ANTHROPIC_API_KEY no configurada");
+  const usadosHoy = await usoIAHoy();
+  if (usadosHoy >= TOPE_TOKENS_DIA) throw new TopeIAError(usadosHoy, TOPE_TOKENS_DIA);
   const modelo = opts.modelo ?? MODELO_RAPIDO;
   const saber = opts.agente ? await conocimiento(opts.agente) : "";
-  const system = saber ? `CONOCIMIENTO DEL NEGOCIO (manda sobre cualquier suposición tuya):\n${saber}\n\n---\n${opts.system}` : opts.system;
+  // Bloque de sistema: todo lo estable (conocimiento del negocio primero, después las reglas del agente y el formato).
+  // Nada que cambie por llamada va aquí: fechas, nombres y datos del caso van en el mensaje de usuario, para que
+  // el prefijo sea idéntico byte a byte entre llamadas y la caché lo lea en vez de volver a cobrarlo entero.
+  const sistema = (saber ? `CONOCIMIENTO DEL NEGOCIO (manda sobre cualquier suposición tuya):\n${saber}\n\n---\n${opts.system}` : opts.system)
+    + "\nResponde SOLO con un objeto JSON válido, sin markdown ni texto adicional.";
   const content: unknown[] = [];
   for (const url of opts.imagenesUrl ?? []) content.push({ type: "image", source: { type: "url", url } });
   content.push({ type: "text", text: opts.user });
@@ -167,7 +260,10 @@ export async function claudeJSON<T>(opts: {
     model: modelo,
     // El razonamiento interno del modelo cuenta dentro de max_tokens: se deja margen para que no corte el JSON.
     max_tokens: (opts.maxTokens ?? 1200) + 2000,
-    system: system + "\nResponde SOLO con un objeto JSON válido, sin markdown ni texto adicional.",
+    // cache_control en el último bloque de sistema: caché de 5 minutos. La primera llamada de una corrida la escribe
+    // (1,25x) y las siguientes la leen a una fracción del precio. Si el bloque es más corto que el mínimo del modelo,
+    // la API simplemente no cachea (sin error).
+    system: [{ type: "text", text: sistema, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content }],
   };
   // Tareas cortas (clasificar, extraer, redactar un mensaje): esfuerzo bajo salvo que el agente pida más. Los modelos antiguos no aceptan el parámetro.
@@ -177,9 +273,23 @@ export async function claudeJSON<T>(opts: {
     headers["anthropic-beta"] = "server-side-fallback-2026-07-01";
     payload.fallbacks = "default";
   }
-  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers, body: JSON.stringify(payload) });
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", headers, body: JSON.stringify(payload),
+    ...(opts.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}),
+  });
   if (!r.ok) throw new Error(`Anthropic HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const body = await r.json();
+  // El uso se anota apenas llega la respuesta: un rechazo o un JSON cortado también gastaron tokens.
+  const intentos = usoDeRespuesta(body, modelo);
+  await registrarUsoIA(opts.agente ?? "sistema", intentos);
+  const suma = intentos.reduce((a, x) => ({
+    entrada: a.entrada + x.entrada, salida: a.salida + x.salida,
+    cache_lectura: a.cache_lectura + x.cache_lectura, cache_escritura: a.cache_escritura + x.cache_escritura,
+  }), { entrada: 0, salida: 0, cache_lectura: 0, cache_escritura: 0 });
+  const uso: ClaudeUso = {
+    modelo, tokens: totalTokens(suma), ...suma,
+    modelo_servido: typeof body?.model === "string" && body.model ? body.model : modelo,
+  };
   if (body?.stop_reason === "refusal") throw new Error(`Claude declinó la tarea (${body?.stop_details?.category ?? "sin categoría"})`);
   // La respuesta puede empezar con bloques de razonamiento: se leen solo los bloques de texto.
   const text: string = (Array.isArray(body?.content) ? body.content : [])
@@ -192,6 +302,5 @@ export async function claudeJSON<T>(opts: {
     const motivo = body?.stop_reason === "max_tokens" ? " (se cortó por largo)" : "";
     throw new Error("Claude no devolvió JSON" + motivo + ": " + clean.slice(0, 200));
   }
-  const tokens = (body?.usage?.input_tokens ?? 0) + (body?.usage?.output_tokens ?? 0);
-  return { data, uso: { modelo, tokens } };
+  return { data, uso };
 }
