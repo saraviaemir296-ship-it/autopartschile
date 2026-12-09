@@ -288,6 +288,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     if (cart.length === 0) {
       emptyEl.style.display = "block";
       formEl.style.display = "none";
+      var stk = document.getElementById("co-sticky"); if (stk) stk.classList.remove("on");
       return false;
     }
     emptyEl.style.display = "none";
@@ -693,7 +694,7 @@ gtag('config', 'G-TXKXWQCTZ1');
     var q = function (s) { return '"' + String(s).replace(/["\\]/g, "") + '"'; };
     var skus = cart.map(function (i) { return i.sku; });
     var mini = function (u) { var m = String(u || "").match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? m[1] + "-t.webp" : u; };
-    fetch(SB + "products?select=vehiculo_id&sku=in.(" + skus.map(q).join(",") + ")", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+    fetch(SB + "products?select=vehiculo_id&sku=in.(" + encodeURIComponent(skus.map(q).join(",")) + ")", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
       var veh = rows.map(function (r) { return r.vehiculo_id; }).filter(function (v, i, a) { return v != null && a.indexOf(v) === i; });
       if (!veh.length) return null;
       return fetch(SB + "products?select=sku,name,slug,price_sale,images,part_status&is_active=eq.true&stock=gt.0&price_sale=gt.0&vehiculo_id=in.(" + veh.join(",") + ")&sku=not.in.(" + skus.map(q).join(",") + ")&order=price_sale.asc&limit=60", H).then(function (r) { return r.ok ? r.json() : []; });
@@ -747,10 +748,12 @@ gtag('config', 'G-TXKXWQCTZ1');
     var cart = getCart();
     var normales = cart.filter(function (it) { return !it.offer; });
     if (!normales.length) return;
+    var consultados = {};
+    normales.forEach(function (i) { consultados[i.sku] = true; });
     var SB = "https://zlyforhywunqhitrdreo.supabase.co/rest/v1/";
     var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw";
     var q = function (s) { return '"' + String(s).replace(/["\\]/g, "") + '"'; };
-    fetch(SB + "products?select=sku,price_sale,stock,is_active,deleted_at,part_status&sku=in.(" + normales.map(function (i) { return q(i.sku); }).join(",") + ")", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } })
+    fetch(SB + "products?select=sku,price_sale,stock,is_active,deleted_at,part_status&sku=in.(" + encodeURIComponent(normales.map(function (i) { return q(i.sku); }).join(",")) + ")", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (rows) {
         var porSku = {};
@@ -758,7 +761,7 @@ gtag('config', 'G-TXKXWQCTZ1');
         var avisos = [];
         var nuevo = [];
         getCart().forEach(function (it) {
-          if (it.offer) { nuevo.push(it); return; }
+          if (it.offer || !consultados[it.sku]) { nuevo.push(it); return; }
           var p = porSku[it.sku];
           var ok = p && p.is_active && !p.deleted_at && Number(p.price_sale) > 0 && Number(p.stock) > 0 && !/vendid|no_disponible|reservad/i.test(p.part_status || "");
           if (!ok) { avisos.push(it.name + ": ya no está disponible y se quitó del carrito."); return; }

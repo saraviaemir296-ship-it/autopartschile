@@ -9,6 +9,7 @@
  * visita (caché 10 min). Cuando entra un auto nuevo de cualquier marca, su página aparece sola.
  * Solo se afirma lo que está en la base. No se inventa compatibilidad.
  */
+const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const { fetchAll } = require('./lib/fetch-all');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const M = require('./modelo');
@@ -28,7 +29,7 @@ const disponible = (p) => p.part_status !== 'vendida' && p.part_status !== 'no_d
 async function datos(marcaSlug) {
   const fMarca = marcaSlug ? '&vehicle_compatibility->>make=ilike.' + encodeURIComponent(marcaSlug.replace(/-/g, '*')) : '&vehicle_compatibility->>make=not.is.null';
   const [prods, vehs] = await Promise.all([
-    fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,images,oem_number,part_status,stock,vehiculo_id,vehicle_compatibility&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null' + fMarca + '&order=updated_at.desc,id.asc', H).catch((e) => { console.error('marca prods', e.message); return []; }),
+    fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,images,oem_number,part_status,stock,vehiculo_id,vehicle_compatibility&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null' + fMarca + '&order=updated_at.desc,id.asc', H).catch((e) => { console.error('marca prods', e.message); marcarFallo(); return []; }),
     api('vehiculos?select=id,slug,marca,modelo,motor,transmision,anio_desde,anio_hasta,color,images,en_desarme,is_active&order=anio_desde.asc' + (marcaSlug ? '&marca=ilike.' + encodeURIComponent(marcaSlug.replace(/-/g, '*')) : '')),
   ]);
   const ps = prods.filter(disponible).filter((p) => !marcaSlug || slugify(p.vehicle_compatibility.make) === marcaSlug);
@@ -274,3 +275,5 @@ exports.handler = async (event) => {
   }
 };
 exports.urlsMultimarca = urlsMultimarca;
+
+exports.handler = envolver(exports.handler);

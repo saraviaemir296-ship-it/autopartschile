@@ -95,3 +95,19 @@ Prioridades: **P0** impide comprar o es riesgo · **P1** afecta ventas · **P2**
 | SEO-15 | 15 grupos de fichas con el mismo seo_title (Celerio) | Pendiente | Claude | Agregar un diferenciador real al título (color, versión o SKU) cuando el seo_title se repite. |
 | SEO-16 | Falta Open Graph en páginas clave y el H1 de la portada mide unos 200 caracteres | Pendiente | Claude | Agregar og:title, og:description, og:image y og:url a esas páginas. Acortar el H1 de la portada a una frase y pasar el resto a un párrafo. |
 | SEO-17 | Competencia: no se pudo revisar su estructura | Pendiente | Claude | Permitir desarmaduriascanete.cl y 1 o 2 competidores en la red de la sesión y repetir la comparación de estructura (URL por marca, modelo y pieza, filtros, fichas). Evaluar si conviene publicar también en Yapo, que concentra resultados de búsqueda de desarmaduría + modelo. |
+
+## Revisión independiente del 9 de diciembre (resultado)
+
+| # | Hallazgo | Estado |
+|---|---|---|
+| R1 | Texto de piezas eléctricas quedaba con puntuación rota ("Repuesto eléctrico:.") | Corregido y validado contra todas las descripciones activas: 0 anomalías |
+| R2 | JSON-LD de páginas de vehículo con Product sin offers (inválido para Google) | Corregido: ItemList como enlaces; Product sueltos sin precio eliminados |
+| R3 | Barra fija del checkout visible con carrito vacío | Corregido |
+| R4 | Tarjetas sin SKU y lista SX4 mostraban precio escrito a mano | Corregido: se validan por enlace a la ficha; sin enlace, "Consulte precio por WhatsApp" |
+| R5 | Dzire 2013: 67 SKUs del HTML no existen en la base | Pendiente (Emir): asignar SKUs reales o rehacer la página desde la base |
+| R6 | CDN guardaba páginas armadas con datos vacíos si fallaba la base | Corregido: sin caché cuando falla una consulta |
+| R7 | SKUs sin codificar en la URL | Corregido |
+| R8 | Sin respaldo si el script de precios no carga | Corregido: a los 10 s muestra "Consulte precio por WhatsApp" |
+| R9 | Pieza agregada en el checkout podía quitarse por error | Corregido |
+| R10 | Tope de stock del carrito casi nunca se aplicaba | Corregido desde páginas de vehículo |
+| R11 | Privacidad cita Ley 19.628 | Se mantiene: la Ley 21.719 fue postergada (Ley 21.855). Revisar al acercarse la fecha |

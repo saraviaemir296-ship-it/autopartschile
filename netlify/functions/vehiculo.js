@@ -8,6 +8,7 @@
  * datos estructurados y la lista de repuestos ya escritos. El JavaScript de la página sigue
  * funcionando igual y reemplaza ese bloque por la versión interactiva.
  */
+const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const fs = require('fs');
 const path = require('path');
 
@@ -39,9 +40,11 @@ function template() {
 async function api(p) {
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/' + p, { headers: H });
-    return r.ok ? r.json() : [];
+    if (!r.ok) { marcarFallo(); return []; }
+    return r.json();
   } catch (e) {
     console.error('vehiculo api', e);
+    marcarFallo();
     return [];
   }
 }
@@ -112,3 +115,5 @@ ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
 
   return { statusCode: 200, headers: { ...html, 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body: out };
 };
+
+exports.handler = envolver(exports.handler);

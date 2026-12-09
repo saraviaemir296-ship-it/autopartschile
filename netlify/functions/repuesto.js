@@ -20,6 +20,7 @@ const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? '' 
 // Si la miniatura no existe, onerror vuelve a la foto original.
 const mini = (u, s) => { const m = String(u || '').match(/^((?:https:\/\/desarmaduriasaravia\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i); return m ? `${m[1]}-${s}.webp` : u; };
 const imgAttrs = (u, s) => { const w = mini(u, s); return w === u ? `src="${esc(u)}"` : `src="${esc(w)}" onerror="this.onerror=null;this.src='${esc(u)}'"`; };
+const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const APCRef = require('./lib/apc-ref.js');
 const realImgs = (a) => (Array.isArray(a) ? a : []).filter((u) => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)).map(abs);
 const jsStr = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
@@ -29,17 +30,23 @@ const jsStr = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
 const USTED = [[/\bConfirma con\b/g, 'Confirme con'], [/\bconfirma con\b/g, 'confirme con'], [/\bVerifica con\b/g, 'Verifique con'], [/\bverifica con\b/g, 'verifique con'],
   [/\bEscríbenos\b/g, 'Escríbanos'], [/\bescríbenos\b/g, 'escríbanos'], [/\bMándanos\b/g, 'Mándenos'], [/\bmándanos\b/g, 'mándenos'], [/\bEnvíanos\b/g, 'Envíenos'], [/\benvíanos\b/g, 'envíenos'],
   [/\bPregúntanos\b/g, 'Pregúntenos'], [/\bpregúntanos\b/g, 'pregúntenos'], [/\bTe (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'Le $1'], [/\bte (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'le $1'],
-  [/\bantes de que compres\b/g, 'antes de que compre'], [/\bsi compras\b/g, 'si compra'], [/\bTu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'Su $1'], [/\btu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'su $1']];
+  [/\bantes de que compres\b/g, 'antes de que compre'], [/\bsi compras\b/g, 'si compra'], [/\bTu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'Su $1'], [/\btu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'su $1'],
+  [/\bConfirma tu\b/g, 'Confirme su'], [/\bconfirma tu\b/g, 'confirme su'], [/\bTu (año|tablero|motor|modelo|versión|número)\b/g, 'Su $1'], [/\btu (año|tablero|motor|modelo|versión|número)\b/g, 'su $1']];
 function textoCliente(t, elec) {
   let s = String(t || '');
   for (const [re, rep] of USTED) s = s.replace(re, rep);
-  if (elec) s = s.replace(/\s*\(?sin garant[ií]a posventa\)?[^.\n]*?(?=[.\n]|$)/gi, '').replace(/,\s*\./g, '.').replace(/Sin garant[ií]a posventa[^.\n]*\.?/gi, '');
+  if (elec) s = s
+    .replace(/\bno tiene garant[ií]a posventa y /gi, '')
+    .replace(/^[ \t]*Garant[ií]a:\s*Sin garant[ií]a posventa(?:\s*\([^)\n]*\))?\.?[ \t]*/gim, '')
+    .replace(/\s*[,;:]?\s*\(?sin garant[ií]a posventa(?:\s*\([^)\n]*\))?\)?(?=\s*[,.;)\n]|$)/gi, '')
+    .replace(/[,;:]\s*(?=[.\n]|$)/g, '').replace(/\.\.(?!\.)/g, '.');
   return s;
 }
 
 async function api(path) {
   const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: H });
-  return r.ok ? r.json() : [];
+  if (!r.ok) { marcarFallo(); return []; }
+    return r.json();
 }
 
 function vehText(p, v) {
@@ -344,3 +351,5 @@ function notFound() {
     body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Repuesto no encontrado</title><meta http-equiv="refresh" content="0;url=/catalogo.html"></head><body><a href="/catalogo.html">Ver catálogo</a></body></html>',
   };
 }
+
+exports.handler = envolver(exports.handler);

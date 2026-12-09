@@ -11,6 +11,7 @@
 const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';
 const SITE = 'https://desarmaduriasaravia.cl';
+const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const WA = '56953817335';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
@@ -71,9 +72,11 @@ const { fetchAll } = require('./lib/fetch-all');
 async function api(path) {
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: H });
-    return r.ok ? r.json() : [];
+    if (!r.ok) { marcarFallo(); return []; }
+    return r.json();
   } catch (e) {
     console.error('modelo api', path, e);
+    marcarFallo();
     return [];
   }
 }
@@ -410,3 +413,5 @@ exports.motorDe = motorDe;
 
 // Compartido con marca.js (páginas multimarca).
 Object.assign(exports, { mini, imgAttrs, page, STORE, tarjeta, realImgs, clp, esc, anios, aniosRango, api, motorDe, SITE, WA, H, SUPABASE_URL });
+
+exports.handler = envolver(exports.handler);

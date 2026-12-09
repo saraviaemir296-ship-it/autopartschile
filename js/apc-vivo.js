@@ -20,14 +20,24 @@
   function sinConexion() {
     root.classList.add('vivo-fail');
     document.querySelectorAll('.repuesto-card .rcard-price').forEach(function (el) { el.textContent = 'Consulte precio por WhatsApp'; });
+    document.querySelectorAll('.sx4-lista li').forEach(function (li) {
+      var a = li.querySelector('a'); li.textContent = ''; if (a) li.appendChild(a);
+      li.appendChild(document.createTextNode(' · consulte precio'));
+    });
   }
 
-  function aplicar(cards, rows) {
-    var porSku = {};
-    rows.forEach(function (p) { porSku[p.sku] = p; });
+  function slugDe(el) {
+    var a = el.querySelector('a[href^="/repuesto/"]');
+    var m = a && a.getAttribute('href').match(/^\/repuesto\/([^?#\/]+)/);
+    return m ? m[1] : null;
+  }
+
+  function aplicar(cards, lis, rows) {
+    var porSku = {}, porSlug = {};
+    rows.forEach(function (p) { porSku[p.sku] = p; if (p.slug) porSlug[p.slug] = p; });
     var visibles = 0;
     cards.forEach(function (c) {
-      var p = porSku[c.sku];
+      var p = c.sku ? porSku[c.sku] : porSlug[c.slug];
       if (!vendible(p)) { c.card.style.display = 'none'; c.card.setAttribute('data-vivo', 'no'); return; }
       visibles++;
       var precio = Number(p.price_sale);
@@ -45,7 +55,12 @@
           if (!window.apcCart) return; // sin carrito, el enlace lleva igual a /checkout
           e.preventDefault();
           var ya = window.apcCart.get().some(function (it) { return it.sku === p.sku; });
-          if (!ya) window.apcCart.add(p.sku, nombre, precio, 1);
+          if (!ya) {
+            window.apcCart.add(p.sku, nombre, precio, 1);
+            var cc = window.apcCart.get();
+            cc.forEach(function (it) { if (it.sku === p.sku) it.stock = Number(p.stock); });
+            window.apcCart.save(cc);
+          }
           location.href = '/checkout';
         });
         var ver = document.createElement('a');
@@ -61,6 +76,15 @@
         actions.insertBefore(comprar, actions.firstChild);
       }
     });
+    // Listas de precios escritas a mano (ej. sx4-lista): precio real u ocultar la fila.
+    lis.forEach(function (l) {
+      var p = porSlug[l.slug];
+      if (!vendible(p)) { l.li.style.display = 'none'; return; }
+      var a = l.li.querySelector('a');
+      l.li.textContent = '';
+      if (a) l.li.appendChild(a);
+      l.li.appendChild(document.createTextNode(' · ' + fmt(Number(p.price_sale))));
+    });
     if (!visibles) {
       var grid = document.getElementById('repuestos-grid');
       if (grid) {
@@ -74,19 +98,35 @@
   }
 
   function init() {
-    var cards = [];
+    var cards = [], lis = [];
     document.querySelectorAll('.repuesto-card').forEach(function (card) {
       var el = card.querySelector('[data-sku]');
-      if (el) cards.push({ card: card, sku: el.getAttribute('data-sku') });
+      if (el) { cards.push({ card: card, sku: el.getAttribute('data-sku') }); return; }
+      var slug = slugDe(card);
+      if (slug) { cards.push({ card: card, slug: slug }); return; }
+      // Sin SKU ni enlace a ficha: no se puede validar el precio, se ofrece por WhatsApp.
+      var pr = card.querySelector('.rcard-price'); if (pr) pr.textContent = 'Consulte precio por WhatsApp';
+      card.querySelectorAll('.rcard-pay, .apc-add-btn').forEach(function (b) { b.remove(); });
+      var acts = card.querySelector('.rcard-actions');
+      if (acts) { var m = document.createElement('span'); m.className = 'apc-add-btn'; m.hidden = true; acts.appendChild(m); }
     });
-    if (!cards.length) { root.classList.add('vivo-ok'); return; }
-    var skus = cards.map(function (c) { return '"' + c.sku.replace(/"/g, '') + '"'; });
-    var q = URL_ + '/rest/v1/products?select=sku,slug,price_sale,stock,is_active,deleted_at,part_status&sku=in.(' + skus.join(',') + ')';
+    document.querySelectorAll('.sx4-lista li').forEach(function (li) {
+      var slug = slugDe(li); if (slug) lis.push({ li: li, slug: slug });
+    });
+    if (!cards.length && !lis.length) { root.classList.add('vivo-ok'); return; }
+    var lim = function (v) { return '"' + String(v).replace(/["\\]/g, '') + '"'; };
+    var skus = cards.filter(function (c) { return c.sku; }).map(function (c) { return lim(c.sku); });
+    var slugs = cards.filter(function (c) { return c.slug; }).map(function (c) { return lim(c.slug); })
+      .concat(lis.map(function (l) { return lim(l.slug); }));
+    var conds = [];
+    if (skus.length) conds.push('sku.in.(' + skus.join(',') + ')');
+    if (slugs.length) conds.push('slug.in.(' + slugs.join(',') + ')');
+    var q = URL_ + '/rest/v1/products?select=sku,slug,price_sale,stock,is_active,deleted_at,part_status&or=' + encodeURIComponent('(' + conds.join(',') + ')');
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     fetch(q, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }, signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (rows) { clearTimeout(t); aplicar(cards, Array.isArray(rows) ? rows : []); })
+      .then(function (rows) { clearTimeout(t); aplicar(cards, lis, Array.isArray(rows) ? rows : []); })
       .catch(function () { clearTimeout(t); sinConexion(); });
   }
 
