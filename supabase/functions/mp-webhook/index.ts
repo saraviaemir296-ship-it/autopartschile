@@ -87,12 +87,18 @@ async function decrementStockForOrder(supabase: ReturnType<typeof createClient>,
   if (error) { console.error("decrementStockForOrder: no se pudo leer order_items", JSON.stringify({ orderId, error })); return { lineas: ["(no se pudieron leer las piezas: revisar la orden)"], faltan: [] }; }
   const faltan: string[] = [];
   const lineas = (items ?? []).map((i) => `• ${i.quantity} × ${i.name || i.sku} (${i.sku})`);
+  // Baja de stock ATÓMICA: el mismo primitivo condicional que usa Webpay (try_decrement_product_stock
+  // hace UPDATE ... WHERE stock >= qty y devuelve true solo si afectó 1 fila). Así, si dos pagos por la
+  // misma pieza única llegan a la vez, el segundo recibe false y se marca en `faltan` para que Emir
+  // devuelva o reemplace. El decrement_product_stock anterior (greatest(stock-qty,0), sin condición) con
+  // una lectura previa en otra consulta dejaba pasar la doble venta concurrente sin avisar.
   for (const item of items ?? []) {
     if (!item.product_id || !item.quantity) continue;
-    const { data: prod } = await supabase.from("products").select("stock").eq("id", item.product_id).maybeSingle();
-    if (prod && typeof prod.stock === "number" && prod.stock < item.quantity) faltan.push(String(item.sku || item.product_id));
-    const { error: rpcErr } = await supabase.rpc("decrement_product_stock", { p_product_id: item.product_id, p_qty: item.quantity });
-    if (rpcErr) console.error("decrementStockForOrder: fallo", JSON.stringify({ orderId, sku: item.sku, error: rpcErr }));
+    const { data: ok, error: rpcErr } = await supabase.rpc("try_decrement_product_stock", { p_product_id: item.product_id, p_qty: item.quantity });
+    if (rpcErr || ok !== true) {
+      faltan.push(String(item.sku || item.product_id));
+      console.error("decrementStockForOrder: sin stock o error", JSON.stringify({ orderId, sku: item.sku, error: rpcErr }));
+    }
   }
   if (faltan.length) {
     console.error("mp-webhook: pagada sin stock", JSON.stringify({ orderId, faltan }));
