@@ -1,11 +1,16 @@
 # AutopartsChile — Netlify configuration
 
 [build]
-  publish = "."
+  # Netlify publica dist/, que arma scripts/build-public.js con una LISTA BLANCA (páginas, js, css,
+  # img/, fonts/, js/, admin/). Informes, CSV, docs y configuración del repo nunca llegan a dist/.
+  # Si la validación falla (enlace roto nuevo, sitemap sin archivo, faltan páginas), el build falla y
+  # Netlify mantiene el deploy anterior. Cambiado el 09-12-2026; antes era publish = ".".
+  command = "node scripts/build-public.js"
+  publish = "dist"
   functions = "netlify/functions"
 
 # Documentos internos (auditorías, conciliaciones, logs): no se publican.
-# Netlify publica la raíz del repo, así que se bloquean explícitamente con 404.
+# Respaldo además de la lista blanca: si alguien vuelve a publish = ".", siguen dando 404.
 # Código de funciones de Supabase: vive en el repo como respaldo, no debe servirse.
 # Swift plata: era K14B 1.4, no K12B (corregido 21-nov-2026). La URL vieja ya estaba compartida.
 # Dominio único (dic-2026): todo autopartschile.cl pasa a desarmaduriasaravia.cl con 301, misma ruta.

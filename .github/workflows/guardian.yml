@@ -28,7 +28,9 @@ jobs:
           exit $fail
       - name: Reglas (claves, modelos IA, migraciones destructivas)
         run: node scripts/guardian/rules.js
-      - name: Prueba como cliente (portada, catálogo, ficha, carrito, checkout)
+      - name: Armar dist/ (solo archivos públicos) y validar enlaces, sitemap y lista blanca
+        run: node scripts/build-public.js
+      - name: Prueba como cliente sobre dist/ (portada, catálogo, ficha, carrito, checkout)
         run: |
           npm i --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
