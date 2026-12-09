@@ -111,3 +111,16 @@ Prioridades: **P0** impide comprar o es riesgo · **P1** afecta ventas · **P2**
 | R9 | Pieza agregada en el checkout podía quitarse por error | Corregido |
 | R10 | Tope de stock del carrito casi nunca se aplicaba | Corregido desde páginas de vehículo |
 | R11 | Privacidad cita Ley 19.628 | Se mantiene: la Ley 21.719 fue postergada (Ley 21.855). Revisar al acercarse la fecha |
+
+## P0 ejecutado 9-dic (inventario, precios, SKUs) — ver informe_inventario_precios_skus_9dic.md
+
+| # | Hallazgo | Estado |
+|---|---|---|
+| I1 | Base sana: 0 vendidas activas, 0 stock negativo, 0 duplicados | Verificado |
+| I2 | Desync estaba en el HTML, no en la base; capa en vivo ya es la fuente | Corregido (mecanismo permanente) |
+| I3 | 68 data-sku fantasma (67 Dzire 2013 + 1 Swift GLX) | Corregido: tarjetas quitadas; 0 inexistentes |
+| I4 | Control de integridad de catálogo en guardián horario | Implementado (scripts/guardian/skus.js) |
+| I5 | 105 precios HTML≠base ($1.510.550 en diferencias) | Auditado; NO modificado (precios los ve Emir); impacto cliente = 0 por precio en vivo |
+| I6 | Dzire 2013 sin desarme real en base | Pendiente Emir: cargar SKUs reales o redirigir |
+| I7 | 324 disponibles no publicados / 1 activo no_disponible | Pendiente Emir: decidir publicación/estado |
+| I8 | 744 sin foto · 593 sin OEM | Pendiente: plan de fotos y numeración |

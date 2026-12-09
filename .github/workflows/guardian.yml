@@ -43,3 +43,5 @@ jobs:
         with: { node-version: 22 }
       - name: Sitio publicado y cobros
         run: node scripts/guardian/live.js
+      - name: Integridad del catálogo (SKU/slug publicados existen en la base)
+        run: node scripts/guardian/skus.js
