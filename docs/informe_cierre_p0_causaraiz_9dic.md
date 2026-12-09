@@ -90,6 +90,6 @@ Dos caminos reales, con su costo:
 ---
 
 ## 7. Lo que sigue (seguro, sin deploy, continúo igual)
-- Revisión comercial de precios completa (89 diferencias reales de precio verificadas, no 105; datos ya extraídos: 432 referencias de precio en páginas vs base).
+- Revisión comercial de precios completa (105 diferencias de precio entre el HTML antiguo y la base, recalculadas con datos frescos el 09-12; la cifra de 89 que se dio antes venía de un CSV viejo y era incorrecta. El detalle se entrega fuera del repo).
 - Auditoría y clasificación de los 324 repuestos disponibles sin publicar + valor comercial.
 - Estas dos no requieren deploy; las entrego en el próximo informe.
