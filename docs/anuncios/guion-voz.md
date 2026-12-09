@@ -23,6 +23,16 @@ Cada línea calza con lo que aparece en pantalla en ese momento (segundos aproxi
 | 22,6–25,9 | Embalaje y casa | Lo embalamos y se lo mandamos a su casa. |
 | 25,9–28,4 | Logo | Desarmaduría Saravia. Busque su repuesto. |
 
+## Anuncio 7 corto (18 s) — para Reels e Historias
+| Seg. | En pantalla | Voz |
+|---|---|---|
+| 0–1,9 | Gancho | ¿Busca su repuesto? |
+| 1,9–4,5 | Foto y precio | Véalo con foto real y precio… |
+| 4,5–7,5 | WhatsApp y carro | …consúltenos por WhatsApp y agréguelo al carro. |
+| 7,5–11,6 | Datos y pago | Sus datos, el pago, ¡y listo! |
+| 11,6–15,2 | Embalaje y casa | Se lo embalamos y le llega a su casa. |
+| 15,2–17,7 | Logo | Desarmaduría Saravia. |
+
 ## Anuncio 6 — Compra sin moverse (18 s)
 | Seg. | En pantalla | Voz |
 |---|---|---|
@@ -38,10 +48,11 @@ Antes de grabar: confirmar que el seguimiento por WhatsApp se manda en todos los
 ## Anuncio 5 — Busque su auto (15 s)
 | Seg. | En pantalla | Voz |
 |---|---|---|
-| 0–2 | Gancho | ¿Busca un repuesto para su auto? |
+| 0–2 | Gancho | ¿Busca su repuesto? Búsquelo por su auto. |
 | 2–4,6 | Marca | Elija su marca… |
 | 4,6–7,6 | Modelo | …su modelo… |
 | 7,6–11 | Foto y precio | …y vea la foto real y el precio de cada pieza. |
-| 11–15 | Cierre | Desarmaduría Saravia. Despacho a todo Chile. |
+| 11–12,7 | Motor y precio | Con foto real y precio publicado. |
+| 12,7–15 | Logo | Desarmaduría Saravia. Busque su repuesto. |
 
 No decir: "nuevo", "sin uso", "garantía" (en piezas eléctricas), descuentos ni "últimas unidades".
