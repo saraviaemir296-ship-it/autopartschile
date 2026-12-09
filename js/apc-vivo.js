@@ -66,7 +66,7 @@
       if (grid) {
         var aviso = document.createElement('p');
         aviso.className = 'vivo-vacio';
-        aviso.textContent = 'Las piezas publicadas de este vehículo ya se vendieron. Escríbanos por WhatsApp: puede que tengamos otras piezas que aún no están publicadas.';
+        aviso.textContent = 'Las piezas de esta lista ya no están disponibles en línea. Escríbanos por WhatsApp: puede que tengamos otras piezas de este vehículo que aún no están publicadas.';
         grid.parentNode.insertBefore(aviso, grid);
       }
     }

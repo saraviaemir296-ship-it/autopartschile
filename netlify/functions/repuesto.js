@@ -320,7 +320,7 @@ ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h
 ${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261208f" defer></script>
+<script src="/js/apc-store.js?v=20261209a" defer></script>
 <script src="/cart.js" defer></script>
 <script src="/js/apc-oferta.js?v=20261208a" defer></script>
 <script>
@@ -335,7 +335,7 @@ var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
 </body></html>`;
 
-  return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' }, body };
+  return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body };
 };
 
 function notFound() {

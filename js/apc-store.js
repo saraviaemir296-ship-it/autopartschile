@@ -69,7 +69,7 @@
     ['electroventilador', 'ventilador', 'electro'], ['bencina', 'combustible', 'gasolina'], ['silenciador', 'escape', 'mofle'],
     ['oxigeno', 'lambda', 'o2'], ['detonacion', 'golpeteo', 'knock'], ['balizas', 'hazard', 'emergencia'], ['limpiaparabrisas', 'plumilla', 'wiper'],
     ['sapito', 'lavaparabrisas', 'washer'], ['guantera', 'gaveta'], ['cinturon', 'cinturones'], ['airbag', 'bolsa'], ['compresor', 'aire'],
-    ['tambor', 'campana'], ['cremallera', 'direccion'], ['embrague', 'clutch'], ['piola', 'cable'], ['estanque', 'tanque', 'deposito']
+    ['tambor', 'campana'], ['suzuki', 'suzuky', 'susuki'], ['celerio', 'selerio'], ['chevrolet', 'chevrole', 'chevy'], ['cremallera', 'direccion'], ['embrague', 'clutch'], ['piola', 'cable'], ['estanque', 'tanque', 'deposito']
   ];
   var SYNMAP = {}; SYN.forEach(function (g) { g.forEach(function (w) { SYNMAP[w] = g; }); });
   function stem(w) { if (w.length > 4 && /es$/.test(w) && !/[aeiou]es$/.test(w)) return w.slice(0, -2); if (w.length > 3 && /s$/.test(w)) return w.slice(0, -1); return w; }
@@ -82,16 +82,18 @@
   // Distancia de edición (Levenshtein) con tope: solo para corregir errores de tipeo cortos.
   function lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
-    var prev = [], cur, i, j;
+    // Damerau: dos letras cambiadas de lugar ("swfit" → "swift") cuentan como un solo error.
+    var prev2 = null, prev = [], cur, i, j;
     for (j = 0; j <= b.length; j++) prev[j] = j;
     for (i = 1; i <= a.length; i++) {
       cur = [i]; var best = i;
       for (j = 1; j <= b.length; j++) {
         cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
         if (cur[j] < best) best = cur[j];
       }
       if (best > max) return max + 1;
-      prev = cur;
+      prev2 = prev; prev = cur;
     }
     return prev[b.length];
   }

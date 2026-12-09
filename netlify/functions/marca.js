@@ -257,7 +257,7 @@ async function urlsMultimarca() {
 
 exports.handler = async (event) => {
   const parts = String(event.path || '').replace(/^.*\/repuestos\/?/, '').replace(/\/$/, '').toLowerCase().split('/').filter(Boolean);
-  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' };
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' };
   const go = (loc) => ({ statusCode: 301, headers: { Location: loc }, body: '' });
   try {
     if (!parts.length) return { statusCode: 200, headers, body: await indice() };

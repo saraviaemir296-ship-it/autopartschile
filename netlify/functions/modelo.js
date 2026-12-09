@@ -375,7 +375,7 @@ ${lista.length ? `<h2>Publicados</h2><div class="md-grid">${lista.slice(0, 120).
 
 exports.handler = async (event) => {
   const slug = String(event.path || '').replace(/^.*\/suzuki\/?/, '').replace(/\/$/, '').toLowerCase();
-  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' };
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' };
   try {
     if (!slug) return { statusCode: 200, headers, body: await indice() };
     const [a, b] = slug.split('/');

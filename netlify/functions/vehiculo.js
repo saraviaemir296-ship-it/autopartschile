@@ -110,5 +110,5 @@ ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
   // Sin piezas disponibles la página es contenido pobre para Google: se muestra igual, pero no se indexa.
   if (!ps.length) out = out.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">');
 
-  return { statusCode: 200, headers: { ...html, 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' }, body: out };
+  return { statusCode: 200, headers: { ...html, 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body: out };
 };
