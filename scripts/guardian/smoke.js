@@ -16,6 +16,8 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FALLA') + ' ' + msg); 
   await p.route('**/functions/v1/**', r => r.fulfill({ status: 418, body: '{}' }));
   await p.route('**/rest/v1/rpc/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await p.route(/googletagmanager|google-analytics|facebook|connect\.facebook/, r => r.abort());
+  // Las fotos que siguen en Supabase no se bajan en la prueba: gastaban la cuota de tráfico sin validar nada.
+  await p.route(/supabase\.co\/storage\//, r => r.abort());
   await p.route('http://local.test/**', serve);
   const pages = ['/', '/catalogo', '/checkout', '/vehiculos-en-desarme'];
   for (const u of pages) {
