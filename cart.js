@@ -52,6 +52,7 @@
     qty = Math.max(1, Math.floor(qty) || 1);
     var cart = getCart();
     var it = cart.find(function (x) { return x.sku === sku; });
+    if (it && it.stock > 0) qty = Math.min(qty, it.stock); // piezas únicas: no más que el stock conocido
     if (it) it.qty = it.offer ? 1 : qty;
     saveCart(cart);
   }
