@@ -1,14 +1,12 @@
--- Seguridad (10-12-2026): crm_merge_customers aceptaba a cualquier usuario con sesión.
---
--- Causa: verificaba "crm_is_service() OR crm_has_perm(...)". crm_is_service() mira current_user,
--- pero dentro de una función SECURITY DEFINER current_user es el dueño (postgres), así que siempre
--- devolvía true. Como /cuenta permite registrarse a cualquiera, un visitante podía fusionar clientes:
--- marcar uno como eliminado y mover sus pedidos, pagos y conversaciones a otro.
---
--- Arreglo: el "modo servicio" se decide con el rol del JWT (service_role), nunca con current_user.
--- Desde la consola SQL se debe fijar request.jwt.claims o usar un usuario con el permiso customers.merge.
--- Solo se toca esta función; crm_is_service() y los triggers que la usan quedan igual (ver informe).
--- Rollback: volver a la definición anterior (guardada abajo, comentada).
+-- Seguridad (10-12-2026): endurece la validación de permisos de crm_merge_customers.
+-- El "modo servicio" se decide con el rol del JWT (service_role), nunca con current_user. Detalle en el informe
+-- privado de SV-0007/SV-0177 (fuera del repositorio).
+-- Efecto: desde la consola SQL hay que fijar request.jwt.claims o usar un usuario con el permiso customers.merge.
+-- Ninguna función, tarea programada ni pantalla llama hoy a crm_merge_customers (verificado el 10-12).
+-- Solo se toca esta función; crm_is_service() y los triggers que la usan quedan igual.
+-- Probada en un Postgres local (8/8); la prueba se agrega al repo cuando esté aplicada. Rollback: definición anterior, comentada al final.
+-- guardian: conserva-permisos crm_merge_customers (create or replace mantiene los permisos actuales:
+-- anon no ejecuta, authenticated sí; verificado en producción el 10-12).
 
 create or replace function public.crm_merge_customers(p_keep bigint, p_duplicate bigint)
 returns void

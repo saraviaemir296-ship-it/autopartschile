@@ -174,11 +174,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 Ya está en el backlog SAVI como SV-0007 (854434c en la rama).",
-        "2026-12-10 commit 854434c; pg_proc: la definición en producción sigue sin el cambio de la migración"
+        "2026-12-10 commit 854434c; pg_proc: la definición en producción sigue sin el cambio de la migración",
+        "2026-12-10 10-12: verificado en producción (solo lectura) que la corrección sigue sin aplicar y que hoy el riesgo es real; ninguna función, tarea programada ni pantalla llama a esta función. Prueba local en Postgres desechable 8/8 (privada hasta aplicar). Comentario de la migración dejado en términos generales. Detalle en el informe privado de SV-0177."
       ],
       "criterio_aceptacion": "Un usuario autenticado externo ya no puede ejecutarla; el panel interno sigue funcionando",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Pedir a Emir aprobación y aplicar la migración; repetir la prueba negativa.",
+      "actualizado": "2026-12-10T01:49:37.118Z",
+      "siguiente_accion": "Emir aprueba aplicar 20261210_fix_crm_merge_customers_auth.sql en producción. Recomendación: hoy.",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -2888,15 +2889,16 @@
       "fecha_origen": "2026-11-26",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 get_advisors security (2026-12-10): authenticated_security_definer_function_executable 77, anon 2, extension_in_public 1, rls_enabled_no_policy 33"
+        "2026-12-10 get_advisors security (2026-12-10): authenticated_security_definer_function_executable 77, anon 2, extension_in_public 1, rls_enabled_no_policy 33",
+        "2026-12-10 10-12, revisión en solo lectura de las funciones SECURITY DEFINER y de los avisos del asesor: las expuestas validan el rol y fijan search_path; los avisos restantes se aceptan con motivo (informe privado). Corregido en la rama: empleado-invitar solo da acceso a cuentas nacidas de una invitación o que ya estuvieron como empleado (supabase/functions/_tests/empleado_invitar_test.mjs 9/9; la versión anterior falla 2). Prevención: regla 4 del guardián (corre en CI) para funciones SECURITY DEFINER en migraciones nuevas, probada con una migración mala y otra buena. Suites: SAVI 19/19, montadas 12/12, fetch-all 9/9, v_ventas OK, reserva_stock OK, build OK, guardián OK."
       ],
       "criterio_aceptacion": "Cada función revisada: chequeo de rol interno confirmado o EXECUTE revocado; asesor sin avisos de anon.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Revisar en solo lectura que cada función valide el rol y preparar una migración de endurecimiento para aprobar.",
+      "actualizado": "2026-12-10T01:49:37.165Z",
+      "siguiente_accion": "Desplegar empleado-invitar (B) en el próximo despliegue de funciones.",
       "bloqueos": "Aplicar requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
@@ -5424,7 +5426,26 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10",
       "verificado": true
+    },
+    {
+      "titulo": "Endurecer el registro público de cuentas del sitio",
+      "nivel": "B",
+      "prioridad": "P1",
+      "estado": "requiere_aprobacion",
+      "proyecto": "desarmaduria",
+      "origen": "SV-0177 (10-12)",
+      "siguiente_accion": "Emir elige una de las tres opciones del informe privado de SV-0177 (recomendada: la A).",
+      "criterio_aceptacion": "La opción elegida queda aplicada y verificada: la configuración de Auth coincide con la decisión, /cuenta muestra solo lo que corresponde y el flujo de acceso de empleados sigue funcionando.",
+      "evidencia": [
+        "10-12: revisión de la configuración de Auth; detalle y opciones en el informe privado de SV-0177."
+      ],
+      "id": "SV-0283",
+      "actualizado": "2026-12-10T01:49:41.209Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T01:35:54.190Z"
+  "actualizado": "2026-12-10T01:49:41.210Z"
 }

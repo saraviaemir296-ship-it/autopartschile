@@ -22,6 +22,31 @@ for (const f of files) {
   if (/\.(md|html|txt)$/.test(f) && /claude-(opus|sonnet|haiku|fable)-\d/i.test(t)) add(f, 'identificador de modelo de IA');
   // 3) Migraciones destructivas
   if (/^supabase\/migrations\//.test(f) && /\b(drop\s+table|truncate|delete\s+from\s+(orders|pedidos|payments|pagos|transactions))\b/i.test(t)) add(f, 'migración destructiva (drop/truncate/delete)');
+  // 4) Funciones SECURITY DEFINER nuevas (migraciones desde el 10-12-2026). Supabase deja que anon y PUBLIC ejecuten
+  //    por defecto toda función nueva del esquema public vía /rest/v1/rpc. La misma migración debe revocarlo y fijar
+  //    search_path. Lo que se otorgue a authenticated debe validar el rol dentro de la función.
+  const mig = /^supabase\/migrations\/(\d{8})/.exec(f);
+  if (mig && mig[1] >= '20261210') for (const msg of revisarDefiner(t)) add(f, msg);
+}
+
+function revisarDefiner(sql) {
+  const out = [];
+  const re = /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?(\w+)"?\s*\(/gi;
+  const hits = [...sql.matchAll(re)];
+  hits.forEach((m, i) => {
+    const tramo = sql.slice(m.index, i + 1 < hits.length ? hits[i + 1].index : sql.length);
+    if (!/security\s+definer/i.test(tramo)) return;
+    const n = m[1];
+    if (!/set\s+search_path/i.test(tramo)) out.push(`función SECURITY DEFINER ${n} sin "set search_path"`);
+    const revoca = new RegExp(`revoke\\s+(?:all|execute)[^;]*function\\s+(?:public\\.)?"?${n}"?\\b[^;]*\\bfrom\\b[^;]*\\bpublic\\b`, 'i');
+    // Revocación en un ciclo: execute format('revoke ... on function public.%s from public, ...', f) con 'nombre(args)' en la lista.
+    const enCiclo = /revoke\s+(?:all|execute)\s+on\s+function\s+(?:public\.)?%[sI][^;]*\bfrom\b[^;]*\bpublic\b/i.test(sql) && new RegExp(`'${n}\\s*\\(`).test(sql);
+    // "create or replace" de una función que ya existe conserva sus permisos: se declara a mano con un comentario
+    // "-- guardian: conserva-permisos <nombre>" después de verificar los permisos actuales en la base.
+    const conserva = /^create\s+or\s+replace/i.test(tramo) && new RegExp(`guardian:\\s*conserva-permisos\\b[^\\n]*\\b${n}\\b`, 'i').test(sql);
+    if (!revoca.test(sql) && !enCiclo && !conserva) out.push(`función SECURITY DEFINER ${n} sin "revoke execute ... from public, anon" en la misma migración`);
+  });
+  return out;
 }
 if (fails.length) { console.error('REGLAS ROTAS:\n- ' + fails.join('\n- ')); process.exit(1); }
 console.log(`Reglas OK (${files.length} archivos revisados)`);

@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:35 UTC · activas 201 · archivadas 81
+> Actualizado: 2026-12-10 01:49 UTC · activas 202 · archivadas 81
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -22,7 +22,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0004 | pagos | Correr las 30 pruebas de pago (sección 13) de punta a punta contra integración Transbank/MP en ambiente aislado | bloqueada | A | Si Emir permite webpay3gint.transbank.cl en el entorno, correr las 30 pruebas de la sección 13 contra integración. | Host de integración webpay3gint.transbank.cl no permitido en la red de la sesión. Ampliar la red es decisión de Emir (no lo hago solo: es ampliar mis permisos). |
 | SV-0005 | pagos | Aplicar la migración de reservas 20261210b y desplegar las 5 funciones de pago de la rama (D3) | requiere_aprobacion | B | Esperar SV-0004 y aprobación de Emir |  |
 | SV-0006 | seguridad | Confirmar que el secreto de firma de Mercado Pago está configurado (D4) | requiere_aprobacion | B |  | Solo Emir puede verlo en Supabase → Edge Functions → Secrets (sin pegar el valor) |
-| SV-0007 | seguridad | Aplicar la migración 20261210 que corrige permisos de crm_merge_customers (D5) | requiere_aprobacion | B | Pedir a Emir aprobación y aplicar la migración; repetir la prueba negativa. |  |
+| SV-0007 | seguridad | Aplicar la migración 20261210 que corrige permisos de crm_merge_customers (D5) | requiere_aprobacion | B | Emir aprueba aplicar 20261210_fix_crm_merge_customers_auth.sql en producción. Recomendación: hoy. |  |
 | SV-0008 | web | Mergear PR #4 a main (build por lista permitida, tarjetas fantasma, fotos ECU, CI y motor SAVI) (D6) | requiere_aprobacion | B |  |  |
 | SV-0010 | seguridad | Hacer privado el repositorio de GitHub (D7) | requiere_aprobacion | B |  |  |
 | SV-0012 | inventario | Preparar en la rama el modo "Consultar disponibilidad" para piezas montadas (en_vehiculo): sin pago inmediato y CTA por WhatsApp | probada | A | Desplegar con el PR #4 (B). Activarlo es SV-0013 (decisión de Emir). |  |
@@ -53,7 +53,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0165 | inventario | Plan de fotos y N° OEM: 744 piezas sin foto y 593 sin número de parte | pendiente | B | Proponer una meta semanal en /admin/hoy y el filtro 'solo con foto real' en el catálogo. | Trabajo físico del equipo. |
 | SV-0174 | infra | Cargar las claves pendientes: IA, Meta, WhatsApp y permiso de búsqueda de ML | bloqueada | C | Recordar a Emir la lista de secretos y el permiso de ML; no pedir valores por chat. | Solo Emir carga secretos. |
 | SV-0175 | whatsapp | Decidir el canal de WhatsApp por API y la fuente de la Red Desarmadurías | requiere_aprobacion | B | Presentar a Emir las opciones con costo y riesgo en una página corta. | Decisión de Emir y verificación de coexistencia en Chile. |
-| SV-0177 | seguridad | Endurecer funciones SECURITY DEFINER expuestas y demás avisos de seguridad de Supabase | pendiente | A | Revisar en solo lectura que cada función valide el rol y preparar una migración de endurecimiento para aprobar. | Aplicar requiere aprobación de Emir. |
+| SV-0177 | seguridad | Endurecer funciones SECURITY DEFINER expuestas y demás avisos de seguridad de Supabase | probada | A | Desplegar empleado-invitar (B) en el próximo despliegue de funciones. | Aplicar requiere aprobación de Emir. |
 | SV-0176 | marketing | Cola de grupos de Facebook: 357 publicaciones aprobadas sin publicar y 3 por despublicar | pendiente | B | Bajar primero las 3 en 'despublicar'; luego coordinar con Emir una sesión del agente de Chrome. | Publicar en grupos lo hace Emir (o el agente con su sesión). |
 | SV-0136 | inventario | Activar las piezas ocultas del Celerio amarillo y decidir el S-Cross | requiere_aprobacion | B | Contar hoy las piezas ocultas de esos dos autos y llevarle la decisión a Emir junto con las demás. | Decisión de Emir. |
 | SV-0129 | web | Botón "Hacer una oferta" en producción sin backend | probada | A | Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas. | Activar ofertas requiere la decisión de Emir. |
@@ -99,6 +99,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0020 | inventario | Diagnosticar las 222 piezas activas con stock >1 que suelen ser únicas por auto | pendiente | A | SQL de solo lectura agrupando por vehiculo_id y categoría |  |
 | SV-0021 | inventario | Detectar duplicados de piezas en todo el inventario (mismo auto, mismo nombre, distinto prefijo de SKU) | pendiente | A | Generalizar la consulta del caso CEL12/CEL0813 a todos los vehículos |  |
 | SV-0282 | pagos | Excluir pedidos de prueba de la vista de ventas (v_ventas) | probada | A | Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36). |  |
+| SV-0283 | desarmaduria | Endurecer el registro público de cuentas del sitio | requiere_aprobacion | B | Emir elige una de las tres opciones del informe privado de SV-0177 (recomendada: la A). |  |
 
 ## P2
 

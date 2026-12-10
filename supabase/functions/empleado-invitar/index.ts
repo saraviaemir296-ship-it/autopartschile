@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return out({ error: "Método no permitido" }, 405);
 
   // Solo un administrador con sesión válida.
-  const tk = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const tk = /^Bearer\s+(\S+)$/i.exec((req.headers.get("authorization") ?? "").trim())?.[1] ?? "";
   if (!tk) return out({ error: "Sin sesión" }, 401);
   const yo = createClient(SB_URL, Deno.env.get("SUPABASE_ANON_KEY") ?? "", { global: { headers: { Authorization: `Bearer ${tk}` } }, auth: { persistSession: false } });
   const [{ data: esAdmin, error: eAdm }, { data: quien }] = await Promise.all([yo.rpc("is_admin"), yo.auth.getUser(tk)]);
@@ -43,6 +43,12 @@ Deno.serve(async (req) => {
   // Un administrador no se convierte en empleado (y no se le genera un link de cambio de clave desde aquí).
   const { data: adm } = await db.from("admins").select("user_id").eq("user_id", uid).maybeSingle();
   if (adm) return out({ error: "Ese correo ya es administrador." }, 400);
+
+  // Solo se da acceso a cuentas que nacieron de una invitación o que ya estuvieron como empleado (SV-0177).
+  if (tipo === "recovery" && !r.data?.user?.invited_at) {
+    const { data: previo } = await db.from("empleados").select("user_id").eq("user_id", uid).maybeSingle();
+    if (!previo) return out({ error: "Ese correo ya tiene una cuenta creada desde el sitio, no por invitación. Por seguridad no se le da acceso: pídele otro correo, o borra esa cuenta en Supabase (Authentication → Users) y vuelve a intentarlo." }, 409);
+  }
 
   const { error: eEmp } = await db.from("empleados").upsert({ user_id: uid, nombre, activo: true, creado_por: quien.user.id }, { onConflict: "user_id" });
   if (eEmp) return out({ error: "No se pudo guardar el empleado." }, 500);
