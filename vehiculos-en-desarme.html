@@ -557,7 +557,7 @@ function tarjeta(v){
   var img = el('img'); img.src = v.images[0]; img.alt = title + ' en desarme'; img.loading = 'lazy'; img.width = 320; img.height = 330;
   wrap.appendChild(img);
   var info = el('div', 'dcard-info');
-  if(v._d <= DIAS_NUEVO) info.appendChild(el('span', 'dcard-new', v._d <= 0 ? 'Nuevo · ingresó hoy' : v._d === 1 ? 'Nuevo · ingresó ayer' : 'Nuevo · hace ' + v._d + ' días'));
+  if(v._d <= DIAS_NUEVO) info.appendChild(el('span', 'dcard-new', v._d <= 0 ? 'Recién llegado · ingresó hoy' : v._d === 1 ? 'Recién llegado · ingresó ayer' : 'Recién llegado · hace ' + v._d + ' días'));
   info.appendChild(el('h3', null, title));
   var piezas = v._n > 0 ? v._n + (v._n === 1 ? ' repuesto con precio' : ' repuestos con precio') : 'Piezas en proceso de carga';
   info.appendChild(el('span', 'dcard-year', [anios(v), v.color, piezas].filter(Boolean).join(' · ')));
