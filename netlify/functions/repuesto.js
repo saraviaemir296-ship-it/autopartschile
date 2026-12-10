@@ -88,7 +88,7 @@ exports.handler = async (event) => {
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
   const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
-  if (!p) return notFound();
+  if (!p) return notFound(slug);
   let v = null;
   let related = [];
   if (p.vehiculo_id) {
@@ -345,10 +345,17 @@ var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(
   return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body };
 };
 
-function notFound() {
+// Pieza que ya no está publicada (vendida, oculta o borrada). Sigue respondiendo 404 + noindex para que
+// Google la saque, pero sin redirigir de golpe al catálogo (Google lo trata como soft 404 y el cliente no
+// entiende qué pasó): explica y ofrece buscar lo mismo con las palabras de la URL, que suelen nombrar pieza y auto.
+function notFound(slug) {
+  const palabras = String(slug || "").split("-").filter((w, i, all) => (/^[a-z]{3,}$/.test(w) || /^[a-z]\d{2}[a-z]$/.test(w)) && !/^(con|del|las|los|para|sin)$/.test(w) && all.indexOf(w) === i).slice(0, 6);
+  const q = palabras.join(" ");
+  const buscar = q ? "/catalogo?q=" + encodeURIComponent(q) + "#resultados" : "/catalogo";
+  const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, busco " + (q || "un repuesto") + ". ¿Tienen otra unidad?");
   return {
-    statusCode: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' },
-    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Repuesto no encontrado</title><meta http-equiv="refresh" content="0;url=/catalogo.html"></head><body><a href="/catalogo.html">Ver catálogo</a></body></html>',
+    statusCode: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=600" },
+    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261208d"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
   };
 }
 
