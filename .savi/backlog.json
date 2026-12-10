@@ -1701,11 +1701,12 @@
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite."
+        "2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite.",
+        "2026-12-10 2026-12-10 En la rama: caché en memoria de 5 min en netlify/functions/lib/fetch-all.js (comparte la descarga entre páginas y pedidos simultáneos) + arreglo de un bug latente (con limit&offset en la URL quedaba offset=0 pegado). Prueba netlify/functions/lib/fetch-all.test.js 9/9; la versión anterior falla 9/9. Guardian OK. Falta desplegar (B, con el PR #4)."
       ],
       "criterio_aceptacion": "El panel de uso muestra el ciclo actual bajo el límite del plan, o Emir decide pasar a Pro antes del 28-dic.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Medir el uso del ciclo actual (captura de \"Review usage\" de Emir) y presentarle la decisión: bajar el consumo o pasar a Pro.",
+      "actualizado": "2026-12-10T01:24:07.522Z",
+      "siguiente_accion": "Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic.",
       "bloqueos": "Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B).",
       "resultado": "",
       "verificado": false,
@@ -5417,5 +5418,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T01:18:29.492Z"
+  "actualizado": "2026-12-10T01:24:07.523Z"
 }

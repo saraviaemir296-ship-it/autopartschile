@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:16 UTC · activas 201 · archivadas 80
+> Actualizado: 2026-12-10 01:24 UTC · activas 201 · archivadas 80
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -13,7 +13,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | requiere_seguimiento | A |  |  |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
-| SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Medir el uso del ciclo actual (captura de "Review usage" de Emir) y presentarle la decisión: bajar el consumo o pasar a Pro. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
+| SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
 | SV-0145 | inventario | Publicar la limpieza P0 de páginas fijas que sigue solo en la rama | pendiente_despliegue | B | Pedir a Emir aprobación para unir la rama a main y verificar después con curl y el guardián. | Aprobación de Emir para desplegar. |
 | SV-0147 | pagos | Desplegar mp-webhook con baja de stock atómica | pendiente_despliegue | B | Desplegar mp-webhook desde la rama con aprobación de Emir y probar con el test local mp_webhook_test.mjs. | Aprobación de Emir para desplegar. |
 | SV-0001 | pagos | Desactivar Mercado Pago en el checkout hasta desplegar el motor de reservas (D1) | requiere_aprobacion | B | Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose. |  |
@@ -57,7 +57,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0177 | seguridad | Endurecer funciones SECURITY DEFINER expuestas y demás avisos de seguridad de Supabase | pendiente | A | Revisar en solo lectura que cada función valide el rol y preparar una migración de endurecimiento para aprobar. | Aplicar requiere aprobación de Emir. |
 | SV-0176 | marketing | Cola de grupos de Facebook: 357 publicaciones aprobadas sin publicar y 3 por despublicar | pendiente | B | Bajar primero las 3 en 'despublicar'; luego coordinar con Emir una sesión del agente de Chrome. | Publicar en grupos lo hace Emir (o el agente con su sesión). |
 | SV-0136 | inventario | Activar las piezas ocultas del Celerio amarillo y decidir el S-Cross | requiere_aprobacion | B | Contar hoy las piezas ocultas de esos dos autos y llevarle la decisión a Emir junto con las demás. | Decisión de Emir. |
-| SV-0129 | web | Botón "Hacer una oferta" en producción sin backend | pendiente | A | En la rama: sacar el bloque de oferta de repuesto.js o condicionarlo a una bandera. Después, preguntarle a Emir si quiere ofertas (aplicar la migración es nivel B). | Activar ofertas requiere la decisión de Emir. |
+| SV-0129 | web | Botón "Hacer una oferta" en producción sin backend | probada | A | Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas. | Activar ofertas requiere la decisión de Emir. |
 | SV-0130 | crm | Avisos del sistema sin destinatario | bloqueada | A | Pasarle a Emir los pasos para suscribir el celular (agregar el panel a inicio y aceptar notificaciones) y luego mandar un aviso de prueba. | Emir tiene que suscribir su celular a los avisos (o elegir otro canal). |
 | SV-0131 | crm | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | requiere_seguimiento | A | Revisar los logs de la API por inserts rechazados y probar el envío en una Deploy Preview. Escribir en producción requiere permiso. | Escribir en la base de producción necesita autorización. |
 | SV-0133 | precios | Cargar los precios de Peugeot Expert y 208 que dio Emir | requiere_aprobacion | B | Presentarle a Emir la tabla pieza-precio para un sí único y cargar solo lo aprobado. | Aprobación de Emir: los precios son decisión suya. |

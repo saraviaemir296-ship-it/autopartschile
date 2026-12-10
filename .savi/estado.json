@@ -1,6 +1,13 @@
 {
   "modo": "activo",
-  "reclamos": {},
+  "reclamos": {
+    "SV-0012": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T01:18:37.651Z",
+      "latido": "2026-12-10T01:18:37.652Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    }
+  },
   "checkpoints": [
     {
       "cuando": "2026-12-10T01:02:16.094Z",
@@ -110,13 +117,37 @@
       ],
       "tarea": "SV-0002",
       "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:20:21.328Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "033c1bc",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0012",
+      "nota": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas."
+    },
+    {
+      "cuando": "2026-12-10T01:21:50.292Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "033c1bc",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0012",
+      "nota": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0129",
-    "texto": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas.",
-    "cuando": "2026-12-10T01:18:29.497Z",
+    "tarea": "SV-0128",
+    "texto": "Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic.",
+    "cuando": "2026-12-10T01:24:07.526Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T01:18:29.537Z"
+  "actualizado": "2026-12-10T01:24:07.526Z"
 }
