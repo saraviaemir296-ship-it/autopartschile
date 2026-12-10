@@ -4,6 +4,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
+import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -77,6 +78,9 @@ const json = (b: unknown, status = 200) =>
 
 // Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
 // autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
+// Minutos de vigencia del link de pago de Mercado Pago (propuesta operativa, no plazo oficial de MP).
+const MP_LINK_MINUTOS = 15;
+
 const ALLOWED_ORIGINS = new Set([
   "https://desarmaduriasaravia.cl",
   "https://www.desarmaduriasaravia.cl",
@@ -97,9 +101,28 @@ function withAllowedOrigin(handler: (req: Request) => Promise<Response>) {
   };
 }
 
+// SV-0012: con el secreto VENDER_MONTADAS=false, las piezas que siguen montadas en el vehículo
+// (part_status = en_vehiculo) no se cobran en línea: el cliente consulta por WhatsApp y se confirma
+// el desmontaje antes de cobrar. Sin el secreto (o con otro valor) se venden como siempre.
+function montadasSoloConsulta(valor: string | undefined = Deno.env.get("VENDER_MONTADAS")): boolean {
+  return String(valor ?? "").trim().toLowerCase() === "false";
+}
+const MSG_MONTADA = "Esta pieza sigue montada en el vehículo: antes de cobrarle confirmamos el desmontaje y el plazo. Escríbanos por WhatsApp al +56 9 5381 7335 y se la dejamos lista.";
+
+function mpDeshabilitado(valor: string | undefined = Deno.env.get("MP_ENABLED")): boolean {
+  return String(valor ?? "").trim().toLowerCase() === "false";
+}
+
 Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  // Interruptor de servidor (SV-0002): con el secreto MP_ENABLED=false no se crean pagos nuevos
+  // por Mercado Pago, aunque un navegador tenga el botón en caché o se llame la función directo.
+  // Sin el secreto (o con cualquier otro valor) sigue funcionando como siempre. No afecta a
+  // mp-webhook: los pagos ya iniciados se siguen confirmando.
+  if (mpDeshabilitado()) {
+    return json({ error: "Mercado Pago no está disponible por ahora. Puede pagar con Webpay o escribirnos por WhatsApp al +56 9 5381 7335.", code: "mp_deshabilitado" }, 503);
+  }
 
   try {
     const body = await req.json();
@@ -119,7 +142,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const skus = items.map((i) => i.sku);
     const { data: products, error: prodErr } = await supabase
       .from("products")
-      .select("id, sku, name, price_sale, stock, is_active")
+      .select("id, sku, name, price_sale, stock, is_active, part_status")
       .in("sku", skus);
     if (prodErr) {
       console.error("prodErr", JSON.stringify(prodErr));
@@ -135,6 +158,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     for (const it of items) {
       const p = productBySku.get(it.sku);
       if (!p || p.is_active === false) return json({ error: `Producto no disponible: ${it.sku}` }, 400);
+      if (p.part_status === "en_vehiculo" && montadasSoloConsulta()) return json({ error: MSG_MONTADA, code: "pieza_montada", sku: it.sku }, 409);
       const qty = Math.max(1, Number(it.quantity) || 1);
       if (typeof p.stock === "number" && p.stock < qty) return json({ error: `Sin stock suficiente: ${it.sku}` }, 400);
       if (ofertas.has(p.sku) && qty > 1) return json({ error: `La oferta aceptada vale para 1 unidad: ${it.sku}` }, 400);
@@ -217,6 +241,14 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       throw itemsErr;
     }
 
+    // Reserva central ANTES de crear el link de pago (misma duración que el vencimiento del link).
+    const reserva = await reservarPedido(supabase, order.id, "mercadopago", MP_LINK_MINUTOS);
+    if (!reserva.ok) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Sin disponibilidad al crear el pago" }).eq("id", order.id);
+      const cuales = reserva.noDisponibles?.length ? `: ${reserva.noDisponibles.join(", ")}` : "";
+      return json({ error: `Esta pieza ya no está disponible o la está pagando otra persona${cuales}. Escríbanos por WhatsApp y le confirmamos.` }, 409);
+    }
+
     const mpPayload = {
       items: [
         ...orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
@@ -228,12 +260,22 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         surname: customerInput.last_name ? String(customerInput.last_name).slice(0, 100) : undefined,
       },
       external_reference: String(order.id),
+      // receipt_key (10-dic): con la clave la página de retorno consulta el pedido real (webpay-receipt)
+      // y solo dice "¡Pago confirmado!" y manda purchase a GA4 cuando el webhook lo dejó "completed".
       back_urls: {
-        success: `${SITE_URL}/pago-exitoso.html?order=${order.id}`,
-        failure: `${SITE_URL}/pago-fallido.html?order=${order.id}`,
-        pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}`,
+        success: `${SITE_URL}/pago-exitoso.html?order=${order.id}&k=${order.receipt_key}`,
+        failure: `${SITE_URL}/pago-fallido.html?order=${order.id}&k=${order.receipt_key}`,
+        pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}&k=${order.receipt_key}`,
       },
       auto_return: "approved",
+      // P0 (10-dic-2026): cada pieza es única. Un link de pago sin vencimiento puede pagarse semanas
+      // después, cuando la pieza ya se vendió por otro canal (caso real: pedidos #37/#38/#52/#57 quedaron
+      // "pending" con links vigentes). El link vence a los MP_LINK_MINUTOS y se excluyen los medios que
+      // quedan "pendientes" por días (efectivo/cupón), que no sirven para una pieza única.
+      expires: true,
+      expiration_date_from: new Date(Date.now() - 60_000).toISOString(),
+      expiration_date_to: new Date(Date.now() + MP_LINK_MINUTOS * 60_000).toISOString(),
+      payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }] },
       notification_url: `${SUPABASE_URL}/functions/v1/mp-webhook`,
       statement_descriptor: "AUTOPARTSCHILE",
     };
@@ -248,6 +290,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (!mpRes.ok) {
       console.error("mpErr", mpRes.status, JSON.stringify(mpData));
       await supabase.from("orders").update({ status: "cancelled", notes: JSON.stringify(mpData) }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "Mercado Pago no creó la preferencia");
       return json({ error: "Error creando preferencia de pago" }, 502);
     }
 

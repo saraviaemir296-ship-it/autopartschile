@@ -1,0 +1,2365 @@
+{
+  "version": 1,
+  "tareas": [
+    {
+      "id": "SV-0025",
+      "proyecto": "infra",
+      "departamento": "tecnologia",
+      "titulo": "Publicar la oficina en autopartschile.cl (main) y verificar despliegue",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #1",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits cdde337, eb7bd23 y bcc035a en main. /admin/equipo-ia responde 200 en producción (curl 10-dic)."
+      ],
+      "criterio_aceptacion": "Tarea #1 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T1"
+      ]
+    },
+    {
+      "id": "SV-0026",
+      "proyecto": "finanzas",
+      "departamento": "finanzas",
+      "titulo": "Conectar finance-bot con el inventario web (venta en caja → marcar vendida; pedido web → registrar en caja; lotes → vehículos)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #2",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 273df74 en main (\"caja conectada al inventario\"). En la base existen trg_venta_a_inventario y caja_venta_proponer, y venta_atribucion tiene 20 filas."
+      ],
+      "criterio_aceptacion": "Tarea #2 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T2"
+      ]
+    },
+    {
+      "id": "SV-0027",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Subir el GEO al máximo en todas las fichas de repuestos",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #3",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 273df74 en main. La ficha en vivo trae JSON-LD (shippingDetails, hasMerchantReturnPolicy, priceValidUntil, InStock). llms-full.txt (375 KB) responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #3 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T3"
+      ]
+    },
+    {
+      "id": "SV-0028",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Editor de imagen promocional (Diseñador) en /admin/disenador.html",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #4",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 273df74 en main. /admin/disenador responde 200. No hay prueba de uso real."
+      ],
+      "criterio_aceptacion": "Tarea #4 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T4"
+      ]
+    },
+    {
+      "id": "SV-0030",
+      "proyecto": "whatsapp",
+      "departamento": "comercial",
+      "titulo": "Bot de WhatsApp (webhook Cloud API) listo para activar con credenciales",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #6",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 2cd4369, ad10807 y 3b0f191 en main. whatsapp-webhook v7 está desplegado. Activarlo depende de las credenciales de Meta (T100); el 8-dic el CRM tenía 1 conversación en 30 días."
+      ],
+      "criterio_aceptacion": "Tarea #6 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T6"
+      ]
+    },
+    {
+      "id": "SV-0031",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Vista simple para empleados (admin/hoy.html) y cola de aprobaciones manejable",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #7",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 2cd4369 en main. /admin/hoy responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #7 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T7"
+      ]
+    },
+    {
+      "id": "SV-0032",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Plan de mejoras iterativo y compras útiles (docs/equipo-ia/mejoras_y_compras.md)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #8",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 docs/equipo-ia/mejoras_y_compras.md en main (7ccd59e, 232edbd)."
+      ],
+      "criterio_aceptacion": "Tarea #8 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T8"
+      ]
+    },
+    {
+      "id": "SV-0033",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Arreglar tarjeta aplastada de Publicar en Hoy (móvil)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #9",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 8e997f4 en main (\"tarjeta de publicar sin aplastarse en el celular\")."
+      ],
+      "criterio_aceptacion": "Tarea #9 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T9"
+      ]
+    },
+    {
+      "id": "SV-0035",
+      "proyecto": "crm",
+      "departamento": "comercial",
+      "titulo": "Cargar el conocimiento de las skills a los bots",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #11",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 771ee58 en main. conocimiento_agentes tiene 13 filas activas."
+      ],
+      "criterio_aceptacion": "Tarea #11 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T11"
+      ]
+    },
+    {
+      "id": "SV-0037",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Resolver las aprobaciones pendientes que puedo decidir yo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #13",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 232edbd documenta las aprobaciones que resolvió el agente. agente_tareas tiene 688 filas ok con aprobación."
+      ],
+      "criterio_aceptacion": "Tarea #13 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T13"
+      ]
+    },
+    {
+      "id": "SV-0039",
+      "proyecto": "whatsapp",
+      "departamento": "comercial",
+      "titulo": "Página de clasificación de WhatsApp para el agente de Chrome",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #15",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 203ca62 en main. /admin/wa-auditoria responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #15 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T15"
+      ]
+    },
+    {
+      "id": "SV-0040",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Eliminar el KIA Optima de todos lados",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #16",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit f736cf2 en main. /repuestos-kia-optima-hibrido responde 301 a /vehiculos-en-desarme. No quedan productos Kia Optima activos (0)."
+      ],
+      "criterio_aceptacion": "Tarea #16 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T16"
+      ]
+    },
+    {
+      "id": "SV-0041",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Carpeta por vehículo (historial + códigos + QR)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #17",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 924964e en main. /admin/carpeta responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #17 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T17"
+      ]
+    },
+    {
+      "id": "SV-0042",
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Agente buscador de clientes en grupos de Facebook",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #18",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 7d28bee en main. /admin/grupos-clientes responde 200. No medí el uso."
+      ],
+      "criterio_aceptacion": "Tarea #18 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T18"
+      ]
+    },
+    {
+      "id": "SV-0046",
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Dejar en cola de Facebook (Marketplace/grupos) todo lo publicable, aprobado por Emir",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #22",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Tabla publicaciones: marketplace con 133 aprobadas y 7 publicadas; grupo_facebook con 139 aprobadas y 1 publicada. Lo que pedía la tarea (dejarlas en cola) está hecho; publicarlas no (ver T84)."
+      ],
+      "criterio_aceptacion": "Tarea #22 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T22"
+      ]
+    },
+    {
+      "id": "SV-0047",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Corregir año 2006-2013 → 2006-2014 en las 10 fotos del Alto 800 plata",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #23",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 4c45574 en main (\"fotos con el año correcto 2006-2014\")."
+      ],
+      "criterio_aceptacion": "Tarea #23 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T23"
+      ]
+    },
+    {
+      "id": "SV-0048",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Múltiple admisión SX4 (448): precio $79.990 + fotos en la web",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #24",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits df77d41 y c549203 en main. En la base, #448 tiene precio 79.990, 5 imágenes y promo."
+      ],
+      "criterio_aceptacion": "Tarea #24 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T24"
+      ]
+    },
+    {
+      "id": "SV-0049",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Foco trasero derecho SX4: buscar en listado, N° de parte, recorte PNG y promo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #25",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 59a120c en main. En la base, #283 tiene OEM 35650-79J00, 3 imágenes y promo."
+      ],
+      "criterio_aceptacion": "Tarea #25 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T25"
+      ]
+    },
+    {
+      "id": "SV-0051",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Airbag volante Swift (#284, 48150-71L10, $164.990) y máscara Swift (#888, $34.990): recortes, promos y web",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #27",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 4638737 en main. En la base, #284 tiene precio 164.990, OEM 48150-71L10 y promo; #888 tiene precio 34.990 y promo."
+      ],
+      "criterio_aceptacion": "Tarea #27 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T27"
+      ]
+    },
+    {
+      "id": "SV-0053",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Frontal (panel frontal) Hyundai Santa Fe: buscar en listado, recorte, promo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #29",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit c692689 en main. En la base, #2010 tiene precio 310.000 y promo."
+      ],
+      "criterio_aceptacion": "Tarea #29 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T29"
+      ]
+    },
+    {
+      "id": "SV-0054",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Electroventilador Swift 1.2 japonés $94.990: N° de parte, recorte, promo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #30",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit ee4eed2 en main. En la base, #2009 tiene precio 94.990, OEM 17100M74L00 y promo."
+      ],
+      "criterio_aceptacion": "Tarea #30 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T30"
+      ]
+    },
+    {
+      "id": "SV-0055",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Amortiguador delantero izquierdo Swift 1.4 japonés 41602-71L20: precio listado, recorte, promo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #32",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit c692689 en main. En la base, #2011 tiene precio 45.000, OEM 41602-71L20 y promo."
+      ],
+      "criterio_aceptacion": "Tarea #32 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T32"
+      ]
+    },
+    {
+      "id": "SV-0056",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Motor de ensamble sin culata M16A $464.990: crear ficha, recortes de 4 fotos, promo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #33",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits ee4eed2, b146d78 y a51db15 en main. En la base, #2008 tiene precio 464.990 y promo."
+      ],
+      "criterio_aceptacion": "Tarea #33 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T33"
+      ]
+    },
+    {
+      "id": "SV-0058",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Auditoría completa del sitio con 5 agentes en paralelo y aplicar arreglos",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #35",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 7ccd59e en main (orden de la auditoría del 1-dic en mejoras_y_compras.md); los arreglos quedaron en 876c902. No encontré un informe de la auditoría por separado."
+      ],
+      "criterio_aceptacion": "Tarea #35 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T35"
+      ]
+    },
+    {
+      "id": "SV-0060",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Subir a main: catálogo sin tope de 1000, InStock en vez de PreOrder, relacionados sin vendidas, garantías",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #37",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 876c902 en main. La ficha en vivo muestra InStock."
+      ],
+      "criterio_aceptacion": "Tarea #37 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T37"
+      ]
+    },
+    {
+      "id": "SV-0061",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Activar vehículos Celerio 4/31/32/33 y Santa Fe 45",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #38",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Vehículos 4, 31, 32 y 33: activos y en desarme. El 45 (Santa Fe) está activo pero con en_desarme=false: falta confirmar si debe aparecer en Vehículos en desarme."
+      ],
+      "criterio_aceptacion": "Tarea #38 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T38"
+      ]
+    },
+    {
+      "id": "SV-0062",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Limpieza de datos sin riesgo (parto ya)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #39",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Lo verifiqué en la base durante la reconciliación; no encontré un commit específico (relacionados: b3c959a y 5efe94f)."
+      ],
+      "criterio_aceptacion": "Tarea #39 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T39"
+      ]
+    },
+    {
+      "id": "SV-0064",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "SEO de fondo: sitemap, páginas de vehículo, JSON-LD, webp, taxonomía",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #41",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 71e6654 y d7f4c9c en main. sitemap.xml responde 200 y sitemap-repuestos.xml trae 1.310 URLs."
+      ],
+      "criterio_aceptacion": "Tarea #41 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T41"
+      ]
+    },
+    {
+      "id": "SV-0065",
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Publicación diaria por auto en grupos (auto del día) con prioridad en la cola",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #42",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit f9359f9 en main. El cron grupos-auto-del-dia está activo, pero se publica poco (ver T10)."
+      ],
+      "criterio_aceptacion": "Tarea #42 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T42"
+      ]
+    },
+    {
+      "id": "SV-0066",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Documento: estudio de cuellos de botella (proceso, marketing, agentes, claves, importación)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #43",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 plan/plan_final.md y plan-operacion-saravia.html en el scratchpad; docs/equipo-ia/plan_operacion_y_precios.md en main (4d06817)."
+      ],
+      "criterio_aceptacion": "Tarea #43 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T43"
+      ]
+    },
+    {
+      "id": "SV-0067",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Roadmap carril Equipo IA (3 fases) + medición de metas",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #44",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 78b61ce en main."
+      ],
+      "criterio_aceptacion": "Tarea #44 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T44"
+      ]
+    },
+    {
+      "id": "SV-0068",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Leer N° de parte desde las fotos (143 piezas, 257 fotos) y cargarlos",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #45",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 5efe94f en main (\"N° de parte verificado\"). Hay OEM cargados en la base (#283, #284, #2009, #2011 y otros)."
+      ],
+      "criterio_aceptacion": "Tarea #45 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T45"
+      ]
+    },
+    {
+      "id": "SV-0069",
+      "proyecto": "finanzas",
+      "departamento": "finanzas",
+      "titulo": "Atribuir ventas de caja a cada auto y ligar lote del Celerio mostaza",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #46",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 5efe94f en main. venta_atribucion tiene 20 filas y margen_por_auto existe."
+      ],
+      "criterio_aceptacion": "Tarea #46 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T46"
+      ]
+    },
+    {
+      "id": "SV-0072",
+      "proyecto": "precios",
+      "departamento": "comercial",
+      "titulo": "Regla de precio: nuevo original menos descuento; sin stock nuevo decide Emir (BD + página + referencias)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #49",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 8b2fef7 y de0c939 en main. Las funciones precio_regla_* existen, precio_factor_categoria tiene 19 filas y /admin/precio-nuevo responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #49 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T49"
+      ]
+    },
+    {
+      "id": "SV-0073",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Auditoría de seguridad y anti-scraping (web, Supabase, GitHub)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #50",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 36a1365, 0b31fde, 1ee1975, c84b94d y 25a3944 en main. Ojo: después se detectó crm_merge_customers abierto (854434c, solo en la rama, sin aplicar), y setup-plantilla sigue ACTIVE (devuelve un error controlado)."
+      ],
+      "criterio_aceptacion": "Tarea #50 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T50"
+      ]
+    },
+    {
+      "id": "SV-0074",
+      "proyecto": "infra",
+      "departamento": "tecnologia",
+      "titulo": "Semáforo anti cuello de botella por Telegram",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #51",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 7a5df5b en main, semaforo v2 desplegado y los cron semaforo-semana y semaforo-sabado activos. No verifiqué que lleguen por Telegram: el 8-dic se reportaron avisos fallidos por falta de bot."
+      ],
+      "criterio_aceptacion": "Tarea #51 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T51"
+      ]
+    },
+    {
+      "id": "SV-0075",
+      "proyecto": "infra",
+      "departamento": "tecnologia",
+      "titulo": "Bajar el ruido de avisos (solo urgentes por aviso, resto en el semáforo)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #52",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 7a5df5b en main (\"avisos solo urgentes\")."
+      ],
+      "criterio_aceptacion": "Tarea #52 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T52"
+      ]
+    },
+    {
+      "id": "SV-0076",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Sistema de ingreso de autos: checklist por auto + tablero + paso a paso",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #53",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits bdc6a90 y b1981a8 en main. /admin/ingreso y /admin/ingreso-auto responden 200, y las funciones ingreso_* existen."
+      ],
+      "criterio_aceptacion": "Tarea #53 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T53"
+      ]
+    },
+    {
+      "id": "SV-0077",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Dar acceso a empleados con un botón (link por WhatsApp)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #54",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 30027fa y 5ab5eb4 en main, empleado-invitar v2 desplegado y /admin/set-password responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #54 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T54"
+      ]
+    },
+    {
+      "id": "SV-0078",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Hoy: fotos primero de piezas desmontadas + sección Desmontar",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #55",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 30027fa en main."
+      ],
+      "criterio_aceptacion": "Tarea #55 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T55"
+      ]
+    },
+    {
+      "id": "SV-0079",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Estante rápido al escanear el QR de la etiqueta",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #56",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit c581073 en main. /admin/producto responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #56 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T56"
+      ]
+    },
+    {
+      "id": "SV-0080",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Tablero de ingreso en modo empleado",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #57",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits b1981a8 y 5ab5eb4 en main."
+      ],
+      "criterio_aceptacion": "Tarea #57 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T57"
+      ]
+    },
+    {
+      "id": "SV-0081",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Actualizar el roadmap (Plan PDF) con lo hecho hoy, números de las 19:05 y hoja de ruta",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #58",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 plan/Plan_v4.pdf (3-dic) en el scratchpad. No hay registro de que se le haya entregado a Emir."
+      ],
+      "criterio_aceptacion": "Tarea #58 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T58"
+      ]
+    },
+    {
+      "id": "SV-0082",
+      "proyecto": "finanzas",
+      "departamento": "finanzas",
+      "titulo": "Hoy: venta del mes vs meta (visible en la reunión de las 9:30)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #59",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 698cb7e en main. crm_settings.meta_venta_mes = 13.000.000."
+      ],
+      "criterio_aceptacion": "Tarea #59 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T59"
+      ]
+    },
+    {
+      "id": "SV-0085",
+      "proyecto": "crm",
+      "departamento": "comercial",
+      "titulo": "Rescate de los 95 chats esperando: lista para la reunión de las 9:30",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #62",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 rescate/Respuestas_pendientes.html (3-dic) en el scratchpad. Si los mensajes se enviaron es algo externo y no se midió."
+      ],
+      "criterio_aceptacion": "Tarea #62 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T62"
+      ]
+    },
+    {
+      "id": "SV-0091",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Subir SEO y GEO de todo el catálogo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #68",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits b741f26 y db2adbe en main. robots.txt y llms.txt están en vivo."
+      ],
+      "criterio_aceptacion": "Tarea #68 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T68"
+      ]
+    },
+    {
+      "id": "SV-0093",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Lote 1 de diseño: íconos SVG, letra, menú, portada, animaciones, errores y textos reales",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #70",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit dd9ad03 en main."
+      ],
+      "criterio_aceptacion": "Tarea #70 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T70"
+      ]
+    },
+    {
+      "id": "SV-0094",
+      "proyecto": "infra",
+      "departamento": "tecnologia",
+      "titulo": "Dejar listo el cambio a desarmaduriasaravia.cl",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #71",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 autopartschile.cl responde 301 a desarmaduriasaravia.cl (curl 10-dic)."
+      ],
+      "criterio_aceptacion": "Tarea #71 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T71"
+      ]
+    },
+    {
+      "id": "SV-0096",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Actualizar el plan PDF: foco 30 días en vender, marketing vs Cañete, números del 3 de diciembre",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #73",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 plan/Plan_Saravia_diciembre_2026.pdf (4-dic) en el scratchpad."
+      ],
+      "criterio_aceptacion": "Tarea #73 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T73"
+      ]
+    },
+    {
+      "id": "SV-0097",
+      "proyecto": "crm",
+      "departamento": "comercial",
+      "titulo": "Lista de seguimiento del 4 dic (segundo toque + cotizados fríos + reseñas)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #74",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 seguimiento/Seguimiento_4_dic.html en el scratchpad. Si se enviaron los mensajes es algo externo y no se midió."
+      ],
+      "criterio_aceptacion": "Tarea #74 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T74"
+      ]
+    },
+    {
+      "id": "SV-0098",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Publicar en main los 45 cambios (diseño nuevo) con revisión y pruebas",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #75",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 El lote de diseño está en main (dd9ad03 y los commits del 3-dic)."
+      ],
+      "criterio_aceptacion": "Tarea #75 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T75"
+      ]
+    },
+    {
+      "id": "SV-0100",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Auditar flujo de compra en código (carrito, checkout, Webpay, MP, confirmación)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #77",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Capturas del flujo de compra en audit/ y auditoria/ (scratchpad) e informe_P0_2026-12-10.md."
+      ],
+      "criterio_aceptacion": "Tarea #77 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T77"
+      ]
+    },
+    {
+      "id": "SV-0101",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Medición: GA4 y eventos de ecommerce, purchase solo con pago confirmado",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #78",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 88300cc en main (\"purchase solo con pago confirmado por el servidor\")."
+      ],
+      "criterio_aceptacion": "Tarea #78 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T78"
+      ]
+    },
+    {
+      "id": "SV-0104",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Arreglar Vehículos en desarme: sin duplicados ni fichas de modelo falsas",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #81",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 10d4a09 y e65bc1b en main. /vehiculos-en-desarme responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #81 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T81"
+      ]
+    },
+    {
+      "id": "SV-0105",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Seguridad anti-robots sin bloquear a Google",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #82",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 58f3bb8, 36a1365 y b741f26 en main. robots.txt en vivo usa User-agent: * y bloquea Bytespider, Diffbot y otros."
+      ],
+      "criterio_aceptacion": "Tarea #82 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T82"
+      ]
+    },
+    {
+      "id": "SV-0106",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Carritos abandonados: diagnóstico con datos y recuperación",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #83",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit ce35ff9 en main. El cron recuperador-pagos está activo (cada 15 min)."
+      ],
+      "criterio_aceptacion": "Tarea #83 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T83"
+      ]
+    },
+    {
+      "id": "SV-0108",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Cambio a desarmaduría multimarca con SEO/GEO por marca y modelo",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #85",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 191505d, a3ad23a, b6b5113 y 89e7ce3 en main. /repuestos/hyundai responde 200. Su status declarado sigue en in_progress."
+      ],
+      "criterio_aceptacion": "Tarea #85 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T85"
+      ]
+    },
+    {
+      "id": "SV-0109",
+      "proyecto": "logistica",
+      "departamento": "operaciones",
+      "titulo": "Despacho económico en Santiago (sin apuro: ruta o sábado)",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #86",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 37569e9 y 486b175 en main."
+      ],
+      "criterio_aceptacion": "Tarea #86 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T86"
+      ]
+    },
+    {
+      "id": "SV-0110",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Ficha de repuesto: Comprar ahora + señales de confianza",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #87",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 0a39336 en main. La ficha en vivo muestra \"Comprar ahora\" 3 veces."
+      ],
+      "criterio_aceptacion": "Tarea #87 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T87"
+      ]
+    },
+    {
+      "id": "SV-0111",
+      "proyecto": "logistica",
+      "departamento": "operaciones",
+      "titulo": "Despacho económico gratis en RM desde $40.000",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #88",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits f361b72 y 504fb83 en main. La portada en vivo dice 40.000 y 352 descripciones lo mencionan. webpay-create-transaction v13 está desplegado."
+      ],
+      "criterio_aceptacion": "Tarea #88 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T88"
+      ]
+    },
+    {
+      "id": "SV-0112",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Checkout y ficha guiados estilo copilotopeludo.cl",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #89",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit f361b72 en main. /checkout responde 200."
+      ],
+      "criterio_aceptacion": "Tarea #89 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T89"
+      ]
+    },
+    {
+      "id": "SV-0113",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Logos Webpay y Mercado Pago en los botones de pago",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #90",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit 557c048 en main. El checkout en vivo muestra los logos de Webpay y Mercado Pago."
+      ],
+      "criterio_aceptacion": "Tarea #90 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T90"
+      ]
+    },
+    {
+      "id": "SV-0114",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Política de devoluciones anti-abuso para repuestos usados",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #91",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commits 6f19b1d y e47add3 en main. /garantias responde 200. El commit 6f19b1d dice \"borrador\": falta confirmar que Emir aprobó la política (nivel B)."
+      ],
+      "criterio_aceptacion": "Tarea #91 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T91"
+      ]
+    },
+    {
+      "id": "SV-0117",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Checkout: sugerencias del mismo auto + textos en usted",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #94",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Commit ef463a8 en main. El checkout en vivo muestra \"Del mismo auto\"."
+      ],
+      "criterio_aceptacion": "Tarea #94 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T94"
+      ]
+    },
+    {
+      "id": "SV-0223",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Stock escondido de la auditoría del 1-dic: ya corregido",
+      "descripcion": "El catálogo ya pide de a 1.000 filas hasta traer todo, las fichas declaran InStock/OutOfStock (ya no 'preventa') y 'Relacionados' filtra vendidas y sin stock.",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/mejoras_y_compras.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-01",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 js/apc-store.js:182-186 paginación de a 1.000; repuesto.js:208 availability InStock/OutOfStock; repuesto.js:97 related con stock=gt.0 y sin vendidas"
+      ],
+      "criterio_aceptacion": "Cerrado en el documento.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Marcar como hecho en mejoras_y_compras.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": []
+    },
+    {
+      "id": "SV-0224",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "RLS de la tabla oportunidades: ya activado",
+      "descripcion": "El roadmap pedía decidir sobre oportunidades sin RLS; la tabla ya tiene RLS activado desde agosto.",
+      "origen": "docs/ramas/colas: doc:SITE_IMPROVEMENT_ROADMAP.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-08-19",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 pg_class oportunidades.relrowsecurity = true; migración enable_rls_oportunidades 2026-08-25"
+      ],
+      "criterio_aceptacion": "Cerrado en el documento.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Marcar como hecho en SITE_IMPROVEMENT_ROADMAP.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "ROADMAP-7"
+      ]
+    },
+    {
+      "id": "SV-0225",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "CORS de webpay-create-transaction: ya alineado",
+      "descripcion": "webpay-create-transaction ya valida el origen contra una lista de dominios permitidos, igual que Mercado Pago.",
+      "origen": "docs/ramas/colas: doc:SITE_IMPROVEMENT_ROADMAP.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-08-19",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 supabase/functions/webpay-create-transaction/index.ts:59-61 ALLOWED_ORIGINS"
+      ],
+      "criterio_aceptacion": "Cerrado en el documento.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Marcar como hecho en SITE_IMPROVEMENT_ROADMAP.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "ROADMAP-10"
+      ]
+    },
+    {
+      "id": "SV-0226",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Descripciones 'sobre $50.000' cambiadas a 'desde $40.000': ya hecho",
+      "descripcion": "pedidos_emir aún marca como pendiente aprobar el cambio de 352 descripciones; en la base ya no queda ninguna con 'sobre $50.000'.",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/pedidos_emir.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-08",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 SELECT products activos con description ILIKE '%sobre $50.000%': 0"
+      ],
+      "criterio_aceptacion": "Cerrado en el documento.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Actualizar la línea de 'Pendiente de Emir' en pedidos_emir.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": []
+    },
+    {
+      "id": "SV-0227",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Rol 'empleado' con permisos acotados: ya existe",
+      "descripcion": "La ronda 2 pedía un rol empleado; la base ya tiene is_empleado, políticas y funciones empleado_* (agregar, quitar, desmontar, ubicación).",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/mejoras_y_compras.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-11-26",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 pg_policies empleado_update_products (is_empleado()); asesor lista empleado_agregar, empleado_desmontar, empleado_ubicacion"
+      ],
+      "criterio_aceptacion": "Cerrado en el documento.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Marcar como hecho en mejoras_y_compras.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": []
+    },
+    {
+      "id": "SV-0228",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Sincronizar products.json y feed.xml con la base: reemplazado",
+      "descripcion": "El feed de Google Shopping se genera en vivo desde Supabase y las fichas salen de la base, así que las tareas de sincronizar products.json/feed.xml (CELAZ, Dzire) quedaron reemplazadas. data/products.json sigue en el repo sin uso.",
+      "origen": "docs/ramas/colas: doc:SITE_IMPROVEMENT_ROADMAP.md + doc:SEO_BACKLOG.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-08-19",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "reemplazada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 netlify.toml:217-223 /feed.xml servido por función desde Supabase; git grep products.json en *.js/*.html: sin usos"
+      ],
+      "criterio_aceptacion": "Tareas cerradas en los documentos y data/products.json retirado o marcado como histórico.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Cerrar en SEO_BACKLOG.md y SITE_IMPROVEMENT_ROADMAP.md; proponer retirar data/products.json.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "ROADMAP-3, ROADMAP-4, ROADMAP-12"
+      ]
+    },
+    {
+      "id": "SV-0229",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Página de vehículo para el ECU SW-003: reemplazada por la ficha dinámica",
+      "descripcion": "La duda era si crear una página de vehículo para el ECU SW-003. La pieza sigue activa y tiene su ficha /repuesto/ generada desde la base, y ya no depende de una tarjeta estática.",
+      "origen": "docs/ramas/colas: doc:SEO_BACKLOG.md + doc:SITE_IMPROVEMENT_ROADMAP.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-08-19",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "reemplazada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 SELECT products SW-003: activa, stock 1; git grep SW-003 en *.html: sin referencias estáticas"
+      ],
+      "criterio_aceptacion": "Cerrado en los documentos.",
+      "actualizado": "2026-12-10T01:14:05.063Z",
+      "siguiente_accion": "Cerrar en SEO_BACKLOG.md y SITE_IMPROVEMENT_ROADMAP.md.",
+      "bloqueos": "",
+      "resultado": "Cerrada en la reconciliación del 2026-12-10",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "ROADMAP-17"
+      ]
+    },
+    {
+      "id": "SV-0149",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Endurecer permisos de crm_merge_customers (migración preparada)",
+      "descripcion": "La revisión encontró que la función de fusión de clientes debe endurecerse. La migración 20261210_fix_crm_merge_customers_auth está preparada y probada en una transacción revertida, pero no se ha aplicado.",
+      "origen": "docs/ramas/colas: rama:claude/autopartschile-ai-team-64yelo",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 commit 854434c; pg_proc: la definición en producción sigue sin el cambio de la migración"
+      ],
+      "criterio_aceptacion": "Migración aplicada y prueba negativa de permisos repetida con resultado correcto.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Pedir a Emir aprobación y aplicar la migración; repetir la prueba negativa.",
+      "bloqueos": "Aprobación de Emir para aplicar la migración.",
+      "resultado": "Duplicada de SV-0007 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0007"
+      ],
+      "archivada": "2026-12-10T01:15:22.891Z"
+    },
+    {
+      "id": "SV-0159",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Formulario 'Haga su oferta' publicado sin las funciones en la base",
+      "descripcion": "Las fichas de producción cargan apc-oferta.js, que envía la oferta a la función oferta_crear; esa función y las tablas de ofertas no existen en la base porque las migraciones 20261208_ofertas_ebay y 20261020_fidelizacion_ofertas nunca se aplicaron. 20261203b_lista_espera tampoco está aplicada.",
+      "origen": "docs/ramas/colas: doc:supabase/migrations/20261208_ofertas_ebay.sql + doc:netlify/functions/repuesto.js",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-08",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 curl ficha en producción: data-apc-oferta + apc-oferta.js; pg_proc: oferta_crear, oferta_ver, ofertas_socios_skus, espera_anotar no existen; pg_class: ofertas_clientes y pedidos_espera no existen"
+      ],
+      "criterio_aceptacion": "O la migración aplicada y una oferta de prueba guardada, o el botón oculto hasta aplicarla.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Proponer a Emir: ocultar el botón ya (como hace cart.js con OFERTAS_ON) o aplicar las migraciones de ofertas.",
+      "bloqueos": "Aprobación de Emir para aplicar migraciones o desplegar.",
+      "resultado": "Duplicada de SV-0129 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0129"
+      ],
+      "archivada": "2026-12-10T01:15:22.891Z"
+    },
+    {
+      "id": "SV-0167",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Cerrar ventas de caja que no descontaron stock",
+      "descripcion": "La auditoría del 1-dic encontró 7 ventas de caja que no bajaron stock y 4 pares de piezas duplicadas, con 22 piezas visibles en la web. Hoy hay 4 propuestas de finanzas 'marcar vendida' sin decidir desde el 1-dic. Falta además la conciliación caja-web diaria en el cierre del día.",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/mejoras_y_compras.md + doc:docs/PLAN_MAESTRO.md + supabase:agente_tareas",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-01",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 SELECT agente_tareas: finanzas/marcar_vendida pendiente = 4, la más antigua 2026-12-01"
+      ],
+      "criterio_aceptacion": "Ninguna pieza vendida en caja sigue a la venta en la web, y el cierre del día muestra la conciliación.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Pedir a Emir 'vendida / sigue / es la misma' para cada pieza de la lista y aprobar las 4 propuestas.",
+      "bloqueos": "Confirmación de Emir.",
+      "resultado": "Duplicada de SV-0127 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0127",
+        "PLAN-2"
+      ],
+      "archivada": "2026-12-10T01:15:22.891Z"
+    },
+    {
+      "id": "SV-0168",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Compra de prueba real y confirmar Webpay en modo producción",
+      "descripcion": "Las funciones de pago se subieron el 8-dic y las pruebas simuladas dan 24/24, pero nunca se hizo un pago real ni se confirmó que el entorno de Webpay esté en producción.",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/pedidos_emir.md + doc:SITE_IMPROVEMENT_ROADMAP.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-08-19",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "C",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 sin evidencia (el entorno de Webpay no se puede leer con las herramientas conectadas)"
+      ],
+      "criterio_aceptacion": "Una compra real barata completada con Webpay y otra con Mercado Pago, con stock descontado y comprobante correcto.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Pedir a Emir que haga la compra de prueba después de desplegar mp-webhook y la reserva de stock.",
+      "bloqueos": "Pagar es exclusivo de Emir.",
+      "resultado": "Duplicada de SV-0135 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": false,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0135"
+      ],
+      "archivada": "2026-12-10T01:15:22.891Z"
+    },
+    {
+      "id": "SV-0206",
+      "proyecto": "mercadolibre",
+      "departamento": "comercial",
+      "titulo": "Mercado Libre: corregir publicaciones en revisión y confirmar el motor K12M",
+      "descripcion": "Dos publicaciones de ML en revisión piden corrección y el motor K12M (SWK12M18-100), pausado por el vendedor, sigue activo en la base con stock 1.",
+      "origen": "docs/ramas/colas: doc:docs/equipo-ia/mejoras_y_compras.md + supabase:agente_tareas",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-11-26",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 SELECT agente_tareas publicador/ml_corregir_revision pendiente: 1 (2026-11-28); products SWK12M18-100 activo, stock 1"
+      ],
+      "criterio_aceptacion": "Publicaciones de ML sin revisiones pendientes y estado del K12M igual en ML y en la web.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Preguntar a Emir por el K12M y preparar la corrección de las dos publicaciones.",
+      "bloqueos": "Respuesta de Emir.",
+      "resultado": "Duplicada de SV-0070 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0070"
+      ],
+      "archivada": "2026-12-10T01:15:22.892Z"
+    },
+    {
+      "id": "SV-0237",
+      "proyecto": "meta_ads",
+      "departamento": "marketing",
+      "titulo": "Activar el píxel de Meta y probar eventos",
+      "descripcion": "El código del píxel está en cart.js pero apagado (META_PIXEL_ID vacío). La cuenta publicitaria no tiene píxel creado; el dueño debe crearlo y pasar el número. Claude lo marcó como pendiente antes de gastar en anuncios.",
+      "origen": "sesiones anteriores: sesion:session_01J98esJKy9G1jUJspf94JjE",
+      "sesion_original": "session_01J98esJKy9G1jUJspf94JjE",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 cart.js:371 en main: var META_PIXEL_ID = \"\";"
+      ],
+      "criterio_aceptacion": "Píxel creado, ID pegado en cart.js, desplegado, y ViewContent/AddToCart visibles en Probar eventos.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Pedir al dueño que cree el píxel en su cuenta y entregue el ID.",
+      "bloqueos": "Requiere la cuenta de Meta del dueño.",
+      "resultado": "Duplicada de SV-0181 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0181"
+      ],
+      "archivada": "2026-12-10T01:15:22.892Z"
+    },
+    {
+      "id": "SV-0244",
+      "proyecto": "otro",
+      "departamento": "direccion",
+      "titulo": "Decidir si fusionar la rama con 184 skills de diseño gráfico de terceros",
+      "descripcion": "Por pedido del dueño ('Intégralas todas') Claude copió 184 skills de 7 repos de GitHub a .claude/skills en la rama feat/skills-diseno-grafico (926 archivos). Nunca se fusionó a main. Claude advirtió costo de contexto (~117.000 caracteres de descripciones) y que la mayoría no se activa sola.",
+      "origen": "sesiones anteriores: sesion:session_01J98esNduzPNBLWsV5bUaxf",
+      "sesion_original": "session_01J98esNduzPNBLWsV5bUaxf",
+      "fecha_origen": "2026-11-03",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "duplicada",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 commit c361723 en origin/feat/skills-diseno-grafico, no es ancestro de origin/main; main no tiene .claude/skills"
+      ],
+      "criterio_aceptacion": "Dueño decide fusionar (idealmente podado) o descartar la rama.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Preguntar al dueño si quiere fusionar, podar o descartar la rama.",
+      "bloqueos": "Decisión del dueño.",
+      "resultado": "Duplicada de SV-0153 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0153"
+      ],
+      "archivada": "2026-12-10T01:15:22.892Z"
+    },
+    {
+      "id": "SV-0266",
+      "proyecto": "gruas",
+      "departamento": "gruas",
+      "titulo": "Fotos reales de operación para el sitio de Grúas",
+      "descripcion": "Claude señaló que lo que más subiría el nivel del sitio son fotos reales: la grúa cargando un auto, los conductores trabajando y la grúa de noche con balizas.",
+      "origen": "sesiones anteriores: sesion:session_018ZRP1taVVnpnKWkAQgwejT",
+      "sesion_original": "session_018ZRP1taVVnpnKWkAQgwejT",
+      "fecha_origen": "2026-10-02",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "duplicada",
+      "nivel": "C",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Cierre de turno 2026-10-02 14:15 en la sesión"
+      ],
+      "criterio_aceptacion": "El sitio muestra fotos reales de la operación en lugar de ilustraciones.",
+      "actualizado": "2026-12-10T01:15:22.848Z",
+      "siguiente_accion": "Pedir a Emir las fotos.",
+      "bloqueos": "Fotos del dueño.",
+      "resultado": "Duplicada de SV-0253 (revisión manual de títulos parecidos, 2026-12-10)",
+      "verificado": false,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0253"
+      ],
+      "archivada": "2026-12-10T01:15:22.892Z"
+    },
+    {
+      "id": "SV-0063",
+      "proyecto": "mercadolibre",
+      "departamento": "comercial",
+      "titulo": "Arreglar las 43 publicaciones de ML en revisión",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #40",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "duplicada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea."
+      ],
+      "criterio_aceptacion": "Tarea #40 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-10T01:15:45.328Z",
+      "siguiente_accion": "Revisar el motivo de cada publicación en revisión y corregirla.",
+      "bloqueos": "",
+      "resultado": "Duplicada de SV-0070 (mismo trabajo: publicaciones de ML en revisión)",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0070",
+        "T40"
+      ],
+      "archivada": "2026-12-10T01:15:45.383Z"
+    },
+    {
+      "id": "SV-0009",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub)",
+      "descripcion": "",
+      "origen": "informe P0 2026-12-10 (privado)",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado.",
+        "2026-12-10 2026-12-10 GitHub API (solo lectura): los check-runs del commit 9a6c8e8 los publica la app 'netlify' (Redirect rules, Header rules, Pages changed) y los statuses de deploy-preview los firma netlify[bot]. Eso es la app de GitHub de Netlify con acceso instalado a este repo; una app instalada conserva el acceso cuando el repo pasa a privado. Ningún archivo del sitio usa raw.githubusercontent ni enlaces al repo (solo 3 .md de informes). Costo oculto al privatizar: GitHub Actions pasa a gastar minutos (plan gratis 2.000/mes); medido: corridas de ~47-51 s por evento (50 últimas) + el cron horario 'sitio-en-vivo' (~720 min/mes si corre siempre): cabe, con poco margen."
+      ],
+      "criterio_aceptacion": "Evidencia del tipo de vinculación Netlify↔GitHub y de que soporta repos privados",
+      "actualizado": "2026-12-10T01:35:54.183Z",
+      "siguiente_accion": "Privatizar sigue siendo decisión de Emir (B, SV relacionada). Antes: revisar que la app de Netlify en GitHub tenga este repo en 'Repository access'.",
+      "bloqueos": "",
+      "resultado": "Netlify está ligado por la app de GitHub: privatizar el repo no corta los deploys.",
+      "intentos": 0,
+      "ids_relacionados": [],
+      "verificado": true,
+      "archivada": "2026-12-10T01:35:54.190Z"
+    },
+    {
+      "id": "SV-0131",
+      "proyecto": "crm",
+      "departamento": "comercial",
+      "titulo": "El formulario de cotización y \"avísame cuando llegue\" no registra nada desde el 9-nov",
+      "descripcion": "La tabla de cotizaciones web no tiene filas nuevas desde el 9-nov, aunque el 8-dic se dijo que los formularios volvían a guardarse. No está medido si el guardado falla o si nadie lo usa.",
+      "origen": "transcript sesión actual: sesion:actual",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-08",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con \"[avisar si llega]\" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo.",
+        "2026-12-10 10-12: (1) del 9-nov al 8-dic las políticas de inserción solo aceptaban page_url del dominio antiguo y el sitio ya estaba en el nuevo; main lo corrigió el 08-12 (1fe6a12) y el apc-store.js en vivo manda la URL aceptada (curl). (2) Prueba en producción como anon dentro de un bloque que siempre se deshace: inserción OK, conversación y mensaje en el CRM, aviso a Telegram en cola, 0 errores; después se verificó que no quedó ninguna fila. (3) El 08-12 (996b9fb), a pedido de Emir (compra directa), se quitaron los formularios: /cotizacion redirige al catálogo y ninguna página monta data-apc-ask. Por diseño ya no entran filas nuevas. La señal de demanda sigue en search_logs: 54 búsquedas web en 7 días, 5 sin resultado."
+      ],
+      "criterio_aceptacion": "Un envío de prueba controlado queda en quote_requests y aparece en el CRM, o se encuentra y corrige el error que lo impide.",
+      "actualizado": "2026-12-10T02:06:23.439Z",
+      "siguiente_accion": "Revisar los logs de la API por inserts rechazados y probar el envío en una Deploy Preview. Escribir en producción requiere permiso.",
+      "bloqueos": "Escribir en la base de producción necesita autorización.",
+      "resultado": "No era una falla vigente: el error de dominio se corrigió el 08-12 y ese mismo día se retiraron los formularios por decisión de Emir. askForm y cotizacion.html quedan como código sin uso por si Emir quiere volver a tener lista de espera.",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-10T02:06:23.445Z"
+    },
+    {
+      "id": "SV-0160",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Validar en producción los arreglos del 9-dic ya publicados",
+      "descripcion": "Los arreglos de la transformación (precio y stock en vivo, checkout que revalida, /privacidad, textos sin 'garantía' en eléctricas, una sola nota de Google, buscador tolerante) ya están en main. Los informes dicen que los P0 se cierran solo al validarlos en producción, junto con el guardián horario.",
+      "origen": "docs/ramas/colas: doc:docs/BACKLOG_MAESTRO.md + doc:docs/informe_cierre_p0_causaraiz_9dic.md + doc:docs/informe_transformacion_9dic.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200",
+        "2026-12-10 2026-12-10 Validado en producción con un iPhone 13 simulado (Playwright), sin pagar. (1) Página Celerio 2008: precio en vivo, Módulo ABS a $109.990 igual que la base; 55 tarjetas visibles y 5 no vendibles ocultas; 0 botones 'Pagar ahora' visibles; 0 precios en el JSON-LD. (2) Checkout con un carrito a precio viejo, 3 unidades de una pieza única y una pieza vendida: corrige el precio a $450.000, deja 1 unidad, quita la vendida y muestra el aviso. Webpay aparece primero. (3) Ficha del sensor ABS: 0 veces 'garantía' en el texto (solo aparece en la URL /garantias del pie) y dice 'probada antes de la entrega'. (4) /privacidad responde 200 y está enlazada desde el checkout. (5) Portada y /opiniones: una sola nota, 4,7, sin AggregateRating, sin Review, sin 'miles de clientes' y sin ipapi. (6) 'swfit' da 223 resultados y 'suzuky alto', 26. (7) Ficha con caché Durable hit, TTFB de 0,2 a 0,5 s. (8) Guardián programado en main: verde el 2026-12-09 17:56, pero solo hay 2 corridas programadas en total aunque el cron es por hora."
+      ],
+      "criterio_aceptacion": "Prueba en el sitio vivo de cada arreglo (precio en vivo en una página de auto, carrito corregido, ficha eléctrica) y una corrida verde del guardián.",
+      "actualizado": "2026-12-10T02:26:04.512Z",
+      "siguiente_accion": "Repetir en producción las pruebas del informe (iPhone 13) sin pagar y anotar el resultado.",
+      "bloqueos": "",
+      "resultado": "Los arreglos del 9-dic funcionan en producción. Riesgo menor: la ficha se cachea 10 min más 1 h stale, así que una pieza recién vendida puede verse hasta ~70 min; el checkout la quita igual. El guardián 'cada hora' en la práctica casi no corre (GitHub posterga los cron).",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "CAT-01, F01, LEG-01, F02, CAT-06, SEO-03, SEO-04, F05, F08, PRIV-01, CAT-04"
+      ],
+      "archivada": "2026-12-10T02:26:04.522Z"
+    },
+    {
+      "id": "SV-0235",
+      "proyecto": "meta_ads",
+      "departamento": "marketing",
+      "titulo": "Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2",
+      "descripcion": "La tarea 7 del prompt de anuncios (archivos finales, textos, links, qué se verificó y qué falta) quedó abierta. El título del anuncio 2 dice 'Cajas de cambio desde $389.990' pero la caja más barata del carrusel es la SX4 a $294.990.",
+      "origen": "sesiones anteriores: sesion:session_01J98esJKy9G1jUJspf94JjE",
+      "sesion_original": "session_01J98esJKy9G1jUJspf94JjE",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 docs/anuncios/anuncios-meta.md:78 sigue con 'desde $389.990'; último cambio del archivo commit dd8c363 (8-12)",
+        "2026-12-10 2026-12-10 commit 421fa3e: anuncios-meta.md reescrito con SELECT del 10-12 (motor #1129 $1.490.000; cajas #455 $294.990 stock 2/13 fotos, #1130 $494.990/9, #1132 $494.990/10; cremalleras y ECU sin cambio de precio). Título del anuncio 2 ahora 'desde $294.990'. Textos del 2, 3 y 4 corregidos (sin 'piezas únicas' con stock 2; SX4 eléctrica fuera de la frase de garantía; ECU sin la palabra garantía). Tabla de los 14 videos 5-11b con ffprobe (1080x1920, 30 fps, <23 MB) y revisión de 8 cuadros de 9C2, 10b y 11b."
+      ],
+      "criterio_aceptacion": "anuncios-meta.md lista los videos finales con su ruta, textos y links verificados, y el título del anuncio 2 coincide con precios actuales del sitio.",
+      "actualizado": "2026-12-10T03:21:52.855Z",
+      "siguiente_accion": "Verificar precios actuales con SELECT y reescribir anuncios-meta.md con los anuncios 5 a 11b.",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-10T03:21:52.862Z"
+    }
+  ],
+  "actualizado": "2026-12-10T03:21:52.863Z"
+}

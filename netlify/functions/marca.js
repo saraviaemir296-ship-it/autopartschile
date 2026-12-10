@@ -212,12 +212,17 @@ async function piezaPage(marcaSlug, modSlug, t) {
   const precios = ps.map((p) => Number(p.price_sale)).filter((n) => n > 0).sort((a, b) => a - b);
   const rango = aniosRango(md.vs);
   const title = `${t.plural} ${sujeto}${rango ? ' ' + rango : ''} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
-  const desc = `${ps.length} ${t.plural.toLowerCase()} ${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''}, sacad${t.fem ? 'as' : 'os'} de autos en desarme. ${t.electrica ? 'Se prueban antes de la entrega. ' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana.`;
+  // Una sola pieza va en singular y con su precio ("1 computador ... usado original por $X"); la sigla ECU conserva mayúsculas.
+  const uno = ps.length === 1;
+  const nombreTipo = (uno ? t.uno : t.plural).replace(/^./, (c) => c.toLowerCase());
+  const usadN = uno ? (t.fem ? 'usada original' : 'usado original') : usad;
+  const desc = `${ps.length} ${nombreTipo} ${sujeto} ${usadN}${precios.length ? (uno ? ' por ' : ' desde ') + clp(precios[0]) : ''}, sacad${t.fem ? 'a' : 'o'}${uno ? '' : 's'} de ${uno ? 'un auto' : 'autos'} en desarme. ${t.electrica ? (uno ? 'Se prueba' : 'Se prueban') + ' antes de la entrega. ' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana.`;
   const faq = [
     [`¿Dónde comprar ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio.' : ''} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Desde ${clp(precios[0])}${precios.length > 1 ? ' hasta ' + clp(precios[precios.length - 1]) : ''}, según la pieza y su estado.` : 'Consulte por WhatsApp con foto del padrón y del número de parte de su pieza.'],
     ['¿Cómo sé si le sirve a mi auto?', `Cada ficha indica el vehículo de origen (modelo, motor y años)${ps.some((p) => p.oem_number) ? ' y el número de parte original (OEM) cuando está verificado' : ''}. Envíe foto del padrón y del número de parte de su pieza por WhatsApp al +56 9 5381 7335 y confirmamos antes de comprar.`],
-    ['¿Tiene garantía?', t.electrica ? 'Es una pieza eléctrica: venía funcionando en el vehículo, se prueba antes de la entrega y le enviamos video.' : 'Sí, garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.'],
+    // Piezas eléctricas: nunca la palabra garantía (regla de Emir); mismo texto que la ficha de repuesto.
+    [t.electrica ? '¿Cómo sé que la pieza funciona?' : '¿Tiene garantía?', t.electrica ? 'Es una pieza eléctrica o electrónica: venía funcionando en el vehículo, se prueba antes de la entrega y le enviamos un video de la prueba.' : 'Sí, garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.'],
   ];
   const ld = [
     { '@context': 'https://schema.org', ...STORE },

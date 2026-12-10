@@ -11,6 +11,8 @@
 //      garantía, dice que se prueba antes de la entrega y se manda video. Si ML pide dirección pendiente, se detiene el lote.
 // v19 (1-dic): títulos sin conectores colgando ("…con Suzuki") y metadata.ml_title para fijar el título a mano.
 // v20 (2-dic): nunca manda solo la imagen promo; respeta metadata.ml_fotos / ml_fotos_excluir de la auditoría de fotos.
+// v23 (10-dic): compatibilidades solo con años que ML tiene en su catálogo; el resultado queda en metadata.meli_compat
+//      y no se publica una pieza cuyo vehículo ML no tiene (quedaría en revisión). Ver resolverCompat.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -134,43 +136,82 @@ async function attachVehicles(ps: any[]) {
   for (const p of ps) if (p.vehiculo_id) p._veh = byId.get(p.vehiculo_id);
 }
 
-async function addCompat(tk: string, itemId: string | null, p: any) {
+// v23 (10-dic, SV-0070): las compatibilidades fallaban en silencio. ML Chile no tiene en su catálogo todos los modelo-año
+// (p. ej. Audi A4 2005-2008 y Alto 800 2006-2014 dan 0 vehículos); con 0 vehículos ML no crea nada y la función igual
+// respondía ok. Además el resultado nunca se guardaba, así que lo que publicaba el cron no dejaba rastro. Ahora:
+//  - se cuenta cada año en el catálogo y solo se escriben los años que tienen vehículos (nunca años fuera de la ficha);
+//  - 0 compatibilidades creadas es error, salvo que la publicación ya las tuviera;
+//  - el resultado queda en products.metadata.meli_compat;
+//  - no se crea una publicación nueva si su vehículo no está en el catálogo (ML la dejaría en revisión), salvo que
+//    metadata.ml_sin_compat_ok = true (tipos de pieza a los que ML no exige compatibilidades).
+const D_COMPAT = "MLC-CARS_AND_VANS_FOR_COMPATIBILITIES";
+// Motivos que impiden declarar compatibilidades sin inventarlas: bloquean una publicación nueva.
+const COMPAT_BLOQUEA = new Set(["sin_marca_modelo", "marca_no_catalogo", "modelo_no_catalogo", "sin_vehiculos_catalogo"]);
+
+async function resolverCompat(tk: string, p: any): Promise<any> {
   const c = compat(p);
-  if (!c.make || !c.model) return { ok: false, error: "sin marca/modelo" };
-  const D = "MLC-CARS_AND_VANS_FOR_COMPATIBILITIES";
-  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-  const b = await ml(tk, "POST", `/catalog_domains/${D}/attributes/BRAND/top_values`, {});
+  if (!c.make || !c.model) return { ok: false, motivo: "sin_marca_modelo", error: "La pieza no tiene marca y modelo de vehículo" };
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const b = await ml(tk, "POST", `/catalog_domains/${D_COMPAT}/attributes/BRAND/top_values`, {});
+  if (!b.ok) return { ok: false, motivo: "error_catalogo", error: mlError(b.data) };
   const brand = (Array.isArray(b.data) ? b.data : []).find((x: any) => norm(x.name) === norm(c.make));
-  if (!brand) return { ok: false, error: "marca no encontrada en catálogo ML" };
-  const m = await ml(tk, "POST", `/catalog_domains/${D}/attributes/CAR_AND_VAN_MODEL/top_values`, { known_attributes: [{ id: "BRAND", value_id: brand.id }] });
+  if (!brand) return { ok: false, motivo: "marca_no_catalogo", error: `Mercado Libre no tiene la marca ${c.make} en su catálogo de compatibilidades` };
+  const m = await ml(tk, "POST", `/catalog_domains/${D_COMPAT}/attributes/CAR_AND_VAN_MODEL/top_values`, { known_attributes: [{ id: "BRAND", value_id: brand.id }] });
+  if (!m.ok) return { ok: false, motivo: "error_catalogo", error: mlError(m.data) };
   const models = Array.isArray(m.data) ? m.data : [];
   const model = models.find((x: any) => norm(x.name) === norm(c.model)) || models.find((x: any) => norm(x.name).startsWith(norm(c.model)));
-  if (!model) return { ok: false, error: "modelo no encontrado en catálogo ML" };
+  if (!model) return { ok: false, motivo: "modelo_no_catalogo", error: `Mercado Libre no tiene el modelo ${c.make} ${c.model} en su catálogo de compatibilidades` };
   const yrs = String(c.years).match(/\d{4}/g) || [];
   const from = Number(yrs[0]), to = Number(yrs[1] || yrs[0]);
   const years: number[] = [];
   if (from) for (let y = from; y <= to && years.length < 30; y++) years.push(y);
-  const families = (years.length ? years : [0]).map((y) => ({
-    domain_id: D,
+  const fam = (y: number) => ({
+    domain_id: D_COMPAT,
     attributes: [{ id: "BRAND", value_id: brand.id }, { id: "CAR_AND_VAN_MODEL", value_id: model.id }, ...(y ? [{ id: "YEAR", value_name: String(y) }] : [])],
-  }));
-  if (!itemId) {
-    const cnt = await ml(tk, "POST", "/catalog_compatibilities/products_search/count_family_products", { domain_id: D, attributes: families[0].attributes });
-    return { ok: true, check_only: true, brand: brand.name, model: model.name, years, vehicles_first_year: cnt.data };
+  });
+  const conVehiculos: number[] = []; const sinVehiculos: number[] = [];
+  for (const y of years.length ? years : [0]) {
+    const cnt = await ml(tk, "POST", "/catalog_compatibilities/products_search/count_family_products", { domain_id: D_COMPAT, attributes: fam(y).attributes });
+    if (!cnt.ok) return { ok: false, motivo: "error_catalogo", error: mlError(cnt.data) };
+    (Number(cnt.data?.count) > 0 ? conVehiculos : sinVehiculos).push(y);
   }
+  const base = { brand: brand.name, model: model.name, years, years_ml: conVehiculos, years_sin_catalogo: sinVehiculos };
+  if (!conVehiculos.length) {
+    return { ok: false, motivo: "sin_vehiculos_catalogo", ...base,
+      error: `Mercado Libre no tiene ${c.make} ${c.model}${c.years ? " " + c.years : ""} en su catálogo de compatibilidades` };
+  }
+  return { ok: true, ...base, families: conVehiculos.map(fam) };
+}
+
+// itemId null: solo revisa el catálogo, no escribe. pre: resultado de resolverCompat ya calculado.
+async function addCompat(tk: string, itemId: string | null, p: any, pre?: any): Promise<any> {
+  const r0: any = pre ?? await resolverCompat(tk, p);
+  const { families, ...info } = r0;
+  if (!r0.ok) return info;
+  if (!itemId) return { ...info, check_only: true };
   // Cuentas con "user products": las compatibilidades van en /user-products/{id}/compatibilities.
   const it = await ml(tk, "GET", `/items/${itemId}?attributes=user_product_id`);
   const up = it.data?.user_product_id;
+  const via = up ? "user_product" : "item";
   const path = up ? `/user-products/${up}/compatibilities` : `/items/${itemId}/compatibilities`;
   let created = 0; let lastErr: string | null = null;
   for (let i = 0; i < families.length; i += 10) {
     if (i) await sleep(1500); // ML bloquea escrituras paralelas/rápidas (423)
-    const r = await ml(tk, "POST", path, { domain_id: D, products_families: families.slice(i, i + 10) });
+    const r = await ml(tk, "POST", path, { domain_id: D_COMPAT, products_families: families.slice(i, i + 10) });
     if (r.ok) created += Number(r.data?.created_compatibilities_count ?? 0); else lastErr = mlError(r.data);
   }
-  return created > 0 || !lastErr
-    ? { ok: true, via: up ? "user_product" : "item", count: created, model: model.name, years, ...(lastErr ? { partial_error: lastErr } : {}) }
-    : { ok: false, via: up ? "user_product" : "item", error: lastErr };
+  if (created > 0) return { ...info, ok: true, via, count: created, ...(lastErr ? { partial_error: lastErr } : {}) };
+  // 0 creadas: puede ser un reintento sobre compatibilidades ya cargadas. Se confirma leyendo la publicación.
+  const ya = await ml(tk, "GET", `/items/${itemId}/compatibilities`);
+  const existentes = Array.isArray(ya.data?.products) ? ya.data.products.length : 0;
+  if (existentes > 0) return { ...info, ok: true, via, count: 0, existentes };
+  return { ...info, ok: false, via, motivo: lastErr ? "error_escritura" : "sin_creadas", error: lastErr || "Mercado Libre no creó ninguna compatibilidad" };
+}
+
+// Lo que se guarda en products.metadata.meli_compat (sin listas de familias).
+function resumenCompat(r: any) {
+  return { ok: !!r?.ok, motivo: r?.motivo ?? null, error: r?.error ?? null, count: r?.count ?? null, existentes: r?.existentes ?? null,
+    model: r?.model ?? null, years_ml: r?.years_ml ?? null, years_sin_catalogo: r?.years_sin_catalogo ?? null, at: new Date().toISOString() };
 }
 
 function warrantyDays(p: any): number {
@@ -261,10 +302,17 @@ Deno.serve(async (req) => {
   if (body.action === "compat") {
     let tk0: string;
     try { tk0 = await token(); } catch (e) { return json({ error: (e as Error).message }, 400); }
-    const { data: ps } = await admin.from("products").select("id, sku, name, brand, vehicle_compatibility, meli_item_id, vehiculo_id").in("id", ids);
+    const { data: ps } = await admin.from("products").select("id, sku, name, brand, vehicle_compatibility, meli_item_id, vehiculo_id, metadata").in("id", ids);
     await attachVehicles(ps ?? []);
     const out: any[] = [];
-    for (const p of ps ?? []) out.push({ id: p.id, name: p.name, item: p.meli_item_id, ...(p.meli_item_id ? await addCompat(tk0, p.meli_item_id, p) : await addCompat(tk0, null, p)) });
+    for (const p of ps ?? []) {
+      const r = await addCompat(tk0, p.meli_item_id || null, p);
+      if (p.meli_item_id) {
+        const meta = (p.metadata && typeof p.metadata === "object") ? p.metadata : {};
+        await admin.from("products").update({ metadata: { ...meta, meli_compat: resumenCompat(r) } }).eq("id", p.id);
+      }
+      out.push({ id: p.id, name: p.name, item: p.meli_item_id, ...r });
+    }
     return json({ results: out });
   }
   if (!LISTING_TYPES.includes(listing)) return json({ error: "Elige el tipo de publicación" }, 400);
@@ -303,6 +351,15 @@ Deno.serve(async (req) => {
       const mlPics = fijadas.length ? fijadas : clean.length ? clean : sinEditar;
       if (!mlPics.length) throw new Error("Sin foto real apta para Mercado Libre: solo hay imágenes con texto, precio, contacto o que no muestran la pieza");
       res.ml_pics = `${mlPics.length} foto(s) real(es) sin editar`;
+
+      // v23: si ML no tiene el vehículo en su catálogo, la publicación nace sin compatibilidades y ML la deja en revisión.
+      // No se publica (ni se inventan años o modelos), salvo que metadata.ml_sin_compat_ok = true.
+      const preCompat = await resolverCompat(tk, p);
+      res.compat_check = resumenCompat(preCompat);
+      if (!preCompat.ok && COMPAT_BLOQUEA.has(preCompat.motivo) && meta.ml_sin_compat_ok !== true) {
+        if (!dry) await admin.from("products").update({ metadata: { ...meta, meli_compat: { ...res.compat_check, bloqueo_publicacion: true } } }).eq("id", p.id);
+        throw new Error(`No se publica: ${preCompat.error}. Mercado Libre la dejaría en revisión por compatibilidades.`);
+      }
 
       const t = title(p);
       const cat = await pickCategory(tk, p, t);
@@ -348,8 +405,9 @@ Deno.serve(async (req) => {
         if (!c.ok) throw new Error(mlError(c.data));
         res.ok = true; res.meli_item_id = c.data.id; res.permalink = c.data.permalink;
         await ml(tk, "POST", `/items/${c.data.id}/description`, { plain_text: description(p) });
-        res.compat = await addCompat(tk, c.data.id, p);
-        await admin.from("products").update({ meli_item_id: c.data.id, meli_status: c.data.status, meli_synced_at: new Date().toISOString() }).eq("id", p.id);
+        res.compat = preCompat.ok ? await addCompat(tk, c.data.id, p, preCompat) : preCompat;
+        await admin.from("products").update({ meli_item_id: c.data.id, meli_status: c.data.status, meli_synced_at: new Date().toISOString(),
+          metadata: { ...meta, meli_compat: resumenCompat(res.compat) } }).eq("id", p.id);
       }
     } catch (e) {
       res.ok = false; res.error = (e as Error).message;

@@ -478,6 +478,15 @@ gtag('config', 'G-TXKXWQCTZ1');
     });
   })();
 
+  // Interruptor de Mercado Pago (definido en cart.js, que corre antes de DOMContentLoaded).
+  function mpActivo() { return typeof window.apcMpActivo === "function" ? window.apcMpActivo() : true; }
+  function aplicarInterruptorMp() {
+    if (mpActivo()) return;
+    formEl.querySelectorAll('.co-pay-btn[value="mercadopago"]').forEach(function (b) { b.remove(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", aplicarInterruptorMp);
+  else aplicarInterruptorMp();
+
   // Botón de pago elegido. Enter/"Ir" del teclado no paga: pasa al campo siguiente
   // (antes pagaba siempre con Mercado Pago, el primer botón del formulario).
   var chosenBtn = null;
@@ -515,7 +524,8 @@ gtag('config', 'G-TXKXWQCTZ1');
     if (!validate(fd)) return;
 
     var clickedBtn = (e.submitter && e.submitter.classList && e.submitter.classList.contains("co-pay-btn")) ? e.submitter : (chosenBtn || formEl.querySelector(".co-pay-btn"));
-    var gateway = clickedBtn.value || "mercadopago";
+    var gateway = clickedBtn.value || (mpActivo() ? "mercadopago" : "webpay");
+    if (gateway === "mercadopago" && !mpActivo()) gateway = "webpay";
     var cart = getCart();
     var customer = {
       first_name: fd.get("first_name"),

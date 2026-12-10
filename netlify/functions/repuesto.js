@@ -88,7 +88,7 @@ exports.handler = async (event) => {
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
   const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
-  if (!p) return notFound();
+  if (!p) return notFound(slug);
   let v = null;
   let related = [];
   if (p.vehiculo_id) {
@@ -301,14 +301,14 @@ ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't
 <h1>${esc(h1)}</h1>
 <div class="rp-price">${clp(price)}</div>${ahorro && !sold ? `<div class="rp-nuevo"><span>Original nuevo: <b>${clp(nuevoCl)}</b></span><span class="rp-ahorro">Usted ahorra ${clp(ahorro)} (${ahorroPct}%)</span><small>Referencia: precio del mismo repuesto original nuevo en tiendas de repuestos originales. No es un precio anterior nuestro.</small></div>` : ''}${!sold && stockN === 1 ? '<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Única unidad.</b> Es una pieza usada: cuando se vende, no vuelve. Se la queda quien pague primero.</span></div>' : !sold && stockN > 1 && stockN <= 3 ? `<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Quedan ${stockN} unidades.</b></span></div>` : ''}
 ${sold || !(price > 0) ? '' : (price >= 40000 ? '<div class="rp-free won"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span><b>Despacho GRATIS en Santiago</b> · 2 a 4 días hábiles o sábado</span></div>' : `<div class="rp-free"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span>Agrega <b>${clp(40000 - price)}</b> más y el despacho en Santiago es <b>GRATIS</b></span></div>`)}
-<div class="rp-cta">${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
+<div class="rp-cta"${enVeh && !sold ? ` data-apc-montada data-sku="${esc(p.sku)}" data-name="${esc(p.name)}"` : ''}>${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
 <a class="rp-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>
 ${sold ? '' : `<a class="rp-compat" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, ¿esta pieza le sirve a mi auto? ${p.name} (código ${p.sku}). Les mando foto del padrón y de mi pieza con el número de parte.`)}"><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg><span><b>¿Le sirve a su vehículo?</b> Envíenos una foto del padrón y de su pieza (con el número de parte) y se lo confirmamos antes de la compra.</span></a>`}
 ${sold ? '' : `<ul class="rp-cierre">${cierre.map((x) => `<li${x[1] ? ' class="urg"' : ''}>${esc(x[0])}</li>`).join('')}</ul>`}
-${sold ? '' : `<div class="rp-pasos"><p class="rp-pasos-t">Cómo comprar en 3 pasos</p><ol><li><span><b>Confirme que le sirve.</b> ${oems.length ? 'Compare el número de parte ' + esc(oems[0]) + ' con el de su pieza, o e' : 'E'}nvíenos por WhatsApp una foto del padrón y se lo confirmamos.</span></li><li><span><b>Pague en línea.</b> Presione «Comprar ahora» y pague con Webpay o Mercado Pago. Si prefiere transferencia, tiene 5% de descuento.</span></li><li><span><b>Retire o reciba.</b> ${enVeh ? 'Desmontamos la pieza al confirmar el pago. ' : ''}Retiro en La Pintana o despacho a todo Chile; le avisamos por WhatsApp con el seguimiento. <a href="/como-comprar">Ver detalle</a></span></li></ol></div>`}
+${sold ? '' : `<div class="rp-pasos"${enVeh ? ' data-apc-montada-ocultar' : ''}><p class="rp-pasos-t">Cómo comprar en 3 pasos</p><ol><li><span><b>Confirme que le sirve.</b> ${oems.length ? 'Compare el número de parte ' + esc(oems[0]) + ' con el de su pieza, o e' : 'E'}nvíenos por WhatsApp una foto del padrón y se lo confirmamos.</span></li><li><span><b>Pague en línea.</b> Presione «Comprar ahora» y pague con Webpay o Mercado Pago. Si prefiere transferencia, tiene 5% de descuento.</span></li><li><span><b>Retire o reciba.</b> ${enVeh ? 'Desmontamos la pieza al confirmar el pago. ' : ''}Retiro en La Pintana o despacho a todo Chile; le avisamos por WhatsApp con el seguimiento. <a href="/como-comprar">Ver detalle</a></span></li></ol></div>`}
 <div class="rp-resumen-w"><p class="rp-resumen" id="rpRes">${esc(resumenIa)}</p><button type="button" class="rp-mas" onclick="var r=document.getElementById('rpRes');r.classList.toggle('open');this.textContent=r.classList.contains('open')?'Leer menos':'Leer más'">Leer más</button></div>
 <button type="button" class="apc-fav rp-fav" data-sku="${esc(p.sku)}" aria-pressed="false" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> <span>Guardar en favoritos</span></button>
-${sold ? '' : `<div data-apc-oferta data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
+${sold ? '' : `<div data-apc-oferta${enVeh ? ' data-apc-montada-ocultar' : ''} data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
 <div class="rp-trust">
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#shield></use></svg> Compra protegida</b><span>Pago con Webpay o Mercado Pago en la web, o en el local. Confirmamos stock y compatibilidad antes de despachar.</span></div>
 ${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica: probada antes de la entrega</b><span>Le enviamos un video de la prueba. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía posventa</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
@@ -324,12 +324,12 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 </div>
 ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h2><div class="rp-rel">${related.map((r) => `<a href="/repuesto/${esc(r.slug)}">${esc(r.name)}<b>${clp(r.price_sale)}</b></a>`).join('')}</div>${vehUrl ? `<p style="margin-top:1rem"><a href="${esc(vehUrl)}" class="btn-primary">Ver todos los repuestos de este auto →</a></p>` : ''}` : ''}
 </div></section>
-${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
+${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy"${enVeh ? ' data-apc-montada-ocultar' : ''}>Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261209a" defer></script>
+<script src="/js/apc-store.js?v=20261210c" defer></script>
 <script src="/cart.js" defer></script>
-<script src="/js/apc-oferta.js?v=20261208a" defer></script>
+<script src="/js/apc-oferta.js?v=20261210a" defer></script>
 <script>
 (function(){
 var st=document.getElementById('rpSticky'),cta=document.querySelector('.rp-cta');if(st&&cta&&'IntersectionObserver' in window){document.body.classList.add('rp-has-sticky');new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0||!e[0].isIntersecting&&e[0].boundingClientRect.top>innerHeight)}).observe(cta);}
@@ -345,10 +345,17 @@ var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(
   return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body };
 };
 
-function notFound() {
+// Pieza que ya no está publicada (vendida, oculta o borrada). Sigue respondiendo 404 + noindex para que
+// Google la saque, pero sin redirigir de golpe al catálogo (Google lo trata como soft 404 y el cliente no
+// entiende qué pasó): explica y ofrece buscar lo mismo con las palabras de la URL, que suelen nombrar pieza y auto.
+function notFound(slug) {
+  const palabras = String(slug || "").split("-").filter((w, i, all) => (/^[a-z]{3,}$/.test(w) || /^[a-z]\d{2}[a-z]$/.test(w)) && !/^(con|del|las|los|para|sin)$/.test(w) && all.indexOf(w) === i).slice(0, 6);
+  const q = palabras.join(" ");
+  const buscar = q ? "/catalogo?q=" + encodeURIComponent(q) + "#resultados" : "/catalogo";
+  const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, busco " + (q || "un repuesto") + ". ¿Tienen otra unidad?");
   return {
-    statusCode: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' },
-    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Repuesto no encontrado</title><meta http-equiv="refresh" content="0;url=/catalogo.html"></head><body><a href="/catalogo.html">Ver catálogo</a></body></html>',
+    statusCode: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=600" },
+    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261208d"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
   };
 }
 

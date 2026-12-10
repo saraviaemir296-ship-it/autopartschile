@@ -45,7 +45,21 @@
       var priceEl = c.card.querySelector('.rcard-price');
       if (priceEl) priceEl.textContent = fmt(precio);
       var actions = c.card.querySelector('.rcard-actions');
-      if (actions) {
+      if (actions && window.apcMontadaConsulta && window.apcMontadaConsulta(p.part_status)) {
+        // Pieza montada en modo consulta (SV-0012): sin Comprar/Agregar, se consulta por WhatsApp.
+        actions.querySelectorAll('.rcard-pay, .apc-add-btn, .rcard-buy').forEach(function (b) { b.remove(); });
+        var consulta = document.createElement('a');
+        consulta.href = window.apcWaConsulta(nombre, p.sku);
+        consulta.target = '_blank'; consulta.rel = 'noopener';
+        consulta.className = 'rcard-buy apc-consulta';
+        consulta.setAttribute('data-lead', 'pieza');
+        consulta.textContent = 'Consultar disponibilidad';
+        var marcaC = document.createElement('span');
+        marcaC.className = 'apc-add-btn';
+        marcaC.hidden = true;
+        actions.insertBefore(marcaC, actions.firstChild);
+        actions.insertBefore(consulta, actions.firstChild);
+      } else if (actions) {
         actions.querySelectorAll('.rcard-pay, .apc-add-btn').forEach(function (b) { b.remove(); });
         var comprar = document.createElement('a');
         comprar.href = '/checkout';

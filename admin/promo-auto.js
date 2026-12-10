@@ -132,8 +132,9 @@ export async function dibujarPromo(cv, { t, recorte, auto, minis = [], logo }) {
   // garantía, precio y pie
   x.textAlign = 'center'; x.fillStyle = '#222'; ajustar(x, t.gar, W - 80, 24, 16, 700); x.fillText(t.gar, W / 2, dy + dh + 40);
   x.fillStyle = '#111'; ajustar(x, t.precio, W - 80, 118, 60, 900); x.fillText(t.precio, W / 2, dy + dh + 160);
-  x.fillStyle = ROJO; x.fillRect(0, H - 62, W, 62); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.font = `800 27px ${F}`;
-  x.fillText('autopartschile.cl · WhatsApp +56 9 5381 7335 · La Pintana', W / 2, H - 31);
+  x.fillStyle = ROJO; x.fillRect(0, H - 62, W, 62); x.fillStyle = '#fff'; x.textBaseline = 'middle';
+  const pie = 'desarmaduriasaravia.cl · WhatsApp +56 9 5381 7335 · La Pintana';
+  ajustar(x, pie, W - 60, 27, 18, 800); x.fillText(pie, W / 2, H - 31);
   return cv;
 }
 
@@ -169,7 +170,7 @@ export async function crearPromo(productId, paso = () => {}) {
   const minis = [];
   for (const [i, u] of fotos.slice(1, 3).entries()) minis.push({ img: await cargarImg(u).catch(() => null), chip: i === 0 ? 'FOTO REAL' : 'OTRO ÁNGULO' });
   if (!minis.length) minis.push({ img: await cargarImg(fotos[0]).catch(() => null), chip: 'FOTO REAL' });
-  const logo = await cargarImg('/img/logo/autopartschile-saravia-completo.svg').catch(() => null);
+  const logo = await cargarImg('/img/logo/desarmaduria-saravia.svg').catch(() => null);
   const t = textos(p, v); t.estado = p.part_status;
   const cv = await dibujarPromo(document.createElement('canvas'), { t, recorte, auto, minis, logo });
   paso('Guardando la promoción…');

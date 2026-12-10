@@ -3,6 +3,7 @@
 // (scripts/sync-webpay-lib.sh copia este archivo). Editar SOLO este original.
 
 import { createClient, SupabaseClient } from "jsr:@supabase/supabase-js@2";
+import { descontarPedido } from "../_shared/reserva.ts";
 
 export const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 export const SITE_URL = "https://desarmaduriasaravia.cl";
@@ -163,6 +164,10 @@ async function decrementStock(supabase: SupabaseClient, orderId: number): Promis
     console.error("decrementStock: no se pudieron leer los ítems", JSON.stringify({ orderId, error }));
     return { missing: ["(no se pudieron leer los ítems)"], items: [] };
   }
+  // Motor de reservas: descuenta todas las piezas o ninguna y respeta reservas vigentes de otros pedidos.
+  const central = await descontarPedido(supabase, orderId);
+  if (central) return { missing: central.faltan, items: items ?? [] };
+  // Sin motor (migración no aplicada): descuento anterior, ítem por ítem.
   const missing: string[] = [];
   for (const it of items ?? []) {
     if (!it.product_id || !it.quantity) continue;

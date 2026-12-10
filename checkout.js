@@ -15,6 +15,8 @@
   // se deja Mercado Pago + WhatsApp como alternativas que sí pueden cerrar una venta
   // real. Cuando Transbank apruebe la afiliación comercial y se carguen las
   // credenciales reales, cambiar esta constante a `true` para reactivar el botón.
+  // Interruptor único de Mercado Pago: vive en cart.js (window.APC_FLAGS.mp). Se lee al abrir el modal.
+  function mpActivo() { return typeof window.apcMpActivo === "function" ? window.apcMpActivo() : true; }
   var WEBPAY_LIVE = true; // 2026-10-19: credenciales productivas Transbank cargadas (WEBPAY_ENV=production)
 
   function loadSaved() {
@@ -103,7 +105,7 @@
       '<div class="apc-field"><label>Teléfono</label><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+56 9 ..." value="' + (saved.phone || "") + '"></div>' +
       '<label class="apc-usado" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem;color:#444;margin:.2rem 0 .8rem;line-height:1.35"><input type="checkbox" name="acepta_usado" required style="margin-top:.15rem;flex-shrink:0"> <span>Entiendo que es un <b>repuesto usado</b> y que tiene <b>7 días de garantía</b> (las piezas eléctricas y electrónicas no tienen garantía posventa). <a href="/garantias" target="_blank" rel="noopener" style="color:#D10B0C">Ver condiciones</a></span></label>' +
       '<div class="apc-modal-actions">' +
-      '<button type="submit" class="apc-btn-pay apc-btn-mp" name="gateway" value="mercadopago">Pagar con Mercado Pago &rarr;</button>' +
+      (mpActivo() ? '<button type="submit" class="apc-btn-pay apc-btn-mp" name="gateway" value="mercadopago">Pagar con Mercado Pago &rarr;</button>' : "") +
       webpayActionHtml +
       '<button type="button" class="apc-btn-cancel">Cancelar</button>' +
       "</div>" +
@@ -136,7 +138,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var clickedBtn = (e.submitter && e.submitter.classList && e.submitter.classList.contains("apc-btn-pay")) ? e.submitter : (chosenBtn || form.querySelector(".apc-btn-pay"));
-      var gateway = clickedBtn.value || "mercadopago";
+      var gateway = clickedBtn.value || (mpActivo() ? "mercadopago" : "webpay");
+      if (gateway === "mercadopago" && !mpActivo()) return; // MP apagado con el interruptor de cart.js
       if (gateway === "webpay" && !WEBPAY_LIVE) {
         return; // salvaguarda: no debería poder dispararse sin el botón, pero por si acaso.
       }

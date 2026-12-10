@@ -178,7 +178,7 @@
   function load() {
     if (cache) return cache;
     var q = 'products?select=sku,name,slug,price_sale,images,category,part_status,stock,brand,vehicle_compatibility,created_at,oem_number,tags,vehiculos(marca,modelo,anio_desde,anio_hasta,motor)' +
-      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
+      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&stock=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
     // La API entrega como máximo 1.000 filas por pedido: se pide de a 1.000 hasta traer todo el catálogo.
     function page(off, acc) {
       return fetch(URL_ + '/rest/v1/' + q + '&limit=1000&offset=' + off, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
@@ -221,7 +221,7 @@
       else fetch(URL_ + '/rest/v1/clientes_favoritos?user_id=eq.' + x.user.id + '&sku=eq.' + encodeURIComponent(sku), { method: 'DELETE', headers: h });
     } else if (on && !sessionStorage.getItem('apcFavTip')) {
       try { sessionStorage.setItem('apcFavTip', '1'); } catch (e) {}
-      var t = document.createElement('div'); t.className = 'apc-toast'; t.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Guardado en este navegador. <a href="/cuenta">Crea tu cuenta</a> para tenerlo en todos tus dispositivos.';
+      var t = document.createElement('div'); t.className = 'apc-toast'; t.innerHTML = '<svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Guardado en este navegador. <a href="/cuenta">Cree su cuenta</a> para tenerlo en todos sus dispositivos.';
       document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
     }
     if (on && window.gtag) try { gtag('event', 'add_to_wishlist', { items: [{ item_id: sku }] }); } catch (e) {}
@@ -301,7 +301,7 @@
     var pr = new URLSearchParams(location.search), uid = 'apcSug' + Math.random().toString(36).slice(2, 7);
     el.innerHTML =
       '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto">' +
-      '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
+      '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busque su repuesto" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + uid + '">' +
       '<div class="apc-sug" id="' + uid + '" role="listbox" hidden></div></div>' +
       '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
     var f = el.querySelector('form'), q = f.q, box = el.querySelector('.apc-sug'), sel = -1, timer;
@@ -370,7 +370,7 @@
       var h = '';
       if (mio && mio.marca && cnt[mio.marca + '|' + mio.modelo]) {
         var qs = new URLSearchParams({ marca: mio.marca, modelo: mio.modelo }); if (mio.anio) qs.set('anio', mio.anio);
-        h += '<a class="apc-mio" href="/catalogo?' + qs + '#resultados"><b>¿Seguimos con tu ' + esc(mio.modelo) + (mio.anio ? ' ' + esc(mio.anio) : '') + '?</b> Ver sus ' + cnt[mio.marca + '|' + mio.modelo] + ' repuestos →</a>';
+        h += '<a class="apc-mio" href="/catalogo?' + qs + '#resultados"><b>¿Seguimos con su ' + esc(mio.modelo) + (mio.anio ? ' ' + esc(mio.anio) : '') + '?</b> Ver sus ' + cnt[mio.marca + '|' + mio.modelo] + ' repuestos →</a>';
       }
       if (top.length) h += '<p class="apc-top"><span>Más buscados:</span>' + top.map(function (k) {
         var a = k.split('|'); return '<a href="/catalogo?' + new URLSearchParams({ marca: a[0], modelo: a[1] }) + '#resultados">' + esc(a[1]) + ' <b>' + cnt[k] + '</b></a>';
@@ -561,7 +561,7 @@
     ['q', 'anio', 'marca', 'modelo', 'cat'].forEach(function (k) { state[k] = pr.get(k) || ''; });
     var n = {}; items.forEach(function (p) { n[p.cat] = (n[p.cat] || 0) + 1; });
     el.innerHTML = '<div class="apc-chips" role="group" aria-label="Categorías"></div>' +
-      '<div class="apc-auto" role="group" aria-label="Tu auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Elige tu auto y te mostramos lo que le sirve</small></span>' +
+      '<div class="apc-auto" role="group" aria-label="Su auto, opcional"><span class="apc-auto-lbl">¿Para qué auto? <small>Elija su auto y le mostramos lo que le sirve</small></span>' +
       '<select name="marca" aria-label="Marca"><option value="">Marca</option></select>' +
       '<select name="modelo" aria-label="Modelo"><option value="">Modelo</option></select>' +
       '<input name="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año">' +
@@ -570,7 +570,7 @@
       '<p class="apc-note" role="status" hidden></p>' +
       '<div class="apc-grid"></div>' +
       '<button type="button" class="apc-btn apc-more" hidden>Ver más repuestos</button>' +
-      '<div class="apc-empty" hidden><p><b>No tenemos ese repuesto publicado todavía.</b> Muchas piezas están en bodega sin publicar: escríbenos y te respondemos con foto y precio.</p>' +
+      '<div class="apc-empty" hidden><p><b>No tenemos ese repuesto publicado todavía.</b> Muchas piezas están en bodega sin publicar: escríbanos y le respondemos con foto y precio.</p>' +
       '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="#"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Preguntar por WhatsApp</a></div>';
     var chips = el.querySelector('.apc-chips'), grid = el.querySelector('.apc-grid'), more = el.querySelector('.apc-more'), PAGE = 48, shown = PAGE, lastRes = [];
     function drawGrid() {
@@ -604,9 +604,13 @@
     bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); apply(); });
     // Medición 04-12: qué buscan y qué NO encuentran (GA4 + tabla search_logs, sin datos personales).
     var lastQ = null, lastVeh = '';
+    // SV-0236: los links de anuncios traen ?q=... ya escrito. Esa primera "búsqueda" no la hizo el cliente:
+    // no se registra, para no inflar la demanda medida en search_logs y GA4.
+    var qAnuncio = (function () { try { var u = new URLSearchParams(location.search); return u.get('utm_source') ? String(u.get('q') || '').trim().toLowerCase().slice(0, 100) : ''; } catch (e) { return ''; } })();
     function medirBusqueda(q, n, partial, veh) {
       if (veh && veh !== lastVeh) { lastVeh = veh; try { if (window.gtag) gtag('event', 'select_vehicle', { vehicle: veh }); } catch (e) {} }
       q = String(q || '').trim().toLowerCase().slice(0, 100);
+      if (qAnuncio && q === qAnuncio) { lastQ = q; qAnuncio = ''; return; }
       if (q.length < 2 || q === lastQ) return;
       lastQ = q;
       try {
@@ -638,6 +642,9 @@
       note.textContent = msgs.join(' '); note.hidden = !msgs.length;
       empty.querySelector('a').href = waLink('Hola, busco ' + (state.q || state.cat || 'un repuesto') + (veh ? ' para ' + veh : '') + '. ¿Lo tienen?');
       var s = new URLSearchParams(); Object.keys(state).forEach(function (k) { if (state[k]) s.set(k, state[k]); });
+      // SV-0236: conservar los parámetros de campaña (utm_*, fbclid, gclid). Si se borran antes de que cargue
+      // gtag o el píxel, la visita del anuncio queda sin fuente y la campaña no se puede medir.
+      new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|fbclid$|gclid$|msclkid$)/.test(k) && !s.has(k)) s.set(k, v); });
       history.replaceState(null, '', location.pathname + (s.toString() ? '?' + s : '') + location.hash);
     }
     chips.addEventListener('click', function (e) {
@@ -718,7 +725,7 @@
     fEls.forEach(function (el) {
       if (el.children.length) return;
       el.innerHTML = '<form class="apc-finder apc-finder-simple" role="search" aria-label="Buscar repuesto" action="/catalogo">' +
-        '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busca tu pieza"></div>' +
+        '<div class="apc-f apc-f-q"><input name="q" type="search" placeholder="Busque su repuesto: muñón, foco Swift, computador Celerio…" autocomplete="off" enterkeyhint="search" aria-label="Busque su repuesto"></div>' +
         '<button class="apc-btn apc-btn-red apc-f-go" type="submit">Buscar</button></form>';
     });
     // Señal débil: si el catálogo tarda, la portada muestra accesos por marca en vez de quedar en blanco (08-12).

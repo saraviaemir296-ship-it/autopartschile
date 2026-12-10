@@ -21,7 +21,9 @@ exports.handler = async () => {
     ]);
     const multi = await urlsMultimarca().catch(() => ['/repuestos']);
     const urls = [];
-    const hoy = new Date().toISOString().slice(0, 10);
+    // Listados (marca, modelo, tipo de pieza) sin lastmod: no hay una fecha real de su último cambio y poner la
+    // fecha de hoy en cada visita es inventarla (Google deja de confiar en el lastmod de todo el sitemap). Las fichas
+    // de repuesto y de vehículo sí llevan su updated_at (SV-0189).
     // Solo páginas que se indexan (mismo criterio que modelo.js): tipo de pieza con 2+ repuestos,
     // pieza + modelo con 1+ (ej. /suzuki/motores/swift). Las vacías van con noindex y no se listan.
     const piezaUrls = [];
@@ -31,9 +33,9 @@ exports.handler = async () => {
       for (const m of MODELOS) if (deT.some((p) => deModelo(p, m))) piezaUrls.push('/suzuki/' + t.slug + '/' + m.slug);
     }
     for (const e of MOTORES) if (suz.filter((p) => tieneCodigo(motorDe(p), e.code) || tieneCodigo(p.name, e.code)).length >= 3) piezaUrls.push('/suzuki/' + e.slug);
-    for (const u of ['/suzuki', ...MODELOS.map((m) => '/suzuki/' + m.slug)]) urls.push(`<url><loc>${x(SITE + u)}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
-    for (const u of multi) urls.push(`<url><loc>${x(SITE + u)}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
-    for (const u of piezaUrls) urls.push(`<url><loc>${x(SITE + u)}</loc><lastmod>${hoy}</lastmod><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
+    for (const u of ['/suzuki', ...MODELOS.map((m) => '/suzuki/' + m.slug)]) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`);
+    for (const u of multi) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
+    for (const u of piezaUrls) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
     // Vehículos solo si tienen al menos una pieza disponible (los vacíos van con noindex en vehiculo.js).
     const conPiezas = new Set(ps.filter((p) => p.vehiculo_id && p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0).map((p) => p.vehiculo_id));
     for (const v of vs.filter((x) => conPiezas.has(x.id))) urls.push(`<url><loc>${x(SITE + '/vehiculo?slug=' + encodeURIComponent(v.slug))}</loc>${v.updated_at ? `<lastmod>${v.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq><priority>0.8</priority></url>`);

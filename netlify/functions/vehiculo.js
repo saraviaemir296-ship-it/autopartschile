@@ -54,7 +54,9 @@ exports.handler = async (event) => {
   const html = { 'Content-Type': 'text/html; charset=utf-8' };
   if (!tpl) return { statusCode: 302, headers: { Location: '/vehiculos-en-desarme' }, body: '' };
   const slug = (event.queryStringParameters && event.queryStringParameters.slug) || '';
-  if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return { statusCode: 200, headers: html, body: tpl };
+  // Sin slug no hay ficha: se envía al listado de autos en desarme (antes respondía 200 indexable con la plantilla vacía, SV-0187).
+  if (!slug) return { statusCode: 301, headers: { Location: '/vehiculos-en-desarme', 'Cache-Control': 'public, max-age=3600' }, body: '' };
+  if (!/^[a-z0-9-]{3,200}$/.test(slug)) return { statusCode: 404, headers: html, body: tpl.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">') };
 
   const rows = await api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,color,transmision,images,descripcion,seo_title,meta_description&slug=eq.' + encodeURIComponent(slug) + '&is_active=eq.true&limit=1');
   const v = rows[0];

@@ -2,6 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
+// Estáticos: dist/ si ya se armó (igual que Netlify publica); si no, la raíz del repo.
+const STATIC = fs.existsSync(path.join(ROOT, 'dist', 'index.html')) ? path.join(ROOT, 'dist') : ROOT;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.avif': 'image/avif' };
 const fn = (n) => require(path.join(ROOT, 'netlify/functions', n + '.js')).handler;
 const ROUTES = [
@@ -22,9 +24,9 @@ async function serve(route) {
   }
   if (p === '/catalogo') p = '/catalogo.html';
   if (p.endsWith('/')) p += 'index.html';
-  let f = path.join(ROOT, p);
+  let f = path.join(STATIC, p);
   if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
-  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: '' });
+  if (!f.startsWith(STATIC) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: '' });
   route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' });
 }
 module.exports = { serve };

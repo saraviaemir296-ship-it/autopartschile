@@ -7,7 +7,7 @@
 <link rel="icon" href="/img/favicon.png">
 <meta id="metaDescription" name="description" content="Repuesto original usado. Consulta disponibilidad y precio por WhatsApp.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" id="canonicalLink" href="https://desarmaduriasaravia.cl/producto.html">
+<link rel="canonical" id="canonicalLink" href="https://desarmaduriasaravia.cl/producto">
 <link rel="stylesheet" href="/styles.css?v=20261208d">
 <style>
 .prod-detail{display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;margin-bottom:2.5rem;}
@@ -72,7 +72,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 </div>
 </div></section>
 <section class="cta-final"><div class="container"><h2>¿Buscas otra pieza?</h2><p>Escríbenos por WhatsApp. Te respondemos por WhatsApp en horario de atención.</p><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-primary btn-lg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</a></div></section>
-<footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href="/catalogo.html">Repuestos Suzuki</a></li><li><a href="/vehiculos-en-desarme.html">Vehículos en Desarme</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="/garantias.html">Condiciones y Devoluciones</a></li><li><a href="/envios.html">Envíos a Todo Chile</a></li><li><a href="/metodos-de-pago.html">Métodos de Pago</a></li><li><a href="/como-comprar.html">Cómo Comprar</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados. · <a href="/privacidad">Política de privacidad</a></p></div></div></footer>
+<footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href="/catalogo">Repuestos Suzuki</a></li><li><a href="/vehiculos-en-desarme">Vehículos en Desarme</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="/garantias">Condiciones y Devoluciones</a></li><li><a href="/envios">Envíos a Todo Chile</a></li><li><a href="/metodos-de-pago">Métodos de Pago</a></li><li><a href="/como-comprar">Cómo Comprar</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados. · <a href="/privacidad">Política de privacidad</a></p></div></div></footer>
 <script src="/checkout.js" defer></script>
 <script src="/cart.js" defer></script>
 <script>
@@ -86,7 +86,9 @@ var loadingBox = document.getElementById('loadingBox');
 var notFoundBox = document.getElementById('notFoundBox');
 var detail = document.getElementById('prodDetail');
 
-function showNotFound(){ loadingBox.style.display='none'; notFoundBox.style.display=''; }
+function showNotFound(){ loadingBox.style.display='none'; notFoundBox.style.display='';
+  // Sin pieza no hay contenido: noindex para que Google no indexe la plantilla vacía (Google respeta el robots puesto con JS; SV-0187).
+  var rb = document.querySelector('meta[name="robots"]'); if (rb) rb.setAttribute('content', 'noindex,follow'); }
 
 if (!sku && !slug) { showNotFound(); return; }
 

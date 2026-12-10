@@ -1,0 +1,268 @@
+{
+  "modo": "activo",
+  "reclamos": {
+    "SV-0173": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T03:31:39.772Z",
+      "latido": "2026-12-10T03:46:14.563Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    }
+  },
+  "checkpoints": [
+    {
+      "cuando": "2026-12-10T02:37:02.951Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "6e76dd8",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "404.html",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "metodos-de-pago.html",
+        "netlify/functions/repuesto.js",
+        "oferta.html",
+        "opiniones.html",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "por-que-elegirnos.html",
+        "privacidad.html",
+        "producto.html",
+        "repuestos-chevrolet-dmax-25-2015-2020.html"
+      ],
+      "tarea": null,
+      "nota": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B)."
+    },
+    {
+      "cuando": "2026-12-10T02:38:45.776Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "6e76dd8",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "404.html",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "metodos-de-pago.html",
+        "netlify/functions/repuesto.js",
+        "oferta.html",
+        "opiniones.html",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "por-que-elegirnos.html",
+        "privacidad.html",
+        "producto.html",
+        "repuestos-chevrolet-dmax-25-2015-2020.html"
+      ],
+      "tarea": null,
+      "nota": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B)."
+    },
+    {
+      "cuando": "2026-12-10T02:57:34.421Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "114b082",
+      "modificados": [
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "receipt.js",
+        "scripts/e2e/receipt_e2e.js"
+      ],
+      "tarea": null,
+      "nota": "Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir)."
+    },
+    {
+      "cuando": "2026-12-10T03:09:35.957Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "114b082",
+      "modificados": [
+        ".savi/estado.json",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "receipt.js",
+        "scripts/e2e/receipt_e2e.js"
+      ],
+      "tarea": null,
+      "nota": "Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir)."
+    },
+    {
+      "cuando": "2026-12-10T03:16:23.053Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "594d3ad",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0235",
+      "nota": "Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4."
+    },
+    {
+      "cuando": "2026-12-10T03:17:35.626Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "594d3ad",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0235",
+      "nota": "Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4."
+    },
+    {
+      "cuando": "2026-12-10T03:31:53.367Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger)."
+    },
+    {
+      "cuando": "2026-12-10T03:33:08.266Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger)."
+    },
+    {
+      "cuando": "2026-12-10T03:34:48.255Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/functions/_tests/seguimiento_reglas_test.mjs",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger)."
+    },
+    {
+      "cuando": "2026-12-10T03:36:13.038Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/functions/_tests/seguimiento_reglas_test.mjs",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger)."
+    },
+    {
+      "cuando": "2026-12-10T03:46:14.562Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/aprendizajes.md",
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/functions/_tests/seguimiento_reglas_test.mjs",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe)."
+    },
+    {
+      "cuando": "2026-12-10T03:49:19.653Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e8dbd31",
+      "modificados": [
+        ".savi/aprendizajes.md",
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "supabase/functions/_shared/agente.ts",
+        "supabase/functions/catalogador-vision/index.ts",
+        "supabase/functions/estratega/index.ts",
+        "supabase/functions/radar-oportunidades/index.ts",
+        "supabase/functions/seguimiento-leads/index.ts",
+        "supabase/migrations/20261209_agente_uso_ia.sql",
+        "supabase/migrations/20261209_cerrador_top5_sin_repetir.sql",
+        "supabase/functions/_tests/seguimiento_reglas_test.mjs",
+        "supabase/rollback/20261209_agente_uso_ia_rollback.sql"
+      ],
+      "tarea": "SV-0173",
+      "nota": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe)."
+    }
+  ],
+  "siguiente_accion": {
+    "tarea": "SV-0020",
+    "texto": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe).",
+    "cuando": "2026-12-10T03:38:20.651Z",
+    "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
+  },
+  "actualizado": "2026-12-10T03:49:19.653Z"
+}

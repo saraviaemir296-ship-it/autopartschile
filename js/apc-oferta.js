@@ -204,8 +204,15 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "apo-btn"; b.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta <small class=apo-desde>desde " + clp(minOf(d.price)) + "</small>";
       b.onclick = function () { openModal(d); };
+      // SV-0129: el botón se muestra solo si el servidor de ofertas existe. Si las funciones no están
+      // en la base (migración sin aplicar) o la consulta falla, no se ofrece algo que no funciona.
+      b.hidden = true;
       el.appendChild(b);
-      loadMinPct().then(function () { var t = b.querySelector(".apo-desde"); if (t) t.textContent = "desde " + clp(minOf(d.price)); });
+      loadMinPct().then(function (ok) {
+        if (!ok) { b.remove(); return; }
+        var t = b.querySelector(".apo-desde"); if (t) t.textContent = "desde " + clp(minOf(d.price));
+        b.hidden = false;
+      });
       loadSociosSkus().then(function (map) { if (map[d.sku]) socioBox(el, d, map[d.sku]); });
     });
   }
@@ -213,10 +220,10 @@
   var minPct = null;
   function loadMinPct() {
     if (minPct) return minPct;
+    // Resuelve true solo si el servidor de ofertas responde (la función existe en la base).
     minPct = fetch(URL_ + "/rest/v1/rpc/ofertas_minimo_pct", { method: "POST", headers: headers(), body: "{}" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (v) { v = Number(v); if (v >= 1 && v <= 99) MIN = v / 100; })
-      .catch(function () {});
+      .then(function (r) { if (!r.ok) return false; return r.json().then(function (v) { v = Number(v); if (v >= 1 && v <= 99) MIN = v / 100; return true; }); })
+      .catch(function () { return false; });
     return minPct;
   }
 
