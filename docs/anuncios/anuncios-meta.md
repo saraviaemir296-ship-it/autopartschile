@@ -73,7 +73,8 @@ Para todas: 25 a 60 años, público Advantage+ abierto, sin intereses. Ubicacion
   - Swift: `https://desarmaduriasaravia.cl/repuesto/caja-de-cambios-mecanica-suzuki-swift-1-4-k14b-2011-2018?utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio`
   - Ciaz: `https://desarmaduriasaravia.cl/repuesto/caja-de-cambios-mecanica-suzuki-ciaz-1-4-2018?utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio`
 - **Link general** (si usa uno solo):
-  `https://desarmaduriasaravia.cl/catalogo?cat=Cajas%20de%20cambio%20y%20transmisi%C3%B3n&utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio#resultados`
+  `https://desarmaduriasaravia.cl/catalogo?q=caja%20de%20cambios&utm_source=meta&utm_medium=paid&utm_campaign=cajas-cambio#resultados`
+  (Es una búsqueda y no la categoría: la categoría "Cajas de cambio y transmisión" abre con una bomba de embrague de $39.990 y una palanca; la búsqueda abre con las cajas.)
 
 | Tarjeta | Pieza | Precio (10-12) | Stock | Fotos en la ficha |
 |---|---|---|---|---|
@@ -101,7 +102,8 @@ Otras cajas con stock, sin tarjeta para anuncio: Alto 800 2022 ($309.990), Alto 
 - **Formato:** imagen 4:5.
 - **Precio real más bajo:** $100.000 (cremallera de dirección Suzuki Celerio 2008-2013).
 - **Link:**
-  `https://desarmaduriasaravia.cl/catalogo?cat=Direcci%C3%B3n&utm_source=meta&utm_medium=paid&utm_campaign=cremalleras#resultados`
+  `https://desarmaduriasaravia.cl/catalogo?q=cremallera&utm_source=meta&utm_medium=paid&utm_campaign=cremalleras#resultados`
+  (La categoría "Dirección" muestra llantas Dzire en segundo lugar; la búsqueda muestra solo cremalleras.)
 
 Cremalleras con stock (10-12):
 
@@ -132,7 +134,8 @@ Cremalleras con stock (10-12):
 
 - **Formato:** carrusel 4:5. Tarjetas listas: `docs/anuncios/carruseles/ecu-1-swift.jpg`, `ecu-2-ciaz.jpg`, `ecu-3-sx4.jpg` (no dicen "garantía"). Kit Celerio y Kia Cerato no tienen foto limpia: van solo en texto o se omiten.
 - **Link:**
-  `https://desarmaduriasaravia.cl/catalogo?cat=El%C3%A9ctrico%20y%20electr%C3%B3nica&utm_source=meta&utm_medium=paid&utm_campaign=ecu#resultados`
+  `https://desarmaduriasaravia.cl/catalogo?q=computador%20de%20motor&utm_source=meta&utm_medium=paid&utm_campaign=ecu#resultados`
+  (La categoría "Eléctrico y electrónica" tiene 206 piezas y abre con una caja de fusibles; esta búsqueda abre con los computadores.)
 
 | Tarjeta | Pieza | N° de parte | Precio (10-12) | Fotos |
 |---|---|---|---|---|

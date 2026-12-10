@@ -604,9 +604,13 @@
     bX.addEventListener('click', function () { state.marca = state.modelo = state.anio = ''; drawAuto(); apply(); });
     // Medición 04-12: qué buscan y qué NO encuentran (GA4 + tabla search_logs, sin datos personales).
     var lastQ = null, lastVeh = '';
+    // SV-0236: los links de anuncios traen ?q=... ya escrito. Esa primera "búsqueda" no la hizo el cliente:
+    // no se registra, para no inflar la demanda medida en search_logs y GA4.
+    var qAnuncio = (function () { try { var u = new URLSearchParams(location.search); return u.get('utm_source') ? String(u.get('q') || '').trim().toLowerCase().slice(0, 100) : ''; } catch (e) { return ''; } })();
     function medirBusqueda(q, n, partial, veh) {
       if (veh && veh !== lastVeh) { lastVeh = veh; try { if (window.gtag) gtag('event', 'select_vehicle', { vehicle: veh }); } catch (e) {} }
       q = String(q || '').trim().toLowerCase().slice(0, 100);
+      if (qAnuncio && q === qAnuncio) { lastQ = q; qAnuncio = ''; return; }
       if (q.length < 2 || q === lastQ) return;
       lastQ = q;
       try {
@@ -638,6 +642,9 @@
       note.textContent = msgs.join(' '); note.hidden = !msgs.length;
       empty.querySelector('a').href = waLink('Hola, busco ' + (state.q || state.cat || 'un repuesto') + (veh ? ' para ' + veh : '') + '. ¿Lo tienen?');
       var s = new URLSearchParams(); Object.keys(state).forEach(function (k) { if (state[k]) s.set(k, state[k]); });
+      // SV-0236: conservar los parámetros de campaña (utm_*, fbclid, gclid). Si se borran antes de que cargue
+      // gtag o el píxel, la visita del anuncio queda sin fuente y la campaña no se puede medir.
+      new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|fbclid$|gclid$|msclkid$)/.test(k) && !s.has(k)) s.set(k, v); });
       history.replaceState(null, '', location.pathname + (s.toString() ? '?' + s : '') + location.hash);
     }
     chips.addEventListener('click', function (e) {
