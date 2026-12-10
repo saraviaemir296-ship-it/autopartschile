@@ -2331,7 +2331,35 @@
         "CAT-01, F01, LEG-01, F02, CAT-06, SEO-03, SEO-04, F05, F08, PRIV-01, CAT-04"
       ],
       "archivada": "2026-12-10T02:26:04.522Z"
+    },
+    {
+      "id": "SV-0235",
+      "proyecto": "meta_ads",
+      "departamento": "marketing",
+      "titulo": "Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2",
+      "descripcion": "La tarea 7 del prompt de anuncios (archivos finales, textos, links, qué se verificó y qué falta) quedó abierta. El título del anuncio 2 dice 'Cajas de cambio desde $389.990' pero la caja más barata del carrusel es la SX4 a $294.990.",
+      "origen": "sesiones anteriores: sesion:session_01J98esJKy9G1jUJspf94JjE",
+      "sesion_original": "session_01J98esJKy9G1jUJspf94JjE",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 docs/anuncios/anuncios-meta.md:78 sigue con 'desde $389.990'; último cambio del archivo commit dd8c363 (8-12)",
+        "2026-12-10 2026-12-10 commit 421fa3e: anuncios-meta.md reescrito con SELECT del 10-12 (motor #1129 $1.490.000; cajas #455 $294.990 stock 2/13 fotos, #1130 $494.990/9, #1132 $494.990/10; cremalleras y ECU sin cambio de precio). Título del anuncio 2 ahora 'desde $294.990'. Textos del 2, 3 y 4 corregidos (sin 'piezas únicas' con stock 2; SX4 eléctrica fuera de la frase de garantía; ECU sin la palabra garantía). Tabla de los 14 videos 5-11b con ffprobe (1080x1920, 30 fps, <23 MB) y revisión de 8 cuadros de 9C2, 10b y 11b."
+      ],
+      "criterio_aceptacion": "anuncios-meta.md lista los videos finales con su ruta, textos y links verificados, y el título del anuncio 2 coincide con precios actuales del sitio.",
+      "actualizado": "2026-12-10T03:21:52.855Z",
+      "siguiente_accion": "Verificar precios actuales con SELECT y reescribir anuncios-meta.md con los anuncios 5 a 11b.",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-10T03:21:52.862Z"
     }
   ],
-  "actualizado": "2026-12-10T02:26:04.524Z"
+  "actualizado": "2026-12-10T03:21:52.863Z"
 }

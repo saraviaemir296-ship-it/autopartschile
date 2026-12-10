@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 02:50 UTC · activas 203 · archivadas 83
+> Actualizado: 2026-12-10 03:21 UTC · activas 202 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -78,17 +78,16 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0161 | precios | Emir decide los 105 precios distintos entre páginas viejas y base | requiere_aprobacion | C | Entregar a Emir el CSV ordenado por diferencia en pesos. | Solo Emir cambia precios. |
 | SV-0164 | web | Publicar razón social, RUT y correo del vendedor | bloqueada | B | Pedir los tres datos a Emir y preparar el cambio en la rama. | Datos legales de Emir. |
 | SV-0169 | pagos | Mercado Pago: revisar el webhook en el panel y vencer órdenes pendientes | parcial | B | Preparar el proceso de vencimiento en la rama y pedir a Emir la revisión del panel. | Acceso de Emir al panel de Mercado Pago. |
-| SV-0170 | pagos | Páginas de retorno de pago que confirman sin verificar y compras MP sin evento en GA4 | parcial | A | Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B). | Desplegar requiere aprobación de Emir. |
-| SV-0171 | web | El catálogo muestra piezas con stock 0 y hay motores F8D repetidos | pendiente | A | Agregar stock=gt.0 en la rama y preguntar a Emir por el F8D. | Despliegue y respuesta de Emir. |
+| SV-0170 | pagos | Páginas de retorno de pago que confirman sin verificar y compras MP sin evento en GA4 | pendiente_despliegue | B | Desplegar con aprobación de Emir (PR #4) y probar un retorno real de Webpay y MP en producción sin pagar (pedido existente). | Desplegar cambios del flujo de pago requiere aprobación de Emir. |
+| SV-0171 | web | El catálogo muestra piezas con stock 0 y hay motores F8D repetidos | requiere_aprobacion | B | Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4. | Cambio de inventario real y despliegue requieren aprobación de Emir. |
 | SV-0172 | inventario | Textos de garantía de piezas eléctricas en la base (206 fichas) | parcial | B | Preparar un UPDATE revisado (solo texto) y pedir aprobación a Emir. | Aprobación de Emir para escribir en la base. |
 | SV-0173 | savi | Corregir los hallazgos de la revisión del seguimiento, cerrador y freno de gasto de IA | pendiente | A | Implementar las correcciones en la rama, corregir la ruta de rollback de la línea 35 (el archivo ya está en supabase/rollback) y pedir aprobación para aplicar. | Aprobación de Emir para aplicar migraciones y desplegar. |
-| SV-0235 | meta_ads | Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2 | pendiente | A | Verificar precios actuales con SELECT y reescribir anuncios-meta.md con los anuncios 5 a 11b. |  |
 | SV-0236 | meta_ads | Revisar camino de compra en celular para cada link de anuncio con utm | pendiente | A | Recorrer con Playwright cada link utm de anuncios-meta.md hasta el checkout. |  |
 | SV-0011 | seguridad | Activar protección de contraseñas filtradas en Supabase Auth (D8) | requiere_aprobacion | B |  |  |
 | SV-0016 | inventario | Conteo físico de 4 piezas probablemente duplicadas (CEL0813-012, CEL12-021, CEL12-010, CEL12-007) (D11) | requiere_aprobacion | B |  | Requiere conteo físico en el taller |
 | SV-0230 | marketing | Editar anuncios 12 y 13 con las tomas reales del patio | bloqueada | A | Preguntar al dueño si grabó las tomas de tomas-manana.md y pedir que las mande como documento sin comprimir. | Faltan las grabaciones del dueño en el patio. |
 | SV-0231 | meta_ads | Lanzar primera prueba en Meta con anuncios 11b, 10b y 9C2 | requiere_aprobacion | C | Preguntar al dueño si subió los anuncios y pedirle los números de Meta a los 3-4 días. | Requiere que el dueño publique y pague en Meta; píxel aún sin activar. |
-| SV-0232 | marketing | Confirmar datos usados en los anuncios: desarme semanal, nota Google y 5% transferencia | requiere_aprobacion | B | Preguntar al dueño los 3 datos y revisar la nota actual de Google; corregir textos de anuncios si difieren. | Respuesta del dueño. |
+| SV-0232 | marketing | Confirmar datos usados en los anuncios: desarme semanal, nota Google y 5% transferencia | requiere_aprobacion | B | Emir: confirmar si entra un auto a desarme cada semana (si no, quitar 'Desarme semanal' de 11 y 11b) y la nota actual de Google. | Respuesta del dueño. |
 | SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | requiere_seguimiento | A | Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió. |  |
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
@@ -232,6 +231,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0235 | Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2 | completada | 2026-12-10 docs/anuncios/anuncios-meta.md:78 sigue con 'desde $389.990'; último cambio del archivo commit dd8c363 (8-12) |
 | SV-0160 | Validar en producción los arreglos del 9-dic ya publicados | validada_produccion | 2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200 |
 | SV-0131 | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | completada | 2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con "[avisar si llega]" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo. |
 | SV-0009 | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | completada | 2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado. |
@@ -261,4 +261,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0108 | Cambio a desarmaduría multimarca con SEO/GEO por marca y modelo | completada | 2026-12-10 Commits 191505d, a3ad23a, b6b5113 y 89e7ce3 en main. /repuestos/hyundai responde 200. Su status declarado sigue en in_progress. |
 | SV-0106 | Carritos abandonados: diagnóstico con datos y recuperación | completada | 2026-12-10 Commit ce35ff9 en main. El cron recuperador-pagos está activo (cada 15 min). |
 | SV-0105 | Seguridad anti-robots sin bloquear a Google | validada_produccion | 2026-12-10 Commits 58f3bb8, 36a1365 y b741f26 en main. robots.txt en vivo usa User-agent: * y bloquea Bytespider, Diffbot y otros. |
-| SV-0104 | Arreglar Vehículos en desarme: sin duplicados ni fichas de modelo falsas | completada | 2026-12-10 Commits 10d4a09 y e65bc1b en main. /vehiculos-en-desarme responde 200. |

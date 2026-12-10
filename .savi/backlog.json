@@ -4137,11 +4137,12 @@
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 docs/anuncios/anuncios-meta.md:11 (Google 4,7 con 29 reseñas); desarmaduria-santiago.html en main ('Todos los meses entran autos')"
+        "2026-12-10 docs/anuncios/anuncios-meta.md:11 (Google 4,7 con 29 reseñas); desarmaduria-santiago.html en main ('Todos los meses entran autos')",
+        "2026-12-10 2026-12-10 5% por transferencia ya publicado en checkout.html:191, faq.html y como-comprar.html. 'Desarme semanal' (videos 11 y 11b, cuadros revisados) contradice desarmaduria-santiago.html ('Todos los meses entran autos'). Nota Google 4,6 en videos vs 4,7 (8-12): no verificable desde el contenedor."
       ],
       "criterio_aceptacion": "Dueño confirma cada dato; si alguno no se cumple, el anuncio se corrige antes de publicarse.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Preguntar al dueño los 3 datos y revisar la nota actual de Google; corregir textos de anuncios si difieren.",
+      "actualizado": "2026-12-10T03:21:52.927Z",
+      "siguiente_accion": "Emir: confirmar si entra un auto a desarme cada semana (si no, quitar 'Desarme semanal' de 11 y 11b) y la nota actual de Google.",
       "bloqueos": "Respuesta del dueño.",
       "resultado": "",
       "verificado": true,
@@ -4189,40 +4190,15 @@
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 sin evidencia (stock no consultado en esta revisión)"
+        "2026-12-10 sin evidencia (stock no consultado en esta revisión)",
+        "2026-12-10 2026-12-10 SELECT: foco Swift #170 $329.990 stock 1 desmontada activo; foco Audi #1442 $259.990 stock 1 en_vehiculo activo (y #1443 izquierdo igual). Ninguno vendido. Tabla en anuncios-meta.md (commit 421fa3e)."
       ],
       "criterio_aceptacion": "Stock de ambos focos revisado (SELECT) mientras los anuncios estén activos; anuncio apagado o rehecho si stock = 0.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
+      "actualizado": "2026-12-10T03:21:52.891Z",
       "siguiente_accion": "Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
-      "intentos": 0,
-      "ids_relacionados": []
-    },
-    {
-      "id": "SV-0235",
-      "proyecto": "meta_ads",
-      "departamento": "marketing",
-      "titulo": "Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2",
-      "descripcion": "La tarea 7 del prompt de anuncios (archivos finales, textos, links, qué se verificó y qué falta) quedó abierta. El título del anuncio 2 dice 'Cajas de cambio desde $389.990' pero la caja más barata del carrusel es la SX4 a $294.990.",
-      "origen": "sesiones anteriores: sesion:session_01J98esJKy9G1jUJspf94JjE",
-      "sesion_original": "session_01J98esJKy9G1jUJspf94JjE",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P1",
-      "impacto": "alto",
-      "estado": "pendiente",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 docs/anuncios/anuncios-meta.md:78 sigue con 'desde $389.990'; último cambio del archivo commit dd8c363 (8-12)"
-      ],
-      "criterio_aceptacion": "anuncios-meta.md lista los videos finales con su ruta, textos y links verificados, y el título del anuncio 2 coincide con precios actuales del sitio.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Verificar precios actuales con SELECT y reescribir anuncios-meta.md con los anuncios 5 a 11b.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
       "intentos": 0,
       "ids_relacionados": []
     },
@@ -5494,5 +5470,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T03:15:55.751Z"
+  "actualizado": "2026-12-10T03:21:52.927Z"
 }
