@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:30 UTC · activas 201 · archivadas 80
+> Actualizado: 2026-12-10 01:35 UTC · activas 202 · archivadas 80
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -11,7 +11,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 |---|---|---|---|---|---|---|
 | SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Presentarle a Emir la lista para que conteste sí o no por número y proponerle ocultar #1107 mientras tanto. | Respuesta de Emir. |
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
-| SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | requiere_seguimiento | A |  |  |
+| SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | parcial | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Conciliación contra caja: la caja real está fuera de este proyecto (requiere export o acceso de Emir). |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
 | SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
 | SV-0145 | inventario | Publicar la limpieza P0 de páginas fijas que sigue solo en la rama | pendiente_despliegue | B | Pedir a Emir aprobación para unir la rama a main y verificar después con curl y el guardián. | Aprobación de Emir para desplegar. |
@@ -24,7 +24,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0006 | seguridad | Confirmar que el secreto de firma de Mercado Pago está configurado (D4) | requiere_aprobacion | B |  | Solo Emir puede verlo en Supabase → Edge Functions → Secrets (sin pegar el valor) |
 | SV-0007 | seguridad | Aplicar la migración 20261210 que corrige permisos de crm_merge_customers (D5) | requiere_aprobacion | B | Pedir a Emir aprobación y aplicar la migración; repetir la prueba negativa. |  |
 | SV-0008 | web | Mergear PR #4 a main (build por lista permitida, tarjetas fantasma, fotos ECU, CI y motor SAVI) (D6) | requiere_aprobacion | B |  |  |
-| SV-0009 | seguridad | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | pendiente | A | Consultar la configuración de build/repositorio del sitio con el MCP de Netlify |  |
+| SV-0009 | seguridad | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | parcial | A | Emir abre en Netlify: Project configuration > Build & deploy > Continuous deployment > Repository. Si dice 'Netlify GitHub App' (o aparece 'Manage repository' > 'Configure the Netlify app on GitHub') y la app tiene acceso al repo, privatizar no corta los deploys. Si usa deploy key u OAuth antiguo: primero 'Link to a different repository' con la app. |  |
 | SV-0010 | seguridad | Hacer privado el repositorio de GitHub (D7) | requiere_aprobacion | B |  |  |
 | SV-0012 | inventario | Preparar en la rama el modo "Consultar disponibilidad" para piezas montadas (en_vehiculo): sin pago inmediato y CTA por WhatsApp | probada | A | Desplegar con el PR #4 (B). Activarlo es SV-0013 (decisión de Emir). |  |
 | SV-0013 | inventario | Publicar el modo consulta para las 738 piezas montadas (D9) | requiere_aprobacion | B | Para activar (cuando Emir apruebe): 1) en cart.js poner montadas: 'consulta'; 2) crear el secreto VENDER_MONTADAS=false en Supabase; 3) desplegar webpay-create-transaction y mp-create-preference; 4) desplegar el sitio. Para revertir: borrar el secreto y volver a 'pago'. |  |
@@ -99,6 +99,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0019 | pagos | Verificar en documentación oficial de Transbank la vigencia del token Webpay frente a la reserva de 10 minutos | pendiente | A | Buscar en la documentación oficial de Transbank (Webpay Plus REST) el tiempo de expiración |  |
 | SV-0020 | inventario | Diagnosticar las 222 piezas activas con stock >1 que suelen ser únicas por auto | pendiente | A | SQL de solo lectura agrupando por vehiculo_id y categoría |  |
 | SV-0021 | inventario | Detectar duplicados de piezas en todo el inventario (mismo auto, mismo nombre, distinto prefijo de SKU) | pendiente | A | Generalizar la consulta del caso CEL12/CEL0813 a todos los vehículos |  |
+| SV-0282 | pagos | Excluir pedidos de prueba de la vista de ventas (v_ventas) | probada | A | Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36). |  |
 
 ## P2
 

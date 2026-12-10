@@ -227,13 +227,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado."
+      ],
       "criterio_aceptacion": "Evidencia del tipo de vinculación Netlify↔GitHub y de que soporta repos privados",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Consultar la configuración de build/repositorio del sitio con el MCP de Netlify",
+      "actualizado": "2026-12-10T01:31:12.883Z",
+      "siguiente_accion": "Emir abre en Netlify: Project configuration > Build & deploy > Continuous deployment > Repository. Si dice 'Netlify GitHub App' (o aparece 'Manage repository' > 'Configure the Netlify app on GitHub') y la app tiene acceso al repo, privatizar no corta los deploys. Si usa deploy key u OAuth antiguo: primero 'Link to a different repository' con la app.",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -1249,18 +1251,19 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "requiere_seguimiento",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 completada_sin_verificar: No hay commit ni informe de conciliación. Solo hay un hallazgo puntual en el chat del 8-dic: un pedido de 90.000 pagado fuera de la web y anotado en caja."
+        "2026-12-10 completada_sin_verificar: No hay commit ni informe de conciliación. Solo hay un hallazgo puntual en el chat del 8-dic: un pedido de 90.000 pagado fuera de la web y anotado en caja.",
+        "2026-12-10 2026-12-10 Conciliación pedidos↔pagos (solo lectura, informe privado fuera del repo). Webpay: 7 pedidos AUTHORIZED, de ellos 1 sola venta web real (#56, $60.000, 18-nov, sin registro de entrega); #43 y #51 son pruebas; #25/#30/#31/#36 (misma pieza GRANOM-001, 4×$29.990, 2-3 sep, sin detalle de Transbank) probablemente pruebas en integración: sin verificar. Mercado Pago: 16 pending ($1.619.870) sin mp_payment_id; 7 sin ítems (pruebas de junio); #57 calza con la venta pagada fuera de la web. v_ventas suma $551.010 e incluye $121.010 de pruebas/dudosos. Caja: ventas_equipo y crm_payments vacías; la caja real no está en este proyecto."
       ],
       "criterio_aceptacion": "Tarea #76 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T01:32:45.223Z",
+      "siguiente_accion": "Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario.",
+      "bloqueos": "Conciliación contra caja: la caja real está fuera de este proyecto (requiere export o acceso de Emir).",
       "resultado": "",
-      "verificado": false,
+      "verificado": true,
       "intentos": 0,
       "ids_relacionados": [
         "T76"
@@ -5420,7 +5423,33 @@
       "actualizado": "2026-12-10T01:16:07.531Z",
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
+    },
+    {
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Excluir pedidos de prueba de la vista de ventas (v_ventas)",
+      "descripcion": "v_ventas cuenta como venta todo pedido completed, incluidas pruebas de Webpay (integración, SKU QA-/TBK-PRUEBA y casos dudosos). Infla tableros y metas.",
+      "origen": "conciliación SV-0099 2026-12-10",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "A",
+      "criterio_aceptacion": "Migración en la rama que marca pruebas (columna es_prueba o regla por ambiente/SKU) y v_ventas las excluye; prueba en Postgres local; aplicar en producción queda para Emir (B).",
+      "siguiente_accion": "Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36).",
+      "ids_relacionados": [
+        "SV-0099"
+      ],
+      "id": "SV-0282",
+      "estado": "probada",
+      "actualizado": "2026-12-10T01:35:10.903Z",
+      "evidencia": [
+        "2026-12-10 2026-12-10 Migración supabase/migrations/20261210c_v_ventas_sin_pruebas.sql (columna orders.es_prueba + v_ventas excluye es_prueba, ambiente integración y SKU QA-/TBK-PRUEBA; mismas columnas, security_invoker y permisos). Prueba supabase/tests/v_ventas/run.sh en Postgres 16 local: 7/7; sin la migración falla. Simulación de solo lectura en producción: saca #43 y #51 ($1.050); los 4 pedidos dudosos de septiembre ($119.960) siguen contando hasta que Emir los confirme y se marquen es_prueba."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-10",
+      "verificado": true
     }
   ],
-  "actualizado": "2026-12-10T01:30:46.959Z"
+  "actualizado": "2026-12-10T01:35:10.903Z"
 }

@@ -137,10 +137,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0013",
-    "texto": "Para activar (cuando Emir apruebe): 1) en cart.js poner montadas: 'consulta'; 2) crear el secreto VENDER_MONTADAS=false en Supabase; 3) desplegar webpay-create-transaction y mp-create-preference; 4) desplegar el sitio. Para revertir: borrar el secreto y volver a 'pago'.",
-    "cuando": "2026-12-10T01:30:46.962Z",
+    "tarea": "SV-0282",
+    "texto": "Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36).",
+    "cuando": "2026-12-10T01:35:10.908Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T01:30:46.992Z"
+  "actualizado": "2026-12-10T01:35:10.943Z"
 }
