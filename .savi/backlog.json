@@ -460,13 +460,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 fuente oficial leída: https://www.transbankdevelopers.cl/documentacion/webpay-plus. Textual: 'una vez invocado este método [Crear una transacción], el token que es entregado tiene un periodo reducido de vida de 5 minutos, posterior a esto el token es caducado y no podrá ser utilizado en un pago' y 'en producción el tiempo es de 4 minutos y en integración es de 10 minutos' (formulario; después la transacción se aborta). Peor caso en producción: 5 + 4 = 9 min, menor que la reserva de 10 min, así que no se cambia el valor. Un pago que llega con la reserva vencida lo cubre descontar_stock_pedido (vuelve a revisar el stock, motivo pagado_sin_stock). Cambio: solo el comentario con la fuente en webpay-create-transaction/index.ts. Pruebas: run_webpay.sh 24/24 OK con MOTOR=0 y MOTOR=1; guardian OK."
+      ],
       "criterio_aceptacion": "Fuente oficial citada; minutos de reserva ajustados si corresponde",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Buscar en la documentación oficial de Transbank (Webpay Plus REST) el tiempo de expiración",
+      "actualizado": "2026-12-10T12:28:49.568Z",
+      "siguiente_accion": "Nada más en código. Se despliega junto con el motor de reservas (nivel B, decisión de Emir).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -5546,5 +5548,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T05:44:47.175Z"
+  "actualizado": "2026-12-10T12:28:49.569Z"
 }

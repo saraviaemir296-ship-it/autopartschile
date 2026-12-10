@@ -1,31 +1,15 @@
 {
   "modo": "activo",
-  "reclamos": {},
+  "reclamos": {
+    "SV-0019": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T05:45:34.593Z",
+      "latido": "2026-12-10T05:53:49.400Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    }
+  },
   "checkpoints": [
-    {
-      "cuando": "2026-12-10T04:31:56.336Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0173",
-      "nota": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe)."
-    },
-    {
-      "cuando": "2026-12-10T04:33:14.361Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0173",
-      "nota": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe)."
-    },
     {
       "cuando": "2026-12-10T04:42:31.100Z",
       "evento": "fin:other",
@@ -163,13 +147,36 @@
       ],
       "tarea": "SV-0234",
       "nota": "Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte)."
+    },
+    {
+      "cuando": "2026-12-10T05:53:49.398Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "8f956fe",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/functions/webpay-create-transaction/index.ts"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron."
+    },
+    {
+      "cuando": "2026-12-10T12:28:37.578Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "8f956fe",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0234",
-    "texto": "Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron.",
-    "cuando": "2026-12-10T05:44:47.180Z",
+    "tarea": "SV-0019",
+    "texto": "Nada más en código. Se despliega junto con el motor de reservas (nivel B, decisión de Emir).",
+    "cuando": "2026-12-10T12:28:49.578Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T05:44:47.180Z"
+  "actualizado": "2026-12-10T12:28:49.578Z"
 }

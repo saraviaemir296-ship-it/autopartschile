@@ -4,8 +4,12 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 
-// Minutos que la pieza queda reservada para este pago (propuesta operativa; verificar contra el
-// tiempo máximo del formulario de Webpay antes de desplegar).
+// Minutos que la pieza queda reservada para este pago. Verificado el 10-12-2026 en
+// transbankdevelopers.cl/documentacion/webpay-plus: el token vive 5 minutos desde "Crear una
+// transacción" y el formulario de Webpay dura 4 minutos en producción (10 en integración).
+// Peor caso en producción: 5 + 4 = 9 minutos; 10 deja un minuto para el retorno y el commit.
+// Si el pago llega después de que vence la reserva, descontar_stock_pedido revisa el stock otra vez
+// (motivo "pagado_sin_stock"). No bajar de 10 sin revisar de nuevo esa página.
 const WEBPAY_RESERVA_MINUTOS = 10;
 
 /**
