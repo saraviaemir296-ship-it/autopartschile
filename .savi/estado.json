@@ -7,6 +7,12 @@
       "latido": "2026-12-10T05:53:49.400Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
+    },
+    "SV-0251": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T12:29:07.511Z",
+      "latido": "2026-12-10T12:29:07.511Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
@@ -173,10 +179,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0019",
-    "texto": "Nada más en código. Se despliega junto con el motor de reservas (nivel B, decisión de Emir).",
-    "cuando": "2026-12-10T12:28:49.578Z",
+    "tarea": "SV-0251",
+    "texto": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209.",
+    "cuando": "2026-12-10T12:35:56.539Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T12:28:49.578Z"
+  "actualizado": "2026-12-10T12:35:56.539Z"
 }

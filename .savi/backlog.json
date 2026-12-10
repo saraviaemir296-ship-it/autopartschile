@@ -4564,16 +4564,17 @@
       "fecha_origen": "2026-10-04",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "pendiente_despliegue",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 netlify.toml:11-21 en main (301 con misma ruta); admin/promo-auto.js:136 en main imprime 'autopartschile.cl' en la imagen; img/autos/desarme-suzuki-sx4-azul-m16a-16-4x2-mecanico-2006-2015-s1-t.webp en main muestra marca AUTOPARTSCHILE",
-        "2026-12-10 2026-12-10 commit e2413cc: promo-auto.js (pie y logo desarmaduria-saravia.svg), apc-marca-agua.js, disenador.html y whatsapp.html con desarmaduriasaravia.cl; render de prueba en Chromium OK."
+        "2026-12-10 2026-12-10 commit e2413cc: promo-auto.js (pie y logo desarmaduria-saravia.svg), apc-marca-agua.js, disenador.html y whatsapp.html con desarmaduriasaravia.cl; render de prueba en Chromium OK.",
+        "2026-12-10 2026-12-10 (1) Fotos del SX4 azul (vehículo 23, 5 fotos .jpg con sus -m.webp y -t.webp): recortadas a la franja del auto y el título (900x770). Se quitan el logo AutopartsChile y el pie autopartschile.cl; también un horario 09:30-18:30 / sáb 10:00-16:00 que contradice la web (Lun-Vie 10:00-18:00 / Sáb 10:00-15:30). No se agregó ningún dato, revisado a ojo. Los originales en storage traen la misma plantilla. Mismos nombres de archivo, así que la base no cambia. (2) Migración 20261210e_dominio_nuevo_en_funciones.sql y su rollback: 14 funciones de producción escriben autopartschile.cl 23 veces (cotizador, cerrador, publicador, grupos, recuperador de pagos, redes, semáforo, alta de empleados). Se reemplaza por desarmaduriasaravia.cl con su propia definición; sin cambios de lógica. Probado en Postgres 16 local con funciones de prueba: reemplazo exacto, permisos, SECURITY DEFINER y search_path intactos, función fuera de la lista sin tocar, segunda corrida 0 cambios y rollback idéntico byte a byte. md5 de prod anotados en el rollback. NO aplicada en producción. (3) Las edge functions mantienen el dominio viejo como origen permitido a propósito. (4) Quedan otras ~22 fotos con la plantilla vieja: SV-0290. build-public OK y guardian OK."
       ],
       "criterio_aceptacion": "Ninguna pieza visible al cliente (imágenes promo, fotos de autos en desarme, textos) muestra autopartschile.cl como marca principal.",
-      "actualizado": "2026-12-10T02:50:41.374Z",
-      "siguiente_accion": "Quedan fuera del código: foto publicada del SX4 azul con logo antiguo, texto del publicador en cerrador_mensaje (base de datos) y perfiles externos (SV-0209). page_url con dominio antiguo se mantiene por restricción de la tabla.",
+      "actualizado": "2026-12-10T12:35:56.532Z",
+      "siguiente_accion": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5546,7 +5547,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "marketing",
+      "titulo": "Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan",
+      "descripcion": "Revisión del 10-12: unas 22 fotos en img/ conservan la plantilla vieja (logo AutopartsChile arriba y pie autopartschile.cl con un horario 09:30-18:30 / sáb 10:00-16:00 distinto al de la web, Lun-Vie 10:00-18:00 / Sáb 10:00-15:30). Autos: SX4 Crossover (img/autos/repuestos-suzuki-sx4-crossover-m16a-2006-2015-s1..s4 y desarme-suzuki-sx4-crossover-...-automatico-s1), Celerio (img/autos/repuestos-suzuki-celerio-k10b-2008-2014-s3, img/repuestos/suzuki-celerio-k10b-azul-2.jpg), Vitara (img/repuestos/WhatsApp Image 2026-08-29 ...), Santa Fe (img/repuestos/sfe_1,3,4,5,7,9,10,11), S-Cross (scr_5), Alto K10 (k10f_7), Alto 800 2022, Dzire 2013, SX4 hatchback, polea Celerio. Cada diseño es distinto: recortar a mano, foto por foto, sin agregar datos. La foto del local (img/local/interior-local-saravia.jpg) es un letrero físico real: no se toca. El SX4 azul ya se hizo en SV-0251.",
+      "origen": "SV-0251 revisión 2026-12-10",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "pendiente",
+      "nivel": "A",
+      "criterio_aceptacion": "Las fotos en uso en la web (verificar en products.images, vehiculos.images y HTML) no muestran autopartschile.cl ni el horario contradictorio; recorte verificado visualmente; build OK.",
+      "siguiente_accion": "Cruzar la lista con las URLs en uso (base y HTML) y recortar primero las que se ven en la web.",
+      "id": "SV-0290",
+      "actualizado": "2026-12-10T12:35:24.971Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T12:28:49.569Z"
+  "actualizado": "2026-12-10T12:35:56.532Z"
 }

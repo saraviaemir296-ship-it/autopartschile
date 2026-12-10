@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 12:28 UTC · activas 205 · archivadas 84
+> Actualizado: 2026-12-10 12:35 UTC · activas 206 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -114,7 +114,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0273 | gruas | Animación de seguimiento del conductor probada solo en página de prueba | bloqueada | A | Revisarlo en el primer servicio real con seguimiento. | Espera un servicio real en curso para probarla. |
 | SV-0264 | gruas | Foto de la grúa NJ-812 sin publicar (deploy de Vercel fallido) | pendiente_despliegue | B | Confirmar con Emir si sigue queriendo publicarla y, con su permiso, redesplegar o revisar el acceso de Vercel. | Acceso al PC del dueño o a Vercel; el dueño detuvo el reintento. |
 | SV-0265 | gruas | Adjunto 'Revisa si están estas cosas' que no se pudo descargar | bloqueada | A | Pedir a Emir que reenvíe la imagen o la lista en texto. | Reenvío del adjunto por parte del dueño. |
-| SV-0251 | web | Migración AutopartsChile a Desarmaduría Saravia: restos del dominio antiguo | parcial | A | Quedan fuera del código: foto publicada del SX4 azul con logo antiguo, texto del publicador en cerrador_mensaje (base de datos) y perfiles externos (SV-0209). page_url con dominio antiguo se mantiene por restricción de la tabla. |  |
+| SV-0251 | web | Migración AutopartsChile a Desarmaduría Saravia: restos del dominio antiguo | pendiente_despliegue | A | Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209. |  |
 | SV-0151 | crm | Versionar en main el esquema del CRM ya aplicado en producción | pendiente | A | Traer los archivos a la rama de trabajo, comparar con las definiciones de producción (los nombres 02a/02b difieren) y anotar diferencias. |  |
 | SV-0197 | otro | Revisión legal de garantías y política única de garantía | requiere_aprobacion | B | Preparar para Emir las dos versiones en conflicto y las cláusulas a revisar. | Decisión de Emir y revisión legal. |
 | SV-0199 | crm | Cotizador: PDF de cotización y datos de transferencia | pendiente | B | Confirmar con Emir si sigue siendo prioridad y pedir los datos de transferencia (por el panel, no por chat). | Datos de transferencia de Emir. |
@@ -174,6 +174,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0241 | meta_ads | Calcular costo máximo por venta según margen antes de escalar anuncios | requiere_aprobacion | B | Preguntar al dueño si quiere el cálculo y pedir márgenes por categoría. | Datos de margen del dueño; el repo es público. |
 | SV-0281 | web | Hallazgos R1-R10 de la revisión del 9-dic corregidos en la rama: validar al desplegar el PR #4 | pendiente_despliegue | B | Al aprobar el PR #4, verificar los 9 puntos en producción |  |
 | SV-0284 | web | Textos del buscador y del catálogo en usted | pendiente_despliegue | B | Se publica con el PR #4 cuando Emir apruebe el merge. |  |
+| SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | pendiente | A | Cruzar la lista con las URLs en uso (base y HTML) y recortar primero las que se ven en la web. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 
 ## P3
