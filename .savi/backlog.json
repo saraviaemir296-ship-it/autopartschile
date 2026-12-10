@@ -19,8 +19,8 @@
       ],
       "evidencia": [],
       "criterio_aceptacion": "Checkout en producción ofrece solo Webpay; verificado en el sitio",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Emir aprueba → publicar el interruptor preparado en SV-0002",
+      "actualizado": "2026-12-10T01:09:28.861Z",
+      "siguiente_accion": "Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose.",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -38,13 +38,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 commit eb04873: interruptor window.APC_FLAGS.mp en cart.js (checkout, modal y franja); MP_ENABLED=false en mp-create-preference → 503 sin tocar base ni MP. Pruebas: mp_interruptor_test 6/6 y mp_legacy_netlify_test 5/5 (fallan contra la versión anterior); Playwright: con mp=false no hay botón MP y el envío por defecto va a webpay-create-transaction; con mp=true no cambia nada. Guardian OK."
+      ],
       "criterio_aceptacion": "Con el interruptor apagado el checkout solo ofrece Webpay y el servidor rechaza crear preferencias MP; pruebas del checkout pasan; Deploy Preview verificado",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Ubicar el botón MP en checkout.html/checkout.js y la creación de preferencia; agregar bandera única",
+      "actualizado": "2026-12-10T01:09:28.820Z",
+      "siguiente_accion": "Queda para D1 (SV-0001): poner mp:false en cart.js, crear el secreto MP_ENABLED=false, desplegar mp-create-preference y corregir los textos fijos que nombran MP (faq, metodos-de-pago, como-comprar, oferta, index, envios, privacidad, funciones repuesto/modelo/marca/llms-full).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -592,5 +594,5 @@
       "verificado": true
     }
   ],
-  "actualizado": "2026-12-10T00:59:35.859Z"
+  "actualizado": "2026-12-10T01:09:28.861Z"
 }

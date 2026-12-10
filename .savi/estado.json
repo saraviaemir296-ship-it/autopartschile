@@ -1,6 +1,13 @@
 {
   "modo": "activo",
-  "reclamos": {},
+  "reclamos": {
+    "SV-0002": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T01:04:58.650Z",
+      "latido": "2026-12-10T01:04:58.651Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    }
+  },
   "checkpoints": [
     {
       "cuando": "2026-12-10T01:02:16.094Z",
@@ -72,8 +79,51 @@
       ],
       "tarea": null,
       "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:07:02.074Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "2f81aca",
+      "modificados": [
+        "savi/estado.json",
+        "cart.js",
+        "checkout.html",
+        "checkout.js",
+        "js/apc-pagos.js",
+        "supabase/functions/mp-create-preference/index.ts",
+        "supabase/functions/_tests/mp_interruptor_test.mjs"
+      ],
+      "tarea": "SV-0002",
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:08:53.356Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "2f81aca",
+      "modificados": [
+        "savi/estado.json",
+        ".savi/tests/run.js",
+        "cart.js",
+        "checkout.html",
+        "checkout.js",
+        "js/apc-pagos.js",
+        "supabase/functions/mp-create-preference/index.ts",
+        "supabase/migrations/20261210b_reserva_stock_provisional.sql",
+        "supabase/functions/_tests/mp_interruptor_test.mjs"
+      ],
+      "tarea": "SV-0002",
+      "nota": null
     }
   ],
-  "siguiente_accion": null,
-  "actualizado": "2026-12-10T01:04:36.999Z"
+  "siguiente_accion": {
+    "tarea": "SV-0001",
+    "texto": "Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose.",
+    "cuando": "2026-12-10T01:09:28.862Z",
+    "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
+  },
+  "actualizado": "2026-12-10T01:09:28.862Z"
 }
