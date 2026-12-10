@@ -122,7 +122,15 @@ reset(); db.products[0].condicion = "nuevo";
 await enviarConfirmacion(supabase, 7, "webpay");
 ok(/CIAZ-ECU-CF\) — nuevo/.test(sent[0].htmlContent), "pieza marcada nueva en la ficha → el correo dice nuevo (art. 14)");
 reset(); await enviarConfirmacion(supabase, 7, "webpay");
-ok(/CIAZ-ECU-CF\) — usado/.test(sent[0].htmlContent), "sin condición en la ficha → usado");
+ok(/CIAZ-ECU-CF\) — condición según la ficha publicada \(no registrada en el pedido\)/.test(sent[0].htmlContent) && !/CIAZ-ECU-CF\) — usado/.test(sent[0].htmlContent),
+   "sin condición verificada → no se supone «usado»; se dice que no está registrada");
+reset(); db.products[0].condicion = "usado";
+await enviarConfirmacion(supabase, 7, "webpay");
+ok(/CIAZ-ECU-CF\) — usado/.test(sent[0].htmlContent), "ficha marcada usada → el correo dice usado");
+reset(); db.products[0].condicion = "nuevo"; db.order_items[0].metadata = { instantanea: { condicion: "usado" } };
+await enviarConfirmacion(supabase, 7, "webpay");
+ok(/CIAZ-ECU-CF\) — usado/.test(sent[0].htmlContent), "la instantánea del pedido manda sobre la ficha actual (cambios posteriores no alteran la venta)");
+delete db.order_items[0].metadata;
 
 console.log(fail ? `\n${fail} FALLAS` : "\nTodo OK");
 process.exit(fail ? 1 : 0);

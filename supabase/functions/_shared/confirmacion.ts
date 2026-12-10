@@ -107,13 +107,24 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
     if (claimErr || !claim || claim.length === 0) return "en_curso";
 
     const { data: cust } = await supabase.from("customers").select("email").eq("id", order.customer_id).single();
-    const { data: items } = await supabase.from("order_items").select("sku, name, quantity, unit_price, total_price").eq("order_id", orderId);
-    // Condición por pieza: "nuevo" solo si la ficha lo dice en products.condicion; si no, usado (art. 14: se informa expresamente).
+    const { data: items } = await supabase.from("order_items").select("sku, name, quantity, unit_price, total_price, metadata").eq("order_id", orderId);
+    // Condición por pieza: primero la instantánea guardada en el pedido (order_items.metadata.instantanea);
+    // si no existe, products.condicion. Nunca se supone "usado": si no hay dato verificado se dice que no está registrada.
     const skus = (items ?? []).map((i) => i.sku).filter(Boolean);
     const condPorSku: Record<string, string> = {};
-    if (skus.length) {
-      const { data: prods } = await supabase.from("products").select("sku, condicion").in("sku", skus);
-      for (const pr of prods ?? []) condPorSku[pr.sku] = /^nuev/i.test(String(pr.condicion ?? "")) ? "nuevo" : "usado";
+    for (const i of items ?? []) {
+      const c = (i as { metadata?: { instantanea?: { condicion?: string } } }).metadata?.instantanea?.condicion;
+      if (c && c !== "no_informada") condPorSku[i.sku] = c;
+    }
+    const faltan = skus.filter((k) => !condPorSku[k]);
+    if (faltan.length) {
+      const { data: prods } = await supabase.from("products").select("sku, condicion").in("sku", faltan);
+      for (const pr of prods ?? []) {
+        const c = String(pr.condicion ?? "").trim().toLowerCase();
+        if (/^nuev/.test(c)) condPorSku[pr.sku] = "nuevo";
+        else if (/^usad/.test(c)) condPorSku[pr.sku] = "usado";
+        else if (/^reacond|^refacc/.test(c)) condPorSku[pr.sku] = "reacondicionado";
+      }
     }
     const aceptadas = notes.condiciones as { version?: string; registradas_at?: string } | undefined;
 
@@ -122,7 +133,7 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
       final = { ...reservando, estado: "error", error: "pedido sin correo" };
     } else {
       const pesos = (n: unknown) => "$" + Number(n ?? 0).toLocaleString("es-CL");
-      const filas = (items ?? []).map((i) => `<tr><td>${esc(i.name)} (SKU ${esc(i.sku)}) — ${condPorSku[i.sku] ?? "usado"}</td><td>${esc(i.quantity)}</td><td>${pesos(i.unit_price)}</td><td>${pesos(i.total_price)}</td></tr>`).join("");
+      const filas = (items ?? []).map((i) => `<tr><td>${esc(i.name)} (SKU ${esc(i.sku)}) — ${condPorSku[i.sku] ?? "condición según la ficha publicada (no registrada en el pedido)"}</td><td>${esc(i.quantity)}</td><td>${pesos(i.unit_price)}</td><td>${pesos(i.total_price)}</td></tr>`).join("");
       const version = aceptadas?.version && CONDICIONES[aceptadas.version] ? aceptadas.version : CONDICIONES_VERSION;
       const fechaCompra = new Date(order.created_at).toLocaleString("es-CL", { timeZone: "America/Santiago" });
       const despacho = order.delivery_method === "home_delivery" ? `Despacho a domicilio${order.carrier ? " (" + esc(order.carrier) + ")" : ""}: ${pesos(order.shipping)}` : "Retiro en Av. Lo Blanco 1072, La Pintana, coordinando día y hora por WhatsApp";
