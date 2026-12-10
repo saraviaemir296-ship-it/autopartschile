@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 03:21 UTC · activas 202 · archivadas 84
+> Actualizado: 2026-12-10 03:31 UTC · activas 202 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -82,7 +82,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0171 | web | El catálogo muestra piezas con stock 0 y hay motores F8D repetidos | requiere_aprobacion | B | Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4. | Cambio de inventario real y despliegue requieren aprobación de Emir. |
 | SV-0172 | inventario | Textos de garantía de piezas eléctricas en la base (206 fichas) | parcial | B | Preparar un UPDATE revisado (solo texto) y pedir aprobación a Emir. | Aprobación de Emir para escribir en la base. |
 | SV-0173 | savi | Corregir los hallazgos de la revisión del seguimiento, cerrador y freno de gasto de IA | pendiente | A | Implementar las correcciones en la rama, corregir la ruta de rollback de la línea 35 (el archivo ya está en supabase/rollback) y pedir aprobación para aplicar. | Aprobación de Emir para aplicar migraciones y desplegar. |
-| SV-0236 | meta_ads | Revisar camino de compra en celular para cada link de anuncio con utm | pendiente | A | Recorrer con Playwright cada link utm de anuncios-meta.md hasta el checkout. |  |
+| SV-0236 | meta_ads | Revisar camino de compra en celular para cada link de anuncio con utm | pendiente_despliegue | B | Desplegar con el PR #4 (aprobación de Emir) y correr node scripts/e2e/anuncios_links_e2e.js contra producción. |  |
 | SV-0011 | seguridad | Activar protección de contraseñas filtradas en Supabase Auth (D8) | requiere_aprobacion | B |  |  |
 | SV-0016 | inventario | Conteo físico de 4 piezas probablemente duplicadas (CEL0813-012, CEL12-021, CEL12-010, CEL12-007) (D11) | requiere_aprobacion | B |  | Requiere conteo físico en el taller |
 | SV-0230 | marketing | Editar anuncios 12 y 13 con las tomas reales del patio | bloqueada | A | Preguntar al dueño si grabó las tomas de tomas-manana.md y pedir que las mande como documento sin comprimir. | Faltan las grabaciones del dueño en el patio. |
@@ -91,7 +91,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | requiere_seguimiento | A | Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió. |  |
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
-| SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | pendiente | A | Revisar columnas reales de price_history y quién actualiza precios hoy |  |
+| SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
 | SV-0019 | pagos | Verificar en documentación oficial de Transbank la vigencia del token Webpay frente a la reserva de 10 minutos | pendiente | A | Buscar en la documentación oficial de Transbank (Webpay Plus REST) el tiempo de expiración |  |
 | SV-0020 | inventario | Diagnosticar las 222 piezas activas con stock >1 que suelen ser únicas por auto | pendiente | A | SQL de solo lectura agrupando por vehiculo_id y categoría |  |

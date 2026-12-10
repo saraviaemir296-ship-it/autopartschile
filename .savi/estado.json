@@ -191,10 +191,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0232",
-    "texto": "Emir: confirmar si entra un auto a desarme cada semana (si no, quitar 'Desarme semanal' de 11 y 11b) y la nota actual de Google.",
-    "cuando": "2026-12-10T03:21:52.931Z",
+    "tarea": "SV-0015",
+    "texto": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger).",
+    "cuando": "2026-12-10T03:31:27.424Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T03:21:52.967Z"
+  "actualizado": "2026-12-10T03:31:27.452Z"
 }

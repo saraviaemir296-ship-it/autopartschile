@@ -362,13 +362,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "medio",
-      "estado": "pendiente",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 commit 4a89e0f: supabase/migrations/20261210d_historial_precios.sql + rollback + supabase/tests/historial_precios (16/16 OK en Postgres 16 local, idempotente, rollback conserva filas; mutación del umbral a 60% → 3 FALLA). Producción revisada con SELECT: price_history 0 filas y sin uso en el código; tablas de postgres sin FORCE RLS; ninguna función automática escribe price_sale (precio-mercado solo propone), así que los avisos solo saldrán de cambios hechos en los paneles."
+      ],
       "criterio_aceptacion": "Migración idempotente probada en Postgres local: cada cambio de price_sale deja fila en price_history con quién/cuándo; alerta si cambia >30%",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Revisar columnas reales de price_history y quién actualiza precios hoy",
+      "actualizado": "2026-12-10T03:31:27.419Z",
+      "siguiente_accion": "Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -4213,15 +4215,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 sin evidencia"
+        "2026-12-10 sin evidencia",
+        "2026-12-10 2026-12-10 scripts/e2e/anuncios_links_e2e.js (iPhone 13, sin pagar, escrituras y analítica cortadas). Producción: 89/92, los 3 links de catálogo perdían utm_campaign porque apc-store.js reescribía la URL con replaceState. Commit 9f0f705 conserva utm_*/fbclid/gclid y no registra como búsqueda el q del anuncio (prueba con versión vieja vs nueva: utm null→cremalleras; search_logs al cargar ['caja de cambios']→[] solo con utm). Deploy Preview: 92/92. Links generales cambiados a búsqueda q= porque las categorías abrían con bomba de embrague, llantas y caja de fusibles."
       ],
       "criterio_aceptacion": "Documento con cada link de anuncio probado hasta checkout (sin pagar) y problemas anotados o corregidos.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Recorrer con Playwright cada link utm de anuncios-meta.md hasta el checkout.",
+      "actualizado": "2026-12-10T03:28:37.247Z",
+      "siguiente_accion": "Desplegar con el PR #4 (aprobación de Emir) y correr node scripts/e2e/anuncios_links_e2e.js contra producción.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -5470,5 +5473,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T03:21:52.927Z"
+  "actualizado": "2026-12-10T03:31:27.420Z"
 }
