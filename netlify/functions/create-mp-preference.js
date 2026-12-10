@@ -27,5 +27,5 @@ exports.handler = async function (event) {
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(sku)) {
     return redirect(WHATSAPP + encodeURIComponent('Hola, quiero comprar un repuesto. ¿Me ayudan con el pago?'));
   }
-  return redirect(SITE_URL + '/producto.html?sku=' + encodeURIComponent(sku));
+  return redirect(SITE_URL + '/producto?sku=' + encodeURIComponent(sku));
 };

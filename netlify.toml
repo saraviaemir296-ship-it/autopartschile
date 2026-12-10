@@ -225,15 +225,378 @@
   status = 200
   force = true
 
-# Unifica la convención de URLs: toda pagina.html redirige 301 a /pagina (URL limpia),
-# que es la que usa toda la navegación interna del sitio (menú, footer, cards).
-# 'force = true' es necesario porque sin él Netlify prioriza servir el archivo
-# estático existente en vez de aplicar el redirect. Sin esta regla, /pagina.html
-# y /pagina podían quedar como dos URLs cacheadas por separado sirviendo
-# contenido desincronizado entre sí (confirmado en catalogo.html vs catalogo).
+# Variantes .html de las páginas indexables: 301 explícito a la URL limpia (SV-0186, 10-12-2026).
+# La regla genérica "/*.html" -> "/:splat" no funcionaba: Netlify solo acepta el splat al final de la ruta,
+# así que /catalogo.html respondía 200 con canónica a /catalogo y Search Console lo reportaba como
+# "página alternativa con etiqueta canónica adecuada". Netlify pasa la query al destino (/producto.html?sku=X
+# llega a /producto?sku=X). /cotizacion.html y /vehiculo.html?slug= tienen su propia regla más arriba.
+# Las páginas noindex (pago-*, checkout, cuenta, oferta, fb-img, 404) no se tocan: no compiten en Google y
+# el retorno de las pasarelas de pago no debe pasar por un salto extra.
+# Al agregar una página nueva a la raíz, agregue su regla aquí: el guardián (scripts/guardian/rules.js) lo exige.
+
 [[redirects]]
-  from = "/*.html"
-  to = "/:splat"
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vehiculo.html"
+  to = "/vehiculos-en-desarme"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/catalogo.html"
+  to = "/catalogo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/como-comprar.html"
+  to = "/como-comprar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/desarmaduria-santiago.html"
+  to = "/desarmaduria-santiago"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/envios.html"
+  to = "/envios"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/garantias.html"
+  to = "/garantias"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/metodos-de-pago.html"
+  to = "/metodos-de-pago"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/opiniones.html"
+  to = "/opiniones"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/por-que-elegirnos.html"
+  to = "/por-que-elegirnos"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacidad.html"
+  to = "/privacidad"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/producto.html"
+  to = "/producto"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-chevrolet-dmax-25-2015-2020.html"
+  to = "/repuestos-chevrolet-dmax-25-2015-2020"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-chevrolet-dmax-25-cobriza.html"
+  to = "/repuestos-chevrolet-dmax-25-cobriza"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-chevrolet-spark-12-2017.html"
+  to = "/repuestos-chevrolet-spark-12-2017"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-chevrolet-tracker-18-2019-4x2.html"
+  to = "/repuestos-chevrolet-tracker-18-2019-4x2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-hyundai-santa-fe-glx-24.html"
+  to = "/repuestos-hyundai-santa-fe-glx-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-jeep-grand-cherokee-52-1997.html"
+  to = "/repuestos-jeep-grand-cherokee-52-1997"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-kia-morning-2016.html"
+  to = "/repuestos-kia-morning-2016"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-aerio-16-2008.html"
+  to = "/repuestos-suzuki-aerio-16-2008"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-aerio-16-blanco.html"
+  to = "/repuestos-suzuki-aerio-16-blanco"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-11-2008.html"
+  to = "/repuestos-suzuki-alto-11-2008"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-800-2014.html"
+  to = "/repuestos-suzuki-alto-800-2014"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-800-2016.html"
+  to = "/repuestos-suzuki-alto-800-2016"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-800-2022.html"
+  to = "/repuestos-suzuki-alto-800-2022"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-800-f8d-azul.html"
+  to = "/repuestos-suzuki-alto-800-f8d-azul"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-k10-2012.html"
+  to = "/repuestos-suzuki-alto-k10-2012"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-alto-k10-2020-gris.html"
+  to = "/repuestos-suzuki-alto-k10-2020-gris"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-2008.html"
+  to = "/repuestos-suzuki-celerio-2008"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-2012.html"
+  to = "/repuestos-suzuki-celerio-2012"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-k10b-amarillo.html"
+  to = "/repuestos-suzuki-celerio-k10b-amarillo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-k10b-azul.html"
+  to = "/repuestos-suzuki-celerio-k10b-azul"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-k10b-beige.html"
+  to = "/repuestos-suzuki-celerio-k10b-beige"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-k10b-gris.html"
+  to = "/repuestos-suzuki-celerio-k10b-gris"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-celerio-k10b-rojo.html"
+  to = "/repuestos-suzuki-celerio-k10b-rojo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-ciaz.html"
+  to = "/repuestos-suzuki-ciaz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-dzire-2013.html"
+  to = "/repuestos-suzuki-dzire-2013"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-dzire.html"
+  to = "/repuestos-suzuki-dzire"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-grand-nomade-20.html"
+  to = "/repuestos-suzuki-grand-nomade-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-ignis-13-2005.html"
+  to = "/repuestos-suzuki-ignis-13-2005"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-mastervan-g13b-1.html"
+  to = "/repuestos-suzuki-mastervan-g13b-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-mastervan-g13b-2.html"
+  to = "/repuestos-suzuki-mastervan-g13b-2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-scross-glx-16.html"
+  to = "/repuestos-suzuki-scross-glx-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-scross.html"
+  to = "/repuestos-suzuki-scross"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-spresso.html"
+  to = "/repuestos-suzuki-spresso"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-14-japones-2015.html"
+  to = "/repuestos-suzuki-swift-14-japones-2015"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-14-k14b-plata.html"
+  to = "/repuestos-suzuki-swift-14-k14b-plata"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-15-2010.html"
+  to = "/repuestos-suzuki-swift-15-2010"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-dzire-2022.html"
+  to = "/repuestos-suzuki-swift-dzire-2022"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-glx-12-2012-2017.html"
+  to = "/repuestos-suzuki-swift-glx-12-2012-2017"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-indio.html"
+  to = "/repuestos-suzuki-swift-indio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-japones-12-2012-2017-gris.html"
+  to = "/repuestos-suzuki-swift-japones-12-2012-2017-gris"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-swift-japones-12-2017-2023.html"
+  to = "/repuestos-suzuki-swift-japones-12-2017-2023"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt.html"
+  to = "/repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-sx4-hatchback.html"
+  to = "/repuestos-suzuki-sx4-hatchback"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/repuestos-suzuki-vitara-16-2019-azul.html"
+  to = "/repuestos-suzuki-vitara-16-2019-azul"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sucursales.html"
+  to = "/sucursales"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tarjeta-saravia.html"
+  to = "/tarjeta-saravia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vehiculos-en-desarme.html"
+  to = "/vehiculos-en-desarme"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vende-tu-auto.html"
+  to = "/vende-tu-auto"
   status = 301
   force = true
 

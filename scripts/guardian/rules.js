@@ -29,6 +29,22 @@ for (const f of files) {
   if (mig && mig[1] >= '20261210') for (const msg of revisarDefiner(t)) add(f, msg);
 }
 
+// 5) URLs limpias (SV-0186): toda página indexable de la raíz necesita su 301 /pagina.html -> /pagina en netlify.toml,
+//    y los enlaces internos de las páginas públicas no apuntan a /pagina.html (Google las ve como alternativas).
+{
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  const conRegla = new Set([...toml.matchAll(/from\s*=\s*"\/([^"\/]+)\.html"/g)].map((m) => m[1]));
+  const raiz = files.filter((f) => /^[^\/]+\.html$/.test(f));
+  for (const f of raiz) {
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(t);
+    const b = f.slice(0, -5);
+    if (!noindex && !conRegla.has(b)) add(f, `página indexable sin 301 "/${b}.html" en netlify.toml`);
+    const malos = [...t.matchAll(/href="\/([a-z0-9-]+)\.html(?=["#?])/gi)].map((m) => m[1]).filter((x) => raiz.includes(x + '.html'));
+    if (malos.length) add(f, `enlace interno a /${malos[0]}.html (use /${malos[0] === 'index' ? '' : malos[0]})`);
+  }
+}
+
 function revisarDefiner(sql) {
   const out = [];
   const re = /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?(\w+)"?\s*\(/gi;

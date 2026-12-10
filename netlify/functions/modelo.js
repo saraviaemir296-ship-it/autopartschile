@@ -287,7 +287,11 @@ async function pieza(t, m) {
   const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, busco ' + t.uno.toLowerCase() + ' para Suzuki ' + (nomM || '') + '.\nN° de parte de mi pieza (o foto del padrón): \nModelo y año: ');
   const usad = t.fem ? 'usadas originales' : 'usados originales';
   const title = `${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
-  const desc = `${ps.length ? ps.length + ' ' : ''}${t.plural.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${usad}${porModelo.length && !m ? ' para ' + porModelo.slice(0, 5).map((x) => x.mm.nombre.split(' /')[0]).join(', ') : ''}. ${t.electrica ? '' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana. Consulte con foto del padrón y del número de parte de su pieza.`;
+  // Una sola pieza va en singular ("1 motor ... usado original"); la sigla ECU conserva mayúsculas.
+  const uno = ps.length === 1;
+  const nombreTipo = (uno ? t.uno : t.plural).replace(/^./, (c) => c.toLowerCase());
+  const usadN = uno ? (t.fem ? 'usada original' : 'usado original') : usad;
+  const desc = `${ps.length ? ps.length + ' ' : ''}${nombreTipo} Suzuki${m ? ' ' + nomM : ''} ${usadN}${porModelo.length && !m ? ' para ' + porModelo.slice(0, 5).map((x) => x.mm.nombre.split(' /')[0]).join(', ') : ''}. ${t.electrica ? '' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana. Consulte con foto del padrón y del número de parte de su pieza.`;
   const faq = [
     [`¿Dónde comprar ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago). ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio en ' + url.replace('https://', '') + '.' : 'Cotízalo por WhatsApp con foto del padrón y del número de parte de su pieza.'} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Los publicados van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según modelo y estado.` : 'Depende del modelo: consulte por WhatsApp con foto del padrón y del número de parte de su pieza.'],
