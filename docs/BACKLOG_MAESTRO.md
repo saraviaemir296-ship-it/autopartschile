@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 03:31 UTC · activas 202 · archivadas 84
+> Actualizado: 2026-12-10 03:38 UTC · activas 202 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -94,8 +94,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
 | SV-0019 | pagos | Verificar en documentación oficial de Transbank la vigencia del token Webpay frente a la reserva de 10 minutos | pendiente | A | Buscar en la documentación oficial de Transbank (Webpay Plus REST) el tiempo de expiración |  |
-| SV-0020 | inventario | Diagnosticar las 222 piezas activas con stock >1 que suelen ser únicas por auto | pendiente | A | SQL de solo lectura agrupando por vehiculo_id y categoría |  |
-| SV-0021 | inventario | Detectar duplicados de piezas en todo el inventario (mismo auto, mismo nombre, distinto prefijo de SKU) | pendiente | A | Generalizar la consulta del caso CEL12/CEL0813 a todos los vehículos |  |
+| SV-0020 | inventario | Diagnosticar las 222 piezas activas con stock >1 que suelen ser únicas por auto | requiere_aprobacion | B | Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe). |  |
+| SV-0021 | inventario | Detectar duplicados de piezas en todo el inventario (mismo auto, mismo nombre, distinto prefijo de SKU) | requiere_aprobacion | B | Emir: confirmar si CEL12 y CEL0813 son el mismo auto y decidir qué fichas desactivar (decisiones 1-3 y 6 del informe). |  |
 | SV-0282 | pagos | Excluir pedidos de prueba de la vista de ventas (v_ventas) | probada | A | Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36). |  |
 | SV-0283 | desarmaduria | Endurecer el registro público de cuentas del sitio | requiere_aprobacion | B | Emir elige una de las tres opciones del informe privado de SV-0177 (recomendada: la A). |  |
 

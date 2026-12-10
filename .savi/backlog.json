@@ -484,13 +484,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "medio",
-      "estado": "pendiente",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 Diagnóstico de solo lectura del 10-12: 222 piezas, 539 unidades. 209 son del SX4 SX40515, con stock exactamente igual al doble de lo que trae un auto (inyectores 8, asientos 4, 191 con stock 2) y las piezas de carrocería con color separadas en la ficha del SX4 rojo, lo que calza con 2 donantes reales y no con un error de carga. Dudas: 7 piezas 'sin VVT' con stock 2 y las bisagras con stock 8 (alcanza para 1 auto). Hay 7 piezas sin auto o de ficha genérica que hay que contar. El producto QA-WEBPAY-001 (stock 9) está excluido a propósito en todas las vistas públicas. Informe: /tmp/claude-0/-home-user-autopartschile/054597e1-9d9a-52d5-af55-b5c0eaec5a1f/scratchpad/diagnostico_inventario_duplicados_stock_2026-12-10.md"
+      ],
       "criterio_aceptacion": "Lista privada por vehículo con patrón (2 donantes reales vs error de carga) para que Emir confirme; sin modificar stock",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "SQL de solo lectura agrupando por vehiculo_id y categoría",
+      "actualizado": "2026-12-10T03:38:20.645Z",
+      "siguiente_accion": "Emir: confirmar si el SX4 azul es sin VVT y hacer el conteo físico de #280, #288, #950, #285, #275, #289/#475 y #64 (decisiones 4-5 del informe).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -508,13 +510,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "medio",
-      "estado": "pendiente",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 Diagnóstico de solo lectura del 10-12 (SELECT a products/vehiculos, sin cambios de datos). Informe privado fuera del repo: /tmp/claude-0/-home-user-autopartschile/054597e1-9d9a-52d5-af55-b5c0eaec5a1f/scratchpad/diagnostico_inventario_duplicados_stock_2026-12-10.md. Hallazgos: 4 casos de alta probabilidad de doble carga (el principal, dos fichas de vehículo del mismo modelo con 17 piezas gemelas, 15 con el mismo precio), más 3 duplicados dentro de un mismo auto y una lista de conjuntos publicados junto a sus componentes. 1 sola coincidencia exacta de nombre en todo el inventario vivo."
+      ],
       "criterio_aceptacion": "Lista privada de pares probables con evidencia; ninguna modificación de datos",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Generalizar la consulta del caso CEL12/CEL0813 a todos los vehículos",
+      "actualizado": "2026-12-10T03:38:20.601Z",
+      "siguiente_accion": "Emir: confirmar si CEL12 y CEL0813 son el mismo auto y decidir qué fichas desactivar (decisiones 1-3 y 6 del informe).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -5473,5 +5477,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T03:31:27.420Z"
+  "actualizado": "2026-12-10T03:38:20.645Z"
 }
