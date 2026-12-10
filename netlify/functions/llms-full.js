@@ -27,12 +27,12 @@ function garantia(p) {
   // Primero el texto real de la ficha; adivinar por el nombre solo si la pieza no tiene garantía cargada.
   const w = String(p.warranty || '');
   if (/^garant/i.test(w)) return w.replace(/\.$/, '').toLowerCase();
-  if (/espejo|carrocer/i.test(w)) return 'sin garantía posventa (carrocería); cambio si no es la pieza publicada';
-  if (/el[eé]ctric|electr[oó]nic/i.test(w)) return 'pieza eléctrica: se prueba con video antes de entregar, sin garantía posventa';
+  if (/espejo|carrocer/i.test(w)) return 'sin garantía comercial voluntaria adicional (carrocería); cambio si no es la pieza publicada, sin limitar los derechos legales';
+  if (/el[eé]ctric|electr[oó]nic/i.test(w)) return 'pieza eléctrica usada: sin garantía comercial voluntaria adicional; estado y pruebas informados antes de la compra, sin limitar los derechos legales';
   if (w) return w.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
   const t = (p.name + ' ' + (p.category || '')).toLowerCase();
   const el = /el[eé]ctric|electr[oó]nic|computador|\becu\b|sensor|m[oó]dulo|bobina|alternador|motor de partida|radio|pantalla|tablero|switch|rel[eé]|airbag|\bbcm\b|\babs\b/.test(t);
-  return el ? 'pieza eléctrica: se prueba con video antes de entregar, sin garantía posventa' : 'garantía de funcionamiento 7 días';
+  return el ? 'pieza eléctrica usada: sin garantía comercial voluntaria adicional; estado y pruebas informados antes de la compra, sin limitar los derechos legales' : 'garantía de funcionamiento 7 días';
 }
 
 exports.handler = async () => {

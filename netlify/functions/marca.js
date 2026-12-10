@@ -58,7 +58,7 @@ const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', 
 const faqHtml = (faq) => `<div class="md-faq" style="margin-top:2rem"><h2>Preguntas frecuentes</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 const cta = (txt) => `<p class="md-cta"><a class="md-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="md-tel" href="tel:+${WA}">Llamar</a><span>Envíe foto del padrón y de la pieza. Respondemos Lun a Vie 10:00-18:00 y Sáb 10:00-15:30.</span></p>`;
 const FAQ_COMUN = [
-  ['¿Los repuestos tienen garantía?', 'Sí: los repuestos mecánicos tienen garantía de funcionamiento de 7 días. Las piezas eléctricas y electrónicas se prueban antes de la entrega y le enviamos video. Antes de comprar le enviamos fotos o video de la pieza.'],
+  ['¿Los repuestos tienen garantía?', 'Sí: los repuestos mecánicos tienen garantía de funcionamiento de 7 días. Las piezas eléctricas y electrónicas usadas no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra, sin limitar sus derechos legales. Antes de comprar le enviamos fotos o video de la pieza.'],
   ['¿Hacen envíos a regiones?', 'Sí. Despachamos a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt. También se puede retirar en Av. Lo Blanco 1072, La Pintana, de lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:30.'],
   ['¿Cómo pago?', 'Con Webpay (débito o crédito) en la web, Mercado Pago, transferencia o efectivo en el local.'],
 ];
@@ -221,7 +221,7 @@ async function piezaPage(marcaSlug, modSlug, t) {
     [`¿Dónde comprar ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio.' : ''} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} ${sujeto} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Desde ${clp(precios[0])}${precios.length > 1 ? ' hasta ' + clp(precios[precios.length - 1]) : ''}, según la pieza y su estado.` : 'Consulte por WhatsApp con foto del padrón y del número de parte de su pieza.'],
     ['¿Cómo sé si le sirve a mi auto?', `Cada ficha indica el vehículo de origen (modelo, motor y años)${ps.some((p) => p.oem_number) ? ' y el número de parte original (OEM) cuando está verificado' : ''}. Envíe foto del padrón y del número de parte de su pieza por WhatsApp al +56 9 5381 7335 y confirmamos antes de comprar.`],
-    ['¿Tiene garantía?', t.electrica ? 'Es una pieza eléctrica: venía funcionando en el vehículo, se prueba antes de la entrega y le enviamos video.' : 'Sí, garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.'],
+    ['¿Tiene garantía?', t.electrica ? 'Es una pieza eléctrica usada: no incluye garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley.' : 'Sí, garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.'],
   ];
   const ld = [
     { '@context': 'https://schema.org', ...STORE },

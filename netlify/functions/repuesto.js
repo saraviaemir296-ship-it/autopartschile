@@ -136,7 +136,13 @@ exports.handler = async (event) => {
   const vehUrl = v && v.is_active && v.slug ? SITE + '/vehiculo?slug=' + encodeURIComponent(v.slug) : null;
   const brandName = (v && v.marca) || p.brand || '';
   const hasWarranty = /^garant/i.test(p.warranty || '');
-  const warrantyText = p.warranty || 'Sin garantía (repuesto usado)';
+  // Textos genéricos antiguos de la base ("sin garantía posventa", "se prueba antes de la entrega") se muestran con el
+  // texto aprobado el 10-12-2026: sin garantía comercial voluntaria adicional, sin limitar derechos legales y sin afirmar
+  // pruebas que no constan. Los textos particulares (p. ej. un defecto declarado) se muestran tal cual.
+  const GENERICO_ANTIGUO = /^(sin garantía posventa \((pieza eléctrica(\/electrónica)?|espejo, carrocería)\)\. (venía funcionando en el vehículo y )?se (prueba|revisa) antes de la entrega( y se envía video)?\.|se prueba antes de la entrega\.?)$/i;
+  const warrantyText = !p.warranty ? 'Sin garantía comercial voluntaria adicional (repuesto usado).'
+    : GENERICO_ANTIGUO.test(p.warranty.trim()) ? 'Sin garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley.'
+    : p.warranty;
   // Sin garantía no siempre es pieza eléctrica: los espejos (carrocería) también se venden sin garantía posventa.
   const elecNoWarranty = !hasWarranty && !/espejo|carrocer/i.test(p.warranty || '');
   // Señales para cerrar la compra: solo datos reales de la ficha y políticas vigentes.
@@ -147,7 +153,7 @@ exports.handler = async (event) => {
     const fotoPropia = imgs[0] && !fotoCompartida;
     if (fotoPropia) cierre.push(['Las fotos son de esta misma pieza, no de catálogo.']);
     else if (imgs[0]) cierre.push(['Algunas fotos son del vehículo de origen. Pídanos por WhatsApp la foto de la pieza.']);
-  if (elecNoWarranty) cierre.push(['Se prueba antes de la entrega y le enviamos un video de la prueba.']);
+  if (elecNoWarranty) cierre.push(['Su estado y las pruebas realizadas se informan antes de la compra.']);
   else if (hasWarranty) cierre.push([warrantyText + '.']);
   cierre.push([price >= 40000 ? 'Despacho GRATIS en Santiago (2 a 4 días hábiles o sábado). ¿Lo necesita mañana? Al otro día hábil desde $5.000.' : 'Santiago: al otro día hábil desde $5.000, o económico más barato. Regiones: envío por pagar.']);
   cierre.push([price > 300000 ? 'Envío protegido: grabamos la pieza y el embalaje antes de cerrar la caja, le enviamos el seguimiento por WhatsApp y a regiones viaja con valor declarado.' : 'Envío protegido: grabamos la pieza y el embalaje antes de cerrar la caja y le enviamos el seguimiento y la foto del bulto por WhatsApp.']);
@@ -159,7 +165,7 @@ exports.handler = async (event) => {
     ['¿Este repuesto sirve para mi auto?', 'Proviene de un ' + (veh || 'vehículo del mismo modelo') + '.' + (p.oem_number ? ' Su número de parte original (OEM) es ' + p.oem_number + ': si coincide con el de su pieza, es compatible.' : '') + ' Para confirmar la compatibilidad, envíenos por WhatsApp una foto del padrón de su vehículo y una foto de su pieza con el número de parte antes de comprar.'],
     ...(oems.length ? [['¿Cuál es el número de parte (OEM)?', 'El número de parte original es ' + oems.join(' / ') + '.' + (oemVars.some((x) => !oems.includes(x)) ? ' También se escribe ' + oemVars.filter((x) => !oems.includes(x)).join(', ') + '.' : '') + ' Compárelo con el número grabado o etiquetado en su pieza.']] : []),
     ...(compMain ? [['¿Con qué modelos es compatible?', 'Sirve para ' + compMain + (also.length ? '; también para ' + also.join('; ') : '') + '. Confírmelo con una foto del padrón y del número de parte de su pieza por WhatsApp antes de comprar.']] : []),
-    [elecNoWarranty ? '¿Cómo sé que la pieza funciona?' : '¿Tiene garantía?', hasWarranty ? 'Sí: ' + warrantyText + '. La garantía cubre el funcionamiento de la pieza; no cubre daños por instalación.' : elecNoWarranty ? 'Es una pieza eléctrica o electrónica: venía funcionando en el vehículo, se prueba antes de la entrega y le enviamos un video de la prueba. Si la pieza que recibe no es la publicada, se la cambiamos o le reembolsamos el dinero.' : 'No: ' + warrantyText + ' Si la pieza que recibe no es la publicada, se la cambiamos o le reembolsamos el dinero.'],
+    [elecNoWarranty ? '¿Cómo sé que la pieza funciona?' : '¿Tiene garantía?', hasWarranty ? 'Sí: ' + warrantyText + '. La garantía cubre el funcionamiento de la pieza; no cubre daños por instalación.' : elecNoWarranty ? 'Es una pieza eléctrica o electrónica usada: no incluye garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley. Si la pieza que recibe no es la publicada, se la cambiamos o le reembolsamos el dinero.' : 'No: ' + warrantyText + ' Si la pieza que recibe no es la publicada, se la cambiamos o le reembolsamos el dinero.'],
     ['¿Cuánto cuesta y cómo pago?', 'Cuesta ' + clp(price) + '. Puede pagar con Webpay (débito o crédito) en la web, Mercado Pago, transferencia o efectivo en el local.'],
     ['¿Hacen envíos?', 'Sí, despachamos a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt. También puede retirar en Av. Lo Blanco 1072, La Pintana, Santiago (lunes a viernes 10:00 a 18:00, sábado 10:00 a 15:30).'],
   ];
@@ -185,7 +191,7 @@ exports.handler = async (event) => {
     compMain || also.length ? 'Sirve para ' + [compMain, ...also].filter(Boolean).join(' y ') + '.' : '',
     oems.length ? 'Su número de parte OEM es ' + oems.join(' / ') + '.' : '',
     'Cuesta ' + clp(price) + ' y ' + (sold ? 'ya no está disponible.' : enVeh ? 'está disponible (todavía montado en el vehículo; se desmonta al confirmar la compra).' : 'está disponible, desmontado y listo para despacho.'),
-    hasWarranty ? 'Tiene ' + warrantyText.toLowerCase() + '.' : elecNoWarranty ? 'Es pieza eléctrica: se prueba antes de la entrega y le enviamos un video de la prueba.' : warrantyText,
+    hasWarranty ? 'Tiene ' + warrantyText.toLowerCase() + '.' : elecNoWarranty ? 'Es pieza eléctrica usada: no incluye garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley.' : warrantyText,
     'Lo vende Desarmaduría Saravia (desarmaduriasaravia.cl), La Pintana, Santiago; despacho a todo Chile o retiro en el local.',
   ].filter(Boolean).join(' ');
   const ld = [{
@@ -211,7 +217,7 @@ exports.handler = async (event) => {
       acceptedPaymentMethod: ['http://purl.org/goodrelations/v1#ByBankTransferInAdvance', 'http://purl.org/goodrelations/v1#PaymentMethodCreditCard', 'http://purl.org/goodrelations/v1#Cash'],
       hasMerchantReturnPolicy: hasWarranty
         ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnInStore', returnFees: 'https://schema.org/FreeReturn', description: warrantyText + '. Cambio o reembolso si la pieza no es la publicada.' }
-        : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted', description: elecNoWarranty ? 'Pieza eléctrica o electrónica: se prueba antes de la entrega y se envía video de la prueba. Cambio o reembolso solo si la pieza recibida no es la publicada.' : warrantyText + ' Cambio o reembolso solo si la pieza recibida no es la publicada.' },
+        : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 10, returnMethod: 'https://schema.org/ReturnInStore', description: 'Derecho a retracto de 10 días desde la recepción en compras a distancia, cuando corresponda según la ley. Cambio o reembolso si la pieza recibida no es la publicada.' },
       shippingDetails: [
         { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
       ],
@@ -244,7 +250,7 @@ exports.handler = async (event) => {
     oemVars.length > 1 ? ['También se escribe', oemVars.join(' · ')] : null,
     compMain ? ['Compatible con', compMain + (also.length ? ' · ' + also.join(' · ') : '')] : null,
     ['Código interno', p.sku],
-    elecNoWarranty ? ['Prueba', 'Probada antes de la entrega, con video'] : ['Garantía', warrantyText],
+    elecNoWarranty ? ['Garantía voluntaria', 'No incluye garantía comercial voluntaria adicional (sin limitar derechos legales)'] : ['Garantía', warrantyText],
     ['Entrega', 'Despacho a todo Chile o retiro en Av. Lo Blanco 1072, La Pintana'],
     ['Pago', 'Webpay, Mercado Pago o transferencia'],
   ].filter(Boolean);
@@ -311,7 +317,7 @@ ${sold ? '' : `<div class="rp-pasos"${enVeh ? ' data-apc-montada-ocultar' : ''}>
 ${sold ? '' : `<div data-apc-oferta${enVeh ? ' data-apc-montada-ocultar' : ''} data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
 <div class="rp-trust">
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#shield></use></svg> Compra protegida</b><span>Pago con Webpay o Mercado Pago en la web, o en el local. Confirmamos stock y compatibilidad antes de despachar.</span></div>
-${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica: probada antes de la entrega</b><span>Le enviamos un video de la prueba. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía posventa</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
+${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica usada</b><span>Sin garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía comercial voluntaria adicional</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $40.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress, Blue Express, TVP o Varmontt por pagar. Retiro gratis en La Pintana.</span></div>
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Medios de pago</b><span>Webpay, Mercado Pago o transferencia (5% de descuento en los productos)</span></div>
 </div>
