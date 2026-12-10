@@ -12,6 +12,7 @@
 // se valida cuando existe MP_WEBHOOK_SECRET (configurarlo en Supabase Secrets).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { descontarPedido, reservaEnRevision } from "../_shared/reserva.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const MP_ACCESS_TOKEN = Deno.env.get("MP_ACCESS_TOKEN")!;
@@ -87,6 +88,12 @@ async function decrementStockForOrder(supabase: ReturnType<typeof createClient>,
   if (error) { console.error("decrementStockForOrder: no se pudo leer order_items", JSON.stringify({ orderId, error })); return { lineas: ["(no se pudieron leer las piezas: revisar la orden)"], faltan: [] }; }
   const faltan: string[] = [];
   const lineas = (items ?? []).map((i) => `• ${i.quantity} × ${i.name || i.sku} (${i.sku})`);
+  // Motor de reservas (si la migración está aplicada): todas las piezas o ninguna, respetando reservas
+  // vigentes de otros pedidos y ventas manuales. Si no existe, se usa el descuento ítem por ítem de abajo.
+  const central = await descontarPedido(supabase, orderId);
+  if (central) {
+    faltan.push(...central.faltan);
+  } else {
   // Baja de stock ATÓMICA: el mismo primitivo condicional que usa Webpay (try_decrement_product_stock
   // hace UPDATE ... WHERE stock >= qty y devuelve true solo si afectó 1 fila). Así, si dos pagos por la
   // misma pieza única llegan a la vez, el segundo recibe false y se marca en `faltan` para que Emir
@@ -99,6 +106,7 @@ async function decrementStockForOrder(supabase: ReturnType<typeof createClient>,
       faltan.push(String(item.sku || item.product_id));
       console.error("decrementStockForOrder: sin stock o error", JSON.stringify({ orderId, sku: item.sku, error: rpcErr }));
     }
+  }
   }
   if (faltan.length) {
     console.error("mp-webhook: pagada sin stock", JSON.stringify({ orderId, faltan }));
@@ -175,6 +183,8 @@ Deno.serve(async (req: Request) => {
 
     // Pendiente, en proceso o rechazado (la orden no estaba completada).
     await supabase.from("orders").update({ mp_payment_id: pid, mp_payment_status: payment.status, status: nuevo }).eq("id", orderId).neq("status", "completed");
+    // Pago en revisión en Mercado Pago: la pieza no se libera por vencimiento hasta saber si se cobró.
+    if (nuevo === "processing") await reservaEnRevision(supabase, orderId, `Mercado Pago ${payment.status}`);
     return new Response("ok", { status: 200 });
   } catch (err) {
     console.error("fatal", err instanceof Error ? err.message : String(err));

@@ -85,8 +85,33 @@ export function createClient(..._a: any[]) {
   return {
     from: (t: string) => new Q(t),
     rpc: async (name: string, args: any) => {
+      // MOTOR=1: simula aplicada la migración de reservas (20261210b). Sin ella, PostgREST responde
+      // PGRST202 a una función inexistente, igual que en producción.
+      const motor = (globalThis as any).Deno?.env?.get?.("MOTOR") === "1";
+      if (motor && name === "reservar_stock_pedido") {
+        db.rpcCalls.push({ name, args });
+        const items = db.tables.order_items.filter((i) => i.order_id === args.p_order_id);
+        // El estado del motor vive en db.tables para que reset() de cada prueba lo limpie.
+        const tomadas: Record<number, number> = ((db.tables as any).__reservas ??= [{}])[0];
+        const falta = items.filter((i) => { const p = db.tables.products.find((x) => x.id === i.product_id); return !p || p.is_active === false || (p.stock != null && p.stock - (tomadas[i.product_id] ?? 0) < i.quantity); }).map((i) => i.sku);
+        if (falta.length) return { data: { ok: false, motivo: "sin_disponibilidad", no_disponibles: falta }, error: null };
+        items.forEach((i) => { tomadas[i.product_id] = (tomadas[i.product_id] ?? 0) + i.quantity; });
+        return { data: { ok: true }, error: null };
+      }
+      if (motor && name === "descontar_stock_pedido") {
+        db.rpcCalls.push({ name, args });
+        const hechas: Set<number> = ((db.tables as any).__confirmadas ??= [new Set()])[0];
+        if (hechas.has(args.p_order_id)) return { data: { ok: true, idempotente: true }, error: null };
+        const items = db.tables.order_items.filter((i) => i.order_id === args.p_order_id);
+        const falta = items.filter((i) => { const p = db.tables.products.find((x) => x.id === i.product_id); return !p || (p.stock != null && p.stock < i.quantity); }).map((i) => i.sku);
+        if (falta.length) return { data: { ok: false, motivo: "pagado_sin_stock", no_disponibles: falta }, error: null };
+        items.forEach((i) => { const p = db.tables.products.find((x) => x.id === i.product_id); if (p && p.stock != null) p.stock -= i.quantity; });
+        hechas.add(args.p_order_id);
+        return { data: { ok: true }, error: null };
+      }
+      if (motor && name === "liberar_reserva_pedido") { db.rpcCalls.push({ name, args }); return { data: 1, error: null }; }
+      if (name !== "try_decrement_product_stock") return { data: null, error: { code: "PGRST202", message: `Could not find the function public.${name} in the schema cache` } };
       db.rpcCalls.push({ name, args });
-      if (name !== "try_decrement_product_stock") return { data: null, error: { message: "no rpc" } };
       const p = db.tables.products.find((x) => x.id === args.p_product_id);
       if (!p) return { data: false, error: null };
       if (p.stock == null) return { data: true, error: null };

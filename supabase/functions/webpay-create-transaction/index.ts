@@ -2,6 +2,11 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
+import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
+
+// Minutos que la pieza queda reservada para este pago (propuesta operativa; verificar contra el
+// tiempo máximo del formulario de Webpay antes de desplegar).
+const WEBPAY_RESERVA_MINUTOS = 10;
 
 /**
  * AutopartsChile — Webpay Plus: crea la orden y la transacción en Transbank.
@@ -211,6 +216,15 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       throw itemsErr;
     }
 
+    // Reserva central ANTES de abrir el pago: si otra persona (web, WhatsApp o local) tiene la pieza,
+    // no se crea la transacción en Transbank.
+    const reserva = await reservarPedido(supabase, order.id, "webpay", WEBPAY_RESERVA_MINUTOS);
+    if (!reserva.ok) {
+      await supabase.from("orders").update({ status: "cancelled", webpay_status: "SIN_DISPONIBILIDAD", review_reason: null }).eq("id", order.id);
+      const cuales = reserva.noDisponibles?.length ? `: ${reserva.noDisponibles.join(", ")}` : "";
+      return jsonRes({ error: `Esta pieza ya no está disponible o la está pagando otra persona${cuales}. Escríbanos por WhatsApp y le confirmamos.` }, 409);
+    }
+
     const buyOrder = `APC${order.id}`.slice(0, 26);
     const sessionId = crypto.randomUUID().replace(/-/g, "");
     const amount = Math.round(subtotal + shipping);
@@ -218,6 +232,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const { error: preErr } = await supabase.from("orders").update({ webpay_buy_order: buyOrder, webpay_session_id: sessionId, webpay_status: "creating" }).eq("id", order.id);
     if (preErr) {
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_DB_ERROR" }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "error al preparar el pago");
       throw preErr;
     }
 
@@ -233,6 +248,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       const detail = tbk.kind === "ok" ? tbk.data : tbk.kind === "client_error" ? tbk.data : { error: tbk.detail };
       console.error("webpay-create-transaction: Transbank no creó la transacción", JSON.stringify(detail));
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_FAILED", webpay_detail: detail }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "Transbank no creó la transacción");
       return jsonRes({ error: "No se pudo iniciar el pago con Webpay. Intenta nuevamente." }, 502);
     }
 
@@ -243,6 +259,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (tokErr) {
       console.error("webpay-create-transaction: no se pudo guardar el token", JSON.stringify(tokErr));
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_DB_ERROR" }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "no se guardó el token de Webpay");
       return jsonRes({ error: "No se pudo iniciar el pago. Intenta nuevamente." }, 500);
     }
 

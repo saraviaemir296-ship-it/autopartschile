@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, claimOrder, notify, Order, ORDER_COLS, settleClaimedOrder, SITE_URL } from "./webpay_lib.ts";
+import { liberarPedido } from "../_shared/reserva.ts";
 
 /**
  * AutopartsChile — Webpay Plus: retorno desde Transbank (return_url).
@@ -82,6 +83,7 @@ Deno.serve(async (req: Request) => {
       .select(ORDER_COLS);
     if (error) console.error("webpay-confirm: error al cancelar", JSON.stringify({ reason, error }));
     const row = data && data[0];
+    if (row) await liberarPedido(supabase, row.id, "cancelada", `Webpay sin pago: ${reason}`);
     console.log("webpay-confirm: sin commit", JSON.stringify({ reason, buyOrder, order_id: row?.id ?? null }));
     return redirect("pago-fallido", row ?? null);
   }

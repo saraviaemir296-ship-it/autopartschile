@@ -4,6 +4,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
+import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -77,6 +78,9 @@ const json = (b: unknown, status = 200) =>
 
 // Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
 // autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
+// Minutos de vigencia del link de pago de Mercado Pago (propuesta operativa, no plazo oficial de MP).
+const MP_LINK_MINUTOS = 15;
+
 const ALLOWED_ORIGINS = new Set([
   "https://desarmaduriasaravia.cl",
   "https://www.desarmaduriasaravia.cl",
@@ -217,6 +221,14 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       throw itemsErr;
     }
 
+    // Reserva central ANTES de crear el link de pago (misma duración que el vencimiento del link).
+    const reserva = await reservarPedido(supabase, order.id, "mercadopago", MP_LINK_MINUTOS);
+    if (!reserva.ok) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Sin disponibilidad al crear el pago" }).eq("id", order.id);
+      const cuales = reserva.noDisponibles?.length ? `: ${reserva.noDisponibles.join(", ")}` : "";
+      return json({ error: `Esta pieza ya no está disponible o la está pagando otra persona${cuales}. Escríbanos por WhatsApp y le confirmamos.` }, 409);
+    }
+
     const mpPayload = {
       items: [
         ...orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
@@ -234,6 +246,14 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}`,
       },
       auto_return: "approved",
+      // P0 (10-dic-2026): cada pieza es única. Un link de pago sin vencimiento puede pagarse semanas
+      // después, cuando la pieza ya se vendió por otro canal (caso real: pedidos #37/#38/#52/#57 quedaron
+      // "pending" con links vigentes). El link vence a los MP_LINK_MINUTOS y se excluyen los medios que
+      // quedan "pendientes" por días (efectivo/cupón), que no sirven para una pieza única.
+      expires: true,
+      expiration_date_from: new Date(Date.now() - 60_000).toISOString(),
+      expiration_date_to: new Date(Date.now() + MP_LINK_MINUTOS * 60_000).toISOString(),
+      payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }] },
       notification_url: `${SUPABASE_URL}/functions/v1/mp-webhook`,
       statement_descriptor: "AUTOPARTSCHILE",
     };
@@ -248,6 +268,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (!mpRes.ok) {
       console.error("mpErr", mpRes.status, JSON.stringify(mpData));
       await supabase.from("orders").update({ status: "cancelled", notes: JSON.stringify(mpData) }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "Mercado Pago no creó la preferencia");
       return json({ error: "Error creando preferencia de pago" }, 502);
     }
 

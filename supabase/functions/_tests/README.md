@@ -3,7 +3,16 @@
 Simulan Transbank y la base de datos en memoria para cubrir: aprobado, rechazado, timeouts,
 retornos dobles, sin stock, errores de base de datos, anulaciones falsas y el reconciliador.
 
-Ejecutar (desde esta carpeta):
+Forma corta (desde la raíz del repo; MOTOR=1 simula aplicada la reserva central 20261210b):
+
+    MOTOR=0 bash supabase/functions/_tests/run_webpay.sh
+    MOTOR=1 bash supabase/functions/_tests/run_webpay.sh
+    MOTOR=0 node --experimental-strip-types supabase/functions/_tests/mp_webhook_test.mjs supabase/functions/mp-webhook/index.ts
+    MOTOR=1 node --experimental-strip-types supabase/functions/_tests/mp_webhook_test.mjs supabase/functions/mp-webhook/index.ts
+
+Reserva central (SQL real, Postgres local desechable): `bash supabase/tests/reserva_stock/run.sh`.
+
+Forma larga, Webpay (desde esta carpeta; ya no incluye ../_shared, usar run_webpay.sh):
 
     T=$(mktemp -d); cp sb_mock.ts webpay_test.ts $T/
     sed 's#from "jsr:@supabase/supabase-js@2"#from "./sb_mock.ts"#' ../_shared/webpay_lib.ts > $T/webpay_lib.ts
