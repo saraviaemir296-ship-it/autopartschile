@@ -144,7 +144,10 @@ exports.handler = async (event) => {
     : GENERICO_ANTIGUO.test(p.warranty.trim()) ? 'Sin garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley.'
     : p.warranty;
   // Sin garantía no siempre es pieza eléctrica: los espejos (carrocería) también se venden sin garantía posventa.
-  const elecNoWarranty = !hasWarranty && !/espejo|carrocer/i.test(p.warranty || '');
+  // Compromiso particular de la ficha (p. ej. devolución en 3 días o defecto declarado): se muestra tal cual, nunca
+  // se reemplaza por el texto genérico de pieza eléctrica.
+  const garantiaParticular = !!p.warranty && !hasWarranty && !GENERICO_ANTIGUO.test(p.warranty.trim());
+  const elecNoWarranty = !hasWarranty && !garantiaParticular && !/espejo|carrocer/i.test(p.warranty || '');
   // Señales para cerrar la compra: solo datos reales de la ficha y políticas vigentes.
   const stockN = Number(p.stock) || 0;
   const cierre = [];
