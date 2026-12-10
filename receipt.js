@@ -80,8 +80,9 @@
     var value = Math.round(Number(d.amount) || 0);
     var tipo = esMP(d) ? "mercadopago" : "webpay";
     if (page === "ok" && d.status === "completed") {
-      ga("purchase", { transaction_id: tx, value: value, currency: d.currency || "CLP", payment_type: tipo, items: gaItemsFrom(d) }, "purchase:" + tx);
-      // Pago confirmado por el servidor: recién ahora se vacía el carrito.
+      // En revisión (p. ej. "pagada sin stock": se devuelve) no es venta todavía: no se mide purchase.
+      if (!d.in_review) ga("purchase", { transaction_id: tx, value: value, currency: d.currency || "CLP", payment_type: tipo, items: gaItemsFrom(d) }, "purchase:" + tx);
+      // Pago recibido por el servidor (también si queda en revisión): se vacía el carrito para que no vuelva a pagar.
       try {
         if (window.apcCart) window.apcCart.clear();
         else localStorage.removeItem("apc_cart_v1");
