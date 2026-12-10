@@ -445,7 +445,7 @@ window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS
     loadScript("/js/apc-pagos.js?v=20261210a");
     // OFERTAS_ON: activar cuando exista la migración supabase/migrations/20261020_fidelizacion_ofertas.sql
     var OFERTAS_ON = false;
-    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261203a");
+    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261210a");
   }
 
   function init() {
