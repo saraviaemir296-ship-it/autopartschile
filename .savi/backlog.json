@@ -2650,17 +2650,18 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 pago-exitoso.html:43 '<h1>¡Pago confirmado!</h1>'; mp-create-preference/index.ts:243-247 back_urls sin receipt_key",
-        "2026-12-10 2026-12-10 Commit WIP en la rama. receipt.js consulta el pedido y solo dice confirmado con status completed; mp-create-preference agrega k=receipt_key a los back_urls; webpay-receipt devuelve payment_method; las páginas de retorno quedan en usted. node --check y transpilación TS OK."
+        "2026-12-10 2026-12-10 Commit WIP en la rama. receipt.js consulta el pedido y solo dice confirmado con status completed; mp-create-preference agrega k=receipt_key a los back_urls; webpay-receipt devuelve payment_method; las páginas de retorno quedan en usted. node --check y transpilación TS OK.",
+        "2026-12-10 2026-12-10 commit c9e95b1: scripts/e2e/receipt_e2e.js 29/29 OK (13 casos con respuestas simuladas). Encontró y corrigió un bug: purchase se medía con el pago en revisión. Prueba negativa confirmada."
       ],
       "criterio_aceptacion": "El retorno muestra 'Estamos confirmando su pago' hasta que el servidor confirma, y GA4 registra purchase solo con pago confirmado en Webpay y MP.",
-      "actualizado": "2026-12-10T02:32:15.572Z",
-      "siguiente_accion": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B).",
-      "bloqueos": "Desplegar requiere aprobación de Emir.",
+      "actualizado": "2026-12-10T03:09:39.783Z",
+      "siguiente_accion": "Desplegar con aprobación de Emir (PR #4) y probar un retorno real de Webpay y MP en producción sin pagar (pedido existente).",
+      "bloqueos": "Desplegar cambios del flujo de pago requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -5492,5 +5493,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T02:50:41.447Z"
+  "actualizado": "2026-12-10T03:09:39.784Z"
 }
