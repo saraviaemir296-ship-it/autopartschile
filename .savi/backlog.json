@@ -88,16 +88,17 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 local: Webpay (mock) 24/24 con y sin motor; MP (mock) OK; SQL 39/39; concurrencia C1–C5 sin sobreventa; dry-run contra esquema real con ROLLBACK"
+        "2026-12-10 local: Webpay (mock) 24/24 con y sin motor; MP (mock) OK; SQL 39/39; concurrencia C1–C5 sin sobreventa; dry-run contra esquema real con ROLLBACK",
+        "2026-12-10 2026-12-10 La red de esta sesión rechaza webpay3gint.transbank.cl:443 (proxy 403: el host no está permitido) y Deno no está instalado. Las pruebas que sí corren sin red: montadas_test 12/12, mp_interruptor 6/6, mp_webhook MOTOR=0/1 OK, mp_legacy 5/5."
       ],
       "criterio_aceptacion": "30/30 casos de la sección 13 con evidencia, en integración (sin dinero real)",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Verificar si la red de la sesión permite el host de integración de Transbank; si no, registrar bloqueo con el host exacto",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T01:35:25.863Z",
+      "siguiente_accion": "Si Emir permite webpay3gint.transbank.cl en el entorno, correr las 30 pruebas de la sección 13 contra integración.",
+      "bloqueos": "Host de integración webpay3gint.transbank.cl no permitido en la red de la sesión. Ampliar la red es decisión de Emir (no lo hago solo: es ampliar mis permisos).",
       "resultado": "",
       "intentos": 0,
       "ids_relacionados": [],
@@ -214,32 +215,6 @@
       "ids_relacionados": [
         "transcript sesión actual: sesion:actual"
       ],
-      "verificado": true
-    },
-    {
-      "id": "SV-0009",
-      "proyecto": "seguridad",
-      "departamento": "tecnologia",
-      "titulo": "Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub)",
-      "descripcion": "",
-      "origen": "informe P0 2026-12-10 (privado)",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-10",
-      "prioridad": "P0",
-      "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado."
-      ],
-      "criterio_aceptacion": "Evidencia del tipo de vinculación Netlify↔GitHub y de que soporta repos privados",
-      "actualizado": "2026-12-10T01:31:12.883Z",
-      "siguiente_accion": "Emir abre en Netlify: Project configuration > Build & deploy > Continuous deployment > Repository. Si dice 'Netlify GitHub App' (o aparece 'Manage repository' > 'Configure the Netlify app on GitHub') y la app tiene acceso al repo, privatizar no corta los deploys. Si usa deploy key u OAuth antiguo: primero 'Link to a different repository' con la app.",
-      "bloqueos": "",
-      "resultado": "",
-      "intentos": 0,
-      "ids_relacionados": [],
       "verificado": true
     },
     {
@@ -1251,7 +1226,7 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
@@ -1259,9 +1234,9 @@
         "2026-12-10 2026-12-10 Conciliación pedidos↔pagos (solo lectura, informe privado fuera del repo). Webpay: 7 pedidos AUTHORIZED, de ellos 1 sola venta web real (#56, $60.000, 18-nov, sin registro de entrega); #43 y #51 son pruebas; #25/#30/#31/#36 (misma pieza GRANOM-001, 4×$29.990, 2-3 sep, sin detalle de Transbank) probablemente pruebas en integración: sin verificar. Mercado Pago: 16 pending ($1.619.870) sin mp_payment_id; 7 sin ítems (pruebas de junio); #57 calza con la venta pagada fuera de la web. v_ventas suma $551.010 e incluye $121.010 de pruebas/dudosos. Caja: ventas_equipo y crm_payments vacías; la caja real no está en este proyecto."
       ],
       "criterio_aceptacion": "Tarea #76 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:32:45.223Z",
+      "actualizado": "2026-12-10T01:35:25.822Z",
       "siguiente_accion": "Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario.",
-      "bloqueos": "Conciliación contra caja: la caja real está fuera de este proyecto (requiere export o acceso de Emir).",
+      "bloqueos": "Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -5451,5 +5426,5 @@
       "verificado": true
     }
   ],
-  "actualizado": "2026-12-10T01:35:10.903Z"
+  "actualizado": "2026-12-10T01:35:54.190Z"
 }

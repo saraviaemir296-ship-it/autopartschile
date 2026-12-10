@@ -134,13 +134,41 @@
       ],
       "tarea": "SV-0012",
       "nota": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas."
+    },
+    {
+      "cuando": "2026-12-10T01:36:02.412Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "ab2f1e9",
+      "modificados": [
+        ".savi/archivo.json",
+        ".savi/backlog.json",
+        ".savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": "Privatizar sigue siendo decisión de Emir (B, SV relacionada). Antes: revisar que la app de Netlify en GitHub tenga este repo en 'Repository access'."
+    },
+    {
+      "cuando": "2026-12-10T01:37:19.415Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "ab2f1e9",
+      "modificados": [
+        ".savi/archivo.json",
+        ".savi/backlog.json",
+        ".savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": "Privatizar sigue siendo decisión de Emir (B, SV relacionada). Antes: revisar que la app de Netlify en GitHub tenga este repo en 'Repository access'."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0282",
-    "texto": "Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36).",
-    "cuando": "2026-12-10T01:35:10.908Z",
+    "tarea": "SV-0009",
+    "texto": "Privatizar sigue siendo decisión de Emir (B, SV relacionada). Antes: revisar que la app de Netlify en GitHub tenga este repo en 'Repository access'.",
+    "cuando": "2026-12-10T01:35:54.186Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T01:35:10.943Z"
+  "actualizado": "2026-12-10T01:37:19.415Z"
 }

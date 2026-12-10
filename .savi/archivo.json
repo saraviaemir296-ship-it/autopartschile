@@ -2245,7 +2245,35 @@
         "T40"
       ],
       "archivada": "2026-12-10T01:15:45.383Z"
+    },
+    {
+      "id": "SV-0009",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub)",
+      "descripcion": "",
+      "origen": "informe P0 2026-12-10 (privado)",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado.",
+        "2026-12-10 2026-12-10 GitHub API (solo lectura): los check-runs del commit 9a6c8e8 los publica la app 'netlify' (Redirect rules, Header rules, Pages changed) y los statuses de deploy-preview los firma netlify[bot]. Eso es la app de GitHub de Netlify con acceso instalado a este repo; una app instalada conserva el acceso cuando el repo pasa a privado. Ningún archivo del sitio usa raw.githubusercontent ni enlaces al repo (solo 3 .md de informes). Costo oculto al privatizar: GitHub Actions pasa a gastar minutos (plan gratis 2.000/mes); medido: corridas de ~47-51 s por evento (50 últimas) + el cron horario 'sitio-en-vivo' (~720 min/mes si corre siempre): cabe, con poco margen."
+      ],
+      "criterio_aceptacion": "Evidencia del tipo de vinculación Netlify↔GitHub y de que soporta repos privados",
+      "actualizado": "2026-12-10T01:35:54.183Z",
+      "siguiente_accion": "Privatizar sigue siendo decisión de Emir (B, SV relacionada). Antes: revisar que la app de Netlify en GitHub tenga este repo en 'Repository access'.",
+      "bloqueos": "",
+      "resultado": "Netlify está ligado por la app de GitHub: privatizar el repo no corta los deploys.",
+      "intentos": 0,
+      "ids_relacionados": [],
+      "verificado": true,
+      "archivada": "2026-12-10T01:35:54.190Z"
     }
   ],
-  "actualizado": "2026-12-10T01:15:45.385Z"
+  "actualizado": "2026-12-10T01:35:54.191Z"
 }

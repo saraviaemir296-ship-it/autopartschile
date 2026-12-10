@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:35 UTC · activas 202 · archivadas 80
+> Actualizado: 2026-12-10 01:35 UTC · activas 201 · archivadas 81
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -11,7 +11,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 |---|---|---|---|---|---|---|
 | SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Presentarle a Emir la lista para que conteste sí o no por número y proponerle ocultar #1107 mientras tanto. | Respuesta de Emir. |
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
-| SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | parcial | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Conciliación contra caja: la caja real está fuera de este proyecto (requiere export o acceso de Emir). |
+| SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
 | SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
 | SV-0145 | inventario | Publicar la limpieza P0 de páginas fijas que sigue solo en la rama | pendiente_despliegue | B | Pedir a Emir aprobación para unir la rama a main y verificar después con curl y el guardián. | Aprobación de Emir para desplegar. |
@@ -19,12 +19,11 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0001 | pagos | Desactivar Mercado Pago en el checkout hasta desplegar el motor de reservas (D1) | requiere_aprobacion | B | Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose. |  |
 | SV-0002 | pagos | Preparar en la rama un interruptor para ocultar Mercado Pago en el checkout (Webpay intacto) | probada | A | Queda para D1 (SV-0001): poner mp:false en cart.js, crear el secreto MP_ENABLED=false, desplegar mp-create-preference y corregir los textos fijos que nombran MP (faq, metodos-de-pago, como-comprar, oferta, index, envios, privacidad, funciones repuesto/modelo/marca/llms-full). |  |
 | SV-0003 | pagos | Cancelar los pedidos MP pendientes #37, #38, #52 y #57 y anular sus links (D2) | requiere_aprobacion | B | Esperar confirmación de Emir | Emir confirma en su cuenta de Mercado Pago que ninguno está pagado |
-| SV-0004 | pagos | Correr las 30 pruebas de pago (sección 13) de punta a punta contra integración Transbank/MP en ambiente aislado | parcial | A | Verificar si la red de la sesión permite el host de integración de Transbank; si no, registrar bloqueo con el host exacto |  |
+| SV-0004 | pagos | Correr las 30 pruebas de pago (sección 13) de punta a punta contra integración Transbank/MP en ambiente aislado | bloqueada | A | Si Emir permite webpay3gint.transbank.cl en el entorno, correr las 30 pruebas de la sección 13 contra integración. | Host de integración webpay3gint.transbank.cl no permitido en la red de la sesión. Ampliar la red es decisión de Emir (no lo hago solo: es ampliar mis permisos). |
 | SV-0005 | pagos | Aplicar la migración de reservas 20261210b y desplegar las 5 funciones de pago de la rama (D3) | requiere_aprobacion | B | Esperar SV-0004 y aprobación de Emir |  |
 | SV-0006 | seguridad | Confirmar que el secreto de firma de Mercado Pago está configurado (D4) | requiere_aprobacion | B |  | Solo Emir puede verlo en Supabase → Edge Functions → Secrets (sin pegar el valor) |
 | SV-0007 | seguridad | Aplicar la migración 20261210 que corrige permisos de crm_merge_customers (D5) | requiere_aprobacion | B | Pedir a Emir aprobación y aplicar la migración; repetir la prueba negativa. |  |
 | SV-0008 | web | Mergear PR #4 a main (build por lista permitida, tarjetas fantasma, fotos ECU, CI y motor SAVI) (D6) | requiere_aprobacion | B |  |  |
-| SV-0009 | seguridad | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | parcial | A | Emir abre en Netlify: Project configuration > Build & deploy > Continuous deployment > Repository. Si dice 'Netlify GitHub App' (o aparece 'Manage repository' > 'Configure the Netlify app on GitHub') y la app tiene acceso al repo, privatizar no corta los deploys. Si usa deploy key u OAuth antiguo: primero 'Link to a different repository' con la app. |  |
 | SV-0010 | seguridad | Hacer privado el repositorio de GitHub (D7) | requiere_aprobacion | B |  |  |
 | SV-0012 | inventario | Preparar en la rama el modo "Consultar disponibilidad" para piezas montadas (en_vehiculo): sin pago inmediato y CTA por WhatsApp | probada | A | Desplegar con el PR #4 (B). Activarlo es SV-0013 (decisión de Emir). |  |
 | SV-0013 | inventario | Publicar el modo consulta para las 738 piezas montadas (D9) | requiere_aprobacion | B | Para activar (cuando Emir apruebe): 1) en cart.js poner montadas: 'consulta'; 2) crear el secreto VENDER_MONTADAS=false en Supabase; 3) desplegar webpay-create-transaction y mp-create-preference; 4) desplegar el sitio. Para revertir: borrar el secreto y volver a 'pago'. |  |
@@ -231,6 +230,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0009 | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | completada | 2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado. |
 | SV-0063 | Arreglar las 43 publicaciones de ML en revisión | duplicada | 2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea. |
 | SV-0266 | Fotos reales de operación para el sitio de Grúas | duplicada | 2026-12-10 Cierre de turno 2026-10-02 14:15 en la sesión |
 | SV-0244 | Decidir si fusionar la rama con 184 skills de diseño gráfico de terceros | duplicada | 2026-12-10 commit c361723 en origin/feat/skills-diseno-grafico, no es ancestro de origin/main; main no tiene .claude/skills |
@@ -260,4 +260,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0104 | Arreglar Vehículos en desarme: sin duplicados ni fichas de modelo falsas | completada | 2026-12-10 Commits 10d4a09 y e65bc1b en main. /vehiculos-en-desarme responde 200. |
 | SV-0101 | Medición: GA4 y eventos de ecommerce, purchase solo con pago confirmado | completada | 2026-12-10 Commit 88300cc en main ("purchase solo con pago confirmado por el servidor"). |
 | SV-0100 | Auditar flujo de compra en código (carrito, checkout, Webpay, MP, confirmación) | completada | 2026-12-10 Capturas del flujo de compra en audit/ y auditoria/ (scratchpad) e informe_P0_2026-12-10.md. |
-| SV-0098 | Publicar en main los 45 cambios (diseño nuevo) con revisión y pruebas | completada | 2026-12-10 El lote de diseño está en main (dd9ad03 y los commits del 3-dic). |
