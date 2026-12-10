@@ -215,9 +215,9 @@ exports.handler = async (event) => {
       inventoryLevel: { '@type': 'QuantitativeValue', value: sold ? 0 : Math.max(1, Number(p.stock) || 1) },
       areaServed: { '@type': 'Country', name: 'Chile' },
       acceptedPaymentMethod: ['http://purl.org/goodrelations/v1#ByBankTransferInAdvance', 'http://purl.org/goodrelations/v1#PaymentMethodCreditCard', 'http://purl.org/goodrelations/v1#Cash'],
-      hasMerchantReturnPolicy: hasWarranty
-        ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnInStore', returnFees: 'https://schema.org/FreeReturn', description: warrantyText + '. Cambio o reembolso si la pieza no es la publicada.' }
-        : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 10, returnMethod: 'https://schema.org/ReturnInStore', description: 'Derecho a retracto de 10 días desde la recepción en compras a distancia, cuando corresponda según la ley. Cambio o reembolso si la pieza recibida no es la publicada.' },
+      // Política de devolución = derecho a retracto (10 días, compras a distancia). La garantía voluntaria de 7 días
+      // es otra cosa (funcionamiento) y no se declara como ventana de devolución.
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 10, returnMethod: 'https://schema.org/ReturnInStore', description: 'Derecho a retracto de 10 días desde la recepción en compras a distancia, cuando corresponda según la ley.' + (hasWarranty ? ' Aparte, ' + warrantyText.toLowerCase() + ' (garantía voluntaria).' : '') + ' Cambio o reembolso si la pieza recibida no es la publicada.' },
       shippingDetails: [
         { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
       ],
