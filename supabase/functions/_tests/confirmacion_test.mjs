@@ -1,0 +1,96 @@
+// Prueba de la confirmación escrita por correo (sin red: base y Brevo simulados).
+// Uso: node --experimental-strip-types supabase/functions/_tests/confirmacion_test.mjs
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { pathToFileURL, fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const src = fs.readFileSync(path.join(here, "..", "_shared", "confirmacion.ts"), "utf8").replace(/^import .*$/gm, "");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "conf-"));
+fs.writeFileSync(path.join(dir, "c.mts"), src);
+
+let env = {};
+globalThis.Deno = { env: { get: (k) => env[k] } };
+
+// Base simulada mínima: select/eq/is/single/update/gte/limit con filtros acumulados.
+let db;
+function mk(table) {
+  const f = []; let upd = null; let one = false; let lim = null;
+  const api = {
+    select() { return api; }, single() { one = true; return api; }, limit(n) { lim = n; return api; },
+    eq(c, v) { f.push((r) => r[c] === v); return api; }, is(c, v) { f.push((r) => r[c] === v); return api; },
+    gte(c, v) { f.push((r) => r[c] >= v); return api; },
+    update(v) { upd = v; return api; },
+    then(res, rej) {
+      try {
+        let rows = db[table].filter((r) => f.every((fn) => fn(r)));
+        if (upd) { rows.forEach((r) => Object.assign(r, upd)); }
+        if (lim) rows = rows.slice(0, lim);
+        res({ data: one ? rows[0] ?? null : rows.map((r) => ({ ...r })), error: null });
+      } catch (e) { rej(e); }
+    },
+  };
+  return api;
+}
+const supabase = { from: (t) => mk(t) };
+
+let sent, brevoMode;
+globalThis.fetch = async (_url, init) => {
+  sent.push(JSON.parse(init.body));
+  if (brevoMode === "down") throw new Error("ECONNRESET");
+  if (brevoMode === "500") return new Response(JSON.stringify({ message: "fallo" }), { status: 500 });
+  return new Response(JSON.stringify({ messageId: "<m" + sent.length + ">" }), { status: 201 });
+};
+
+function reset(status = "completed") {
+  db = {
+    orders: [{ id: 7, status, total: 249990, customer_id: 1, payment_method: "mercadopago", created_at: new Date().toISOString(),
+      notes: JSON.stringify({ condiciones: { version: "2026-12-09-provisional", aceptadas: true, registradas_at: "2026-12-10T03:00:00Z" } }) }],
+    customers: [{ id: 1, email: "cliente@example.com" }],
+    order_items: [{ order_id: 7, sku: "CIAZ-ECU-CF", name: "Computador Ciaz", quantity: 1 }],
+  };
+  sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl" };
+}
+const notesOf = () => JSON.parse(db.orders[0].notes);
+
+const { enviarConfirmacion, reintentarConfirmaciones } = await import(pathToFileURL(path.join(dir, "c.mts")).href);
+let fail = 0;
+const ok = (c, m) => { console.log((c ? "  OK     " : "  FALLA  ") + m); if (!c) fail++; };
+
+reset(); env = {};
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length === 0, "sin secretos de Brevo no envía nada");
+
+reset();
+let r = await enviarConfirmacion(supabase, 7, "mercadopago");
+ok(r === "enviado" && sent.length === 1, "pedido pagado → un correo");
+ok(sent[0].to[0].email === "cliente@example.com" && /#7/.test(sent[0].subject), "va al comprador e identifica el pedido");
+ok(/Mercado Pago/.test(sent[0].htmlContent) && /2026-12-09-provisional/.test(sent[0].htmlContent) && /retracto/i.test(sent[0].htmlContent), "incluye medio de pago, versión de condiciones y retracto");
+ok(notesOf().confirmacion_escrita.estado === "enviado" && notesOf().condiciones.aceptadas === true, "registro del envío sin borrar las condiciones aceptadas");
+ok(!JSON.stringify(notesOf()).includes("cliente@example.com"), "el correo del comprador no se copia al registro");
+ok(await enviarConfirmacion(supabase, 7, "mercadopago") === "ya_enviado" && sent.length === 1, "aviso repetido → no duplica el correo");
+
+reset();
+const [a, b] = await Promise.all([enviarConfirmacion(supabase, 7, "mercadopago"), enviarConfirmacion(supabase, 7, "mercadopago")]);
+ok(sent.length === 1 && [a, b].includes("enviado"), "dos avisos simultáneos → un solo correo");
+
+reset(); brevoMode = "500";
+r = await enviarConfirmacion(supabase, 7, "webpay");
+ok(r === "error" && db.orders[0].status === "completed" && db.orders[0].total === 249990, "Brevo falla → el pedido sigue pagado y sin cambios de monto");
+ok(notesOf().confirmacion_escrita.estado === "error" && notesOf().confirmacion_escrita.intentos === 1, "la falla queda registrada con el intento");
+
+reset(); brevoMode = "down";
+await enviarConfirmacion(supabase, 7, "webpay");
+await reintentarConfirmaciones(supabase); await reintentarConfirmaciones(supabase); await reintentarConfirmaciones(supabase);
+ok(sent.length === 3 && notesOf().confirmacion_escrita.intentos === 3, "reintentos controlados: tope de 3 intentos");
+brevoMode = "ok";
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "agotado" && sent.length === 3, "después del tope no sigue intentando");
+
+reset("pending");
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length === 0, "pedido no pagado → no envía");
+
+reset(); db.customers[0].email = null;
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "error" && sent.length === 0, "pedido sin correo → registra error, no envía");
+
+console.log(fail ? `\n${fail} FALLAS` : "\nTodo OK");
+process.exit(fail ? 1 : 0);

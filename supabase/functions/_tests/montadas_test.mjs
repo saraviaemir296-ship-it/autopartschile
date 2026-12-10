@@ -48,6 +48,7 @@ globalThis.__mock = {
   // La reserva responde "no disponible" a propósito: así el camino normal termina sin Transbank ni MP,
   // pero queda registrado que la validación dejó pasar la pieza hasta la reserva.
   reservarPedido: async () => { reg.reserva++; return { ok: false, noDisponibles: ["X"] }; },
+  condicionesAceptadas: (c) => ({ version: String(c?.version ?? "sin-version"), aceptadas: c?.aceptadas === true, registradas_at: "t" }),
 };
 globalThis.fetch = async () => { reg.fetch++; return new Response("{}", { status: 500 }); };
 
@@ -64,8 +65,8 @@ async function cargar(src, nombre, deps) {
 }
 
 const FUNCIONES = [
-  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
-  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
+  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "condicionesAceptadas"])],
+  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "condicionesAceptadas"])],
 ];
 const BASE_ENV = { SUPABASE_URL: "http://sb", SUPABASE_SERVICE_ROLE_KEY: "k", MP_ACCESS_TOKEN: "x" };
 const pieza = (estado) => [{ id: 1, sku: "TEST-1", name: "Pieza de prueba", price_sale: 50000, stock: 1, is_active: true, part_status: estado }];

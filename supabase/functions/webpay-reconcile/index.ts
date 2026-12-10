@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, claimOrder, notify, Order, ORDER_COLS, settleClaimedOrder } from "./webpay_lib.ts";
+import { reintentarConfirmaciones } from "../_shared/confirmacion.ts";
 
 /**
  * AutopartsChile — Webpay: reconciliador (pg_cron cada 5 minutos).
@@ -68,6 +69,9 @@ Deno.serve(async (_req: Request) => {
     .lt("created_at", iso(30 * 60 * 1000))
     .select("id");
   summary.expired = expired?.length ?? 0;
+
+  // 3. Confirmaciones escritas que fallaron (Webpay o Mercado Pago): reintento controlado, máx. 3 por pedido.
+  try { (summary as Record<string, number>).confirmaciones_reintentadas = await reintentarConfirmaciones(supabase); } catch (_e) { /* no afecta pagos */ }
 
   console.log("reconcile:", JSON.stringify(summary));
   return new Response(JSON.stringify(summary), { headers: { "Content-Type": "application/json" } });

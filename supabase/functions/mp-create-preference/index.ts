@@ -6,6 +6,7 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { condicionesAceptadas } from "../_shared/confirmacion.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const MP_ACCESS_TOKEN = Deno.env.get("MP_ACCESS_TOKEN")!;
@@ -226,7 +227,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         delivery_method: delivery.method,
         shipping_status: delivery.shipping_status,
         shipping_address: delivery.shipping_address,
-        notes: vin ? JSON.stringify({ vehiculo: { vin } }) : null,
+        notes: JSON.stringify({ ...(vin ? { vehiculo: { vin } } : {}), condiciones: condicionesAceptadas(body.condiciones) }),
       })
       .select()
       .single();

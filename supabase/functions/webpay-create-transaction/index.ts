@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
+import { condicionesAceptadas } from "../_shared/confirmacion.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
@@ -196,11 +197,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       },
       vehiculo: { vin },
       // Evidencia de las condiciones que el cliente aceptó al pagar (retracto, garantía, estado usado).
-      condiciones: {
-        version: String(body.condiciones?.version ?? "sin-version").slice(0, 40),
-        aceptadas: body.condiciones?.aceptadas === true,
-        registradas_at: new Date().toISOString(),
-      },
+      condiciones: condicionesAceptadas(body.condiciones),
     });
 
     const { data: order, error: orderErr } = await supabase

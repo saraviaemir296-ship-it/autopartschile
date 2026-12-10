@@ -13,6 +13,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { descontarPedido, reservaEnRevision } from "../_shared/reserva.ts";
+import { enviarConfirmacion } from "../_shared/confirmacion.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const MP_ACCESS_TOKEN = Deno.env.get("MP_ACCESS_TOKEN")!;
@@ -177,6 +178,8 @@ Deno.serve(async (req: Request) => {
         const r = await decrementStockForOrder(supabase, orderId);
         await notify(`✅ Venta web pagada (Mercado Pago) #${orderId} por ${clp(monto)}\n${r.lineas.join("\n")}` +
           (r.faltan.length ? `\n🚨 SIN STOCK: ${r.faltan.join(", ")}. Avisar al cliente y devolver o reemplazar.` : "") + `\nPago ${pid}`);
+        // Confirmación escrita (no bloquea ni altera el pago; sin secretos de Brevo no hace nada).
+        try { await enviarConfirmacion(supabase, orderId, "mercadopago"); } catch (_e) { /* best effort */ }
       }
       return new Response("ok", { status: 200 });
     }

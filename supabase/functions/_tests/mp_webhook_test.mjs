@@ -12,7 +12,9 @@ let code = fs.readFileSync(SRC, "utf8").replace(/^import .*$/gm, "");
 // El módulo compartido de reservas se incrusta tal cual (sin import/export) para probar el código real.
 const RESERVA = path.join(path.dirname(SRC), "..", "_shared", "reserva.ts");
 const reservaSrc = fs.existsSync(RESERVA) ? fs.readFileSync(RESERVA, "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "") : "";
-code = "const { createClient } = globalThis.__mock;\n" + reservaSrc + "\n" + code;
+const CONFIRM = path.join(path.dirname(SRC), "..", "_shared", "confirmacion.ts");
+const confirmSrc = fs.existsSync(CONFIRM) ? fs.readFileSync(CONFIRM, "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "") : "";
+code = "const { createClient } = globalThis.__mock;\n" + reservaSrc + "\n" + confirmSrc + "\n" + code;
 const tmp = path.join(dir, "wh.mts");
 fs.writeFileSync(tmp, code);
 

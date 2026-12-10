@@ -270,6 +270,6 @@ export async function settleClaimedOrder(supabase: SupabaseClient, order: Order,
     await notify(`✅ Venta web pagada (Webpay${label}) #${order.id} por ${clp(tx.amount)}\n${lines}\nAutorización ${tx.authorization_code} · tarjeta ****${tx.card_detail?.card_number ?? "?"}`);
   }
   // Confirmación escrita de condiciones al cliente (no bloquea; sin secretos no hace nada).
-  try { await enviarConfirmacion(supabase, order.id); } catch (_e) { /* best effort */ }
+  try { await enviarConfirmacion(supabase, order.id, "webpay"); } catch (_e) { /* best effort */ }
   return "completed";
 }
