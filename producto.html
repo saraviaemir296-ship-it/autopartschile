@@ -86,7 +86,9 @@ var loadingBox = document.getElementById('loadingBox');
 var notFoundBox = document.getElementById('notFoundBox');
 var detail = document.getElementById('prodDetail');
 
-function showNotFound(){ loadingBox.style.display='none'; notFoundBox.style.display=''; }
+function showNotFound(){ loadingBox.style.display='none'; notFoundBox.style.display='';
+  // Sin pieza no hay contenido: noindex para que Google no indexe la plantilla vacía (Google respeta el robots puesto con JS; SV-0187).
+  var rb = document.querySelector('meta[name="robots"]'); if (rb) rb.setAttribute('content', 'noindex,follow'); }
 
 if (!sku && !slug) { showNotFound(); return; }
 
