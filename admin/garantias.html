@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garantías y devoluciones | Admin Desarmaduría Saravia</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/styles.css?v=20261111lg">
+<style>
+body{background:#f4f6f8}
+.admin-topbar{background:#111;color:#fff;padding:1rem 1.2rem}
+.admin-topbar a{color:#fff;font-weight:700}
+.admin-wrap{max-width:1080px;margin:1.5rem auto;padding:0 1rem 4rem}
+.admin-nav{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.admin-nav a{background:#fff;border:1.5px solid #ddd;border-radius:9px;padding:.5rem 1rem;color:#111;font-weight:700;font-size:.9rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.tabs button{border:0;background:#e5e7eb;border-radius:9px;padding:.6rem 1rem;font-weight:800;cursor:pointer}
+.tabs button.on{background:#D10B0C;color:#fff}
+.card{background:#fff;border-radius:14px;padding:1.1rem 1.3rem;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.kpi{background:#fff;border-radius:12px;padding:.9rem 1rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.kpi b{display:block;font-size:1.6rem}.kpi span{font-size:.8rem;color:#555;font-weight:700}
+.empty{color:#666;font-style:italic;padding:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #eee;vertical-align:top}
+tr.clic{cursor:pointer}tr.clic:hover{background:#fafafa}
+.tag{display:inline-block;border-radius:20px;padding:.1rem .6rem;font-size:.74rem;font-weight:800;background:#eee}
+.t-dec{background:#e8f9ee;color:#15803d}.t-rech{background:#fdeaea;color:#b91c1c}.t-esp{background:#fff3cd;color:#8a6d00}.t-cerr{background:#e5e7eb;color:#374151}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
+label.f{font-size:.78rem;font-weight:700;display:flex;flex-direction:column;gap:.2rem}
+label.f input,label.f select,label.f textarea{padding:.5rem;border:1.5px solid #ddd;border-radius:8px;font:inherit}
+textarea{min-height:70px}
+.b{border:0;border-radius:8px;padding:.6rem 1rem;cursor:pointer;font:inherit;font-weight:800;background:#111;color:#fff}
+.b-red{background:#D10B0C}.b-sec{background:#e5e7eb;color:#111}
+.hist li{margin:.35rem 0;font-size:.87rem}.hist .int{color:#8a6d00}.hist .cli{color:#1d4ed8}
+.aviso{background:#fff7e6;border-left:4px solid #D10B0C;padding:.7rem .9rem;border-radius:8px;font-size:.87rem;margin-bottom:1rem}
+.plazo{font-weight:800}
+#msg{font-weight:700;margin:.5rem 0}
+@media(max-width:640px){th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<div class="admin-topbar"><a href="/admin/index.html">Panel Desarmaduría Saravia</a> · Garantías y devoluciones</div>
+<div class="admin-wrap">
+<div class="admin-nav"><a href="/admin/index.html">Dashboard</a><a href="/admin/productos.html">Productos</a><a href="/garantias" target="_blank">Política pública ↗</a></div>
+<div class="aviso">Este módulo <b>registra y ordena</b> casos. No paga, no devuelve dinero, no cambia stock ni envía mensajes. Las decisiones (aprobar, rechazar, autorizar reembolsos) las toma un administrador con sesión propia y quedan en el historial con su motivo.</div>
+<div class="tabs" id="tabs">
+<button data-t="resumen" class="on">Resumen</button><button data-t="solicitudes">Solicitudes</button><button data-t="nueva">Nueva garantía</button><button data-t="politicas">Políticas</button>
+</div>
+<div id="msg"></div>
+<section id="t-resumen"></section>
+<section id="t-solicitudes" hidden></section>
+<section id="t-detalle" hidden></section>
+<section id="t-nueva" hidden></section>
+<section id="t-politicas" hidden></section>
+</div>
+<script type="module">
+import { supabase, requireAdmin, money } from '/admin/admin-common.js';
+
+const ESTADOS = {
+  recibida:'Recibida', pendiente_antecedentes:'Pendiente de antecedentes', en_evaluacion:'En evaluación',
+  pendiente_recepcion_fisica:'Pendiente de recepción física', repuesto_recibido:'Repuesto recibido',
+  en_diagnostico:'En diagnóstico', pendiente_decision:'Pendiente de decisión', garantia_aprobada:'Garantía aprobada',
+  cambio_autorizado:'Cambio autorizado', reparacion_autorizada:'Reparación autorizada',
+  devolucion_autorizada:'Devolución autorizada', reembolso_pendiente:'Reembolso pendiente',
+  rechazada_con_fundamento:'Rechazada con fundamento', en_revision:'En revisión', cerrada:'Cerrada'
+};
+const MOTIVOS = { no_funciona:'No funciona', no_compatible:'No es compatible', distinto_a_lo_informado:'Distinto a lo informado',
+  retracto:'Retracto', cambio_voluntario:'Cambio voluntario', llego_danado:'Llegó dañado', otro:'Otro' };
+const DERECHOS = { por_determinar:'Por determinar', garantia_legal:'Garantía legal (6 meses, nuevos)',
+  garantia_voluntaria:'Garantía voluntaria (7 días)', garantia_particular:'Garantía particular de la ficha',
+  retracto:'Retracto (compra a distancia)', cambio_voluntario:'Cambio voluntario (5 días)',
+  error_del_vendedor:'Error del vendedor (pieza distinta / estado no informado)', no_aplica:'No aplica' };
+const CANALES = ['web','whatsapp','mercadolibre','marketplace','local','transferencia','webpay','mercadopago','telefono','otro'];
+const ABIERTOS = Object.keys(ESTADOS).filter(e => e !== 'cerrada');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = d => d ? new Date(d).toLocaleDateString('es-CL') : '—';
+const fechaHora = d => d ? new Date(d).toLocaleString('es-CL', {dateStyle:'short', timeStyle:'short'}) : '—';
+const opts = (obj, sel) => Object.entries(obj).map(([k,v]) => `<option value="${k}"${k===sel?' selected':''}>${esc(v)}</option>`).join('');
+const claseEstado = e => ['garantia_aprobada','cambio_autorizado','reparacion_autorizada','devolucion_autorizada'].includes(e) ? 't-dec'
+  : e === 'rechazada_con_fundamento' ? 't-rech' : e === 'cerrada' ? 't-cerr' : 't-esp';
+const msg = (t, err) => { const m = document.getElementById('msg'); m.textContent = t || ''; m.style.color = err ? '#b91c1c' : '#15803d'; };
+
+const session = await requireAdmin();
+if (!session) throw new Error('sin sesión');
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const t = e.target.dataset.t; if (!t) return; mostrar(t);
+});
+function mostrar(t) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  for (const s of ['resumen','solicitudes','detalle','nueva','politicas']) document.getElementById('t-' + s).hidden = s !== t;
+  msg('');
+  ({resumen, solicitudes, nueva, politicas}[t] || (()=>{}))();
+}
+
+async function cargar() {
+  const { data, error } = await supabase.from('garantia_solicitudes')
+    .select('id,folio,created_at,canal,cliente_nombre,pieza_descripcion,motivo,estado,tipo_derecho,retracto_hasta,garantia_legal_hasta,reembolso_autorizado,reembolso_pagado,precio_venta,costos_caso')
+    .order('created_at', { ascending: false }).limit(500);
+  if (error) { msg('No se pudieron leer las solicitudes: ' + error.message, true); return []; }
+  return data;
+}
+
+async function resumen() {
+  const el = document.getElementById('t-resumen');
+  el.innerHTML = '<div class="card">Cargando…</div>';
+  const rows = await cargar();
+  if (!rows.length) {
+    el.innerHTML = '<div class="card"><h3>Resumen</h3><p class="empty">Aún no hay solicitudes registradas. Cuando lleguen por el formulario público o las registre aquí, verá los números reales.</p></div>';
+    return;
+  }
+  const hoy = new Date().toISOString().slice(0,10);
+  const abiertas = rows.filter(r => ABIERTOS.includes(r.estado));
+  const porVencer = abiertas.filter(r => r.retracto_hasta && r.retracto_hasta >= hoy && r.retracto_hasta <= new Date(Date.now()+3*864e5).toISOString().slice(0,10));
+  const sinClasificar = abiertas.filter(r => r.tipo_derecho === 'por_determinar');
+  const reembAut = rows.reduce((a,r) => a + Number(r.reembolso_autorizado||0), 0);
+  const reembPag = rows.reduce((a,r) => a + Number(r.reembolso_pagado||0), 0);
+  const porMotivo = {};
+  rows.forEach(r => porMotivo[r.motivo] = (porMotivo[r.motivo]||0)+1);
+  el.innerHTML = `<div class="kpis">
+    <div class="kpi"><b>${abiertas.length}</b><span>Abiertas</span></div>
+    <div class="kpi"><b>${sinClasificar.length}</b><span>Sin clasificar el derecho</span></div>
+    <div class="kpi"><b>${porVencer.length}</b><span>Retracto vence en ≤3 días</span></div>
+    <div class="kpi"><b>${rows.length - abiertas.length}</b><span>Cerradas</span></div>
+    <div class="kpi"><b>${money(reembAut)}</b><span>Reembolsos autorizados</span></div>
+    <div class="kpi"><b>${money(reembPag)}</b><span>Reembolsos registrados como pagados</span></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>Por motivo</h3><table>${Object.entries(porMotivo).map(([k,n]) => `<tr><td>${esc(MOTIVOS[k]||k)}</td><td>${n}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>Requieren atención</h3>${tabla(porVencer.concat(sinClasificar.filter(r => !porVencer.includes(r))).slice(0,20)) || '<p class="empty">Nada urgente.</p>'}</div>`;
+  el.querySelectorAll('tr.clic').forEach(tr => tr.onclick = () => detalle(+tr.dataset.id));
+}
+
+function tabla(rows) {
+  if (!rows.length) return '';
+  return `<table><tr><th>Folio</th><th>Cliente</th><th>Estado</th><th>Motivo</th><th>Retracto hasta</th><th>Creada</th></tr>${rows.map(r =>
+    `<tr class="clic" data-id="${r.id}"><td><b>${esc(r.folio)}</b></td><td>${esc(r.cliente_nombre)}<br><small>${esc(r.pieza_descripcion||'')}</small></td>
+     <td><span class="tag ${claseEstado(r.estado)}">${esc(ESTADOS[r.estado])}</span></td><td>${esc(MOTIVOS[r.motivo])}</td>
+     <td>${fecha(r.retracto_hasta)}</td><td>${fecha(r.created_at)}</td></tr>`).join('')}</table>`;
+}
+
+let filtro = 'abiertas';
+async function solicitudes() {
+  const el = document.getElementById('t-solicitudes');
+  const rows = await cargar();
+  const vis = filtro === 'abiertas' ? rows.filter(r => ABIERTOS.includes(r.estado)) : filtro === 'todas' ? rows : rows.filter(r => r.estado === filtro);
+  el.innerHTML = `<div class="card"><label class="f" style="max-width:320px">Filtrar
+    <select id="filtro"><option value="abiertas">Abiertas</option><option value="todas">Todas</option>${opts(ESTADOS)}</select></label>
+    <div style="margin-top:.8rem">${tabla(vis) || '<p class="empty">No hay solicitudes con este filtro.</p>'}</div></div>`;
+  const f = el.querySelector('#filtro'); f.value = filtro; f.onchange = () => { filtro = f.value; solicitudes(); };
+  el.querySelectorAll('tr.clic').forEach(tr => tr.onclick = () => detalle(+tr.dataset.id));
+}
+
+async function detalle(id) {
+  for (const s of ['resumen','solicitudes','nueva','politicas']) document.getElementById('t-' + s).hidden = true;
+  const el = document.getElementById('t-detalle'); el.hidden = false; el.innerHTML = '<div class="card">Cargando…</div>';
+  const [{ data: s, error }, { data: ev }, { data: evi }] = await Promise.all([
+    supabase.from('garantia_solicitudes').select('*').eq('id', id).single(),
+    supabase.from('garantia_eventos').select('*').eq('solicitud_id', id).order('created_at'),
+    supabase.from('garantia_evidencias').select('*').eq('solicitud_id', id).order('created_at')
+  ]);
+  if (error) { el.innerHTML = `<div class="card">Error: ${esc(error.message)}</div>`; return; }
+  const margen = (s.precio_venta != null && s.costo_pieza != null) ? money(s.precio_venta - s.costo_pieza - (s.costos_caso||0) - (s.reembolso_pagado||0)) : 'no medido';
+  el.innerHTML = `
+  <div class="card"><button class="b b-sec" id="volver">← Volver</button>
+    <h2 style="margin:.6rem 0">${esc(s.folio)} <span class="tag ${claseEstado(s.estado)}">${esc(ESTADOS[s.estado])}</span></h2>
+    <div class="grid2">
+      <div><b>Cliente:</b> ${esc(s.cliente_nombre)}<br>${esc(s.cliente_telefono||'')} ${esc(s.cliente_email||'')}<br><b>Canal:</b> ${esc(s.canal)}</div>
+      <div><b>Pieza:</b> ${esc(s.pieza_descripcion||'—')}<br><b>Vehículo:</b> ${esc(s.vehiculo||'—')}<br><b>N° de orden declarado:</b> ${esc(s.numero_orden_declarado||'—')}${s.order_id?` · vinculado a pedido #${s.order_id}`:''}</div>
+      <div><b>Motivo:</b> ${esc(MOTIVOS[s.motivo])}<br><b>Prefiere:</b> ${esc(s.preferencia||'—')}<br><b>Creada:</b> ${fechaHora(s.created_at)}</div>
+    </div>
+    <p style="margin-top:.6rem;white-space:pre-wrap">${esc(s.descripcion)}</p>
+  </div>
+  <div class="card"><h3>Plazos legales</h3>
+    <p>Recepción: <b>${fecha(s.fecha_recepcion)}</b> · Condición al comprar: <b>${esc(s.condicion_al_comprar)}</b> · Confirmación escrita: <b>${s.confirmacion_escrita_enviada==null?'sin verificar':s.confirmacion_escrita_enviada?'enviada':'no enviada'}</b></p>
+    <p>Retracto hasta: <span class="plazo">${fecha(s.retracto_hasta)}</span> · Garantía legal (nuevos) hasta: <span class="plazo">${fecha(s.garantia_legal_hasta)}</span></p>
+    <p><small>Estos plazos no cambian con el estado interno. Solo se corrigen con la fuente del dato, y la corrección queda en el historial.</small></p>
+    <div class="grid2"><label class="f">Fecha de recepción<input type="date" id="c-rec" value="${s.fecha_recepcion||''}"></label>
+      <label class="f">Condición<select id="c-cond">${opts({no_informada:'No informada',usado:'Usado',nuevo:'Nuevo',reacondicionado:'Reacondicionado'}, s.condicion_al_comprar)}</select></label>
+      <label class="f">Confirmación escrita<select id="c-conf"><option value="">Sin verificar</option><option value="true"${s.confirmacion_escrita_enviada===true?' selected':''}>Enviada</option><option value="false"${s.confirmacion_escrita_enviada===false?' selected':''}>No enviada</option></select></label>
+      <label class="f">Fuente del dato<input id="c-fuente" placeholder="Ej. guía Starken, factura 169"></label></div>
+    <button class="b" id="c-guardar" style="margin-top:.6rem">Guardar datos de compra</button>
+  </div>
+  <div class="card"><h3>Clasificación y finanzas</h3>
+    <div class="grid2"><label class="f">Derecho aplicable<select id="f-der">${opts(DERECHOS, s.tipo_derecho)}</select></label>
+      <label class="f">Precio de venta<input type="number" min="0" id="f-pv" value="${s.precio_venta??''}"></label>
+      <label class="f">Costo de la pieza<input type="number" min="0" id="f-cp" value="${s.costo_pieza??''}"></label>
+      <label class="f">Costos del caso (envíos, taller)<input type="number" min="0" id="f-cc" value="${s.costos_caso??0}"></label>
+      <label class="f">Reembolso propuesto<input type="number" min="0" id="f-rp" value="${s.reembolso_propuesto??''}"></label>
+      <label class="f">N° de pedido verificado<input type="number" min="1" id="f-ord" value="${s.order_id??''}"></label></div>
+    <p>Autorizado: <b>${s.reembolso_autorizado!=null?money(s.reembolso_autorizado):'—'}</b> · Registrado como pagado: <b>${s.reembolso_pagado!=null?money(s.reembolso_pagado)+' ('+esc(s.reembolso_medio||'')+')':'—'}</b> · Margen del caso: <b>${margen}</b></p>
+    <button class="b" id="f-guardar">Guardar clasificación</button>
+  </div>
+  <div class="card"><h3>Cambiar estado</h3>
+    <div class="grid2"><label class="f">Nuevo estado<select id="e-est">${opts(ESTADOS, s.estado)}</select></label>
+      <label class="f">Motivo (interno, obligatorio)<textarea id="e-mot"></textarea></label>
+      <label class="f">Mensaje para el cliente (opcional, lo verá en «Consultar estado»)<textarea id="e-cli"></textarea></label></div>
+    <button class="b b-red" id="e-guardar">Cambiar estado</button>
+  </div>
+  <div class="card"><h3>Reembolso (solo registro: este panel no mueve dinero)</h3>
+    <div class="grid2"><label class="f">Acción<select id="r-acc"><option value="autorizar">Autorizar monto</option><option value="registrar_pagado">Registrar pago ya hecho</option></select></label>
+      <label class="f">Monto<input type="number" min="1" id="r-monto"></label>
+      <label class="f">Medio (si registra el pago)<input id="r-medio" placeholder="Transferencia, Webpay, MP"></label>
+      <label class="f">Detalle<input id="r-det"></label></div>
+    <button class="b" id="r-guardar">Registrar</button>
+  </div>
+  <div class="card"><h3>Evidencias</h3>
+    ${(evi||[]).length ? '<ul>' + evi.map(x => `<li>${x.anulada?'<s>':''}${esc(x.tipo)} · ${esc(x.origen)} · ${esc(x.descripcion||'')}${x.anulada?'</s> (anulada: '+esc(x.anulada_motivo)+')':''}</li>`).join('') + '</ul>' : '<p class="empty">Sin evidencias registradas.</p>'}
+    <p><small>Por ahora no se suben archivos (cuota de Supabase). Registre dónde está la evidencia: chat de WhatsApp, correo, carpeta.</small></p>
+    <div class="grid2"><label class="f">Tipo<select id="v-tipo">${opts({foto:'Foto',video:'Video',boleta_factura:'Boleta o factura',informe_taller:'Informe de taller',chat:'Chat',otro:'Otro'})}</select></label>
+      <label class="f">Dónde está<input id="v-orig" placeholder="WhatsApp 10-dic 15:02"></label>
+      <label class="f">Descripción<input id="v-desc"></label></div>
+    <button class="b" id="v-guardar">Agregar evidencia</button>
+  </div>
+  <div class="card"><h3>Historial</h3>
+    <ul class="hist">${(ev||[]).map(e => `<li><b>${fechaHora(e.created_at)}</b> · ${esc(e.actor_tipo)} · <span class="${e.visible_cliente?'cli':'int'}">${e.visible_cliente?'visible para el cliente':'interno'}</span> · ${e.estado_anterior?esc(ESTADOS[e.estado_anterior])+' → ':''}${e.estado_nuevo&&e.tipo==='cambio_estado'?esc(ESTADOS[e.estado_nuevo])+' · ':''}${esc(e.detalle)}</li>`).join('')}</ul>
+    <div class="grid2"><label class="f">Nota<textarea id="n-txt"></textarea></label>
+      <label class="f">¿Visible para el cliente?<select id="n-vis"><option value="false">No, interna</option><option value="true">Sí</option></select></label></div>
+    <button class="b" id="n-guardar">Agregar nota</button>
+  </div>`;
+  const $ = q => el.querySelector(q);
+  const rpc = async (fn, args, ok) => { const { error } = await supabase.rpc(fn, args); if (error) return msg(error.message, true); msg(ok); detalle(id); };
+  $('#volver').onclick = () => mostrar('solicitudes');
+  $('#c-guardar').onclick = () => rpc('garantia_fijar_compra', { p_id: id, p_fecha_recepcion: $('#c-rec').value || null,
+    p_condicion: $('#c-cond').value, p_confirmacion: $('#c-conf').value === '' ? null : $('#c-conf').value === 'true',
+    p_motivo: $('#c-fuente').value }, 'Datos de compra guardados');
+  $('#f-guardar').onclick = async () => {
+    const num = v => v === '' ? null : Number(v);
+    const { error } = await supabase.from('garantia_solicitudes').update({ tipo_derecho: $('#f-der').value,
+      precio_venta: num($('#f-pv').value), costo_pieza: num($('#f-cp').value), costos_caso: num($('#f-cc').value) ?? 0,
+      reembolso_propuesto: num($('#f-rp').value), order_id: num($('#f-ord').value) }).eq('id', id);
+    if (error) return msg(error.message, true);
+    await supabase.rpc('garantia_agregar_nota', { p_id: id, p_texto: 'Clasificación/finanzas actualizadas: ' + DERECHOS[$('#f-der').value], p_visible_cliente: false });
+    msg('Guardado'); detalle(id);
+  };
+  $('#e-guardar').onclick = () => {
+    const est = $('#e-est').value;
+    if (['garantia_aprobada','cambio_autorizado','reparacion_autorizada','devolucion_autorizada','rechazada_con_fundamento','reembolso_pendiente'].includes(est)
+        && !confirm('Esta es una decisión sobre el caso y quedará registrada a su nombre. ¿Confirma «' + ESTADOS[est] + '»?')) return;
+    rpc('garantia_cambiar_estado', { p_id: id, p_estado: est, p_motivo: $('#e-mot').value, p_mensaje_cliente: $('#e-cli').value || null }, 'Estado cambiado');
+  };
+  $('#r-guardar').onclick = () => {
+    if (!confirm('Esto solo REGISTRA. No transfiere ni devuelve dinero. ¿Continuar?')) return;
+    rpc('garantia_reembolso', { p_id: id, p_accion: $('#r-acc').value, p_monto: Number($('#r-monto').value), p_detalle: $('#r-det').value, p_medio: $('#r-medio').value || null }, 'Registrado');
+  };
+  $('#v-guardar').onclick = async () => {
+    const { error } = await supabase.from('garantia_evidencias').insert({ solicitud_id: id, registrada_por: session.user.id,
+      tipo: $('#v-tipo').value, origen: $('#v-orig').value, descripcion: $('#v-desc').value || null });
+    if (error) return msg(error.message, true);
+    await supabase.rpc('garantia_agregar_nota', { p_id: id, p_texto: 'Evidencia registrada: ' + $('#v-tipo').value + ' · ' + $('#v-orig').value, p_visible_cliente: false });
+    msg('Evidencia agregada'); detalle(id);
+  };
+  $('#n-guardar').onclick = () => rpc('garantia_agregar_nota', { p_id: id, p_texto: $('#n-txt').value, p_visible_cliente: $('#n-vis').value === 'true' }, 'Nota agregada');
+}
+
+function nueva() {
+  const el = document.getElementById('t-nueva');
+  el.innerHTML = `<div class="card"><h3>Registrar solicitud recibida por otro canal</h3>
+  <p><small>Solo el nombre, un contacto y qué pasó son obligatorios. No pida datos técnicos que el cliente no tenga.</small></p>
+  <div class="grid2">
+    <label class="f">Canal<select id="n-canal">${CANALES.map(c => `<option>${c}</option>`).join('')}</select></label>
+    <label class="f">Nombre*<input id="n-nombre"></label>
+    <label class="f">Teléfono<input id="n-tel"></label>
+    <label class="f">Correo<input id="n-mail" type="email"></label>
+    <label class="f">N° de orden (si lo tiene)<input id="n-orden"></label>
+    <label class="f">Pieza<input id="n-pieza"></label>
+    <label class="f">Vehículo<input id="n-veh"></label>
+    <label class="f">Fecha de recepción de la pieza<input type="date" id="n-rec"></label>
+    <label class="f">Motivo<select id="n-mot">${opts(MOTIVOS)}</select></label>
+    <label class="f">Qué prefiere<select id="n-pref"><option value="">No indicó</option><option value="cambio">Cambio</option><option value="reparacion">Reparación</option><option value="devolucion_dinero">Devolución del dinero</option></select></label>
+  </div>
+  <label class="f" style="margin-top:.6rem">Qué pasó*<textarea id="n-desc"></textarea></label>
+  <button class="b b-red" id="n-crear" style="margin-top:.6rem">Crear solicitud</button>
+  <div id="n-res"></div></div>`;
+  const $ = q => el.querySelector(q);
+  $('#n-crear').onclick = async () => {
+    const { data, error } = await supabase.rpc('garantia_crear_admin', { p: { canal: $('#n-canal').value, nombre: $('#n-nombre').value,
+      telefono: $('#n-tel').value, email: $('#n-mail').value, numero_orden: $('#n-orden').value, pieza: $('#n-pieza').value,
+      vehiculo: $('#n-veh').value, fecha_recepcion: $('#n-rec').value, motivo: $('#n-mot').value,
+      preferencia: $('#n-pref').value, descripcion: $('#n-desc').value } });
+    if (error) return msg(error.message, true);
+    $('#n-res').innerHTML = `<div class="aviso" style="margin-top:.8rem">Creada <b>${esc(data.folio)}</b>. Código de seguimiento para el cliente: <b>${esc(data.codigo)}</b> (se muestra una sola vez; entrégueselo usted). Puede consultar en desarmaduriasaravia.cl/estado-garantia.</div>`;
+  };
+}
+
+async function politicas() {
+  const el = document.getElementById('t-politicas');
+  const { data, error } = await supabase.from('garantia_politicas').select('*').order('version', { ascending: false });
+  if (error) { el.innerHTML = `<div class="card">Error: ${esc(error.message)}</div>`; return; }
+  const ETQ = { borrador:'Borrador', pendiente_revision:'Pendiente de revisión', aprobada:'Aprobada por Emir', publicada:'Publicada', historica:'Histórica' };
+  el.innerHTML = `<div class="card"><h3>Versiones de la política</h3>
+    <p><small>Flujo: Borrador → Pendiente de revisión → Aprobada (escribiendo «APRUEBO VERSION N») → Publicada → Histórica. Registrar «publicada» aquí no cambia la página pública: esa se despliega aparte, con su aprobación.</small></p>
+    ${data.length ? `<table><tr><th>Versión</th><th>Estado</th><th>Cambios</th><th>Aprobada</th><th></th></tr>${data.map(p => `<tr><td>${p.version}</td><td>${ETQ[p.estado]}</td><td>${esc(p.resumen_cambios)}</td><td>${fechaHora(p.aprobada_at)}</td><td>
+      ${p.estado==='borrador'?`<button class="b b-sec" data-a="pendiente_revision" data-id="${p.id}">Enviar a revisión</button>`:''}
+      ${p.estado==='pendiente_revision'?`<button class="b" data-a="aprobada" data-id="${p.id}" data-v="${p.version}">Aprobar</button> <button class="b b-sec" data-a="borrador" data-id="${p.id}">Devolver</button>`:''}
+      ${p.estado==='aprobada'?`<button class="b b-red" data-a="publicada" data-id="${p.id}">Marcar publicada</button>`:''}
+      ${p.estado==='historica'?`<button class="b b-sec" data-copiar="${p.id}">Copiar como borrador</button>`:''}</td></tr>`).join('')}</table>` : '<p class="empty">Aún no hay versiones registradas.</p>'}
+  </div>
+  <div class="card"><h3>Nuevo borrador</h3>
+    <label class="f">Resumen de cambios<input id="p-res"></label>
+    <label class="f" style="margin-top:.5rem">Texto completo<textarea id="p-txt" style="min-height:200px"></textarea></label>
+    <button class="b" id="p-crear" style="margin-top:.6rem">Guardar borrador</button></div>`;
+  const sig = (data[0]?.version || 0) + 1;
+  el.querySelectorAll('button[data-a]').forEach(b => b.onclick = async () => {
+    let conf = null;
+    if (b.dataset.a === 'aprobada') {
+      conf = prompt('Para aprobar escriba exactamente: APRUEBO VERSION ' + b.dataset.v);
+      if (conf === null) return;
+    }
+    const { error } = await supabase.rpc('garantia_politica_mover', { p_id: +b.dataset.id, p_estado: b.dataset.a, p_confirmacion: conf });
+    if (error) return msg(error.message, true); msg('Listo'); politicas();
+  });
+  el.querySelectorAll('button[data-copiar]').forEach(b => b.onclick = () => {
+    const p = data.find(x => x.id === +b.dataset.copiar);
+    el.querySelector('#p-res').value = 'Basada en la versión ' + p.version; el.querySelector('#p-txt').value = p.contenido;
+  });
+  el.querySelector('#p-crear').onclick = async () => {
+    const { error } = await supabase.from('garantia_politicas').insert({ version: sig, creada_por: session.user.id,
+      resumen_cambios: el.querySelector('#p-res').value, contenido: el.querySelector('#p-txt').value });
+    if (error) return msg(error.message, true); msg('Borrador guardado'); politicas();
+  };
+}
+
+resumen();
+</script>
+</body>
+</html>

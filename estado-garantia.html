@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estado de mi solicitud de garantía | Desarmaduría Saravia</title>
+<link rel="icon" href="/img/favicon.png">
+<meta name="description" content="Consulte el estado de su solicitud de garantía o devolución con su número y código.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://desarmaduriasaravia.cl/estado-garantia">
+<link rel="stylesheet" href="/styles.css?v=20261208d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoPartsStore", "name": "Desarmaduría Saravia", "alternateName": "AutopartsChile", "url": "https://desarmaduriasaravia.cl", "telephone": "+56953817335", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "Av. Lo Blanco 1072", "addressLocality": "La Pintana", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:30"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-TXKXWQCTZ1');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://desarmaduriasaravia.cl/"}, {"@type": "ListItem", "position": 2, "name": "Garantía y devoluciones", "item": "https://desarmaduriasaravia.cl/estado-garantia"}]}</script>
+</head>
+<body>
+<header class="header"><div class="container header-inner"><div class="header-brands"><a href="/" class="brand-link brand-saravia" aria-label="Desarmaduría Saravia — Venta de repuestos multimarca"><span class="brand-saravia-plate"><img src="/img/logo/desarmaduria-saravia.svg" alt="Desarmaduría Saravia — Venta de repuestos multimarca" width="52" height="34"></span><span class="brand-indicator" aria-hidden="true"></span></a></div><div class="header-actions"><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-wa-header" target="_blank" rel="noopener"><span class="wa-full"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</span><span class="wa-short"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> WhatsApp</span></a></div></div></header>
+<nav class="nav"><div class="container"><button class="nav-toggle" onclick="document.getElementById('nl').classList.toggle('open')" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="/img/i.svg#menu"/></svg> Menú</button><ul class="nav-list" id="nl">
+<li><a href="/catalogo">Catálogo</a></li>
+<li><a href="/vehiculos-en-desarme">Autos en desarme</a></li>
+<li><a href="/como-comprar">Cómo comprar</a></li>
+<li><a href="/envios">Envíos</a></li>
+<li><a href="/sucursales">Sucursales</a></li>
+<li><a href="/opiniones">Opiniones</a></li>
+<li><a href="/vende-tu-auto">Vende tu auto</a></li>
+</ul></div></nav>
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Inicio</a> › <a href="/garantias">Garantías y devoluciones</a> › Estado</div><h1>Consultar estado de mi solicitud</h1><p class="hero-desc">Ingrese el número de solicitud (GAR-…) y el código de seguimiento que recibió al enviarla.</p></div></section>
+<section class="page-content"><div class="container" style="max-width:720px">
+<form id="fe" class="info-card">
+<style>#fe label{display:block;font-weight:700;margin:.8rem 0 .25rem}#fe input{width:100%;padding:.7rem;border:1.5px solid #ccc;border-radius:10px;font:inherit;box-sizing:border-box;text-transform:uppercase}.tl{list-style:none;padding:0;margin:.6rem 0 0}.tl li{border-left:3px solid var(--red);padding:.3rem 0 .6rem .8rem;margin-left:.3rem}</style>
+<label for="e-folio">Número de solicitud</label><input id="e-folio" placeholder="GAR-2026-0001" maxlength="20" autocomplete="off">
+<label for="e-cod">Código de seguimiento</label><input id="e-cod" maxlength="12" autocomplete="off">
+<button type="submit" class="btn-primary" style="margin-top:1rem">Consultar</button>
+</form>
+<div id="out" role="status" aria-live="polite"></div>
+<p style="margin-top:1rem">¿Perdió el código? Escríbanos por WhatsApp al +56 9 5381 7335 con su número de solicitud y lo verificamos con sus datos. · <a href="/solicitar-garantia" style="color:var(--red)">Nueva solicitud</a></p>
+</div></section>
+<script>
+(function(){
+  var URL_SB = "https://zlyforhywunqhitrdreo.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw"; // clave pública anon, protegida por RLS — no es secreta
+  var EST = { recibida:'Recibida', pendiente_antecedentes:'Necesitamos más antecedentes', en_evaluacion:'En evaluación',
+    pendiente_recepcion_fisica:'Esperando recibir la pieza', repuesto_recibido:'Pieza recibida', en_diagnostico:'En revisión técnica',
+    pendiente_decision:'En revisión técnica', garantia_aprobada:'Garantía aprobada', cambio_autorizado:'Cambio autorizado',
+    reparacion_autorizada:'Reparación autorizada', devolucion_autorizada:'Devolución autorizada', reembolso_pendiente:'Reembolso en proceso',
+    rechazada_con_fundamento:'No aprobada (le explicamos el motivo)', en_revision:'En nueva revisión', cerrada:'Cerrada' };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fd(d){ return d ? new Date(d).toLocaleDateString('es-CL') : ''; }
+  var out = document.getElementById('out');
+  document.getElementById('fe').addEventListener('submit', function(e){
+    e.preventDefault();
+    var folio = document.getElementById('e-folio').value.trim().toUpperCase(), cod = document.getElementById('e-cod').value.trim().toUpperCase();
+    if (!folio || !cod) { out.innerHTML = '<p style="color:#b91c1c">Ingrese ambos datos.</p>'; return; }
+    out.innerHTML = '<p>Consultando…</p>';
+    fetch(URL_SB + '/rest/v1/rpc/garantia_estado_publico', { method:'POST',
+      headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_folio: folio, p_codigo: cod }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.encontrada) { out.innerHTML = '<div class="info-card"><p>No encontramos una solicitud con esos datos. Revise el número y el código.</p></div>'; return; }
+      var h = '<div class="info-card"><h3>' + esc(j.folio) + ' · ' + esc(EST[j.estado] || j.estado) + '</h3>';
+      if (j.pieza) h += '<p>Pieza: ' + esc(j.pieza) + '</p>';
+      if (j.retracto_hasta) h += '<p>Plazo de retracto hasta: <b>' + fd(j.retracto_hasta) + '</b></p>';
+      if (j.garantia_legal_hasta) h += '<p>Garantía legal hasta: <b>' + fd(j.garantia_legal_hasta) + '</b></p>';
+      h += '<ul class="tl">' + (j.eventos || []).map(function(e){ return '<li><b>' + fd(e.fecha) + '</b> · ' + esc(e.detalle) + '</li>'; }).join('') + '</ul></div>';
+      out.innerHTML = h;
+    })
+    .catch(function(){ out.innerHTML = '<p style="color:#b91c1c">No hay conexión con el sistema. Intente más tarde o escríbanos por WhatsApp.</p>'; });
+  });
+})();
+</script>
+
+<section class="cta-final"><div class="container"><h2>¿Dudas antes de comprar?</h2><p>Escríbanos y le enviamos más fotos de la pieza.</p><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-primary btn-lg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</a></div></section>
+<footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href="/catalogo.html">Repuestos Suzuki</a></li><li><a href="/catalogo.html#kia">Repuestos Kia</a></li><li><a href="/catalogo.html#hyundai">Repuestos Hyundai</a></li><li><a href="/catalogo.html#chevrolet">Repuestos Chevrolet</a></li><li><a href="/vehiculos-en-desarme.html">Vehículos en Desarme</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="/garantias.html">Garantías y devoluciones</a></li><li><a href="/solicitar-garantia">Solicitar garantía o devolución</a></li><li><a href="/envios.html">Envíos a Todo Chile</a></li><li><a href="/metodos-de-pago.html">Métodos de Pago</a></li><li><a href="/como-comprar.html">Cómo Comprar</a></li><li><a href="/por-que-elegirnos.html">¿Por qué Elegirnos?</a></li><li><a href="/faq.html">Preguntas Frecuentes</a></li><li><a href="/privacidad">Política de privacidad</a></li>
+<li><a href="/desarmaduria-santiago">Desarmaduría en Santiago</a></li>
+<li><a href="/opiniones">Opiniones de clientes</a></li>
+</ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p><a href="/sucursales.html" class="link-more">Ver sucursales &#8594;</a></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg> SSL Seguro · Boleta y Factura · La Pintana, Santiago de Chile</p></div></div></footer>
+<a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
+<script src="/cart.js" defer></script>
+<script>(function(){var header=document.querySelector(".header");if(!header)return;var ticking=false;function onScroll(){if(!ticking){window.requestAnimationFrame(function(){header.classList.toggle("is-scrolled",window.scrollY>30);ticking=false;});ticking=true;}}window.addEventListener("scroll",onScroll,{passive:true});onScroll();})();</script>
+<script src="/js/apc-ui.js?v=20261203a" defer></script>
+</body>
+</html>
