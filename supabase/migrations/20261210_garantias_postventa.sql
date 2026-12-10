@@ -309,7 +309,7 @@ revoke all on function public.garantia_nuevo_codigo() from public, anon, authent
 -- ---------------------------------------------------------------- RPC pública: crear solicitud
 -- No pide cuenta, no exige fotos ni datos técnicos. Responde igual exista o no la orden declarada
 -- (no revela pedidos de terceros). El vínculo con la orden lo verifica un administrador.
-create or replace function public.garantia_crear_publica(p jsonb)
+create or replace function public.garantia_crear_publica_base(p jsonb)
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_nombre text := btrim(coalesce(p->>'nombre',''));
@@ -379,6 +379,23 @@ begin
   values (v_id, 'cliente', 'creacion', 'recibida', 'Solicitud recibida desde el sitio web', true);
   perform set_config('garantia.via_rpc', '', true);
   return jsonb_build_object('folio', v_folio, 'codigo', v_codigo);
+end $$;
+revoke all on function public.garantia_crear_publica_base(jsonb) from public, anon, authenticated;
+
+-- Punto de entrada público. Si existe la configuración (fase 3) respeta el interruptor
+-- formulario_abierto: así se puede cerrar el formulario sin borrar nada.
+create or replace function public.garantia_crear_publica(p jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare abierto text; msg text;
+begin
+  if to_regclass('public.garantia_config') is not null then
+    execute $q$select valor::text, (select valor #>> '{}' from garantia_config where clave = 'mensaje_cerrado')
+               from garantia_config where clave = 'formulario_abierto'$q$ into abierto, msg;
+    if coalesce(abierto, 'true') <> 'true' then
+      raise exception '%', coalesce(msg, 'Formulario cerrado. Escríbanos por WhatsApp al +56 9 5381 7335.');
+    end if;
+  end if;
+  return garantia_crear_publica_base(p);
 end $$;
 revoke all on function public.garantia_crear_publica(jsonb) from public;
 grant execute on function public.garantia_crear_publica(jsonb) to anon, authenticated;

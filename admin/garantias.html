@@ -45,7 +45,7 @@ textarea{min-height:70px}
 <div class="admin-nav"><a href="/admin/index.html">Dashboard</a><a href="/admin/productos.html">Productos</a><a href="/garantias" target="_blank">Política pública ↗</a></div>
 <div class="aviso">Este módulo <b>registra y ordena</b> casos. No paga, no devuelve dinero, no cambia stock ni envía mensajes. Las decisiones (aprobar, rechazar, autorizar reembolsos) las toma un administrador con sesión propia y quedan en el historial con su motivo.</div>
 <div class="tabs" id="tabs">
-<button data-t="resumen" class="on">Resumen</button><button data-t="solicitudes">Solicitudes</button><button data-t="nueva">Nueva garantía</button><button data-t="politicas">Políticas</button>
+<button data-t="resumen" class="on">Resumen</button><button data-t="solicitudes">Solicitudes</button><button data-t="nueva">Nueva garantía</button><button data-t="politicas">Políticas</button><button data-t="plantillas">Plantillas</button><button data-t="config">Configuración</button>
 </div>
 <div id="msg"></div>
 <section id="t-resumen"></section>
@@ -53,6 +53,8 @@ textarea{min-height:70px}
 <section id="t-detalle" hidden></section>
 <section id="t-nueva" hidden></section>
 <section id="t-politicas" hidden></section>
+<section id="t-plantillas" hidden></section>
+<section id="t-config" hidden></section>
 </div>
 <script type="module">
 import { supabase, requireAdmin, money } from '/admin/admin-common.js';
@@ -73,6 +75,25 @@ const DERECHOS = { por_determinar:'Por determinar', garantia_legal:'Garantía le
   error_del_vendedor:'Error del vendedor (pieza distinta / estado no informado)', no_aplica:'No aplica' };
 const CANALES = ['web','whatsapp','mercadolibre','marketplace','local','transferencia','webpay','mercadopago','telefono','otro'];
 const ABIERTOS = Object.keys(ESTADOS).filter(e => e !== 'cerrada');
+const DECIS = ['garantia_aprobada','cambio_autorizado','reparacion_autorizada','devolucion_autorizada','rechazada_con_fundamento','reembolso_pendiente'];
+const RESP = { A_falla_propia:'A. Falla propia del repuesto', B_compatibilidad_saravia:'B. Error de compatibilidad de Saravia',
+  C_identificacion_comprador:'C. Error de identificación del comprador', D_mala_instalacion_acreditada:'D. Mala instalación técnicamente acreditada',
+  E_falla_externa_vehiculo:'E. Falla externa del vehículo', F_dano_transporte:'F. Daño durante el transporte', G_manipulacion_posterior:'G. Manipulación posterior',
+  H_posible_sustitucion:'H. Posible sustitución de pieza', I_defecto_informado:'I. Defecto previamente informado', J_desgaste_normal:'J. Desgaste normal',
+  K_evidencia_insuficiente:'K. Evidencia insuficiente', L_compartida_o_no_determinada:'L. Compartida o no determinada' };
+// Campos del diagnóstico por categoría: se registra solo lo que efectivamente se midió o vio.
+const DIAG = {
+  motor: ['numero_motor','codigo','vehiculo_donante','vin','km_documentado','compresion_c1','compresion_c2','compresion_c3','compresion_c4','estado_aceite','fugas','estado_exterior','presion_aceite','signos_recalentamiento','signos_falta_lubricacion','contaminacion_refrigerante_aceite','componentes_incluidos','componentes_excluidos'],
+  caja_mecanica: ['codigo','numero_serie','carcasa','conectores','lubricante_especificado','lubricante_encontrado','embrague','sincronizados','ruidos','componentes_incluidos'],
+  caja_automatica: ['codigo','numero_serie','convertidor','aceite_color_olor','conectores','programacion_adaptaciones','refrigeracion','codigos_falla','componentes_incluidos'],
+  cvt: ['codigo','numero_serie','correa_cadena','aceite_cvt_especificado','programacion','codigos_falla'],
+  amt_ags: ['codigo','numero_serie','actuadores','embrague','aprendizaje_realizado','codigos_falla'],
+  ecu_bcm_abs: ['oem','numero_serie','etiquetas','conectores','estado_carcasa','marcas_identificacion','humedad_corrosion','signos_sobretension_corto','inmovilizador_codificacion','programacion','pruebas_realizadas'],
+  sensor_modulo: ['oem','numero_serie','conectores','alimentacion_medida','cableado_vehiculo','pruebas_realizadas'],
+  cremallera: ['oem','tipo','fugas','juego','conector_motor_electrico','pruebas_realizadas'],
+  carroceria: ['color_codigo','golpes_previos','soportes_anclajes','danos_transporte','fotos_referencia'],
+  otro: ['descripcion_pieza','observaciones']
+};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fecha = d => d ? new Date(d).toLocaleDateString('es-CL') : '—';
 const fechaHora = d => d ? new Date(d).toLocaleString('es-CL', {dateStyle:'short', timeStyle:'short'}) : '—';
@@ -89,14 +110,14 @@ document.getElementById('tabs').addEventListener('click', e => {
 });
 function mostrar(t) {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  for (const s of ['resumen','solicitudes','detalle','nueva','politicas']) document.getElementById('t-' + s).hidden = s !== t;
+  for (const s of ['resumen','solicitudes','detalle','nueva','politicas','plantillas','config']) document.getElementById('t-' + s).hidden = s !== t;
   msg('');
-  ({resumen, solicitudes, nueva, politicas}[t] || (()=>{}))();
+  ({resumen, solicitudes, nueva, politicas, plantillas, config}[t] || (()=>{}))();
 }
 
 async function cargar() {
   const { data, error } = await supabase.from('garantia_solicitudes')
-    .select('id,folio,created_at,canal,cliente_nombre,pieza_descripcion,motivo,estado,tipo_derecho,retracto_hasta,garantia_legal_hasta,reembolso_autorizado,reembolso_pagado,precio_venta,costos_caso')
+    .select('id,folio,created_at,updated_at,canal,cliente_nombre,pieza_descripcion,motivo,estado,tipo_derecho,retracto_hasta,garantia_legal_hasta,reembolso_autorizado,reembolso_pagado,precio_venta,costos_caso,responsabilidad,categoria_pieza,sku,pieza_devuelta_recibida_at,perdida_confirmada,valor_recuperable')
     .order('created_at', { ascending: false }).limit(500);
   if (error) { msg('No se pudieron leer las solicitudes: ' + error.message, true); return []; }
   return data;
@@ -116,6 +137,16 @@ async function resumen() {
   const sinClasificar = abiertas.filter(r => r.tipo_derecho === 'por_determinar');
   const reembAut = rows.reduce((a,r) => a + Number(r.reembolso_autorizado||0), 0);
   const reembPag = rows.reduce((a,r) => a + Number(r.reembolso_pagado||0), 0);
+  const cerradas = rows.filter(r => r.estado === 'cerrada');
+  const tMedio = cerradas.length ? (cerradas.reduce((a,r) => a + (new Date(r.updated_at) - new Date(r.created_at)), 0) / cerradas.length / 864e5).toFixed(1) + ' días' : 'no medido';
+  const costo = rows.reduce((a,r) => a + Number(r.costos_caso||0) + Number(r.reembolso_pagado||0), 0);
+  const errSaravia = rows.filter(r => ['A_falla_propia','B_compatibilidad_saravia'].includes(r.responsabilidad)).length;
+  const instal = rows.filter(r => r.responsabilidad === 'D_mala_instalacion_acreditada').length;
+  const transp = rows.filter(r => r.responsabilidad === 'F_dano_transporte').length;
+  const insuf = rows.filter(r => r.responsabilidad === 'K_evidencia_insuficiente').length;
+  const recibidas = rows.filter(r => r.pieza_devuelta_recibida_at).length;
+  const porSku = {}; rows.forEach(r => { if (r.sku) porSku[r.sku] = (porSku[r.sku]||0)+1; });
+  const topSku = Object.entries(porSku).sort((a,b) => b[1]-a[1]).slice(0,5);
   const porMotivo = {};
   rows.forEach(r => porMotivo[r.motivo] = (porMotivo[r.motivo]||0)+1);
   el.innerHTML = `<div class="kpis">
@@ -125,7 +156,16 @@ async function resumen() {
     <div class="kpi"><b>${rows.length - abiertas.length}</b><span>Cerradas</span></div>
     <div class="kpi"><b>${money(reembAut)}</b><span>Reembolsos autorizados</span></div>
     <div class="kpi"><b>${money(reembPag)}</b><span>Reembolsos registrados como pagados</span></div>
+    <div class="kpi"><b>${money(costo)}</b><span>Costo efectivo registrado (costos + reembolsos pagados)</span></div>
+    <div class="kpi"><b>${tMedio}</b><span>Tiempo medio de resolución</span></div>
+    <div class="kpi"><b>${recibidas}</b><span>Piezas recibidas</span></div>
+    <div class="kpi"><b>${errSaravia}</b><span>Atribuibles a Saravia (A+B)</span></div>
+    <div class="kpi"><b>${instal}</b><span>Mala instalación acreditada</span></div>
+    <div class="kpi"><b>${transp}</b><span>Daños de transporte</span></div>
+    <div class="kpi"><b>${insuf}</b><span>Evidencia insuficiente</span></div>
   </div>
+  <p><small>Garantías por cada 100 ventas: no medido (requiere unir ventas de caja y web sin pruebas). Las alertas de posible fraude no se cuentan como fraudes.</small></p>
+  <div class="card" style="margin-top:1rem"><h3>Piezas con más solicitudes</h3>${topSku.length ? '<table>' + topSku.map(([k,n]) => `<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('') + '</table>' : '<p class="empty">Sin SKU registrados todavía.</p>'}</div>
   <div class="card" style="margin-top:1rem"><h3>Por motivo</h3><table>${Object.entries(porMotivo).map(([k,n]) => `<tr><td>${esc(MOTIVOS[k]||k)}</td><td>${n}</td></tr>`).join('')}</table></div>
   <div class="card"><h3>Requieren atención</h3>${tabla(porVencer.concat(sinClasificar.filter(r => !porVencer.includes(r))).slice(0,20)) || '<p class="empty">Nada urgente.</p>'}</div>`;
   el.querySelectorAll('tr.clic').forEach(tr => tr.onclick = () => detalle(+tr.dataset.id));
@@ -152,12 +192,14 @@ async function solicitudes() {
 }
 
 async function detalle(id) {
-  for (const s of ['resumen','solicitudes','nueva','politicas']) document.getElementById('t-' + s).hidden = true;
+  for (const s of ['resumen','solicitudes','nueva','politicas','plantillas','config']) document.getElementById('t-' + s).hidden = true;
   const el = document.getElementById('t-detalle'); el.hidden = false; el.innerHTML = '<div class="card">Cargando…</div>';
-  const [{ data: s, error }, { data: ev }, { data: evi }] = await Promise.all([
+  const [{ data: s, error }, { data: ev }, { data: evi }, { data: diag }, { data: actas }] = await Promise.all([
     supabase.from('garantia_solicitudes').select('*').eq('id', id).single(),
     supabase.from('garantia_eventos').select('*').eq('solicitud_id', id).order('created_at'),
-    supabase.from('garantia_evidencias').select('*').eq('solicitud_id', id).order('created_at')
+    supabase.from('garantia_evidencias').select('*').eq('solicitud_id', id).order('created_at'),
+    supabase.from('garantia_diagnosticos').select('*').eq('solicitud_id', id).order('created_at'),
+    supabase.from('garantia_actas').select('*').eq('solicitud_id', id).order('created_at')
   ]);
   if (error) { el.innerHTML = `<div class="card">Error: ${esc(error.message)}</div>`; return; }
   const margen = (s.precio_venta != null && s.costo_pieza != null) ? money(s.precio_venta - s.costo_pieza - (s.costos_caso||0) - (s.reembolso_pagado||0)) : 'no medido';
@@ -212,6 +254,48 @@ async function detalle(id) {
       <label class="f">Descripción<input id="v-desc"></label></div>
     <button class="b" id="v-guardar">Agregar evidencia</button>
   </div>
+  <div class="card"><h3>Venta y garantía al comprar</h3><div id="venta">${s.order_id ? 'Cargando…' : '<p class="empty">Vincule el N° de pedido verificado (arriba) para ver la venta, la instantánea contractual y las garantías particulares.</p>'}</div></div>
+  <div class="card"><h3>Alertas (no son prueba de nada)</h3><div id="alertas">Cargando…</div></div>
+  <div class="card"><h3>Matriz de responsabilidad</h3>
+    <p>Actual: <b>${esc(RESP[s.responsabilidad] || 'sin clasificar')}</b>${s.responsabilidad_fundamento ? ' · ' + esc(s.responsabilidad_fundamento) : ''}</p>
+    <div class="grid2"><label class="f">Clasificación<select id="m-resp">${opts(RESP, s.responsabilidad)}</select></label>
+      <label class="f">Fundamento: evidencia disponible, evidencia faltante y derechos aplicables<textarea id="m-fund"></textarea></label></div>
+    <button class="b" id="m-guardar">Registrar clasificación</button></div>
+  <div class="card"><h3>Evaluación técnica</h3>
+    ${(diag||[]).length ? '<ul>' + diag.map(d => `<li><b>${fechaHora(d.created_at)}</b> · ${esc(d.categoria)} · <i>${esc(d.confianza)}</i> · ${esc(d.hipotesis||'')}<br><small>Pruebas: ${esc(d.pruebas_realizadas||'ninguna registrada')} · Falta: ${esc(d.evidencia_faltante||'—')} · ${esc(JSON.stringify(d.datos))}</small></li>`).join('') + '</ul>' : '<p class="empty">Sin diagnósticos.</p>'}
+    <div class="grid2"><label class="f">Categoría<select id="d-cat">${Object.keys(DIAG).map(k => `<option>${k}</option>`).join('')}</select></label>
+      <label class="f">Nivel de confianza<select id="d-conf"><option value="evidencia_insuficiente">Evidencia insuficiente</option><option value="hipotesis">Hipótesis</option><option value="probable">Probable</option><option value="confirmado">Confirmado</option></select></label></div>
+    <div class="grid2" id="d-campos" style="margin-top:.5rem"></div>
+    <div class="grid2"><label class="f">Hipótesis o conclusión<textarea id="d-hip"></textarea></label>
+      <label class="f">Pruebas efectivamente realizadas<textarea id="d-pru"></textarea></label>
+      <label class="f">Evidencia faltante<textarea id="d-falta"></textarea></label></div>
+    <button class="b" id="d-guardar">Guardar diagnóstico (no se puede editar después)</button></div>
+  <div class="card"><h3>Recepción de la pieza devuelta</h3>
+    ${(actas||[]).length ? '<ul>' + actas.map(a => `<li>Acta N° ${a.id} · ${fechaHora(a.created_at)} · entregó ${esc(a.persona_entrega)} · ${esc(a.estado_observado)} <a href="/admin/garantias-doc.html?tipo=acta&id=${a.id}&s=${id}" target="_blank">Imprimir</a></li>`).join('') + '</ul>' : '<p class="empty">La pieza no se ha recibido.</p>'}
+    <p><small>Recibir la pieza no aprueba ni rechaza el caso. La pieza queda separada del inventario vendible hasta resolver.</small></p>
+    <div class="grid2"><label class="f">Persona que entrega<input id="a-per"></label><label class="f">SKU<input id="a-sku" value="${esc(s.sku||'')}"></label>
+      <label class="f">Serie / N° motor<input id="a-ser"></label><label class="f">Estado observado<textarea id="a-est"></textarea></label>
+      <label class="f">Componentes recibidos<input id="a-comp"></label><label class="f">Embalaje<input id="a-emb"></label>
+      <label class="f">Daños observables<input id="a-dan"></label><label class="f">Marcas de identificación<input id="a-mar"></label>
+      <label class="f">Observaciones del cliente<input id="a-oc"></label><label class="f">Observaciones de Saravia<input id="a-os"></label>
+      <label class="f">Dónde están las fotos<input id="a-fot" placeholder="WhatsApp, carpeta"></label></div>
+    <button class="b" id="a-guardar">Registrar acta</button></div>
+  <div class="card"><h3>Reclamo SERNAC</h3>
+    <div class="grid2"><label class="f">N° de reclamo<input id="s-num" value="${esc(s.sernac?.numero||'')}"></label>
+      <label class="f">Fecha de recepción<input type="date" id="s-fec" value="${esc(s.sernac?.fecha||'')}"></label>
+      <label class="f">Plazo de respuesta<input type="date" id="s-pla" value="${esc(s.sernac?.plazo||'')}"></label>
+      <label class="f">Estado<input id="s-est" value="${esc(s.sernac?.estado||'')}"></label>
+      <label class="f">Solicitud del consumidor<textarea id="s-sol">${esc(s.sernac?.solicitud||'')}</textarea></label>
+      <label class="f">Fundamento jurídico<textarea id="s-fun">${esc(s.sernac?.fundamento||'')}</textarea></label>
+      <label class="f">Respuesta propuesta<textarea id="s-res">${esc(s.sernac?.respuesta||'')}</textarea></label>
+      <label class="f">Solución ofrecida<textarea id="s-solu">${esc(s.sernac?.solucion||'')}</textarea></label>
+      <label class="f">Resolución<textarea id="s-reso">${esc(s.sernac?.resolucion||'')}</textarea></label></div>
+    <button class="b" id="s-guardar">Guardar SERNAC</button></div>
+  <div class="card"><h3>Documentos y asesor</h3>
+    <a class="b" href="/admin/garantias-doc.html?tipo=expediente&s=${id}" target="_blank">Expediente completo (PDF)</a>
+    <a class="b b-sec" href="/admin/garantias-doc.html?tipo=certificado&s=${id}" target="_blank">Certificado de garantía</a>
+    <button class="b b-red" id="asesor">Copiar expediente para el asesor IA</button>
+    <p><small>El asesor no está conectado a una IA de pago. El botón copia un resumen sin datos de contacto y con instrucciones para que lo pegue en Claude. La IA no decide ni envía nada: solo analiza, con niveles de confianza.</small></p></div>
   <div class="card"><h3>Historial</h3>
     <ul class="hist">${(ev||[]).map(e => `<li><b>${fechaHora(e.created_at)}</b> · ${esc(e.actor_tipo)} · <span class="${e.visible_cliente?'cli':'int'}">${e.visible_cliente?'visible para el cliente':'interno'}</span> · ${e.estado_anterior?esc(ESTADOS[e.estado_anterior])+' → ':''}${e.estado_nuevo&&e.tipo==='cambio_estado'?esc(ESTADOS[e.estado_nuevo])+' · ':''}${esc(e.detalle)}</li>`).join('')}</ul>
     <div class="grid2"><label class="f">Nota<textarea id="n-txt"></textarea></label>
@@ -237,11 +321,11 @@ async function detalle(id) {
     const est = $('#e-est').value;
     if (['garantia_aprobada','cambio_autorizado','reparacion_autorizada','devolucion_autorizada','rechazada_con_fundamento','reembolso_pendiente'].includes(est)
         && !confirm('Esta es una decisión sobre el caso y quedará registrada a su nombre. ¿Confirma «' + ESTADOS[est] + '»?')) return;
-    rpc('garantia_cambiar_estado', { p_id: id, p_estado: est, p_motivo: $('#e-mot').value, p_mensaje_cliente: $('#e-cli').value || null }, 'Estado cambiado');
+    rpc(DECIS.includes(est) ? 'garantia_decidir' : 'garantia_cambiar_estado', { p_id: id, p_estado: est, p_motivo: $('#e-mot').value, p_mensaje_cliente: $('#e-cli').value || null }, 'Estado cambiado');
   };
   $('#r-guardar').onclick = () => {
     if (!confirm('Esto solo REGISTRA. No transfiere ni devuelve dinero. ¿Continuar?')) return;
-    rpc('garantia_reembolso', { p_id: id, p_accion: $('#r-acc').value, p_monto: Number($('#r-monto').value), p_detalle: $('#r-det').value, p_medio: $('#r-medio').value || null }, 'Registrado');
+    rpc('garantia_reembolso_verificado', { p_id: id, p_accion: $('#r-acc').value, p_monto: Number($('#r-monto').value), p_detalle: $('#r-det').value, p_medio: $('#r-medio').value || null }, 'Registrado');
   };
   $('#v-guardar').onclick = async () => {
     const { error } = await supabase.from('garantia_evidencias').insert({ solicitud_id: id, registrada_por: session.user.id,
@@ -251,6 +335,51 @@ async function detalle(id) {
     msg('Evidencia agregada'); detalle(id);
   };
   $('#n-guardar').onclick = () => rpc('garantia_agregar_nota', { p_id: id, p_texto: $('#n-txt').value, p_visible_cliente: $('#n-vis').value === 'true' }, 'Nota agregada');
+  const campos = () => { $('#d-campos').innerHTML = DIAG[$('#d-cat').value].map(c => `<label class="f">${esc(c.replace(/_/g,' '))}<input data-c="${c}"></label>`).join(''); };
+  $('#d-cat').onchange = campos; campos();
+  $('#d-guardar').onclick = async () => {
+    const datos = {}; el.querySelectorAll('#d-campos input').forEach(i => { if (i.value.trim()) datos[i.dataset.c] = i.value.trim(); });
+    const { error } = await supabase.from('garantia_diagnosticos').insert({ solicitud_id: id, autor: session.user.id, categoria: $('#d-cat').value,
+      datos, confianza: $('#d-conf').value, hipotesis: $('#d-hip').value || null, pruebas_realizadas: $('#d-pru').value || null, evidencia_faltante: $('#d-falta').value || null });
+    if (error) return msg(error.message, true); msg('Diagnóstico guardado'); detalle(id);
+  };
+  $('#a-guardar').onclick = async () => {
+    const { error } = await supabase.from('garantia_actas').insert({ solicitud_id: id, receptor: session.user.id, persona_entrega: $('#a-per').value,
+      sku: $('#a-sku').value || null, serie: $('#a-ser').value || null, estado_observado: $('#a-est').value, componentes_recibidos: $('#a-comp').value || null,
+      embalaje: $('#a-emb').value || null, danos_observables: $('#a-dan').value || null, marcas_identificacion: $('#a-mar').value || null,
+      observaciones_cliente: $('#a-oc').value || null, observaciones_saravia: $('#a-os').value || null, fotos_referencia: $('#a-fot').value || null });
+    if (error) return msg(error.message, true); msg('Acta registrada'); detalle(id);
+  };
+  $('#m-guardar').onclick = () => rpc('garantia_fijar_responsabilidad', { p_id: id, p_resp: $('#m-resp').value, p_fundamento: $('#m-fund').value }, 'Clasificación registrada');
+  $('#s-guardar').onclick = async () => {
+    const sernac = { numero: $('#s-num').value, fecha: $('#s-fec').value, plazo: $('#s-pla').value, estado: $('#s-est').value, solicitud: $('#s-sol').value,
+      fundamento: $('#s-fun').value, respuesta: $('#s-res').value, solucion: $('#s-solu').value, resolucion: $('#s-reso').value };
+    const { error } = await supabase.from('garantia_solicitudes').update({ sernac }).eq('id', id);
+    if (error) return msg(error.message, true);
+    await supabase.rpc('garantia_agregar_nota', { p_id: id, p_texto: 'SERNAC actualizado: reclamo ' + (sernac.numero || 's/n') + ', estado ' + (sernac.estado || '—'), p_visible_cliente: false });
+    msg('SERNAC guardado'); detalle(id);
+  };
+  supabase.rpc('garantia_alertas', { p_id: id }).then(({ data, error }) => {
+    $('#alertas').innerHTML = error ? esc(error.message) : (data.alertas.length ? '<ul>' + data.alertas.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '<p class="empty">Sin alertas.</p>') + `<p><small>${esc(data?.aviso||'')}</small></p>`;
+  });
+  if (s.order_id) supabase.rpc('garantia_venta', { p_order_id: s.order_id }).then(({ data, error }) => {
+    if (error || !data) { $('#venta').textContent = error ? error.message : 'Pedido no encontrado'; return; }
+    $('#venta').innerHTML = `<p>Pedido #${data.pedido.id} · ${fechaHora(data.pedido.fecha)} · ${money(data.pedido.total)} · ${esc(data.pedido.medio||'')} · condiciones aceptadas: <b>${esc(data.condiciones_aceptadas?.version || 'no registradas')}</b></p>` +
+      '<table><tr><th>Pieza</th><th>Condición</th><th>Garantía</th><th>Fuente</th></tr>' + data.lineas.map(l => {
+        const i = l.instantanea, a = l.ficha_actual_no_contractual || {};
+        return `<tr><td>${esc(l.sku)} · ${esc(l.nombre)}</td><td>${esc(i ? i.condicion : (a.condicion || 'no informada'))}</td><td>${esc(i ? (i.garantia||'—') : (a.garantia||'—'))}</td><td>${i ? 'Instantánea al vender' : '<b style="color:#b91c1c">Ficha ACTUAL, no contractual</b>'}</td></tr>`; }).join('') + '</table>';
+  });
+  $('#asesor').onclick = async () => {
+    const { data, error } = await supabase.rpc('garantia_exportar', { p_id: id });
+    if (error) return msg(error.message, true);
+    const x = structuredClone(data); for (const k of ['cliente_telefono','cliente_email','cliente_nombre']) if (x.solicitud) delete x.solicitud[k];
+    const prompt = `Actúa como asesor de posventa de una desarmaduría chilena (Ley 19.496). Analiza el expediente adjunto.
+Reglas: no decides ni apruebas nada; no acusas de fraude sin evidencia; distingue análisis jurídico preliminar, diagnóstico técnico y decisión comercial; marca cada conclusión como Confirmado, Probable, Hipótesis o Evidencia insuficiente; señala también errores atribuibles a la empresa y posibles cláusulas abusivas; no presentes una hipótesis técnica como hecho.
+Entrega: 1) resumen del reclamo; 2) derechos aplicables (garantía legal, voluntaria, particular, retracto) con su fundamento; 3) hipótesis técnicas con evidencia disponible y faltante; 4) riesgos jurídicos y económicos; 5) preguntas para el cliente; 6) borrador de respuesta por WhatsApp tratando de usted; 7) solución recomendada y alternativas.
+EXPEDIENTE (JSON):
+${JSON.stringify(x, null, 1)}`;
+    await navigator.clipboard.writeText(prompt); msg('Expediente copiado sin datos de contacto. Péguelo en Claude.');
+  };
 }
 
 function nueva() {
@@ -307,7 +436,7 @@ async function politicas() {
       conf = prompt('Para aprobar escriba exactamente: APRUEBO VERSION ' + b.dataset.v);
       if (conf === null) return;
     }
-    const { error } = await supabase.rpc('garantia_politica_mover', { p_id: +b.dataset.id, p_estado: b.dataset.a, p_confirmacion: conf });
+    const { error } = b.dataset.a === 'aprobada' ? await supabase.rpc('garantia_politica_aprobar', { p_id: +b.dataset.id, p_confirmacion: conf }) : await supabase.rpc('garantia_politica_mover', { p_id: +b.dataset.id, p_estado: b.dataset.a, p_confirmacion: conf });
     if (error) return msg(error.message, true); msg('Listo'); politicas();
   });
   el.querySelectorAll('button[data-copiar]').forEach(b => b.onclick = () => {
@@ -318,6 +447,53 @@ async function politicas() {
     const { error } = await supabase.from('garantia_politicas').insert({ version: sig, creada_por: session.user.id,
       resumen_cambios: el.querySelector('#p-res').value, contenido: el.querySelector('#p-txt').value });
     if (error) return msg(error.message, true); msg('Borrador guardado'); politicas();
+  };
+}
+
+const PLANTILLAS = {
+  'Recepción de reclamo': 'Estimado/a {nombre}: recibimos su solicitud {folio}. La revisaremos y le responderemos dentro de 2 días hábiles. Puede ver el estado en desarmaduriasaravia.cl/estado-garantia con su número y código.',
+  'Solicitud de antecedentes': 'Estimado/a {nombre}: para evaluar su caso {folio} necesitamos {antecedentes}. Si no los tiene, avísenos y buscamos otra forma de verificarlo.',
+  'Solicitud de fotografías': 'Estimado/a {nombre}: ¿podría enviarnos fotos de la pieza donde se vean la etiqueta o el número de serie, los conectores y la zona con la falla? Caso {folio}.',
+  'Solicitud de diagnóstico': 'Estimado/a {nombre}: si tiene un informe o video del taller que muestre la falla, nos ayuda a resolver más rápido su caso {folio}. No es obligatorio para revisar su solicitud.',
+  'Coordinación de entrega': 'Estimado/a {nombre}: puede traer la pieza a Av. Lo Blanco 1072, La Pintana (lunes a viernes 10:00–18:00, sábado 10:00–15:30) o la coordinamos por courier. Le entregamos un acta de recepción.',
+  'Caso en evaluación': 'Estimado/a {nombre}: su caso {folio} está en evaluación técnica. Le avisaremos el resultado y su fundamento dentro de 5 días hábiles desde que recibimos la pieza.',
+  'Garantía aprobada': 'Estimado/a {nombre}: aprobamos su solicitud {folio}. Solución: {solucion}. Coordinamos los detalles por este medio.',
+  'Cambio': 'Estimado/a {nombre}: le cambiaremos la pieza por {pieza}. Caso {folio}.',
+  'Reparación': 'Estimado/a {nombre}: repararemos la pieza sin costo para usted. Le informaremos el plazo. Caso {folio}.',
+  'Reembolso': 'Estimado/a {nombre}: le devolveremos {monto} por {medio}. Le avisaremos cuando se haga. Caso {folio}.',
+  'Rechazo fundamentado': 'Estimado/a {nombre}: revisamos su caso {folio}. Resultado: {resultado}. Fundamento: {fundamento}. Si no está de acuerdo, puede pedirnos una nueva revisión o acudir al SERNAC.',
+  'Incompatibilidad': 'Estimado/a {nombre}: la pieza no corresponde a su vehículo. Opciones: {opciones}. Caso {folio}.',
+  'Problemas de instalación': 'Estimado/a {nombre}: la revisión muestra {hallazgo}, que suele relacionarse con la instalación. Para evaluarlo con justicia nos sirve {antecedentes}. Caso {folio}.',
+  'Daños de transporte': 'Estimado/a {nombre}: lamentamos el daño en el transporte. Lo gestionamos con el courier y le proponemos {solucion}. Caso {folio}.',
+  'Seguimiento': 'Estimado/a {nombre}: le escribo por su caso {folio}. {texto}',
+  'Cierre': 'Estimado/a {nombre}: damos por cerrado su caso {folio} con {resultado}. Si necesita algo más, estamos a su disposición.',
+  'Reclamo SERNAC': 'En respuesta al reclamo N° {numero}: {respuesta}. Antecedentes adjuntos: {antecedentes}.'
+};
+function plantillas() {
+  document.getElementById('t-plantillas').innerHTML = '<div class="card"><h3>Plantillas de atención (se copian; nada se envía solo)</h3><p><small>Reemplace lo que está entre llaves. Trato de usted, sin amenazas ni acusaciones.</small></p>' +
+    Object.entries(PLANTILLAS).map(([k, v], i) => `<div style="margin:.6rem 0"><b>${esc(k)}</b><br><textarea id="pl${i}" style="width:100%">${esc(v)}</textarea><button class="b b-sec" data-pl="${i}">Copiar</button></div>`).join('') + '</div>';
+  document.querySelectorAll('[data-pl]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(document.getElementById('pl' + b.dataset.pl).value); msg('Copiada'); });
+}
+async function config() {
+  const el = document.getElementById('t-config');
+  const { data } = await supabase.from('garantia_config').select('*');
+  const c = Object.fromEntries((data||[]).map(r => [r.clave, r.valor]));
+  el.innerHTML = `<div class="card"><h3>Configuración</h3>
+    <p>Formulario público: <b>${c.formulario_abierto === false ? 'CERRADO' : 'abierto'}</b> · MFA reciente para decisiones: <b>${c.exigir_mfa_reciente ? 'exigido' : 'no exigido (actívelo cuando configure su app autenticadora)'}</b></p>
+    <p>Vendedor en certificados: <b>${esc(c.vendedor_razon_social || 'PENDIENTE')}</b> · RUT <b>${esc(c.vendedor_rut || 'PENDIENTE')}</b></p>
+    <div class="grid2"><label class="f">Clave<select id="c-k"><option>formulario_abierto</option><option>exigir_mfa_reciente</option><option>vendedor_razon_social</option><option>vendedor_rut</option><option>mensaje_cerrado</option></select></label>
+      <label class="f">Valor (true/false o texto)<input id="c-v"></label><label class="f">Motivo<input id="c-m"></label></div>
+    <button class="b" id="c-g">Guardar</button> <button class="b b-sec" id="c-x">Exportar todo (JSON)</button></div>`;
+  el.querySelector('#c-g').onclick = async () => {
+    const k = el.querySelector('#c-k').value, raw = el.querySelector('#c-v').value.trim();
+    const valor = (raw === 'true' || raw === 'false') ? raw === 'true' : raw;
+    const { error } = await supabase.rpc('garantia_config_fijar', { p_clave: k, p_valor: valor, p_motivo: el.querySelector('#c-m').value });
+    if (error) return msg(error.message, true); msg('Guardado'); config();
+  };
+  el.querySelector('#c-x').onclick = async () => {
+    const { data, error } = await supabase.rpc('garantia_exportar_todo'); if (error) return msg(error.message, true);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+    a.download = 'garantias-respaldo-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
   };
 }
 

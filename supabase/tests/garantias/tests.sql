@@ -76,7 +76,7 @@ reset role;
 -- ===================== proceso automático sin sesión humana (service_role / agente)
 reset request.jwt.claim.sub;
 select t_error($$select public.garantia_cambiar_estado(1,'garantia_aprobada','aprobado por agente')$$, 'No autorizado');
-select t_error($$select public.garantia_reembolso(1,'autorizar',1000,'agente autoriza')$$, 'No autorizado');
+select t_error($$select public.garantia_reembolso_verificado(1,'autorizar',1000,'agente autoriza')$$, 'No autorizado');
 
 -- ===================== administrador humano
 set role authenticated;
@@ -113,15 +113,15 @@ select t_ok((select retracto_hasta = current_date + 87 from public.garantia_soli
             'cambiar el estado interno no altera los plazos legales');
 
 -- reembolsos: solo registro, sin duplicados
-select t_error($$select public.garantia_reembolso(1,'registrar_pagado',50000,'pagado por transferencia')$$, 'Primero debe autorizarse');
-select t_error($$select public.garantia_reembolso(1,'autorizar',900000,'monto excesivo')$$, 'supera lo pagado');
-select public.garantia_reembolso(1, 'autorizar', 80000, 'Devolución parcial acordada');
-select t_error($$select public.garantia_reembolso(1,'autorizar',100000,'otra vez')$$, 'ya fue autorizado');
-select t_error($$select public.garantia_reembolso(1,'registrar_pagado',90000,'pagado de más')$$, 'no puede superar');
-select public.garantia_reembolso(1, 'registrar_pagado', 80000, 'Transferencia hecha por Emir', 'transferencia');
-select t_error($$select public.garantia_reembolso(1,'registrar_pagado',100000,'duplicado')$$, 'ya está registrado');
+select t_error($$select public.garantia_reembolso_verificado(1,'registrar_pagado',50000,'pagado por transferencia')$$, 'Primero debe autorizarse');
+select t_error($$select public.garantia_reembolso_verificado(1,'autorizar',900000,'monto excesivo')$$, 'supera lo pagado');
+select public.garantia_reembolso_verificado(1, 'autorizar', 80000, 'Devolución parcial acordada');
+select t_error($$select public.garantia_reembolso_verificado(1,'autorizar',100000,'otra vez')$$, 'ya fue autorizado');
+select t_error($$select public.garantia_reembolso_verificado(1,'registrar_pagado',90000,'pagado de más')$$, 'no puede superar');
+select public.garantia_reembolso_verificado(1, 'registrar_pagado', 80000, 'Transferencia hecha por Emir', 'transferencia');
+select t_error($$select public.garantia_reembolso_verificado(1,'registrar_pagado',100000,'duplicado')$$, 'ya está registrado');
 update public.garantia_solicitudes set reembolso_propuesto = 100000 where id = 1;
-select public.garantia_cambiar_estado(1, 'reembolso_pendiente', 'Devolución autorizada por falla de fábrica');
+select public.garantia_decidir(1, 'reembolso_pendiente', 'Devolución autorizada por falla de fábrica');
 select public.garantia_cambiar_estado(1, 'cerrada', 'Caso resuelto');
 select t_error($$select public.garantia_cambiar_estado(1,'en_evaluacion','reabrir directo')$$, 'solo puede reabrirse');
 
@@ -168,15 +168,16 @@ select t_error($$insert into public.garantia_politicas(version, creada_por, esta
 select t_error($$update public.garantia_politicas set estado='publicada' where version=1$$, 'solo cambia mediante');
 select t_error($$select public.garantia_politica_mover((select id from public.garantia_politicas where version=1),'publicada')$$, 'no permitida');
 select public.garantia_politica_mover((select id from public.garantia_politicas where version=1), 'pendiente_revision');
-select t_error($$select public.garantia_politica_mover((select id from public.garantia_politicas where version=1),'aprobada','si')$$, 'APRUEBO VERSION 1');
-select public.garantia_politica_mover((select id from public.garantia_politicas where version=1), 'aprobada', 'APRUEBO VERSION 1');
+select t_error($$select public.garantia_politica_aprobar((select id from public.garantia_politicas where version=1),'si')$$, 'APRUEBO VERSION 1');
+select t_error($$select public.garantia_politica_mover((select id from public.garantia_politicas where version=1),'aprobada','APRUEBO VERSION 1')$$, 'verificación humana');
+select public.garantia_politica_aprobar((select id from public.garantia_politicas where version=1), 'APRUEBO VERSION 1');
 select public.garantia_politica_mover((select id from public.garantia_politicas where version=1), 'publicada');
 select t_error($$update public.garantia_politicas set contenido='cambiado a escondidas en producción' where version=1$$, 'Solo se edita el texto de un borrador');
 select t_error($$delete from public.garantia_politicas where version=1$$, 'Solo se borran borradores');
 insert into public.garantia_politicas(version, creada_por, resumen_cambios, contenido)
 values (2, '11111111-1111-1111-1111-111111111111', 'Segunda versión', repeat('Texto nuevo. ', 5));
 select public.garantia_politica_mover((select id from public.garantia_politicas where version=2), 'pendiente_revision');
-select public.garantia_politica_mover((select id from public.garantia_politicas where version=2), 'aprobada', 'APRUEBO VERSION 2');
+select public.garantia_politica_aprobar((select id from public.garantia_politicas where version=2), 'APRUEBO VERSION 2');
 select public.garantia_politica_mover((select id from public.garantia_politicas where version=2), 'publicada');
 select t_ok((select string_agg(version||':'||estado, ',' order by version) from public.garantia_politicas) = '1:historica,2:publicada',
             'publicar v2 deja v1 como histórica (una sola publicada)');
@@ -189,4 +190,5 @@ select t_ok((select stock = 1 and price_sale = 500000 from public.products where
 select t_ok((select total = 100000 from public.orders where id=1), 'pedidos intactos');
 select t_ok((select count(*) from public.garantia_solicitudes where order_id is not null) = 0,
             'el número de orden declarado no se vincula solo');
+\i fase3.sql
 \echo 'TODAS LAS PRUEBAS OK'

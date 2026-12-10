@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documento de garantía | Desarmaduría Saravia</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;margin:0;background:#f4f6f8}
+.hoja{max-width:800px;margin:1.5rem auto;background:#fff;padding:2rem 2.3rem;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.cab{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #D10B0C;padding-bottom:.8rem;margin-bottom:1rem}
+.cab img{height:46px}.cab h1{font-size:1.2rem;margin:0;text-align:right}
+h2{font-size:1rem;border-left:4px solid #D10B0C;padding-left:.5rem;margin:1.2rem 0 .5rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{border:1px solid #ddd;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f3f3f3;width:32%}
+.borrador{background:#fff3cd;border:2px dashed #b45309;padding:.6rem;margin-bottom:1rem;font-weight:700}
+.pie{font-size:.78rem;color:#444;margin-top:1.4rem;border-top:1px solid #ddd;padding-top:.6rem}
+.firma{margin-top:2.5rem;display:flex;gap:2rem}.firma div{flex:1;border-top:1px solid #111;padding-top:.3rem;font-size:.85rem}
+.acciones{max-width:800px;margin:1rem auto;display:flex;gap:.5rem}.acciones button{border:0;border-radius:8px;padding:.6rem 1rem;font-weight:800;background:#111;color:#fff;cursor:pointer}
+pre{white-space:pre-wrap;font-size:.75rem;background:#fafafa;padding:.5rem}
+@media print{body{background:#fff}.hoja{box-shadow:none;margin:0;max-width:none}.acciones{display:none}}
+</style>
+</head>
+<body>
+<div class="acciones"><button onclick="print()">Imprimir o guardar como PDF</button></div>
+<div class="hoja" id="hoja">Cargando…</div>
+<script type="module">
+import { supabase, requireAdmin, money } from '/admin/admin-common.js';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = d => d ? new Date(d).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+const fd = d => d ? new Date(d + (String(d).length === 10 ? 'T12:00' : '')).toLocaleDateString('es-CL') : '—';
+const fila = (k, v) => `<tr><th>${esc(k)}</th><td>${v ?? '—'}</td></tr>`;
+const session = await requireAdmin(); if (!session) throw new Error('sin sesión');
+const q = new URLSearchParams(location.search), tipo = q.get('tipo'), sid = Number(q.get('s'));
+const hoja = document.getElementById('hoja');
+const { data: x, error } = await supabase.rpc('garantia_exportar', { p_id: sid });
+if (error) { hoja.textContent = error.message; throw error; }
+const { data: cfgRows } = await supabase.from('garantia_config').select('*');
+const cfg = Object.fromEntries((cfgRows || []).map(r => [r.clave, r.valor]));
+const s = x.solicitud;
+const vendedorOk = cfg.vendedor_razon_social && cfg.vendedor_rut;
+const cab = (titulo, n) => `<div class="cab"><img src="/img/logo/desarmaduria-saravia.svg" alt="Desarmaduría Saravia"><h1>${esc(titulo)}<br><small>${esc(n)}</small></h1></div>
+  <p style="font-size:.85rem">${esc(cfg.vendedor_razon_social || 'Razón social: PENDIENTE')} · RUT ${esc(cfg.vendedor_rut || 'PENDIENTE')} · Av. Lo Blanco 1072, La Pintana, Santiago · WhatsApp +56 9 5381 7335 · desarmaduriasaravia.cl</p>`;
+const lineas = x.venta?.lineas || [];
+document.title = tipo + ' ' + s.folio;
+
+if (tipo === 'certificado') {
+  const l = lineas.find(l => !s.sku || l.sku === s.sku) || null;
+  const inst = l?.instantanea;
+  // Solo información registrada: lo que falta se muestra como no registrado. Sin firmas ni sellos.
+  hoja.innerHTML = (vendedorOk ? '' : '<div class="borrador">BORRADOR: faltan la razón social y el RUT del vendedor (Configuración). No entregar al cliente así.</div>') +
+    (inst ? '' : '<div class="borrador">La venta no tiene instantánea contractual: condición y garantía se muestran como «no registradas». No se reconstruyen con la ficha actual.</div>') +
+    cab('Certificado de garantía', 'N° CERT-' + s.folio.replace('GAR-','')) + `
+  <h2>Venta</h2><table>${fila('Pedido', x.venta ? '#' + x.venta.pedido.id : esc(s.numero_orden_declarado || 'no vinculado'))}
+  ${fila('Cliente', esc(s.cliente_nombre))}${fila('Fecha de venta', x.venta ? f(x.venta.pedido.fecha) : '—')}${fila('Fecha de entrega', fd(s.fecha_recepcion))}
+  ${fila('Condiciones aceptadas', esc(x.venta?.condiciones_aceptadas?.version || 'no registradas'))}</table>
+  <h2>Producto</h2><table>${fila('Producto', esc(l?.nombre || s.pieza_descripcion))}${fila('SKU', esc(l?.sku || s.sku))}${fila('Serie / N° motor', esc(s.serie))}
+  ${fila('Condición', esc(inst?.condicion || 'no registrada'))}${fila('Precio', l ? money(l.precio) : (s.precio_venta != null ? money(s.precio_venta) : '—'))}
+  ${fila('Estado declarado antes de la compra', esc(inst?.estado_declarado || 'no registrado'))}</table>
+  <h2>Garantía aplicable</h2><table>${fila('Garantía ofrecida al vender', esc(inst?.garantia || 'no registrada'))}
+  ${fila('Garantía legal', inst?.condicion === 'nuevo' ? 'Producto nuevo: 6 meses desde la recepción; usted elige reparación, cambio o devolución.' : ['usado','reacondicionado'].includes(inst?.condicion) ? 'Producto ' + inst.condicion + ': deficiencias informadas antes de la compra no dan derecho a reclamo (art. 14 Ley 19.496); conserva sus derechos por lo no informado.' : 'Depende de la condición informada al vender, que no está registrada en esta venta. Conserva los derechos que le da la Ley 19.496.')}
+  ${fila('Retracto (compras a distancia)', s.retracto_hasta ? 'Hasta ' + fd(s.retracto_hasta) : 'Según la ley (10 días desde la recepción)')}</table>
+  <h2>Recomendaciones de instalación</h2><p style="font-size:.85rem">Revise la pieza al recibirla. Confirme el diagnóstico de su vehículo antes de instalar. En motores y cajas cambie aceite, filtros y refrigerante y revise niveles antes de encender. En electrónica verifique con escáner si requiere programación. Guarde la boleta del taller.</p>
+  <div class="pie">Canal de atención: WhatsApp +56 9 5381 7335 · desarmaduriasaravia.cl/solicitar-garantia. Este certificado no reemplaza la boleta, la factura ni la confirmación escrita de la compra, y no es requisito para ejercer sus derechos como consumidor. Emitido el ${f(new Date())}.</div>`;
+} else if (tipo === 'acta') {
+  const a = (x.actas || []).find(a => a.id === Number(q.get('id')));
+  hoja.innerHTML = cab('Acta de recepción de devolución', 'N° ' + (a?.id ?? '—') + ' · ' + s.folio) + (a ? `<table>
+  ${fila('Fecha y hora', f(a.created_at))}${fila('Persona que entrega', esc(a.persona_entrega))}${fila('Pedido', esc(x.venta ? '#' + x.venta.pedido.id : s.numero_orden_declarado))}
+  ${fila('Producto', esc(s.pieza_descripcion))}${fila('SKU', esc(a.sku))}${fila('Serie', esc(a.serie))}${fila('Estado observado', esc(a.estado_observado))}
+  ${fila('Componentes recibidos', esc(a.componentes_recibidos))}${fila('Embalaje', esc(a.embalaje))}${fila('Daños observables', esc(a.danos_observables))}
+  ${fila('Marcas', esc(a.marcas_identificacion))}${fila('Fotos', esc(a.fotos_referencia))}${fila('Observaciones del cliente', esc(a.observaciones_cliente))}
+  ${fila('Observaciones de Saravia', esc(a.observaciones_saravia))}</table>
+  <p style="font-size:.85rem;margin-top:1rem">La recepción de la pieza <b>no significa aprobación ni rechazo</b> de la solicitud. La pieza queda separada del inventario hasta resolver el caso.</p>
+  <div class="firma"><div>Entrega: ${esc(a.persona_entrega)}</div><div>Recibe por Desarmaduría Saravia</div></div>` : '<p>Acta no encontrada.</p>');
+} else {
+  const ev = x.eventos || [];
+  hoja.innerHTML = cab('Expediente de garantía', s.folio + ' · exportado ' + f(x.exportado_at)) + `
+  <p style="font-size:.8rem">Documento interno. Incluye toda la información registrada, favorable o no, sin modificar fechas.</p>
+  <h2>Solicitud</h2><table>${fila('Estado', esc(s.estado))}${fila('Canal', esc(s.canal))}${fila('Cliente', esc(s.cliente_nombre))}${fila('Contacto', esc([s.cliente_telefono, s.cliente_email].filter(Boolean).join(' · ')))}
+  ${fila('Motivo', esc(s.motivo))}${fila('Descripción', esc(s.descripcion))}${fila('Derecho aplicable', esc(s.tipo_derecho))}${fila('Responsabilidad', esc((s.responsabilidad || 'sin clasificar') + (s.responsabilidad_fundamento ? ' — ' + s.responsabilidad_fundamento : '')))}
+  ${fila('Recepción / retracto / garantía legal', fd(s.fecha_recepcion) + ' / ' + fd(s.retracto_hasta) + ' / ' + fd(s.garantia_legal_hasta))}
+  ${fila('Finanzas', 'Precio ' + (s.precio_venta != null ? money(s.precio_venta) : '—') + ' · costos ' + money(s.costos_caso) + ' · reembolso autorizado ' + (s.reembolso_autorizado != null ? money(s.reembolso_autorizado) : '—') + ' · pagado ' + (s.reembolso_pagado != null ? money(s.reembolso_pagado) : '—') + (s.contracargo ? ' · CONTRACARGO' : ''))}
+  ${s.sernac ? fila('SERNAC', esc(JSON.stringify(s.sernac))) : ''}</table>
+  <h2>Venta</h2>${x.venta ? '<pre>' + esc(JSON.stringify(x.venta, null, 1)) + '</pre>' : '<p>No vinculada.</p>'}
+  <h2>Cronología</h2><table>${ev.map(e => `<tr><th>${f(e.created_at)} · ${esc(e.actor_tipo)}${e.visible_cliente ? ' · visible cliente' : ''}</th><td>${e.estado_anterior ? esc(e.estado_anterior) + ' → ' : ''}${e.estado_nuevo && e.tipo === 'cambio_estado' ? esc(e.estado_nuevo) + ': ' : ''}${esc(e.detalle)}</td></tr>`).join('')}</table>
+  <h2>Evidencias</h2>${(x.evidencias || []).map(v => `<p>${v.anulada ? '<s>' : ''}${esc(v.tipo)} · ${esc(v.origen)} · ${esc(v.descripcion)}${v.anulada ? '</s> (anulada: ' + esc(v.anulada_motivo) + ')' : ''}</p>`).join('') || '<p>Ninguna.</p>'}
+  <h2>Diagnósticos</h2>${(x.diagnosticos || []).map(d => `<p><b>${f(d.created_at)} · ${esc(d.categoria)} · ${esc(d.confianza)}</b>: ${esc(d.hipotesis)}<br><small>Pruebas: ${esc(d.pruebas_realizadas || 'ninguna')} · Falta: ${esc(d.evidencia_faltante || '—')}</small><br><small>${esc(JSON.stringify(d.datos))}</small></p>`).join('') || '<p>Ninguno.</p>'}
+  <h2>Actas</h2>${(x.actas || []).map(a => `<p>N° ${a.id} · ${f(a.created_at)} · ${esc(a.persona_entrega)} · ${esc(a.estado_observado)}</p>`).join('') || '<p>Ninguna.</p>'}
+  <h2>Alertas (no son prueba)</h2>${(x.alertas || []).map(a => `<p>${esc(a)}</p>`).join('') || '<p>Ninguna.</p>'}`;
+}
+</script>
+</body>
+</html>

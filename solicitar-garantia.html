@@ -64,6 +64,12 @@ gtag('config', 'G-TXKXWQCTZ1');
     var msg = 'Hola, quiero pedir una revisión de garantía/devolución. Nombre: ' + v('g-nombre') + '. ' + texto;
     return ' <a class="btn-primary" style="margin-top:.6rem" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent(msg.slice(0,900)) + '">Enviar por WhatsApp</a>';
   }
+  fetch(URL_SB + '/rest/v1/rpc/garantia_formulario_estado', { method: 'POST', headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ if (j && j.abierto === false) {
+      f.querySelectorAll('input,select,textarea,button').forEach(function(el){ el.disabled = true; });
+      res.innerHTML = '<div class="info-card" style="border-left:5px solid var(--red)"><p>' + esc(j.mensaje || 'Formulario cerrado temporalmente.') + '</p>' + fallaWA('Necesito una revisión de garantía o devolución.') + '</div>';
+    } }).catch(function(){});
   f.addEventListener('submit', function(e){
     e.preventDefault();
     if (v('g-nombre').length < 2) { res.innerHTML = '<p style="color:#b91c1c">Indique su nombre.</p>'; return; }
