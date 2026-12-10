@@ -1,4 +1,5 @@
-// Prueba de meli-publish v23 (SV-0070): compatibilidades con Mercado Libre.
+// Prueba de meli-publish v23-v24 (SV-0070): compatibilidades con Mercado Libre.
+// - v24: marca+modelo+año nunca en motores, cajas, ECU o dirección; en el resto solo con metadata.ml_compat_familias_ok.
 // - Solo se declaran los años que ML tiene en su catálogo; nunca años ni modelos fuera de la ficha.
 // - Si ML no tiene el vehículo, no se crea la publicación (quedaría en revisión), salvo metadata.ml_sin_compat_ok.
 // - 0 compatibilidades creadas es error (salvo que ya estuvieran cargadas) y el resultado queda en metadata.meli_compat.
@@ -97,7 +98,7 @@ async function caso(nombre, escenario, fn) {
   try { await fn(); ok++; console.log("  ok   " + nombre); }
   catch (e) { fallos++; console.log("  FALLA " + nombre + ": " + e.message); }
 }
-const pieza = (extra = {}) => ({ id: 1, sku: "S-1", name: "Foco trasero derecho", brand: "Suzuki", price_sale: 50000, stock: 1, images: ["/img/foto-1.jpg"],
+const pieza = (extra = {}) => ({ id: 1, sku: "S-1", name: "Foco trasero derecho", brand: "Suzuki", price_sale: 50000, precio_estado: "fijado", stock: 1, images: ["/img/foto-1.jpg"],
   oem_number: null, warranty: "", metadata: {}, vehicle_compatibility: {}, is_active: true, part_status: "disponible", meli_item_id: null, deleted_at: null, vehiculo_id: 5, ...extra });
 const audi = { id: 5, marca: "Audi", modelo: "A4", motor: "2.0 TFSI", anio_desde: 2005, anio_hasta: 2008 };
 const swift = { id: 5, marca: "Suzuki", modelo: "Swift", motor: "1.2", anio_desde: 2017, anio_hasta: 2019 };
@@ -130,7 +131,7 @@ await caso("ml_sin_compat_ok → se publica, sin escribir compatibilidades, y se
   exigir(up.fila.metadata.meli_compat.motivo === "sin_vehiculos_catalogo", "meli_compat: " + JSON.stringify(up.fila.metadata.meli_compat));
 });
 
-await caso("años parciales → solo se escriben los años que ML tiene", { productos: [pieza()], vehiculos: [swift], catalogo: { 2017: 0, 2018: 5, 2019: 3 } }, async () => {
+await caso("años parciales → solo se escriben los años que ML tiene", { productos: [pieza({ metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 0, 2018: 5, 2019: 3 } }, async () => {
   const { j } = await publicar();
   const r = j.results[0];
   exigir(r.ok === true && r.compat?.ok === true, JSON.stringify(r));
@@ -140,7 +141,7 @@ await caso("años parciales → solo se escriben los años que ML tiene", { prod
   exigir(g?.ok === true && g.count === 8 && JSON.stringify(g.years_sin_catalogo) === "[2017]", "metadata: " + JSON.stringify(g));
 });
 
-await caso("ML responde 0 creadas y la publicación no tiene ninguna → error guardado", { productos: [pieza()], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, creadas: 0, existentes: 0 }, async () => {
+await caso("ML responde 0 creadas y la publicación no tiene ninguna → error guardado", { productos: [pieza({ metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, creadas: 0, existentes: 0 }, async () => {
   const { j } = await publicar();
   const r = j.results[0];
   exigir(r.ok === true, "la publicación sí se creó: " + JSON.stringify(r));
@@ -148,12 +149,12 @@ await caso("ML responde 0 creadas y la publicación no tiene ninguna → error g
   exigir(compatGuardado()?.motivo === "sin_creadas", "no quedó registrado");
 });
 
-await caso("0 creadas pero ya estaban cargadas (reintento) → ok", { productos: [pieza()], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, creadas: 0, existentes: 12 }, async () => {
+await caso("0 creadas pero ya estaban cargadas (reintento) → ok", { productos: [pieza({ metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, creadas: 0, existentes: 12 }, async () => {
   const { j } = await publicar();
   exigir(j.results[0].compat?.ok === true && j.results[0].compat.existentes === 12, JSON.stringify(j.results[0].compat));
 });
 
-await caso("ML rechaza la escritura → error_escritura con el mensaje de ML", { productos: [pieza()], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, escrituraFalla: true }, async () => {
+await caso("ML rechaza la escritura → error_escritura con el mensaje de ML", { productos: [pieza({ metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 }, escrituraFalla: true }, async () => {
   const { j } = await publicar();
   const c = j.results[0].compat;
   exigir(c?.ok === false && c.motivo === "error_escritura" && /bad family/.test(c.error), JSON.stringify(c));
@@ -170,7 +171,7 @@ await caso("pieza sin marca/modelo → no se publica", { productos: [pieza({ veh
   exigir(j.results[0].ok === false && j.results[0].compat_check?.motivo === "sin_marca_modelo" && reg.creadas.length === 0, JSON.stringify(j.results[0]));
 });
 
-await caso("acción compat sobre publicación existente → escribe años válidos y guarda el resultado", { productos: [pieza({ meli_item_id: "MLC555", metadata: { x: 1 } })], vehiculos: [swift], catalogo: { 2017: 1, 2018: 0, 2019: 1 } }, async () => {
+await caso("acción compat sobre publicación existente → escribe años válidos y guarda el resultado", { productos: [pieza({ meli_item_id: "MLC555", metadata: { x: 1, ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 1, 2018: 0, 2019: 1 } }, async () => {
   const { j } = await pedir({ product_ids: [1], action: "compat" });
   const r = j.results[0];
   exigir(r.ok === true && r.count === 8, JSON.stringify(r));
@@ -184,6 +185,92 @@ await caso("acción compat sin publicación → solo revisa, no escribe", { prod
   const { j } = await pedir({ product_ids: [1], action: "compat" });
   exigir(j.results[0].ok === false && j.results[0].motivo === "sin_vehiculos_catalogo", JSON.stringify(j.results[0]));
   exigir(reg.updates.length === 0 && reg.compat.length === 0, "escribió algo");
+});
+
+// ---------- v24: compatibilidad confirmada ----------
+const anios = () => reg.compat.flatMap((b) => b.products_families.map((f) => f.attributes.find((a) => a.id === "YEAR")?.value_name));
+
+await caso("v24 foco sin confirmar → no se publica ni se escriben familias", { productos: [pieza()], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  const r = j.results[0];
+  exigir(r.ok === false && r.compat_check?.motivo === "requiere_compat_confirmada", JSON.stringify(r));
+  exigir(reg.creadas.length === 0 && reg.compat.length === 0, "publicó o escribió compatibilidades sin confirmar");
+  const g = compatGuardado();
+  exigir(g?.motivo === "requiere_compat_confirmada" && g.bloqueo_publicacion === true && JSON.stringify(g.years_ml) === "[2017,2018,2019]", "metadata: " + JSON.stringify(g));
+});
+
+await caso("v24 motor con ml_compat_familias_ok → igual bloqueado (depende del motor)", { productos: [pieza({ name: "Motor K14B 1.4 Suzuki Swift", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  const r = j.results[0];
+  exigir(r.ok === false && r.compat_check?.motivo === "requiere_compat_confirmada" && r.compat_check.tipo_sensible === "motor", JSON.stringify(r));
+  exigir(reg.creadas.length === 0 && reg.compat.length === 0, "publicó un motor con compatibilidades por familia");
+});
+
+await caso("v24 acción compat en ECU publicada → no escribe, guarda motivo y tipo", { productos: [pieza({ name: "Computador de motor (ECU) automático Swift", meli_item_id: "MLC555", metadata: { x: 1, ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await pedir({ product_ids: [1], action: "compat" });
+  const r = j.results[0];
+  exigir(r.ok === false && r.motivo === "requiere_compat_confirmada" && /electr/.test(r.tipo_sensible), JSON.stringify(r));
+  exigir(reg.compat.length === 0, "escribió compatibilidades en una ECU");
+  const up = reg.updates.find((u) => u.tabla === "products");
+  exigir(up?.fila.metadata.x === 1 && up.fila.metadata.meli_compat.motivo === "requiere_compat_confirmada" && /electr/.test(up.fila.metadata.meli_compat.tipo_sensible), "update: " + JSON.stringify(up));
+});
+
+await caso("v24 caja automática, cremallera, alternador y bomba de bencina son sensibles", { productos: [
+    pieza({ id: 1, name: "Caja automática 4x4 Santa Fe", meli_item_id: "MLC1", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 2, name: "Cremallera dirección Swift", meli_item_id: "MLC2", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 3, name: "Alternador Swift 1.2", meli_item_id: "MLC3", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 4, name: "Bomba de Bencina Completa Baleno", meli_item_id: "MLC4", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 5, name: "Ejes palieres completos (par) Celerio", meli_item_id: "MLC5", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 6, name: "Kit de encendido completo Celerio", meli_item_id: "MLC6", metadata: { ml_compat_familias_ok: true } }),
+    pieza({ id: 7, name: "Sinóptico-tablero de instrumentos (velocímetro) Celerio", meli_item_id: "MLC7", metadata: { ml_compat_familias_ok: true } }),
+  ], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await pedir({ product_ids: [1, 2, 3, 4, 5, 6, 7], action: "compat" });
+  exigir(j.results.length === 7 && j.results.every((r) => r.ok === false && r.motivo === "requiere_compat_confirmada" && r.tipo_sensible), JSON.stringify(j.results));
+  exigir(reg.compat.length === 0, "escribió compatibilidades");
+});
+
+await caso("v24 accesorio \"con motor\" (bidón limpiaparabrisas) confirmado → no es sensible", { productos: [pieza({ name: "Bidón de agua limpiaparabrisas con motor Celerio", meli_item_id: "MLC555", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await pedir({ product_ids: [1], action: "compat" });
+  exigir(j.results[0].ok === true && !j.results[0].tipo_sensible, JSON.stringify(j.results[0]));
+});
+
+await caso("v24 motor soplador de calefacción confirmado → no es sensible", { productos: [pieza({ name: "Motor Soplador Blower Calefacción Chevrolet D-Max", meli_item_id: "MLC555", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await pedir({ product_ids: [1], action: "compat" });
+  exigir(j.results[0].ok === true && !j.results[0].tipo_sensible && reg.compat.length > 0, JSON.stringify(j.results[0]));
+});
+
+await caso("v24 motor alzavidrio confirmado → no es sensible, escribe los años", { productos: [pieza({ name: "Motor alzavidrio delantero derecho Swift", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 0 } }, async () => {
+  const { j } = await publicar();
+  const r = j.results[0];
+  exigir(r.ok === true && r.compat?.ok === true && reg.creadas.length === 1, JSON.stringify(r));
+  exigir(JSON.stringify(anios()) === '["2017","2018"]', "años: " + JSON.stringify(anios()));
+});
+
+await caso("v24 ml_compat_familias_ok distinto de true (\"si\", 1) no cuenta como confirmación", { productos: [pieza({ metadata: { ml_compat_familias_ok: "si" } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar(true);
+  exigir(j.results[0].ok === false && j.results[0].compat_check?.motivo === "requiere_compat_confirmada", JSON.stringify(j.results[0]));
+  exigir(reg.updates.length === 0 && reg.compat.length === 0, "escribió algo en un dry_run");
+});
+
+// ---------- v24: checklist previa (precio autorizado, stock real) ----------
+await caso("v24 stock 0 → no se publica (antes salía con cantidad 1)", { productos: [pieza({ stock: 0, metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  exigir(j.results[0].ok === false && /Sin stock/.test(j.results[0].error) && reg.creadas.length === 0, JSON.stringify(j.results[0]));
+});
+
+await caso("v24 precio no fijado por Emir → no se publica", { productos: [pieza({ precio_estado: "sugerido", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  exigir(j.results[0].ok === false && /Precio no autorizado/.test(j.results[0].error) && reg.creadas.length === 0, JSON.stringify(j.results[0]));
+});
+
+await caso("v24 pieza reservada → no se publica", { productos: [pieza({ part_status: "reservada", metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  exigir(j.results[0].ok === false && /reservada/.test(j.results[0].error) && reg.creadas.length === 0, JSON.stringify(j.results[0]));
+});
+
+await caso("v24 se publica con la cantidad real de stock", { productos: [pieza({ stock: 2, metadata: { ml_compat_familias_ok: true } })], vehiculos: [swift], catalogo: { 2017: 2, 2018: 2, 2019: 2 } }, async () => {
+  const { j } = await publicar();
+  exigir(j.results[0].ok === true && reg.creadas[0]?.available_quantity === 2, "cantidad: " + JSON.stringify(reg.creadas[0]?.available_quantity));
 });
 
 console.log(`\n${ok} ok, ${fallos} fallas`);

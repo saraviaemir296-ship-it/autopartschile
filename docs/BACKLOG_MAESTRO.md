@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 03:38 UTC · activas 202 · archivadas 84
+> Actualizado: 2026-12-10 05:33 UTC · activas 205 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -11,6 +11,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 |---|---|---|---|---|---|---|
 | SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Presentarle a Emir la lista para que conteste sí o no por número y proponerle ocultar #1107 mientras tanto. | Respuesta de Emir. |
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
+| SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte). | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
 | SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
@@ -30,6 +31,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0022 | seguridad | Quitar la aprobación automática de migraciones y despliegues de Supabase en .claude/settings.json | requiere_aprobacion | B |  |  |
 | SV-0023 | savi | Activar SAVI para sesiones nuevas: tras el merge, cambiar rama_estado a main y verificar el hook en una sesión nueva | pendiente | A |  |  |
 | SV-0148 | pagos | Aplicar la reserva central de stock y los links de Mercado Pago con vencimiento | pendiente_despliegue | B | Presentar a Emir el orden: migración, luego webpay-create-transaction, mp-create-preference y webhooks; validar con BEGIN/ROLLBACK. | Aprobación de Emir (migración y despliegue de funciones de pago). |
+| SV-0287 | mercadolibre | Corregir compatibilidades demasiado amplias en publicaciones activas de ML (motores, cajas, ECU) | requiere_aprobacion | B | Emir aprueba empezar por las de mayor precio (#1129, #241, #704, #1505) en el editor oficial de ML, quitando las versiones de otro motor o caja; antes, leer la documentación oficial de compatibilidades (cambios de julio de 2026) | Nivel B: cambia publicaciones en vivo. La documentación oficial de ML no carga desde este entorno. |
+| SV-0288 | mercadolibre | Inspección física de 5 piezas del piloto ML: etiqueta con N° de parte, auto donante y ubicación | bloqueada | B | En bodega: FOCO-TRAS-DER-SX4 (etiqueta 35650-79J00 y año del donante), SUI-SWI-FTRI-001 (etiqueta 35670M74L00, Swift 1.2 indio o 1.4 japonés), SUZ-VITARA-M16A-51100-54P21 (etiqueta, 4x2/4x4 y MT/AT), DZIRE-001 (versión del donante SWI1723 y conector del foco LED; no declarar Dzire sin evidencia), REF-PARACHOQUES-SX4 (número 58270-80J00, ¿sedán o hatchback?) | Requiere inspección física en bodega; no se puede hacer desde el sistema. Las 5 tienen ubicacion_fisica vacía. |
 
 ## P1
 
@@ -66,7 +69,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0036 | whatsapp | WhatsApp propio y gratis: conexión con app propia de Meta | parcial | B | Emir completa la verificación de Meta y conecta el número (ver T100). |  |
 | SV-0044 | mercadolibre | Publicar en Mercado Libre los repuestos listos (foto limpia + N° de parte + precio) | parcial | B | Publicar o descartar esas 15 piezas y destrabar las 67 que están en revisión. |  |
 | SV-0057 | mercadolibre | Publicar todas las piezas con foto en ML y en la cola de Facebook | parcial | B | Unificar con T20 y T84. |  |
-| SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v23; (2) recargar compatibilidades en las 12 con vehículo en catálogo, confirmando antes que existan físicamente; (3) pausar en ML las 22 del Audi A4/Alto 800 sin catálogo y venderlas por web/Facebook; (4) revisar foto y título de 29 publicaciones. | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0088 | inventario | Compresor A/C Ciaz $280.000: ficha, foto e imagen con diseño | requiere_aprobacion | B | Emir aprueba asociar las 2 fotos a #2013 (dispara publicador_preparar, que solo deja tareas pendientes). | Escritura en products de producción: requiere aprobación explícita. |
 | SV-0090 | inventario | Fichas Vitara (guardabarro, alzavidrio, tapabarro) + flujómetro Swift 1.3: fotos a la rama | requiere_aprobacion | B | Emir aprueba asociar las fotos a #2015 a #2019. | Escritura en products de producción: requiere aprobación explícita. |
 | SV-0107 | marketing | Marketplace y grupos de Facebook: dejar publicaciones listas | parcial | B | Publicar lo aprobado (requiere el agente de Chrome o a una persona) o descartarlo. |  |
@@ -81,7 +83,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0170 | pagos | Páginas de retorno de pago que confirman sin verificar y compras MP sin evento en GA4 | pendiente_despliegue | B | Desplegar con aprobación de Emir (PR #4) y probar un retorno real de Webpay y MP en producción sin pagar (pedido existente). | Desplegar cambios del flujo de pago requiere aprobación de Emir. |
 | SV-0171 | web | El catálogo muestra piezas con stock 0 y hay motores F8D repetidos | requiere_aprobacion | B | Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4. | Cambio de inventario real y despliegue requieren aprobación de Emir. |
 | SV-0172 | inventario | Textos de garantía de piezas eléctricas en la base (206 fichas) | parcial | B | Preparar un UPDATE revisado (solo texto) y pedir aprobación a Emir. | Aprobación de Emir para escribir en la base. |
-| SV-0173 | savi | Corregir los hallazgos de la revisión del seguimiento, cerrador y freno de gasto de IA | pendiente | A | Implementar las correcciones en la rama, corregir la ruta de rollback de la línea 35 (el archivo ya está en supabase/rollback) y pedir aprobación para aplicar. | Aprobación de Emir para aplicar migraciones y desplegar. |
+| SV-0173 | savi | Corregir los hallazgos de la revisión del seguimiento, cerrador y freno de gasto de IA | requiere_aprobacion | B | Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1. | Aprobación de Emir para aplicar migraciones y desplegar. |
 | SV-0236 | meta_ads | Revisar camino de compra en celular para cada link de anuncio con utm | pendiente_despliegue | B | Desplegar con el PR #4 (aprobación de Emir) y correr node scripts/e2e/anuncios_links_e2e.js contra producción. |  |
 | SV-0011 | seguridad | Activar protección de contraseñas filtradas en Supabase Auth (D8) | requiere_aprobacion | B |  |  |
 | SV-0016 | inventario | Conteo físico de 4 piezas probablemente duplicadas (CEL0813-012, CEL12-021, CEL12-010, CEL12-007) (D11) | requiere_aprobacion | B |  | Requiere conteo físico en el taller |
@@ -98,6 +100,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0021 | inventario | Detectar duplicados de piezas en todo el inventario (mismo auto, mismo nombre, distinto prefijo de SKU) | requiere_aprobacion | B | Emir: confirmar si CEL12 y CEL0813 son el mismo auto y decidir qué fichas desactivar (decisiones 1-3 y 6 del informe). |  |
 | SV-0282 | pagos | Excluir pedidos de prueba de la vista de ventas (v_ventas) | probada | A | Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36). |  |
 | SV-0283 | desarmaduria | Endurecer el registro público de cuentas del sitio | requiere_aprobacion | B | Emir elige una de las tres opciones del informe privado de SV-0177 (recomendada: la A). |  |
+| SV-0289 | mercadolibre | Confirmar por qué están pausadas en ML 3 piezas con stock (#699 motor M16A, #804 puerta Swift, #1986 homocinética K14B) | requiere_aprobacion | B | Emir dice si la pausa fue intencional; #837 ya tiene pausa intencional registrada (no reactivar hasta corregir el texto) | No hay motivo de pausa registrado en la base ni en agente_tareas; reactivar es nivel B. |
 
 ## P2
 

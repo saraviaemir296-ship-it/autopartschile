@@ -13,6 +13,8 @@
 // v20 (2-dic): nunca manda solo la imagen promo; respeta metadata.ml_fotos / ml_fotos_excluir de la auditoría de fotos.
 // v23 (10-dic): compatibilidades solo con años que ML tiene en su catálogo; el resultado queda en metadata.meli_compat
 //      y no se publica una pieza cuyo vehículo ML no tiene (quedaría en revisión). Ver resolverCompat.
+// v24 (10-dic): nada de compatibilidades por marca+modelo+año sin confirmar (nunca en motores, cajas, ECU ni dirección;
+//      en el resto solo con metadata.ml_compat_familias_ok). Ver el comentario sobre SENSIBLES.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -144,9 +146,32 @@ async function attachVehicles(ps: any[]) {
 //  - el resultado queda en products.metadata.meli_compat;
 //  - no se crea una publicación nueva si su vehículo no está en el catálogo (ML la dejaría en revisión), salvo que
 //    metadata.ml_sin_compat_ok = true (tipos de pieza a los que ML no exige compatibilidades).
+// v24 (10-dic, SV-0070 P0): una familia marca+modelo+año incluye TODAS las versiones de ese año en el catálogo de ML
+// (motores, cajas, carrocerías y hasta la generación siguiente: "Swift 2017" trae el AZG y el nuevo con CVT y 1.0
+// turbo). El barrido del 10-dic encontró motores K14B con 131 vehículos (todos los motores del Swift), cajas automáticas
+// con versiones manuales y ECU con diésel. Eso es una sugerencia del catálogo, no una compatibilidad confirmada. Ahora:
+//  - motores, cajas, ECU/módulos, cremalleras y demás piezas que dependen de motor, caja o versión: nunca por familia;
+//  - el resto: por familia solo si metadata.ml_compat_familias_ok = true (Emir confirmó que la pieza sirve en todas las
+//    versiones de esos años);
+//  - sin eso no se escribe nada y no se crea la publicación (motivo requiere_compat_confirmada). Las compatibilidades
+//    confirmadas se cargan en el editor oficial de ML con su evidencia (N° de parte, catálogo técnico, versión exacta).
 const D_COMPAT = "MLC-CARS_AND_VANS_FOR_COMPATIBILITIES";
 // Motivos que impiden declarar compatibilidades sin inventarlas: bloquean una publicación nueva.
-const COMPAT_BLOQUEA = new Set(["sin_marca_modelo", "marca_no_catalogo", "modelo_no_catalogo", "sin_vehiculos_catalogo"]);
+const COMPAT_BLOQUEA = new Set(["sin_marca_modelo", "marca_no_catalogo", "modelo_no_catalogo", "sin_vehiculos_catalogo", "requiere_compat_confirmada"]);
+
+// Piezas cuya compatibilidad depende de motor, caja, tracción o versión. Devuelve el tipo o null.
+const SENSIBLES: [RegExp, string][] = [
+  [/\b(ecu|ecm|tcm|bcm|pcm|computador\w*|centralita|inmovilizador|telecomando|llave|modulo|ramal|arnes|sinoptico|velocimetro|tablero (de )?instrumentos|cuadro de instrumentos)\b/, "electrónica (ECU/módulo/instrumentos)"],
+  [/\b(caja|transmision|convertidor|embrague|diferencial|transfer|cardan|homocinetica|palier\w*|semieje|selector|piolas? de cambio|palanca de cambio\w*)\b/, "transmisión"],
+  [/(?<!\bcon\s)\bmotor\b(?!\s+(de\s+|del\s+)?(alza\s*vidrio\w*|limpia\w*|electroventilador|ventilador|soplador|blower|calefaccion|electrico|espejo\w*|asiento\w*))/, "motor"],
+  [/\b(culata|block|ciguenal|levas|valvulas|piston\w*|biela\w*|carter|turbo\w*|inyector\w*|multiple|cuerpo de aceleracion|mariposa|alternador|partida|arranque|encendido|bobina\w*|distribucion|polea|tensor|correa|filtro de aire|flujometro|compresor|cremallera|radiador|intercooler|catalizador)\b/, "componente de motor o dirección"],
+  [/\bbomba de (bencina|combustible|aceite|agua|inyeccion|direccion)\b/, "componente de motor o dirección"],
+];
+function tipoSensible(p: any): string | null {
+  const n = String(p?.name ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  for (const [re, tipo] of SENSIBLES) if (re.test(n)) return tipo;
+  return null;
+}
 
 async function resolverCompat(tk: string, p: any): Promise<any> {
   const c = compat(p);
@@ -180,6 +205,16 @@ async function resolverCompat(tk: string, p: any): Promise<any> {
     return { ok: false, motivo: "sin_vehiculos_catalogo", ...base,
       error: `Mercado Libre no tiene ${c.make} ${c.model}${c.years ? " " + c.years : ""} en su catálogo de compatibilidades` };
   }
+  // v24: marca+modelo+año es solo una sugerencia del catálogo; no se declara sin confirmación.
+  const sensible = tipoSensible(p);
+  if (sensible) {
+    return { ok: false, motivo: "requiere_compat_confirmada", tipo_sensible: sensible, ...base,
+      error: `Compatibilidad no confirmada (${sensible}): por marca+modelo+año se declararía para motores, cajas o versiones que no corresponden. Se carga a mano en el editor de Mercado Libre con su evidencia.` };
+  }
+  if (p.metadata?.ml_compat_familias_ok !== true) {
+    return { ok: false, motivo: "requiere_compat_confirmada", ...base,
+      error: "Compatibilidad no confirmada: marca+modelo+año incluye todas las versiones (carrocería, motor, generación). Falta confirmar la pieza (metadata.ml_compat_familias_ok) o cargar las versiones exactas en el editor de Mercado Libre." };
+  }
   return { ok: true, ...base, families: conVehiculos.map(fam) };
 }
 
@@ -210,7 +245,7 @@ async function addCompat(tk: string, itemId: string | null, p: any, pre?: any): 
 
 // Lo que se guarda en products.metadata.meli_compat (sin listas de familias).
 function resumenCompat(r: any) {
-  return { ok: !!r?.ok, motivo: r?.motivo ?? null, error: r?.error ?? null, count: r?.count ?? null, existentes: r?.existentes ?? null,
+  return { ok: !!r?.ok, motivo: r?.motivo ?? null, error: r?.error ?? null, tipo_sensible: r?.tipo_sensible ?? null, count: r?.count ?? null, existentes: r?.existentes ?? null,
     model: r?.model ?? null, years_ml: r?.years_ml ?? null, years_sin_catalogo: r?.years_sin_catalogo ?? null, at: new Date().toISOString() };
 }
 
@@ -321,7 +356,7 @@ Deno.serve(async (req) => {
   try { tk = await token(); } catch (e) { return json({ error: (e as Error).message }, 400); }
 
   const { data: prods, error } = await admin.from("products")
-    .select("id, sku, name, description, brand, price_sale, stock, images, oem_number, warranty, metadata, vehicle_compatibility, is_active, part_status, meli_item_id, deleted_at, vehiculo_id")
+    .select("id, sku, name, description, brand, price_sale, precio_estado, stock, images, oem_number, warranty, metadata, vehicle_compatibility, is_active, part_status, meli_item_id, deleted_at, vehiculo_id")
     .in("id", ids);
   if (error) return json({ error: error.message }, 500);
   await attachVehicles(prods ?? []);
@@ -335,7 +370,10 @@ Deno.serve(async (req) => {
       if (p.deleted_at || !p.is_active) throw new Error("No está publicada en la web");
       if (p.meli_item_id) throw new Error("Ya está en Mercado Libre: " + p.meli_item_id);
       if (!(Number(p.price_sale) > 0)) throw new Error("Sin precio");
-      if (p.part_status === "vendida" || p.part_status === "no_disponible") throw new Error("Marcada como " + p.part_status);
+      // v24 checklist previa: el precio lo fija Emir y la pieza tiene que existir (antes stock 0 salía publicado con 1).
+      if (p.precio_estado !== "fijado") throw new Error("Precio no autorizado: falta que Emir lo fije (precio_estado)");
+      if (!(Number(p.stock) > 0)) throw new Error("Sin stock: no se publica una pieza que no está");
+      if (["vendida", "no_disponible", "reservada"].includes(p.part_status)) throw new Error("Marcada como " + p.part_status);
       const pics = realImages(p.images);
       if (!pics.length) throw new Error("Sin foto real (Mercado Libre la exige)");
       // ML pausa publicaciones con fotos editadas (sellos, texto, logos). Solo se mandan fotos reales sin editar.
@@ -382,7 +420,7 @@ Deno.serve(async (req) => {
       if (f) { res.fee = f.amount; res.fee_pct = f.pct; res.net = price - f.amount; }
       const item: any = {
         title: t, family_name: t, category_id: cat.category_id, price, currency_id: "CLP",
-        available_quantity: Math.max(1, Number(p.stock) || 1), buying_mode: "buy_it_now", condition: "used",
+        available_quantity: Number(p.stock), buying_mode: "buy_it_now", condition: "used",
         listing_type_id: listing, pictures: mlPics.slice(0, 10).map((source) => ({ source })),
         attributes: await buildAttributes(tk, cat.category_id, p),
         sale_terms: saleTerms(p),
