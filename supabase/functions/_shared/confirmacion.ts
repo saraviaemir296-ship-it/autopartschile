@@ -108,6 +108,13 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
 
     const { data: cust } = await supabase.from("customers").select("email").eq("id", order.customer_id).single();
     const { data: items } = await supabase.from("order_items").select("sku, name, quantity, unit_price, total_price").eq("order_id", orderId);
+    // Condición por pieza: "nuevo" solo si la ficha lo dice en products.condicion; si no, usado (art. 14: se informa expresamente).
+    const skus = (items ?? []).map((i) => i.sku).filter(Boolean);
+    const condPorSku: Record<string, string> = {};
+    if (skus.length) {
+      const { data: prods } = await supabase.from("products").select("sku, condicion").in("sku", skus);
+      for (const pr of prods ?? []) condPorSku[pr.sku] = /^nuev/i.test(String(pr.condicion ?? "")) ? "nuevo" : "usado";
+    }
     const aceptadas = notes.condiciones as { version?: string; registradas_at?: string } | undefined;
 
     let final: Registro;
@@ -115,7 +122,7 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
       final = { ...reservando, estado: "error", error: "pedido sin correo" };
     } else {
       const pesos = (n: unknown) => "$" + Number(n ?? 0).toLocaleString("es-CL");
-      const filas = (items ?? []).map((i) => `<tr><td>${esc(i.name)} (SKU ${esc(i.sku)}) — usado</td><td>${esc(i.quantity)}</td><td>${pesos(i.unit_price)}</td><td>${pesos(i.total_price)}</td></tr>`).join("");
+      const filas = (items ?? []).map((i) => `<tr><td>${esc(i.name)} (SKU ${esc(i.sku)}) — ${condPorSku[i.sku] ?? "usado"}</td><td>${esc(i.quantity)}</td><td>${pesos(i.unit_price)}</td><td>${pesos(i.total_price)}</td></tr>`).join("");
       const version = aceptadas?.version && CONDICIONES[aceptadas.version] ? aceptadas.version : CONDICIONES_VERSION;
       const fechaCompra = new Date(order.created_at).toLocaleString("es-CL", { timeZone: "America/Santiago" });
       const despacho = order.delivery_method === "home_delivery" ? `Despacho a domicilio${order.carrier ? " (" + esc(order.carrier) + ")" : ""}: ${pesos(order.shipping)}` : "Retiro en Av. Lo Blanco 1072, La Pintana, coordinando día y hora por WhatsApp";

@@ -21,6 +21,7 @@ function mk(table) {
     select() { return api; }, single() { one = true; return api; }, limit(n) { lim = n; return api; },
     eq(c, v) { f.push((r) => r[c] === v); return api; }, is(c, v) { f.push((r) => r[c] === v); return api; },
     gte(c, v) { f.push((r) => r[c] >= v); return api; },
+    in(c, vs) { f.push((r) => vs.includes(r[c])); return api; },
     update(v) { upd = v; return api; },
     then(res, rej) {
       try {
@@ -48,6 +49,7 @@ function reset(status = "completed") {
     orders: [{ id: 7, status, total: 249990, subtotal: 249990, shipping: 0, delivery_method: "pickup", carrier: null, customer_id: 1, payment_method: "mercadopago", created_at: new Date().toISOString(),
       notes: JSON.stringify({ condiciones: { version: "2026-12-09-provisional", aceptadas: true, registradas_at: "2026-12-10T03:00:00Z" } }) }],
     customers: [{ id: 1, email: "cliente@example.com" }],
+    products: [{ sku: "CIAZ-ECU-CF", condicion: null }],
     order_items: [{ order_id: 7, sku: "CIAZ-ECU-CF", name: "Computador Ciaz", quantity: 1, unit_price: 249990, total_price: 249990 }],
   };
   sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl", VENDEDOR_RAZON_SOCIAL: "RAZON DE PRUEBA SPA", VENDEDOR_RUT: "11.111.111-1", CONFIRM_MODO: "real" };
@@ -115,6 +117,12 @@ reset();
 const n0 = notesOf(); n0.confirmacion_escrita = { estado: "enviando", intentos: 1, version: "x", medio_pago: "webpay", at: new Date(Date.now() - 3600e3).toISOString() };
 db.orders[0].notes = JSON.stringify(n0);
 ok(await enviarConfirmacion(supabase, 7, "webpay") === "incierto" && sent.length === 0 && notesOf().confirmacion_escrita.estado === "incierto", "proceso caído a mitad del envío → incierto, no se arriesga un duplicado");
+
+reset(); db.products[0].condicion = "nuevo";
+await enviarConfirmacion(supabase, 7, "webpay");
+ok(/CIAZ-ECU-CF\) — nuevo/.test(sent[0].htmlContent), "pieza marcada nueva en la ficha → el correo dice nuevo (art. 14)");
+reset(); await enviarConfirmacion(supabase, 7, "webpay");
+ok(/CIAZ-ECU-CF\) — usado/.test(sent[0].htmlContent), "sin condición en la ficha → usado");
 
 console.log(fail ? `\n${fail} FALLAS` : "\nTodo OK");
 process.exit(fail ? 1 : 0);
