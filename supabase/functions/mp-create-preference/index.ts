@@ -260,10 +260,12 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         surname: customerInput.last_name ? String(customerInput.last_name).slice(0, 100) : undefined,
       },
       external_reference: String(order.id),
+      // receipt_key (10-dic): con la clave la página de retorno consulta el pedido real (webpay-receipt)
+      // y solo dice "¡Pago confirmado!" y manda purchase a GA4 cuando el webhook lo dejó "completed".
       back_urls: {
-        success: `${SITE_URL}/pago-exitoso.html?order=${order.id}`,
-        failure: `${SITE_URL}/pago-fallido.html?order=${order.id}`,
-        pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}`,
+        success: `${SITE_URL}/pago-exitoso.html?order=${order.id}&k=${order.receipt_key}`,
+        failure: `${SITE_URL}/pago-fallido.html?order=${order.id}&k=${order.receipt_key}`,
+        pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}&k=${order.receipt_key}`,
       },
       auto_return: "approved",
       // P0 (10-dic-2026): cada pieza es única. Un link de pago sin vencimiento puede pagarse semanas
