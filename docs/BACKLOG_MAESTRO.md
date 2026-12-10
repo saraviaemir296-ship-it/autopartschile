@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:24 UTC · activas 201 · archivadas 80
+> Actualizado: 2026-12-10 01:30 UTC · activas 201 · archivadas 80
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -26,8 +26,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0008 | web | Mergear PR #4 a main (build por lista permitida, tarjetas fantasma, fotos ECU, CI y motor SAVI) (D6) | requiere_aprobacion | B |  |  |
 | SV-0009 | seguridad | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | pendiente | A | Consultar la configuración de build/repositorio del sitio con el MCP de Netlify |  |
 | SV-0010 | seguridad | Hacer privado el repositorio de GitHub (D7) | requiere_aprobacion | B |  |  |
-| SV-0012 | inventario | Preparar en la rama el modo "Consultar disponibilidad" para piezas montadas (en_vehiculo): sin pago inmediato y CTA por WhatsApp | pendiente | A | Mapear dónde se decide "vendible" (apc-store.js, apc-vivo.js, repuesto.js, cart.js, webpay-create-transaction, mp-create-preference) |  |
-| SV-0013 | inventario | Publicar el modo consulta para las 738 piezas montadas (D9) | requiere_aprobacion | B |  |  |
+| SV-0012 | inventario | Preparar en la rama el modo "Consultar disponibilidad" para piezas montadas (en_vehiculo): sin pago inmediato y CTA por WhatsApp | probada | A | Desplegar con el PR #4 (B). Activarlo es SV-0013 (decisión de Emir). |  |
+| SV-0013 | inventario | Publicar el modo consulta para las 738 piezas montadas (D9) | requiere_aprobacion | B | Para activar (cuando Emir apruebe): 1) en cart.js poner montadas: 'consulta'; 2) crear el secreto VENDER_MONTADAS=false en Supabase; 3) desplegar webpay-create-transaction y mp-create-preference; 4) desplegar el sitio. Para revertir: borrar el secreto y volver a 'pago'. |  |
 | SV-0022 | seguridad | Quitar la aprobación automática de migraciones y despliegues de Supabase en .claude/settings.json | requiere_aprobacion | B |  |  |
 | SV-0023 | savi | Activar SAVI para sesiones nuevas: tras el merge, cambiar rama_estado a main y verificar el hook en una sesión nueva | pendiente | A |  |  |
 | SV-0148 | pagos | Aplicar la reserva central de stock y los links de Mercado Pago con vencimiento | pendiente_despliegue | B | Presentar a Emir el orden: migración, luego webpay-create-transaction, mp-create-preference y webhooks; validar con BEGIN/ROLLBACK. | Aprobación de Emir (migración y despliegue de funciones de pago). |

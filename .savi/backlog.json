@@ -306,13 +306,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 commit 9a6c8e8 en la rama. Servidor: con VENDER_MONTADAS=false, webpay-create-transaction y mp-create-preference responden 409 pieza_montada antes de crear pedido, cliente o reserva; sin el secreto nada cambia. Prueba supabase/functions/_tests/montadas_test.mjs 12/12 (sin el cambio fallan 6). Sitio: APC_FLAGS.montadas='consulta' en cart.js cambia Comprar/Agregar por 'Consultar disponibilidad' por WhatsApp en la ficha, la página del vehículo y las páginas fijas; las piezas desmontadas no cambian; el clic en Consultar no suma al carrito. Prueba scripts/e2e/montadas_e2e.js 7/7 (sin el cambio fallan 3). Por defecto ('pago') se ve igual que hoy. Límite conocido: una pieza montada que ya esté en el carrito o venga de las sugerencias del checkout solo se frena en el servidor (mensaje con WhatsApp)."
+      ],
       "criterio_aceptacion": "Ficha, catálogo, páginas de vehículo y checkout no permiten pagar piezas en_vehiculo; muestran \"Pieza montada en vehículo. Consulte disponibilidad y estado\" y el botón \"CONSULTAR DISPONIBILIDAD POR WHATSAPP\"; el servidor rechaza cobrar en_vehiculo; pruebas y preview",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "Mapear dónde se decide \"vendible\" (apc-store.js, apc-vivo.js, repuesto.js, cart.js, webpay-create-transaction, mp-create-preference)",
+      "actualizado": "2026-12-10T01:30:46.925Z",
+      "siguiente_accion": "Desplegar con el PR #4 (B). Activarlo es SV-0013 (decisión de Emir).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -335,10 +337,12 @@
       "dependencias": [
         "SV-0012"
       ],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-10 2026-12-10 Medido: 738 piezas vendibles montadas (5,9 M publicados) vs 278 desmontadas (8,0 M). De los pedidos web pagados, 6 tienen piezas hoy desmontadas, 1 vendida y 0 montadas; ojo: es el estado actual, no el del momento de la compra. Impacto en ventas del modo consulta: no medido."
+      ],
       "criterio_aceptacion": "En producción ninguna pieza en_vehiculo se puede pagar al instante",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "",
+      "actualizado": "2026-12-10T01:30:46.959Z",
+      "siguiente_accion": "Para activar (cuando Emir apruebe): 1) en cart.js poner montadas: 'consulta'; 2) crear el secreto VENDER_MONTADAS=false en Supabase; 3) desplegar webpay-create-transaction y mp-create-preference; 4) desplegar el sitio. Para revertir: borrar el secreto y volver a 'pago'.",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -5418,5 +5422,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T01:24:07.523Z"
+  "actualizado": "2026-12-10T01:30:46.959Z"
 }
