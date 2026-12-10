@@ -1723,16 +1723,17 @@
       "fecha_origen": "2026-12-08",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 netlify/functions/repuesto.js en main inserta data-apc-oferta y apc-oferta.js?v=20261208a, y la ficha en vivo lo trae. Las RPC oferta_crear y la tabla ofertas_clientes no existen: la migración 20261208_ofertas_ebay no está aplicada. El OFERTAS_ON=false de cart.js no aplica a la ficha del servidor.",
-        "2026-12-10 curl ficha en producción: data-apc-oferta + apc-oferta.js; pg_proc: oferta_crear, oferta_ver, ofertas_socios_skus, espera_anotar no existen; pg_class: ofertas_clientes y pedidos_espera no existen"
+        "2026-12-10 curl ficha en producción: data-apc-oferta + apc-oferta.js; pg_proc: oferta_crear, oferta_ver, ofertas_socios_skus, espera_anotar no existen; pg_class: ofertas_clientes y pedidos_espera no existen",
+        "2026-12-10 Consulta 10-dic: 0 funciones y 0 tablas de ofertas en la base de producción; main carga apc-oferta.js en cada ficha (repuesto.js:332). Commit 799dee2: el botón solo aparece si ofertas_minimo_pct responde. Playwright: 404 → sin botón, OK → con botón, red caída → sin botón; la versión anterior mostraba el botón con 404."
       ],
       "criterio_aceptacion": "Ninguna ficha en producción muestra un botón que llame a una RPC inexistente; o la migración está aplicada con aprobación y una oferta de prueba queda registrada.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "En la rama: sacar el bloque de oferta de repuesto.js o condicionarlo a una bandera. Después, preguntarle a Emir si quiere ofertas (aplicar la migración es nivel B).",
+      "actualizado": "2026-12-10T01:18:29.492Z",
+      "siguiente_accion": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas.",
       "bloqueos": "Activar ofertas requiere la decisión de Emir.",
       "resultado": "",
       "verificado": true,
@@ -5416,5 +5417,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T01:16:07.531Z"
+  "actualizado": "2026-12-10T01:18:29.492Z"
 }

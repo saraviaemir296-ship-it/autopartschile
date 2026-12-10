@@ -1,13 +1,6 @@
 {
   "modo": "activo",
-  "reclamos": {
-    "SV-0002": {
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "desde": "2026-12-10T01:04:58.650Z",
-      "latido": "2026-12-10T01:04:58.651Z",
-      "rama": "claude/autopartschile-ai-team-64yelo"
-    }
-  },
+  "reclamos": {},
   "checkpoints": [
     {
       "cuando": "2026-12-10T01:02:16.094Z",
@@ -120,10 +113,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0248",
-    "texto": "Se cierra al fusionar el PR #4 (SV-0008).",
-    "cuando": "2026-12-10T01:15:34.509Z",
+    "tarea": "SV-0129",
+    "texto": "Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas.",
+    "cuando": "2026-12-10T01:18:29.497Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T01:15:34.509Z"
+  "actualizado": "2026-12-10T01:18:29.537Z"
 }
