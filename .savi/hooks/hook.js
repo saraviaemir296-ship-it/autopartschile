@@ -11,6 +11,16 @@ function leerEntrada() {
 }
 
 const PALABRAS_ALTO = /(^|\b)(det[eé]nte|detente|para(r)? (todo|ya|aqu[ií])|no sigas|no contin[uú]es|alto ah[ií]|stop|pausa(r)?)(\b|$)/i;
+// En mensajes largos (instrucciones, protocolos) las palabras sueltas "Stop hooks", "pausar" o "detenga"
+// no son órdenes: solo cuenta la primera línea y la orden debe ir al comienzo. Ver prueba 20.
+const ALTO_AL_INICIO = /^(det[eé]nte|detente|para(r)? (todo|ya|aqu[ií])|no sigas|no contin[uú]es|alto|stop|pausa)\b/i;
+const LARGO_ORDEN = 200;
+function orden(p) {
+  const s = String(p || "").trim();
+  if (s.length <= LARGO_ORDEN) return { texto: s, corto: true };
+  const primera = (s.split(/\r?\n/).find((l) => l.trim()) || "").trim().slice(0, LARGO_ORDEN);
+  return { texto: primera, corto: false };
+}
 
 function sessionStart(inp) {
   const id = inp.session_id || 'desconocida';
@@ -27,10 +37,11 @@ function userPrompt(inp) {
   t.cadena = 0; t.cortado = false; t.detener = false; t.huella = null;
   L.rtBorrar('espera-' + id + '.json');
   let aviso = '';
-  if (/\bSAVI\s+(pausa|pausar)\b/i.test(p)) { const e = L.estado(); e.modo = 'pausado'; L.guardarEstado(e); aviso = 'SAVI: modo PAUSADO (no continuará solo hasta "SAVI reanuda").'; }
-  else if (/\bSAVI\s+(reanuda|reanudar|activa|activar)\b/i.test(p)) { const e = L.estado(); e.modo = 'activo'; L.guardarEstado(e); aviso = 'SAVI: modo ACTIVO.'; }
-  else if (/\bSAVI\s+(apaga|apagar|desactiva|desactivar)\b/i.test(p)) { const e = L.estado(); e.modo = 'apagado'; L.guardarEstado(e); aviso = 'SAVI: modo APAGADO (hooks mudos hasta "SAVI activa").'; }
-  else if (PALABRAS_ALTO.test(p)) { t.detener = true; aviso = 'SAVI: el usuario pidió detenerse; este turno no continuará con el backlog.'; }
+  const o = orden(p);
+  if (/\bSAVI\s+(pausa|pausar)\b/i.test(o.texto)) { const e = L.estado(); e.modo = 'pausado'; L.guardarEstado(e); aviso = 'SAVI: modo PAUSADO (no continuará solo hasta "SAVI reanuda").'; }
+  else if (/\bSAVI\s+(reanuda|reanudar|activa|activar)\b/i.test(o.texto)) { const e = L.estado(); e.modo = 'activo'; L.guardarEstado(e); aviso = 'SAVI: modo ACTIVO.'; }
+  else if (/\bSAVI\s+(apaga|apagar|desactiva|desactivar)\b/i.test(o.texto)) { const e = L.estado(); e.modo = 'apagado'; L.guardarEstado(e); aviso = 'SAVI: modo APAGADO (hooks mudos hasta "SAVI activa").'; }
+  else if (o.corto ? PALABRAS_ALTO.test(o.texto) : ALTO_AL_INICIO.test(o.texto)) { t.detener = true; aviso = 'SAVI: el usuario pidió detenerse; este turno no continuará con el backlog.'; }
   L.rtGuardar('turno-' + id + '.json', t);
   if (aviso) process.stdout.write(aviso + '\n');
 }

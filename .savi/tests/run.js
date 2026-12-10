@@ -185,5 +185,22 @@ prueba('19. Estado de git: la ruta del primer archivo modificado sale completa',
   const r = x.cli('estado'); assert.ok(/sin commit: a\.txt/.test(r.stdout), r.stdout);
 });
 
+prueba('20. Un mensaje largo que solo menciona "Stop hooks" o "pausar" no detiene ni cambia el modo', (x) => {
+  x.hook('SessionStart', { session_id: 's1' });
+  const largo = 'PROTOCOLO PERMANENTE DE AUTONOMÍA\n' + 'Evalúa SessionStart, Stop hooks y PreCompact. '.repeat(5)
+    + '\nMantén un mecanismo sencillo para activar, pausar y desactivar este protocolo. Escribe "SAVI pausa" para pausar.\n'
+    + 'No intentes impedir que el usuario detenga el sistema. Detente solo si te lo piden.';
+  const r = x.hook('UserPromptSubmit', { session_id: 's1', prompt: largo });
+  assert.ok(!/detenerse|PAUSADO|APAGADO/.test(r.stdout), 'falso positivo: ' + r.stdout);
+  assert.strictEqual(x.leer('estado.json').modo, 'activo');
+  assert.ok(bloquea(x.hook('Stop', { session_id: 's1' })), 'debe poder continuar con el backlog');
+  // Una orden real al inicio de un mensaje largo sí detiene.
+  x.hook('UserPromptSubmit', { session_id: 's1', prompt: 'Detente ahora.\n' + 'Después vemos lo del catálogo y las fotos. '.repeat(10) });
+  assert.ok(!bloquea(x.hook('Stop', { session_id: 's1' })));
+  // Y "SAVI pausa" como primera línea de un mensaje largo sí pausa.
+  x.hook('UserPromptSubmit', { session_id: 's1', prompt: 'SAVI pausa\n' + 'Motivo: voy a revisar todo con calma mañana en la bodega. '.repeat(6) });
+  assert.strictEqual(x.leer('estado.json').modo, 'pausado');
+});
+
 console.log('\n' + ok + ' pruebas OK, ' + fallas + ' fallidas');
 process.exitCode = fallas ? 1 : 0;
