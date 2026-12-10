@@ -37,8 +37,19 @@ export const CONDICIONES: Record<string, string> = {
 
 const MEDIO: Record<string, string> = { webpay: "Webpay (tarjeta)", mercadopago: "Mercado Pago" };
 
-type Registro = { estado: "enviando" | "enviado" | "error"; intentos: number; message_id?: string | null; version: string; medio_pago: string; at: string; error?: string };
-export type ResultadoConfirmacion = "enviado" | "ya_enviado" | "omitido" | "en_curso" | "agotado" | "error";
+type Registro = { estado: "enviando" | "enviado" | "error" | "incierto" | "prueba"; destino?: "cliente" | "prueba"; intentos: number; message_id?: string | null; version: string; medio_pago: string; at: string; error?: string };
+export type ResultadoConfirmacion = "enviado" | "ya_enviado" | "omitido" | "en_curso" | "agotado" | "error" | "incierto" | "prueba";
+
+/**
+ * Modo de envío. Cargar los secretos de Brevo NO activa envíos a clientes:
+ *  - CONFIRM_MODO = "real"  → se envía al correo del cliente (requiere autorización de Emir).
+ *  - cualquier otro valor   → solo se envía a CONFIRM_TEST_TO (correo autorizado de prueba), con asunto [PRUEBA].
+ *    Sin CONFIRM_TEST_TO no se envía nada.
+ */
+function modoEnvio(): { real: boolean; destinoPrueba: string | null } {
+  const real = Deno.env.get("CONFIRM_MODO") === "real";
+  return { real, destinoPrueba: real ? null : (Deno.env.get("CONFIRM_TEST_TO") || null) };
+}
 
 function esc(s: unknown) {
   return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
@@ -66,18 +77,29 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
   const razon = Deno.env.get("VENDEDOR_RAZON_SOCIAL");
   const rutVend = Deno.env.get("VENDEDOR_RUT");
   if (!key || !from || !razon || !rutVend) return "omitido";
+  const modo = modoEnvio();
+  if (!modo.real && !modo.destinoPrueba) return "omitido";
   try {
     const { data: order } = await supabase.from("orders").select("id, status, total, subtotal, shipping, delivery_method, carrier, notes, customer_id, created_at").eq("id", orderId).single();
     if (!order || order.status !== "completed") return "omitido"; // solo pedidos pagados
     const notes = leerNotes(order.notes);
     const prev = notes.confirmacion_escrita as Registro | undefined;
     if (prev?.estado === "enviado") return "ya_enviado";
-    if (prev?.estado === "enviando" && Date.now() - Date.parse(prev.at) < ENVIO_COLGADO_MS) return "en_curso";
+    if (prev?.estado === "prueba" && !modo.real) return "ya_enviado"; // en modo prueba, una sola copia por pedido
+    // Incierto: Brevo pudo haber aceptado el correo y se perdió la respuesta. No se reenvía solo (podría duplicar):
+    // queda para revisión humana (ver el registro en Brevo por número de pedido).
+    if (prev?.estado === "incierto") return "incierto";
+    if (prev?.estado === "enviando") {
+      if (Date.now() - Date.parse(prev.at) < ENVIO_COLGADO_MS) return "en_curso";
+      const marcado: Registro = { ...prev, estado: "incierto", error: "proceso caído durante el envío: revisar en Brevo antes de reenviar" };
+      await supabase.from("orders").update({ notes: JSON.stringify({ ...notes, confirmacion_escrita: marcado }) }).eq("id", orderId).eq("notes", order.notes);
+      return "incierto";
+    }
     const intentos = (prev?.intentos ?? 0) + 1;
     if (intentos > MAX_INTENTOS) return "agotado";
 
     // Reserva del envío: update condicionado al notes leído. Si otro proceso escribió antes, no enviamos.
-    const reservando: Registro = { estado: "enviando", intentos, version: CONDICIONES_VERSION, medio_pago: medioPago, at: new Date().toISOString() };
+    const reservando: Registro = { estado: "enviando", destino: modo.real ? "cliente" : "prueba", intentos, version: CONDICIONES_VERSION, medio_pago: medioPago, at: new Date().toISOString() };
     const notesReserva = JSON.stringify({ ...notes, confirmacion_escrita: reservando });
     let q = supabase.from("orders").update({ notes: notesReserva }).eq("id", orderId);
     q = order.notes === null ? q.is("notes", null) : q.eq("notes", order.notes);
@@ -107,27 +129,32 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
 <p>Guarde o imprima este correo como confirmación escrita de su compra.</p>`;
       let res: Response | null = null;
       let out: { messageId?: string; message?: string } = {};
+      let sinRespuesta = false;
       try {
         res = await fetch("https://api.brevo.com/v3/smtp/email", {
           method: "POST",
           headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
           body: JSON.stringify({
             sender: { name: "Desarmaduría Saravia", email: from },
-            to: [{ email: cust.email }],
-            subject: `Confirmación de su compra #${order.id} — Desarmaduría Saravia`,
+            to: [{ email: modo.real ? cust.email : modo.destinoPrueba! }],
+            subject: `${modo.real ? "" : "[PRUEBA] "}Confirmación de su compra #${order.id} — Desarmaduría Saravia`,
             htmlContent: html,
           }),
         });
         out = await res.json().catch(() => ({}));
       } catch (e) {
         out = { message: String(e).slice(0, 120) };
+        sinRespuesta = res === null; // la petición pudo llegar a Brevo: no sabemos si aceptó
       }
+      // "enviado" = Brevo ACEPTÓ el correo, no que llegó. La entrega real se confirma con el evento de Brevo.
       final = res?.ok
-        ? { ...reservando, estado: "enviado", message_id: out.messageId ?? null }
-        : { ...reservando, estado: "error", error: `brevo ${res?.status ?? "sin respuesta"}: ${String(out.message ?? "").slice(0, 120)}` };
+        ? { ...reservando, estado: modo.real ? "enviado" : "prueba", message_id: out.messageId ?? null }
+        : sinRespuesta
+          ? { ...reservando, estado: "incierto", error: `sin respuesta de Brevo: ${String(out.message ?? "").slice(0, 100)}` }
+          : { ...reservando, estado: "error", error: `brevo ${res?.status}: ${String(out.message ?? "").slice(0, 120)}` };
     }
     await supabase.from("orders").update({ notes: JSON.stringify({ ...notes, confirmacion_escrita: final }) }).eq("id", orderId).eq("notes", notesReserva);
-    return final.estado === "enviado" ? "enviado" : "error";
+    return final.estado === "enviado" ? "enviado" : final.estado === "prueba" ? "prueba" : final.estado === "incierto" ? "incierto" : "error";
   } catch (_e) {
     return "error";
   }
@@ -142,7 +169,7 @@ export async function reintentarConfirmaciones(supabase: SupabaseClient, limite 
   for (const o of data ?? []) {
     if (n >= limite) break;
     const reg = leerNotes(o.notes).confirmacion_escrita as Registro | undefined;
-    if (reg?.estado === "enviado") continue;
+    if (reg?.estado === "enviado" || reg?.estado === "incierto" || reg?.estado === "prueba") continue;
     if ((reg?.intentos ?? 0) >= MAX_INTENTOS) continue;
     await enviarConfirmacion(supabase, o.id, String(o.payment_method ?? "web"));
     n++;

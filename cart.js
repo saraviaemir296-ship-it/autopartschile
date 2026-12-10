@@ -391,6 +391,7 @@ window.apcWaConsulta = function (nombre, sku) {
     begin_checkout: "InitiateCheckout",
     add_payment_info: "AddPaymentInfo",
     generate_lead: "Contact",
+    search: "Search",
     purchase: "Purchase"
   };
   function metaParams(p) {
@@ -409,6 +410,7 @@ window.apcWaConsulta = function (nombre, sku) {
     try {
       var opts = (ev === "Purchase" && params && params.transaction_id) ? { eventID: String(params.transaction_id) } : undefined;
       if (ev === "Contact") window.fbq("track", "Contact", {}, opts);
+      else if (ev === "Search") window.fbq("track", "Search", { search_string: String((params && params.search_term) || "").slice(0, 100) });
       else window.fbq("track", ev, metaParams(params), opts);
     } catch (e) {}
   }

@@ -50,7 +50,7 @@ function reset(status = "completed") {
     customers: [{ id: 1, email: "cliente@example.com" }],
     order_items: [{ order_id: 7, sku: "CIAZ-ECU-CF", name: "Computador Ciaz", quantity: 1, unit_price: 249990, total_price: 249990 }],
   };
-  sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl", VENDEDOR_RAZON_SOCIAL: "RAZON DE PRUEBA SPA", VENDEDOR_RUT: "11.111.111-1" };
+  sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl", VENDEDOR_RAZON_SOCIAL: "RAZON DE PRUEBA SPA", VENDEDOR_RUT: "11.111.111-1", CONFIRM_MODO: "real" };
 }
 const notesOf = () => JSON.parse(db.orders[0].notes);
 
@@ -83,7 +83,7 @@ r = await enviarConfirmacion(supabase, 7, "webpay");
 ok(r === "error" && db.orders[0].status === "completed" && db.orders[0].total === 249990, "Brevo falla → el pedido sigue pagado y sin cambios de monto");
 ok(notesOf().confirmacion_escrita.estado === "error" && notesOf().confirmacion_escrita.intentos === 1, "la falla queda registrada con el intento");
 
-reset(); brevoMode = "down";
+reset(); brevoMode = "500";
 await enviarConfirmacion(supabase, 7, "webpay");
 await reintentarConfirmaciones(supabase); await reintentarConfirmaciones(supabase); await reintentarConfirmaciones(supabase);
 ok(sent.length === 3 && notesOf().confirmacion_escrita.intentos === 3, "reintentos controlados: tope de 3 intentos");
@@ -95,6 +95,26 @@ ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length 
 
 reset(); db.customers[0].email = null;
 ok(await enviarConfirmacion(supabase, 7, "webpay") === "error" && sent.length === 0, "pedido sin correo → registra error, no envía");
+
+// Modo prueba: cargar los secretos no activa envíos a clientes.
+reset(); delete env.CONFIRM_MODO;
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length === 0, "secretos cargados sin modo real ni correo de prueba → no envía nada");
+reset(); delete env.CONFIRM_MODO; env.CONFIRM_TEST_TO = "prueba@autorizado.test";
+r = await enviarConfirmacion(supabase, 7, "webpay");
+ok(r === "prueba" && sent.length === 1 && sent[0].to[0].email === "prueba@autorizado.test" && /^\[PRUEBA\]/.test(sent[0].subject), "modo prueba → solo al correo autorizado, asunto [PRUEBA], nunca al cliente");
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "ya_enviado" && sent.length === 1, "modo prueba: aviso repetido no manda otra copia");
+env.CONFIRM_MODO = "real";
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "enviado" && sent.length === 2 && sent[1].to[0].email === "cliente@example.com", "al autorizar modo real, el cliente recibe su confirmación");
+
+// Brevo pudo aceptar y se perdió la respuesta: no se reenvía solo.
+reset(); brevoMode = "down";
+r = await enviarConfirmacion(supabase, 7, "webpay");
+await reintentarConfirmaciones(supabase); await reintentarConfirmaciones(supabase);
+ok(r === "incierto" && sent.length === 1 && notesOf().confirmacion_escrita.estado === "incierto", "sin respuesta de Brevo → queda incierto para revisión, sin reenvío automático");
+reset();
+const n0 = notesOf(); n0.confirmacion_escrita = { estado: "enviando", intentos: 1, version: "x", medio_pago: "webpay", at: new Date(Date.now() - 3600e3).toISOString() };
+db.orders[0].notes = JSON.stringify(n0);
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "incierto" && sent.length === 0 && notesOf().confirmacion_escrita.estado === "incierto", "proceso caído a mitad del envío → incierto, no se arriesga un duplicado");
 
 console.log(fail ? `\n${fail} FALLAS` : "\nTodo OK");
 process.exit(fail ? 1 : 0);
