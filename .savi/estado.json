@@ -13,74 +13,15 @@
       "desde": "2026-12-10T12:29:07.511Z",
       "latido": "2026-12-10T12:29:07.511Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0151": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T12:38:24.252Z",
+      "latido": "2026-12-10T12:38:24.253Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-10T04:42:31.100Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json"
-      ],
-      "tarea": null,
-      "nota": "Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1."
-    },
-    {
-      "cuando": "2026-12-10T04:47:02.553Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json"
-      ],
-      "tarea": null,
-      "nota": "Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1."
-    },
-    {
-      "cuando": "2026-12-10T04:53:00.599Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json"
-      ],
-      "tarea": null,
-      "nota": "Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1."
-    },
-    {
-      "cuando": "2026-12-10T05:21:37.187Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json"
-      ],
-      "tarea": null,
-      "nota": "Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1."
-    },
-    {
-      "cuando": "2026-12-10T05:21:53.756Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "8a73dd6",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json"
-      ],
-      "tarea": null,
-      "nota": "Emir aprueba aplicar en orden: 1) migración agente_uso_ia; 2) verificar select agente_uso_hoy() = 0; 3) desplegar seguimiento-leads, catalogador-vision, estratega y radar; 4) migración del cerrador con psql -1."
-    },
     {
       "cuando": "2026-12-10T05:23:16.714Z",
       "evento": "inicio:compact",
@@ -176,6 +117,104 @@
       "modificados": [],
       "tarea": "SV-0019",
       "nota": "Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron."
+    },
+    {
+      "cuando": "2026-12-10T12:39:10.462Z",
+      "evento": "manual",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e62cc5d",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-10T12:39:53.788Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e62cc5d",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-10T12:41:01.212Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e62cc5d",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-10T12:52:52.898Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e62cc5d",
+      "modificados": [
+        ".savi/estado.json",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s7-m.webp"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-10T12:54:01.276Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e62cc5d",
+      "modificados": [
+        ".savi/estado.json",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s1.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s2.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s3.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s4.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s5.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6-m.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6-t.webp",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s6.jpg",
+        "img/autos/desarme-suzuki-swift-12-k12m-indio-gris-mecanico-piolas-s7-m.webp"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
     }
   ],
   "siguiente_accion": {
@@ -184,5 +223,5 @@
     "cuando": "2026-12-10T12:35:56.539Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T12:35:56.539Z"
+  "actualizado": "2026-12-10T12:54:01.277Z"
 }
