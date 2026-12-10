@@ -14,6 +14,40 @@ const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 const UMBRAL_SCORE = 70;
 const ANIO_MINIMO = 2000;
 const MAX_ITEMS_NUEVOS_POR_CORRIDA = 60;
+const MODELO_RADAR = "claude-sonnet-5-5";
+
+// Freno de gasto de IA compartido con los demás agentes (migración 20261209_agente_uso_ia.sql; mismo tope que
+// _shared/agente.ts). Radar no usa esa librería: consulta agente_uso_hoy antes de cada llamada y registra lo gastado
+// con agente_uso_registrar. FALLA CERRADO: si no se puede leer el medidor (migración sin aplicar, permisos, error),
+// no se llama a la IA; las publicaciones no analizadas no se guardan y se evalúan en la corrida siguiente.
+// ORDEN: aplicar la migración del medidor ANTES de desplegar esta versión.
+const TOPE_TOKENS_DIA = (() => {
+  const n = Number(Deno.env.get("TOPE_TOKENS_DIA"));
+  return Number.isFinite(n) && n > 0 ? n : 600_000;
+})();
+type EstadoFreno = "ok" | "tope_diario" | "sin_medidor";
+async function frenoIA(): Promise<EstadoFreno> {
+  try {
+    const { data, error } = await supabase.rpc("agente_uso_hoy");
+    const n = Number(data);
+    if (error || data == null || !Number.isFinite(n)) return "sin_medidor";
+    return n >= TOPE_TOKENS_DIA ? "tope_diario" : "ok";
+  } catch { return "sin_medidor"; }
+}
+const nTok = (v: unknown) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n) : 0; };
+/** Anota en el medidor lo que gastó una respuesta (uso del intento que respondió). Nunca bota la corrida. */
+// deno-lint-ignore no-explicit-any
+async function registrarUso(body: any): Promise<void> {
+  const u = body?.usage ?? {};
+  try {
+    const { error } = await supabase.rpc("agente_uso_registrar", {
+      p_agente: "radar", p_modelo: typeof body?.model === "string" && body.model ? body.model : MODELO_RADAR,
+      p_entrada: nTok(u.input_tokens), p_salida: nTok(u.output_tokens),
+      p_cache_lectura: nTok(u.cache_read_input_tokens), p_cache_escritura: nTok(u.cache_creation_input_tokens),
+    });
+    if (error) console.warn("[radar/uso_ia] no se registró el uso:", error.message);
+  } catch (e) { console.warn("[radar/uso_ia] no se registró el uso:", e instanceof Error ? e.message : String(e)); }
+}
 
 // 02-12-2026: antes cualquiera podía ejecutar esta función (gasta IA y manda Telegram).
 // Ahora solo el cron, que envía x-cron-key leída de private_config (no visible desde la web).
@@ -94,7 +128,7 @@ Devuelve SOLO un JSON (sin markdown, sin texto adicional) con este formato exact
       "anthropic-beta": "server-side-fallback-2026-07-01",
     },
     body: JSON.stringify({
-      model: "claude-sonnet-5-5",
+      model: MODELO_RADAR,
       fallbacks: "default",
       // El razonamiento interno cuenta dentro de max_tokens: margen para que no corte el JSON.
       max_tokens: 2300,
@@ -109,6 +143,8 @@ Devuelve SOLO un JSON (sin markdown, sin texto adicional) con este formato exact
   }
 
   const data = await res.json();
+  // El uso se anota apenas llega la respuesta: un rechazo o un JSON roto también gastaron tokens.
+  await registrarUso(data);
   if (data?.stop_reason === "refusal") return { score: 0, analisis: "Claude declinó analizar esta publicación" };
   // La respuesta puede empezar con bloques de razonamiento: se leen solo los bloques de texto.
   const text = (Array.isArray(data?.content) ? data.content : [])
@@ -150,7 +186,7 @@ async function sendTelegram(item: MLItem, score: number, analisis: string) {
 
 Deno.serve(async (req: Request) => {
   if (!(await autorizado(req))) return new Response("Forbidden", { status: 403 });
-  const resumen = { procesados: 0, nuevos: 0, descartados_por_anio: 0, notificados: 0, errores: 0 };
+  const resumen = { procesados: 0, nuevos: 0, descartados_por_anio: 0, notificados: 0, errores: 0, freno_ia: "ok" as EstadoFreno };
 
   const fetches = [
     "sort=price_asc",
@@ -164,6 +200,7 @@ Deno.serve(async (req: Request) => {
 
   let nuevosScoreados = 0;
 
+  externo:
   for (const params of fetches) {
     if (nuevosScoreados >= MAX_ITEMS_NUEVOS_POR_CORRIDA) break;
     const items = await fetchMercadoLibre(params);
@@ -186,6 +223,9 @@ Deno.serve(async (req: Request) => {
         .maybeSingle();
 
       if (existente) continue;
+      // Freno de gasto antes de cada llamada a la IA: tope del día o medidor ilegible = se corta la corrida.
+      const freno = await frenoIA();
+      if (freno !== "ok") { resumen.freno_ia = freno; break externo; }
       resumen.nuevos++;
       nuevosScoreados++;
 

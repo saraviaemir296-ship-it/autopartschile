@@ -3,7 +3,7 @@
 // y deja: 1) el informe en agente_tareas (informe_semanal) con aviso al celular, 2) cada acción de la semana como
 // tarea que Emir aprueba (= se compromete) o rechaza. Sin ANTHROPIC_API_KEY deja el dossier listo para pegar a mano.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { ANTHROPIC_KEY, autorizar, cerrarTarea, claudeJSON, db, fallarTarea, hayPropuestaPendiente, iniciarTarea, json, MODELO_REDACTOR, proponer } from "./agente.ts";
+import { ANTHROPIC_KEY, autorizar, cerrarTarea, claudeJSON, db, esTopeIA, fallarTarea, hayPropuestaPendiente, iniciarTarea, json, MODELO_REDACTOR, proponer } from "./agente.ts";
 
 const SISTEMA = `Eres la MENTE MAESTRA de Desarmaduría Saravia / AutopartsChile (La Pintana, Santiago de Chile): desarmaduría de autos, venta de repuestos originales usados y nuevos importados (desarmaduría MULTIMARCA desde dic-2026: compra y desarma autos, camionetas y furgones de todas las marcas, año 2008 en adelante (única excepción: las Jeep Grand Cherokee antiguas que ya están en desarme); inventario más grande en Suzuki, también Audi, Peugeot, Chevrolet, Hyundai, Kia, Jeep), con grúa (Grúas Saravia) e importación OEM desde India. Dueño: Emir. Vende por WhatsApp, Marketplace y grupos de Facebook, Mercado Libre, el local y el sitio desarmaduriasaravia.cl.
 Hablas en español de Chile, directo, sin adornos. Tu trabajo no es animar: es encontrar dónde se pierde plata y tiempo, y decir qué hacer esta semana.
@@ -52,14 +52,24 @@ Deno.serve(async (req) => {
   try {
     const { data: dossier, error } = await db.rpc("estratega_dossier");
     if (error || !dossier) throw new Error("estratega_dossier: " + (error?.message ?? "vacío"));
-    if (!ANTHROPIC_KEY) {
-      // Sin clave: deja el dossier listo para que Emir lo pegue con el prompt en ChatGPT/Claude.
+    // Sin IA (falta la clave o actuó el freno de gasto): deja el dossier listo para que Emir lo pegue con el prompt en
+    // ChatGPT/Claude, y la corrida queda "omitida", no "error".
+    const dejarDossier = async (porque: string, resumen: string, extra: Record<string, unknown>) => {
       await db.from("agente_tareas").insert({ agente: "estratega", accion: "dossier_semanal", entidad_tipo: "semana", entidad_id: fecha, resultado: "omitida",
-        propuesta: "Sin ANTHROPIC_API_KEY no puedo analizar. Copia este dossier y pégalo junto con el prompt de docs/equipo-ia/mente_maestra_prompt.md en ChatGPT o Claude.\n\n" + dossier, salida: { largo: String(dossier).length } });
-      await cerrarTarea(t, { resumen: "dossier dejado, sin análisis (falta ANTHROPIC_API_KEY)" }, undefined, "omitida");
-      return json({ ok: true, sin_clave: true });
+        propuesta: `${porque} Copia este dossier y pégalo junto con el prompt de docs/equipo-ia/mente_maestra_prompt.md en ChatGPT o Claude.\n\n` + dossier, salida: { largo: String(dossier).length } });
+      await cerrarTarea(t, { resumen, ...extra }, undefined, "omitida");
+      return json({ ok: true, ...extra });
+    };
+    if (!ANTHROPIC_KEY) return await dejarDossier("Sin ANTHROPIC_API_KEY no puedo analizar.", "dossier dejado, sin análisis (falta ANTHROPIC_API_KEY)", { sin_clave: true });
+    let resp: { data: Informe; uso: { modelo: string; tokens: number } };
+    try {
+      resp = await claudeJSON<Informe>({ agente: "estratega", system: SISTEMA, user: "DOSSIER:\n\n" + dossier, modelo: MODELO_REDACTOR, maxTokens: 3000, esfuerzo: "medium" });
+    } catch (e) {
+      if (!esTopeIA(e)) throw e;
+      return await dejarDossier("El freno de gasto de IA no dejó analizar hoy (" + (e instanceof Error ? e.message : String(e)) + ").",
+        "dossier dejado, sin análisis (freno de gasto de IA)", { tope_ia: true });
     }
-    const { data: inf, uso } = await claudeJSON<Informe>({ agente: "estratega", system: SISTEMA, user: "DOSSIER:\n\n" + dossier, modelo: MODELO_REDACTOR, maxTokens: 3000, esfuerzo: "medium" });
+    const { data: inf, uso } = resp;
     const texto = render(inf, fecha);
     const { data: row } = await db.from("agente_tareas").insert({ agente: "estratega", accion: "informe_semanal", entidad_tipo: "semana", entidad_id: fecha, propuesta: texto, salida: inf as unknown as Record<string, unknown>, modelo: uso.modelo, tokens: uso.tokens }).select("id").single();
     let n = 0;
