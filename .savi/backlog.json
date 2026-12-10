@@ -915,18 +915,19 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 Igual que T40: hoy hay 67 publicaciones en under_review.",
         "2026-12-10 SELECT agente_tareas publicador/ml_corregir_revision pendiente: 1 (2026-11-28); products SWK12M18-100 activo, stock 1",
-        "2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea."
+        "2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea.",
+        "2026-12-10 10-12: 67 en revisión (sync de hoy 00:18). Motivo más reciente según la API de moderaciones (solo lectura): compatibilidades 36, título/fotos o categoría 20, fotos con etiquetas 8, prohibidas 2 (airbags, ya marcados), foto con contacto 1. Causa raíz de compatibilidades: el catálogo de ML Chile no tiene varios modelo-año (Audi A4 2005-2008 y Alto 800 2006-2014 dan 0 vehículos) y meli-publish tomaba 0 creadas como éxito sin guardar el resultado; confirmado con 4 publicaciones en revisión que tienen 0 compatibilidades frente a una activa del Swift que tiene decenas. Arreglo en la rama: meli-publish v23 (solo años del catálogo, 0 creadas = error, resultado en metadata.meli_compat, no publica si ML no tiene el vehículo salvo ml_sin_compat_ok) + aviso en admin/mercadolibre.html. Prueba meli_publish_compat_test.mjs 11/11 (la versión anterior falla 11/11). Guardian, build-public y pruebas SAVI, montadas, empleado-invitar y mp-interruptor en verde. Informe privado con la clasificación por pieza."
       ],
       "criterio_aceptacion": "Tarea #47 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Unificar con T40.",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T02:18:08.504Z",
+      "siguiente_accion": "Emir decide: (1) desplegar meli-publish v23; (2) recargar compatibilidades en las 12 con vehículo en catálogo, confirmando antes que existan físicamente; (3) pausar en ML las 22 del Audi A4/Alto 800 sin catálogo y venderlas por web/Facebook; (4) revisar foto y título de 29 publicaciones.",
+      "bloqueos": "Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127).",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -5421,5 +5422,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T02:06:23.445Z"
+  "actualizado": "2026-12-10T02:18:08.505Z"
 }

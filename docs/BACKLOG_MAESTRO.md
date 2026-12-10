@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 02:06 UTC · activas 201 · archivadas 82
+> Actualizado: 2026-12-10 02:18 UTC · activas 201 · archivadas 82
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -66,7 +66,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0036 | whatsapp | WhatsApp propio y gratis: conexión con app propia de Meta | parcial | B | Emir completa la verificación de Meta y conecta el número (ver T100). |  |
 | SV-0044 | mercadolibre | Publicar en Mercado Libre los repuestos listos (foto limpia + N° de parte + precio) | parcial | B | Publicar o descartar esas 15 piezas y destrabar las 67 que están en revisión. |  |
 | SV-0057 | mercadolibre | Publicar todas las piezas con foto en ML y en la cola de Facebook | parcial | B | Unificar con T20 y T84. |  |
-| SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | parcial | A | Unificar con T40. |  |
+| SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v23; (2) recargar compatibilidades en las 12 con vehículo en catálogo, confirmando antes que existan físicamente; (3) pausar en ML las 22 del Audi A4/Alto 800 sin catálogo y venderlas por web/Facebook; (4) revisar foto y título de 29 publicaciones. | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0088 | inventario | Compresor A/C Ciaz $280.000: ficha, foto e imagen con diseño | parcial | A | Asociar a #2013 las imágenes que ya están en el repo. |  |
 | SV-0090 | inventario | Fichas Vitara (guardabarro, alzavidrio, tapabarro) + flujómetro Swift 1.3: fotos a la rama | parcial | A | Cargar las imágenes del repo en #2015 a #2019. |  |
 | SV-0107 | marketing | Marketplace y grupos de Facebook: dejar publicaciones listas | parcial | B | Publicar lo aprobado (requiere el agente de Chrome o a una persona) o descartarlo. |  |

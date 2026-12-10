@@ -153,7 +153,7 @@ async function run(dry) {
   }
   const ok = out.filter(x => x.ok).length;
   res.innerHTML = `<b>${ok} de ${out.length} ${dry ? 'pasaron la validación' : 'publicados'}.</b>` + out.map(x =>
-    `<div style="padding:.4rem 0;border-bottom:1px solid #f2f2f2">${x.ok ? '✅' : '❌'} ${esc(x.name)} ${x.price ? '· publicado a $' + x.price.toLocaleString('es-CL') : ''}${x.fee != null ? ' · comisión ML ' + x.fee_pct + '% ($' + Math.round(x.fee).toLocaleString('es-CL') + ') · te queda $' + Math.round(x.net).toLocaleString('es-CL') : ''}<br><small style="color:#666">${esc(x.category || '')} ${x.title ? '· «' + esc(x.title) + '»' : ''}</small>${x.error ? '<br><small style="color:#c0392b">' + esc(x.error) + '</small>' : ''}${x.permalink ? '<br><a href="' + esc(x.permalink) + '" target="_blank" rel="noopener">Ver en Mercado Libre</a>' : ''}</div>`).join('');
+    `<div style="padding:.4rem 0;border-bottom:1px solid #f2f2f2">${x.ok ? '✅' : '❌'} ${esc(x.name)} ${x.price ? '· publicado a $' + x.price.toLocaleString('es-CL') : ''}${x.fee != null ? ' · comisión ML ' + x.fee_pct + '% ($' + Math.round(x.fee).toLocaleString('es-CL') + ') · te queda $' + Math.round(x.net).toLocaleString('es-CL') : ''}<br><small style="color:#666">${esc(x.category || '')} ${x.title ? '· «' + esc(x.title) + '»' : ''}</small>${x.error ? '<br><small style="color:#c0392b">' + esc(x.error) + '</small>' : ''}${x.compat && x.compat.ok === false ? '<br><small style="color:#b45309">⚠ Compatibilidades: ' + esc(x.compat.error || x.compat.motivo || '') + '. Mercado Libre puede dejarla en revisión.</small>' : ''}${x.permalink ? '<br><a href="' + esc(x.permalink) + '" target="_blank" rel="noopener">Ver en Mercado Libre</a>' : ''}</div>`).join('');
   if (!dry) loadItems();
 }
 

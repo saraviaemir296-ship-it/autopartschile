@@ -28,3 +28,8 @@ Piezas montadas (SV-0012): con el secreto `VENDER_MONTADAS=false`, Webpay y Merc
 `pieza_montada` las piezas `en_vehiculo`, antes de crear el pedido o la reserva. Sin el secreto, nada cambia.
 
     node --experimental-strip-types supabase/functions/_tests/montadas_test.mjs
+
+Mercado Libre, compatibilidades (SV-0070): solo años que ML tiene en su catálogo, 0 creadas es error, el resultado queda en
+`metadata.meli_compat` y no se publica una pieza cuyo vehículo ML no tiene (salvo `metadata.ml_sin_compat_ok`).
+
+    node --experimental-strip-types supabase/functions/_tests/meli_publish_compat_test.mjs
