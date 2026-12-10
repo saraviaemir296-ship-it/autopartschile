@@ -156,6 +156,7 @@ function main() {
     case 'archivar': console.log('Archivadas: ' + archivar()); break;
     case 'checkpoint': checkpoint(fl.evento || 'manual', fl.nota); console.log('Checkpoint guardado'); break;
     case 'aprendizaje': {
+      if (!pos.slice(1).join(' ').trim()) { console.error('Uso: savi aprendizaje "texto" [--tarea ID]'); process.exitCode = 1; break; }
       const linea = '- ' + L.ahora().slice(0, 10) + (fl.tarea ? ' [' + fl.tarea + ']' : '') + ' ' + pos.slice(1).join(' ').replace(/\n/g, ' ');
       fs.appendFileSync(path.join(L.BASE, 'aprendizajes.md'), linea + '\n'); console.log('Aprendizaje registrado'); break;
     }
