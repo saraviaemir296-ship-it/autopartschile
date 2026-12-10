@@ -195,10 +195,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0170",
-    "texto": "Desplegar con aprobación de Emir (PR #4) y probar un retorno real de Webpay y MP en producción sin pagar (pedido existente).",
-    "cuando": "2026-12-10T03:09:39.788Z",
+    "tarea": "SV-0171",
+    "texto": "Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4.",
+    "cuando": "2026-12-10T03:15:55.756Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T03:09:39.788Z"
+  "actualizado": "2026-12-10T03:15:55.784Z"
 }

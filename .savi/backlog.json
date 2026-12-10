@@ -2680,16 +2680,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 netlify/functions/catalogo.js:14 y js/apc-store.js:181 sin filtro de stock; SELECT: 4 activas con stock<=0, 6 motores F8D activos"
+        "2026-12-10 netlify/functions/catalogo.js:14 y js/apc-store.js:181 sin filtro de stock; SELECT: 4 activas con stock<=0, 6 motores F8D activos",
+        "2026-12-10 2026-12-10 commit a139a54: stock=gt.0 en catalogo.js y apc-store.js; prueba local 1015 filas, 0 con stock<=0 (antes 3 desmontadas con stock 0 visibles como comprables). F8D (lectura): #108 'Motor completo F8D 800cc' y #243 'Motor completo Suzuki Alto 800 (código F8D)' son del mismo vehículo 6, ambos stock 0 y $649.990 (#108 sin fotos): registro duplicado. #2003 es otro auto (vehículo 48, en_vehiculo, stock 1). Los otros 3 'F8D' son computadores, no motores."
       ],
       "criterio_aceptacion": "El catálogo no lista piezas con stock 0 y el F8D duplicado queda resuelto.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Agregar stock=gt.0 en la rama y preguntar a Emir por el F8D.",
-      "bloqueos": "Despliegue y respuesta de Emir.",
+      "actualizado": "2026-12-10T03:15:55.751Z",
+      "siguiente_accion": "Emir: confirmar si el motor F8D del vehículo 6 se vendió (marcar #243 vendida) y desactivar el duplicado #108 sin fotos. Desplegar el filtro con el PR #4.",
+      "bloqueos": "Cambio de inventario real y despliegue requieren aprobación de Emir.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -5493,5 +5494,5 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T03:09:39.784Z"
+  "actualizado": "2026-12-10T03:15:55.751Z"
 }
