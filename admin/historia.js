@@ -13,7 +13,7 @@ export const SITIO = 'desarmaduriasaravia.cl';
 export const DIAS_SIN_REPETIR = 60;
 export const GARANTIA_MECANICA = 'Garantía de funcionamiento 7 días';
 export const LINEA_MECANICA = '7 días de garantía de funcionamiento';
-export const LINEA_ELECTRICA = 'Se prueba antes de la entrega y le enviamos video';
+export const LINEA_ELECTRICA = 'Estado y pruebas informados antes de comprar';
 export const LINEA_USADO = 'Repuesto usado, original de desarme';
 const MIN_PIEZAS = 10;
 

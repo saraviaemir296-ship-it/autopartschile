@@ -207,7 +207,7 @@ async function modelo(m) {
     [`¿Dónde comprar repuestos usados de Suzuki ${nombreCorto} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago) ${ps.length ? 'hay ' + ps.length + ' repuestos usados originales de Suzuki ' + nombreCorto + ' publicados con precio en desarmaduriasaravia.cl/suzuki/' + m.slug : 'desarmamos Suzuki ' + nombreCorto + ' y cotizamos sus repuestos por WhatsApp con foto del padrón y del número de parte de su pieza'}. Se puede retirar en el local o pedir envío a todo Chile.`],
     [`¿Cuánto cuestan los repuestos de Suzuki ${nombreCorto}?`, precios.length ? `Los repuestos publicados de Suzuki ${nombreCorto} van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según la pieza. Cada ficha muestra su precio en pesos chilenos.` : 'Consulte por WhatsApp con foto del padrón y del número de parte de su pieza y la pieza.'],
     [`¿Cómo sé si la pieza le sirve a mi Suzuki ${nombreCorto}?`, `Cada repuesto indica el vehículo del que se retiró${motores.length ? ' (motor ' + motores.join(', ') + ')' : ''}${oems ? ' y, cuando está verificado, el número de parte original (OEM)' : ''}. Antes de comprar envíe foto del padrón y del número de parte de su pieza por WhatsApp al +56 9 5381 7335 y confirmamos la compatibilidad.`],
-    ['¿Los repuestos tienen garantía?', 'Sí: todos los repuestos tienen garantía de funcionamiento de 7 días, excepto las piezas eléctricas y electrónicas, que se prueban antes de la entrega. Le enviamos fotos o video antes de comprar.'],
+    ['¿Los repuestos tienen garantía?', 'Sí: todos los repuestos tienen garantía de funcionamiento de 7 días, excepto las piezas eléctricas y electrónicas, que no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra, sin limitar sus derechos legales.'],
     ['¿Hacen envíos a regiones?', 'Sí. Despachamos a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt. También se puede retirar en La Pintana de lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:30.'],
     ['¿Cómo pago?', 'Con Webpay (débito o crédito) en la web, Mercado Pago, transferencia o efectivo en el local.'],
   ];
@@ -283,7 +283,7 @@ async function pieza(t, m) {
   const precios = ps.map((p) => Number(p.price_sale)).filter((n) => n > 0).sort((a, b) => a - b);
   // Modelos con esta pieza (para enlazar /suzuki/<pieza>/<modelo>).
   const porModelo = MODELOS.map((mm) => ({ mm, n: todos.filter((p) => deModelo(p, mm)) })).filter((x) => x.n.length);
-  const garantia = t.electrica ? 'Son piezas eléctricas: venían funcionando en el vehículo y se prueban antes de la entrega, sin garantía posventa. Le enviamos fotos o video antes de comprar.' : 'Tienen garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.';
+  const garantia = t.electrica ? 'Son piezas eléctricas: no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra, sin limitar sus derechos legales.' : 'Tienen garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.';
   const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, busco ' + t.uno.toLowerCase() + ' para Suzuki ' + (nomM || '') + '.\nN° de parte de mi pieza (o foto del padrón): \nModelo y año: ');
   const usad = t.fem ? 'usadas originales' : 'usados originales';
   const title = `${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
@@ -351,7 +351,7 @@ async function motorPage(e) {
   const faq = [
     [`¿En qué autos venía el motor ${e.code}?`, modelosTxt.length ? `En nuestros desarmes, el motor ${e.code} venía en: ${modelosTxt.join('; ')}. Hay versiones del mismo código con diferencias (por ejemplo con o sin VVT), así que confirme con foto del padrón y del número de parte de su pieza antes de comprar.` : `Confirme con foto del padrón y del número de parte de su pieza por WhatsApp: hay versiones del mismo código con diferencias.`],
     [`¿Cuánto cuesta un motor ${e.code} usado?`, precioMotor.length ? `Los motores ${e.code} publicados van desde ${clp(precioMotor[0])}. El precio depende de si es motor completo, sin accesorios o medio motor.` : `Ahora no hay motor ${e.code} completo publicado; consúltelo por WhatsApp y le avisamos cuando entre uno a desarme.`],
-    ['¿Tiene garantía?', 'Los repuestos mecánicos (motor, culata, block, cigüeñal y demás) tienen garantía de funcionamiento de 7 días. Las piezas eléctricas y electrónicas (sensores, bobinas, computador, alternador, motor de partida) se prueban antes de la entrega y no tienen garantía posventa.'],
+    ['¿Tiene garantía?', 'Los repuestos mecánicos (motor, culata, block, cigüeñal y demás) tienen garantía de funcionamiento de 7 días. Las piezas eléctricas y electrónicas (sensores, bobinas, computador, alternador, motor de partida) no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra, sin limitar sus derechos legales.'],
     ['¿Dónde están?', 'Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, Santiago. Retiro en el local o envío a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt.'],
   ];
   const ld = [

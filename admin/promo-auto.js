@@ -85,7 +85,7 @@ export function textos(p, v) {
     motor: cod || cil,
     compat: [marca, comp.model || modelo, cil, anios].filter(Boolean).join(' '),
     oem: String(p.oem_number || '').trim(),
-    gar: esElectrica(p.name) ? 'Se prueba antes de la entrega y le mandamos el video'
+    gar: esElectrica(p.name) ? 'Estado y pruebas informados antes de comprar'
       : 'Garantía de funcionamiento 7 días' + (esPesada(p.name) ? ' · instalada en taller con boleta' : ''),
     precio: clp(p.price_sale),
   };
