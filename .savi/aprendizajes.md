@@ -1,0 +1,12 @@
+# Aprendizajes verificados (SAVI)
+
+Solo entra lo comprobado y reutilizable. Formato: `- AAAA-MM-DD [tarea] aprendizaje`. Lo más reciente va al final.
+
+- 2026-12-10 [reservas] En Postgres, un SELECT que mezcla una función VOLATILE con una lectura ve la foto inicial de la sentencia: cada aserción de prueba debe ser una sentencia separada.
+- 2026-12-10 [reservas] Una prueba de concurrencia (xargs -P) encontró que `x is distinct from null` excluía todas las reservas manuales. Toda lógica de stock necesita prueba concurrente, no solo secuencial.
+- 2026-12-10 [pagos] Los mocks de pagos estaban desfasados del comportamiento real (rpc sin boolean, error genérico en vez de PGRST202). Antes de confiar en una prueba verde, verifica que el mock imite el contrato real.
+- 2026-12-10 [catálogo] La API REST de Supabase devuelve máximo 1000 filas por defecto. Cualquier conteo o auditoría por la API pública debe paginar (Range) o usar SQL.
+- 2026-12-10 [seguridad] Buscar tokens con expresiones regulares en el historial da falsos positivos dentro de JPG y base64. Clasifica el contexto antes de alarmar o rotar claves.
+- 2026-12-10 [inventario] Patrón de duplicados: el mismo auto con dos prefijos de SKU (CEL12 y CEL0813), con igual nombre, precio y fecha. Antes de activar una pieza inactiva, busca gemelas en el mismo vehiculo_id.
+- 2026-12-10 [web] Las páginas fijas de vehículo traen precios viejos en el HTML, pero js/apc-vivo.js los corrige en el navegador. Para auditar lo que ve el cliente, renderiza con Playwright en vez de leer el HTML.
+- 2026-12-10 [savi] Escribir pruebas del motor antes de activarlo encontró dos bugs: el tope por turno se reiniciaba y un JSON corrupto se leía como vacío, lo que habría borrado el backlog en la siguiente escritura. Falla abierta para hooks, nunca para datos.
