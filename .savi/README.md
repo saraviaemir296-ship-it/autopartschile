@@ -39,7 +39,18 @@ Procedimiento completo: `.claude/skills/savi-engine/SKILL.md`. Reglas: `CLAUDE.m
 | Ejecución programada | Excluida por diseño | — |
 
 ## Límites honestos
-- **Los hooks se cargan al iniciar la sesión.** La sesión que instaló el motor no los ejecuta; por eso se probaron con `tests/run.js`.
+- **Los hooks se recargan al cambiar `.claude/settings.json`.** Se comprobó en la misma sesión que instaló el motor: tras compactar, SessionStart(compact) inyectó el estado.
+- **Un workspace sin confianza ignora `permissions.allow` del proyecto, pero los hooks sí corren.** En esa situación Claude no puede escribir ni ejecutar la CLI. El hook Stop lo detecta como "sin progreso" y corta, en vez de entrar en bucle.
 - **Las sesiones en la nube clonan `main`.** Mientras el motor no esté en `main` (requiere la aprobación de Emir), solo se activa en sesiones abiertas desde `claude/autopartschile-ai-team-64yelo`.
 - **El contenedor es efímero.** El estado compartido (backlog y reclamos) persiste solo vía commit y push a la rama indicada en `config.json` (`rama_estado`). Las sesiones ven los reclamos ajenos con lo último descargado de esa rama: es coordinación eventual, no un candado en tiempo real.
 - **El repositorio es público mientras no se privatice.** El backlog describe las tareas sin datos de clientes, sin secretos y sin el detalle explotable de las vulnerabilidades. La evidencia sensible va en informes privados fuera del repo.
+
+## Prueba real de punta a punta (2026-12-10)
+Se usó el binario real de Claude Code (`claude -p`, modelo haiku) en un repo temporal con una tarea de prueba de nivel A.
+- **Sin permisos:** SessionStart y SessionEnd escribieron checkpoints. Stop bloqueó una vez y luego cortó por "sin_progreso". Claude informó la tarea como bloqueada y no reintentó.
+- **Con permisos** (`--allowedTools "Write" "Bash(node .savi/bin/savi.js:*)"`), Claude hizo el ciclo completo:
+  1. Reclamó la tarea.
+  2. Creó el archivo y verificó su contenido.
+  3. La cerró con evidencia, y la CLI la movió a `archivo.json`.
+  4. Stop dejó terminar el turno porque no quedaban tareas: cadena 1 y sin corte.
+- En modo headless se debe redirigir la entrada (`< /dev/null`) para evitar la espera de stdin.

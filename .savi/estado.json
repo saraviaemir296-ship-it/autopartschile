@@ -1,6 +1,79 @@
 {
   "modo": "activo",
   "reclamos": {},
-  "checkpoints": [],
-  "siguiente_accion": null
+  "checkpoints": [
+    {
+      "cuando": "2026-12-10T01:02:16.094Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [],
+      "tarea": null,
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:02:45.236Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [
+        "savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:03:06.389Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [
+        "savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:03:10.733Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [
+        "savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:04:18.698Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [
+        "savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": null
+    },
+    {
+      "cuando": "2026-12-10T01:04:36.999Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "9e9e6d8",
+      "modificados": [
+        "savi/README.md",
+        ".savi/estado.json"
+      ],
+      "tarea": null,
+      "nota": null
+    }
+  ],
+  "siguiente_accion": null,
+  "actualizado": "2026-12-10T01:04:36.999Z"
 }

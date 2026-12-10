@@ -125,7 +125,9 @@ Mantén cortos los skills y `CLAUDE.md`, porque cada línea cuesta contexto en t
 - No cargues el historial completo. Usa `savi estado`, el backlog y las fuentes puntuales.
 
 ## 10. Límites reales del entorno (verificados el 2026-12-10, Claude Code 2.1.341, sesión en la nube)
-- Los hooks del proyecto se cargan al **iniciar** una sesión. Los cambios de hoy rigen desde la próxima sesión que use esta rama o `main`.
+- Los hooks se recargan cuando cambia `.claude/settings.json`. Se comprobó en la misma sesión que los instaló: tras compactar, SessionStart(compact) inyectó el estado.
+- En un workspace sin confianza, Claude Code ignora `permissions.allow` del proyecto, pero los hooks corren igual. Sin permisos no se avanza; Stop corta por "sin_progreso" y la tarea se informa como bloqueada.
+- Prueba real de punta a punta con `claude -p` (ver `.savi/README.md`): reclamar → ejecutar → cerrar con evidencia → archivar → Stop deja terminar. Pasó.
 - Las sesiones nuevas en la nube clonan la rama por defecto (`main`). Hasta que Emir apruebe el merge, el motor solo está activo en sesiones abiertas desde esta rama.
 - El contenedor es efímero. Lo que no se haga commit y push se pierde: `.savi/.runtime/` es local a propósito; todo lo demás debe ir en commits.
 - No hay ejecución programada ni hace falta. Todo funciona por eventos: inicio, mensaje, parada, compactación y fin.
