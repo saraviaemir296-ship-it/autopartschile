@@ -91,7 +91,7 @@ function formatCompat(v) {
 function toRssItem(p) {
   const compat = formatCompat(p.vehicle_compatibility);
   const title = compat ? p.name + ' - ' + compat + ' (usado)' : p.name + ' (usado)';
-  const description = p.description || (p.name + (compat ? ' para ' + compat : '') + '. Repuesto usado original. ' + (/^garant/i.test(p.warranty || '') ? 'Garantía de funcionamiento 7 días.' : 'Se prueba antes de la entrega.'));
+  const description = p.description || (p.name + (compat ? ' para ' + compat : '') + '. Repuesto usado original. ' + (/^garant/i.test(p.warranty || '') ? 'Garantía de funcionamiento 7 días.' : 'Estado y pruebas informados antes de la compra.'));
   const link = p.slug ? SITE_URL + '/repuesto/' + p.slug : SITE_URL + '/producto?sku=' + encodeURIComponent(p.sku);
   const image = realImage(p);
   // Pieza usada original: la marca es la del fabricante del vehículo si no hay otra.
