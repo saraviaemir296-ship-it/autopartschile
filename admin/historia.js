@@ -196,7 +196,7 @@ const suave = (t) => { const x = Math.min(1, Math.max(0, t)); return 1 - Math.po
 
 // Arma la escena de una pieza: mide todos los textos, calcula el alto que queda para la foto y deja
 // pintadas las capas fijas. Después cada cuadro (imagen fija o video) es barato de dibujar.
-export function componer(p, foto, emblema) {
+export function componer(p, foto) {
   const c = clasificar(p);
   const auto = datosAuto(p);
   const precio = clp(p.price_sale);
@@ -281,8 +281,7 @@ export function componer(p, foto, emblema) {
   // sitio
   ctx.fillStyle = BLANCO; ctx.font = fuente(700, 48); ctx.fillText(SITIO, W / 2, ySitio + altoSitio / 2 + 4);
   // pie (zona que la app puede tapar): solo la marca, nada que haga falta leer
-  if (emblema) { const s = 214; ctx.drawImage(emblema, (W - s) / 2, Y_MAX + (H - Y_MAX - s) / 2 + 4, s, s); }
-  else { ctx.fillStyle = '#bbb'; ctx.font = fuente(700, 40); ctx.fillText('DESARMADURÍA SARAVIA · LA PINTANA', W / 2, Y_MAX + 130); }
+  ctx.fillStyle = '#bbb'; ctx.font = fuente(700, 40); ctx.fillText('DESARMADURÍA SARAVIA · LA PINTANA', W / 2, Y_MAX + 130);
 
   // --- capa del precio (aparte, para animar su entrada en el video) ---
   const capaPrecio = lienzo(anchoPrecio, altoPrecio); const cp = capaPrecio.getContext('2d');
@@ -348,7 +347,7 @@ const SEL = 'id,sku,name,description,slug,price_sale,precio_estado,stock,is_acti
 
 const E = {
   candidatas: [], fuera: [], registro: [], orden: [], idx: 0, actual: null, fotoIdx: 0,
-  escena: null, archivo: null, verificadoAt: 0, tabla: 'ok', emblema: null,
+  escena: null, archivo: null, verificadoAt: 0, tabla: 'ok',
   video: null, grabando: false, cancelarVideo: false, sinFoto: new Set(), falloRevision: false,
 };
 
@@ -485,7 +484,7 @@ async function mostrar(p, opts = {}) {
   }
   let escena;
   try {
-    escena = componer(p, foto, E.emblema);
+    escena = componer(p, foto);
     const cv = $('#cv'); pintar(cv.getContext('2d'), escena, null);
     const blob = await aBlob(cv, 'image/jpeg', 0.92);
     if (E.actual !== p) return;
@@ -726,8 +725,7 @@ async function iniciar() {
   $('#sub').textContent = new Date().toLocaleDateString('es-CL', { timeZone: 'America/Santiago', weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + ((session.user && session.user.email) || '');
   eventos();
   try {
-    const [, , emblema] = await Promise.all([cargarPiezas(), cargarRegistro(), cargarImagen(location.origin + '/img/logo/emblema-saravia-1000.png'), cargarFuentes()]);
-    E.emblema = emblema;
+    await Promise.all([cargarPiezas(), cargarRegistro(), cargarFuentes()]);
   } catch (err) {
     $('#conteo').textContent = 'No se pudo leer la base: ' + (err.message || err) + '. Recarga la página.';
     return;
