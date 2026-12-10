@@ -178,7 +178,7 @@
   function load() {
     if (cache) return cache;
     var q = 'products?select=sku,name,slug,price_sale,images,category,part_status,stock,brand,vehicle_compatibility,created_at,oem_number,tags,vehiculos(marca,modelo,anio_desde,anio_hasta,motor)' +
-      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
+      '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&stock=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
     // La API entrega como máximo 1.000 filas por pedido: se pide de a 1.000 hasta traer todo el catálogo.
     function page(off, acc) {
       return fetch(URL_ + '/rest/v1/' + q + '&limit=1000&offset=' + off, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
