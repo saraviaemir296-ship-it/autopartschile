@@ -2650,15 +2650,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 pago-exitoso.html:43 '<h1>¡Pago confirmado!</h1>'; mp-create-preference/index.ts:243-247 back_urls sin receipt_key"
+        "2026-12-10 pago-exitoso.html:43 '<h1>¡Pago confirmado!</h1>'; mp-create-preference/index.ts:243-247 back_urls sin receipt_key",
+        "2026-12-10 2026-12-10 Commit WIP en la rama. receipt.js consulta el pedido y solo dice confirmado con status completed; mp-create-preference agrega k=receipt_key a los back_urls; webpay-receipt devuelve payment_method; las páginas de retorno quedan en usted. node --check y transpilación TS OK."
       ],
       "criterio_aceptacion": "El retorno muestra 'Estamos confirmando su pago' hasta que el servidor confirma, y GA4 registra purchase solo con pago confirmado en Webpay y MP.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Implementar en la rama receipt_key en los retornos de MP y la verificación en las páginas de retorno.",
+      "actualizado": "2026-12-10T02:32:15.572Z",
+      "siguiente_accion": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B).",
       "bloqueos": "Desplegar requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
@@ -3095,15 +3096,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "implementada_sin_pruebas",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 curl producción: /catalogo.html 200 e /index.html 200; netlify.toml:235-236 regla genérica"
+        "2026-12-10 curl producción: /catalogo.html 200 e /index.html 200; netlify.toml:235-236 regla genérica",
+        "2026-12-10 2026-12-10 commit 2f3e6a8: 61 reglas 301 explícitas /pagina.html -> /pagina (más /index.html -> / y /vehiculo.html sin slug -> /vehiculos-en-desarme); TOML válido (94 reglas, 0 duplicadas); simulación contra dist: 65 reglas con destino existente; guardián nuevo (regla 5) probado en negativo y positivo."
       ],
       "criterio_aceptacion": "curl -I /catalogo.html devuelve 301 a /catalogo (y /index.html a /).",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Escribir reglas explícitas en la rama y probarlas con el build.",
+      "actualizado": "2026-12-10T02:45:15.505Z",
+      "siguiente_accion": "Verificar en el Deploy Preview del PR #4 con curl: /catalogo.html 301 a /catalogo, /producto.html?sku=X conserva la query, /catalogo 200 sin bucle.",
       "bloqueos": "Desplegar requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -3179,15 +3181,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "implementada_sin_pruebas",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 netlify/functions/sitemap-repuestos.js:34-36 lastmod ${hoy}"
+        "2026-12-10 netlify/functions/sitemap-repuestos.js:34-36 lastmod ${hoy}",
+        "2026-12-10 2026-12-10 commit 2f3e6a8: listados sin lastmod (antes 264 con la fecha del día en cada visita); prueba local del handler: 1310 URLs, 1046 con lastmod de updated_at, 0 con la fecha de hoy."
       ],
       "criterio_aceptacion": "lastmod refleja la última modificación real de cada página.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Calcular lastmod desde la base en la rama.",
+      "actualizado": "2026-12-10T02:45:15.537Z",
+      "siguiente_accion": "Verificar en el Deploy Preview y, tras despliegue aprobado, reenviar el sitemap en Search Console.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5416,7 +5419,45 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10"
+    },
+    {
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Auditoría correctiva de indexación (avisos de Search Console del 10-dic)",
+      "descripcion": "Search Console avisó para autopartschile.cl: página con redirección, alternativa con canónica adecuada, excluida por noindex y duplicada con otra canónica elegida por Google. Localizar las URLs reales, separar exclusiones intencionales de accidentales, corregir en la rama y dejar listo un despliegue controlado. Agrupa SV-0186, SV-0187, SV-0189, SV-0251, SV-0182 y SV-0209.",
+      "origen": "pedido de Emir 2026-12-10 (capturas de correos de Search Console)",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "parcial",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 estado inicial (análisis público, sin acceso a Search Console): http y https de autopartschile.cl responden 301 a la misma ruta en desarmaduriasaravia.cl, conservando la consulta; netlify.toml:16-29 también cubre www.autopartschile.cl. Variantes www no se pudieron probar desde el contenedor (proxy).",
+        "2026-12-10 robots.txt del dominio nuevo: solo bloquea /admin/ y 5 bots de scraping; declara sitemap.xml y sitemap-repuestos.xml.",
+        "2026-12-10 sitemaps: 1369 URLs (59 + 1310), 0 duplicadas, 0 de otro dominio. Revisadas las 276 estáticas y 40 de funciones: todas 200, autocanónicas, sin noindex.",
+        "2026-12-10 noindex: todos los casos encontrados son intencionales (admin, pago, checkout, cuenta, buscador interno, marca o modelo vacío, vehículo sin piezas, pieza vendida). Supabase: 0 piezas disponibles con precio sin poder indexarse.",
+        "2026-12-10 causa probable de 'alternativa con canónica adecuada' y 'duplicada': 767 enlaces internos a /X.html (200 con canónica a /X) más las URLs del dominio antiguo. Corregido en a7c047f: 0 enlaces .html en dist.",
+        "2026-12-10 751 piezas despublicadas respondían 404 con meta refresh instantáneo al catálogo (riesgo de soft 404). a7c047f: 404 útil con noindex,follow, búsqueda sugerida y WhatsApp; prueba local OK."
+      ],
+      "criterio_aceptacion": "Tras el despliegue aprobado: redirecciones, robots, sitemap, canónicas y páginas prioritarias verificadas con curl; sitemap reenviado; validación iniciada en Search Console; estado inicial y resultado registrados.",
+      "siguiente_accion": "Revisar páginas comerciales prioritarias, preparar reglas 301 .html (SV-0186) para Deploy Preview y escribir el informe privado.",
+      "bloqueos": "Listas exactas de URLs y validación requieren acceso de Emir a Search Console (SV-0182). Desplegar requiere aprobación.",
+      "resultado": "",
+      "verificado": false,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0186",
+        "SV-0187",
+        "SV-0189",
+        "SV-0251",
+        "SV-0182",
+        "SV-0209"
+      ],
+      "id": "SV-0285",
+      "actualizado": "2026-12-10T02:40:49.890Z",
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T02:26:04.568Z"
+  "actualizado": "2026-12-10T02:45:15.537Z"
 }

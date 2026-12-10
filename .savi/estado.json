@@ -3,44 +3,6 @@
   "reclamos": {},
   "checkpoints": [
     {
-      "cuando": "2026-12-10T01:07:02.074Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "2f81aca",
-      "modificados": [
-        "savi/estado.json",
-        "cart.js",
-        "checkout.html",
-        "checkout.js",
-        "js/apc-pagos.js",
-        "supabase/functions/mp-create-preference/index.ts",
-        "supabase/functions/_tests/mp_interruptor_test.mjs"
-      ],
-      "tarea": "SV-0002",
-      "nota": null
-    },
-    {
-      "cuando": "2026-12-10T01:08:53.356Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "2f81aca",
-      "modificados": [
-        "savi/estado.json",
-        ".savi/tests/run.js",
-        "cart.js",
-        "checkout.html",
-        "checkout.js",
-        "js/apc-pagos.js",
-        "supabase/functions/mp-create-preference/index.ts",
-        "supabase/migrations/20261210b_reserva_stock_provisional.sql",
-        "supabase/functions/_tests/mp_interruptor_test.mjs"
-      ],
-      "tarea": "SV-0002",
-      "nota": null
-    },
-    {
       "cuando": "2026-12-10T01:20:21.328Z",
       "evento": "precompact:auto",
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -159,13 +121,75 @@
       ],
       "tarea": null,
       "nota": "Emir decide: (1) desplegar meli-publish v23; (2) recargar compatibilidades en las 12 con vehículo en catálogo, confirmando antes que existan físicamente; (3) pausar en ML las 22 del Audi A4/Alto 800 sin catálogo y venderlas por web/Facebook; (4) revisar foto y título de 29 publicaciones."
+    },
+    {
+      "cuando": "2026-12-10T02:37:02.951Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "6e76dd8",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "404.html",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "metodos-de-pago.html",
+        "netlify/functions/repuesto.js",
+        "oferta.html",
+        "opiniones.html",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "por-que-elegirnos.html",
+        "privacidad.html",
+        "producto.html",
+        "repuestos-chevrolet-dmax-25-2015-2020.html"
+      ],
+      "tarea": null,
+      "nota": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B)."
+    },
+    {
+      "cuando": "2026-12-10T02:38:45.776Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "6e76dd8",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "404.html",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "metodos-de-pago.html",
+        "netlify/functions/repuesto.js",
+        "oferta.html",
+        "opiniones.html",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "por-que-elegirnos.html",
+        "privacidad.html",
+        "producto.html",
+        "repuestos-chevrolet-dmax-25-2015-2020.html"
+      ],
+      "tarea": null,
+      "nota": "Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B)."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0160",
-    "texto": "Repetir en producción las pruebas del informe (iPhone 13) sin pagar y anotar el resultado.",
-    "cuando": "2026-12-10T02:26:04.517Z",
+    "tarea": "SV-0189",
+    "texto": "Verificar en el Deploy Preview y, tras despliegue aprobado, reenviar el sitemap en Search Console.",
+    "cuando": "2026-12-10T02:45:15.540Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T02:26:04.517Z"
+  "actualizado": "2026-12-10T02:45:15.540Z"
 }
