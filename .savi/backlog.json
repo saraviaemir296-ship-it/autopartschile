@@ -1753,32 +1753,6 @@
       "ids_relacionados": []
     },
     {
-      "id": "SV-0131",
-      "proyecto": "crm",
-      "departamento": "comercial",
-      "titulo": "El formulario de cotización y \"avísame cuando llegue\" no registra nada desde el 9-nov",
-      "descripcion": "La tabla de cotizaciones web no tiene filas nuevas desde el 9-nov, aunque el 8-dic se dijo que los formularios volvían a guardarse. No está medido si el guardado falla o si nadie lo usa.",
-      "origen": "transcript sesión actual: sesion:actual",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-08",
-      "prioridad": "P1",
-      "impacto": "alto",
-      "estado": "requiere_seguimiento",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con \"[avisar si llega]\" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo."
-      ],
-      "criterio_aceptacion": "Un envío de prueba controlado queda en quote_requests y aparece en el CRM, o se encuentra y corrige el error que lo impide.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Revisar los logs de la API por inserts rechazados y probar el envío en una Deploy Preview. Escribir en producción requiere permiso.",
-      "bloqueos": "Escribir en la base de producción necesita autorización.",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": []
-    },
-    {
       "id": "SV-0132",
       "proyecto": "web",
       "departamento": "tecnologia",
@@ -5447,5 +5421,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T01:49:41.210Z"
+  "actualizado": "2026-12-10T02:06:23.445Z"
 }

@@ -2273,7 +2273,35 @@
       "ids_relacionados": [],
       "verificado": true,
       "archivada": "2026-12-10T01:35:54.190Z"
+    },
+    {
+      "id": "SV-0131",
+      "proyecto": "crm",
+      "departamento": "comercial",
+      "titulo": "El formulario de cotización y \"avísame cuando llegue\" no registra nada desde el 9-nov",
+      "descripcion": "La tabla de cotizaciones web no tiene filas nuevas desde el 9-nov, aunque el 8-dic se dijo que los formularios volvían a guardarse. No está medido si el guardado falla o si nadie lo usa.",
+      "origen": "transcript sesión actual: sesion:actual",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-08",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con \"[avisar si llega]\" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo.",
+        "2026-12-10 10-12: (1) del 9-nov al 8-dic las políticas de inserción solo aceptaban page_url del dominio antiguo y el sitio ya estaba en el nuevo; main lo corrigió el 08-12 (1fe6a12) y el apc-store.js en vivo manda la URL aceptada (curl). (2) Prueba en producción como anon dentro de un bloque que siempre se deshace: inserción OK, conversación y mensaje en el CRM, aviso a Telegram en cola, 0 errores; después se verificó que no quedó ninguna fila. (3) El 08-12 (996b9fb), a pedido de Emir (compra directa), se quitaron los formularios: /cotizacion redirige al catálogo y ninguna página monta data-apc-ask. Por diseño ya no entran filas nuevas. La señal de demanda sigue en search_logs: 54 búsquedas web en 7 días, 5 sin resultado."
+      ],
+      "criterio_aceptacion": "Un envío de prueba controlado queda en quote_requests y aparece en el CRM, o se encuentra y corrige el error que lo impide.",
+      "actualizado": "2026-12-10T02:06:23.439Z",
+      "siguiente_accion": "Revisar los logs de la API por inserts rechazados y probar el envío en una Deploy Preview. Escribir en producción requiere permiso.",
+      "bloqueos": "Escribir en la base de producción necesita autorización.",
+      "resultado": "No era una falla vigente: el error de dominio se corrigió el 08-12 y ese mismo día se retiraron los formularios por decisión de Emir. askForm y cotizacion.html quedan como código sin uso por si Emir quiere volver a tener lista de espera.",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-10T02:06:23.445Z"
     }
   ],
-  "actualizado": "2026-12-10T01:35:54.191Z"
+  "actualizado": "2026-12-10T02:06:23.446Z"
 }

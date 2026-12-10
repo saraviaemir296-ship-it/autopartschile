@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 01:49 UTC · activas 202 · archivadas 81
+> Actualizado: 2026-12-10 02:06 UTC · activas 201 · archivadas 82
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -58,7 +58,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0136 | inventario | Activar las piezas ocultas del Celerio amarillo y decidir el S-Cross | requiere_aprobacion | B | Contar hoy las piezas ocultas de esos dos autos y llevarle la decisión a Emir junto con las demás. | Decisión de Emir. |
 | SV-0129 | web | Botón "Hacer una oferta" en producción sin backend | probada | A | Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas. | Activar ofertas requiere la decisión de Emir. |
 | SV-0130 | crm | Avisos del sistema sin destinatario | bloqueada | A | Pasarle a Emir los pasos para suscribir el celular (agregar el panel a inicio y aceptar notificaciones) y luego mandar un aviso de prueba. | Emir tiene que suscribir su celular a los avisos (o elegir otro canal). |
-| SV-0131 | crm | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | requiere_seguimiento | A | Revisar los logs de la API por inserts rechazados y probar el envío en una Deploy Preview. Escribir en producción requiere permiso. | Escribir en la base de producción necesita autorización. |
 | SV-0133 | precios | Cargar los precios de Peugeot Expert y 208 que dio Emir | requiere_aprobacion | B | Presentarle a Emir la tabla pieza-precio para un sí único y cargar solo lo aprobado. | Aprobación de Emir: los precios son decisión suya. |
 | SV-0134 | finanzas | Decidir el IVA en los precios del catálogo | requiere_aprobacion | B | Presentarle las opciones A, B y C con su impacto en precio y margen; lo decide Emir con el contador. | Contador y decisión de Emir. |
 | SV-0135 | pagos | Compra real de prueba barata en la web | pendiente | B | Hacerla después de desplegar la reserva de stock (SV-0005). Emir ejecuta el pago. | Pagar es nivel C para Claude: lo hace Emir. Depende de SV-0005. |
@@ -231,6 +230,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0131 | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | completada | 2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con "[avisar si llega]" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo. |
 | SV-0009 | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | completada | 2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado. |
 | SV-0063 | Arreglar las 43 publicaciones de ML en revisión | duplicada | 2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea. |
 | SV-0266 | Fotos reales de operación para el sitio de Grúas | duplicada | 2026-12-10 Cierre de turno 2026-10-02 14:15 en la sesión |
@@ -260,4 +260,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0105 | Seguridad anti-robots sin bloquear a Google | validada_produccion | 2026-12-10 Commits 58f3bb8, 36a1365 y b741f26 en main. robots.txt en vivo usa User-agent: * y bloquea Bytespider, Diffbot y otros. |
 | SV-0104 | Arreglar Vehículos en desarme: sin duplicados ni fichas de modelo falsas | completada | 2026-12-10 Commits 10d4a09 y e65bc1b en main. /vehiculos-en-desarme responde 200. |
 | SV-0101 | Medición: GA4 y eventos de ecommerce, purchase solo con pago confirmado | completada | 2026-12-10 Commit 88300cc en main ("purchase solo con pago confirmado por el servidor"). |
-| SV-0100 | Auditar flujo de compra en código (carrito, checkout, Webpay, MP, confirmación) | completada | 2026-12-10 Capturas del flujo de compra en audit/ y auditoria/ (scratchpad) e informe_P0_2026-12-10.md. |
