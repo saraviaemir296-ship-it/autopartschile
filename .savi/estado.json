@@ -186,10 +186,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0189",
-    "texto": "Verificar en el Deploy Preview y, tras despliegue aprobado, reenviar el sitemap en Search Console.",
-    "cuando": "2026-12-10T02:45:15.540Z",
+    "tarea": "SV-0285",
+    "texto": "Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir).",
+    "cuando": "2026-12-10T02:50:41.412Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-10T02:45:15.540Z"
+  "actualizado": "2026-12-10T02:50:41.412Z"
 }

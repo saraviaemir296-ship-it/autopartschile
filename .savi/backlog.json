@@ -3096,17 +3096,18 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "implementada_sin_pruebas",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 curl producción: /catalogo.html 200 e /index.html 200; netlify.toml:235-236 regla genérica",
-        "2026-12-10 2026-12-10 commit 2f3e6a8: 61 reglas 301 explícitas /pagina.html -> /pagina (más /index.html -> / y /vehiculo.html sin slug -> /vehiculos-en-desarme); TOML válido (94 reglas, 0 duplicadas); simulación contra dist: 65 reglas con destino existente; guardián nuevo (regla 5) probado en negativo y positivo."
+        "2026-12-10 2026-12-10 commit 2f3e6a8: 61 reglas 301 explícitas /pagina.html -> /pagina (más /index.html -> / y /vehiculo.html sin slug -> /vehiculos-en-desarme); TOML válido (94 reglas, 0 duplicadas); simulación contra dist: 65 reglas con destino existente; guardián nuevo (regla 5) probado en negativo y positivo.",
+        "2026-12-10 2026-12-10 Deploy Preview PR #4 (commit 2a3993f): /catalogo.html 301 /catalogo; /catalogo.html?q=swift 301 /catalogo?q=swift; /index.html 301 /; /producto.html?sku=ABC 301 /producto?sku=ABC (1 salto, final 200); /vehiculo.html?slug= 301 a la ficha; /catalogo 200 sin bucle; pago-*, checkout y 404 sin cambio."
       ],
       "criterio_aceptacion": "curl -I /catalogo.html devuelve 301 a /catalogo (y /index.html a /).",
-      "actualizado": "2026-12-10T02:45:15.505Z",
-      "siguiente_accion": "Verificar en el Deploy Preview del PR #4 con curl: /catalogo.html 301 a /catalogo, /producto.html?sku=X conserva la query, /catalogo 200 sin bucle.",
-      "bloqueos": "Desplegar requiere aprobación.",
+      "actualizado": "2026-12-10T02:50:41.267Z",
+      "siguiente_accion": "Desplegar con aprobación de Emir y repetir los curl en producción.",
+      "bloqueos": "Desplegar a producción requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -3125,16 +3126,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 curl producción: /vehiculo 200 index,follow; /vehiculo?slug=no-existe 404; /producto.html 200 index,follow"
+        "2026-12-10 curl producción: /vehiculo 200 index,follow; /vehiculo?slug=no-existe 404; /producto.html 200 index,follow",
+        "2026-12-10 2026-12-10 commit 798ff3d. Deploy Preview: /vehiculo 301 /vehiculos-en-desarme; slug inválido 404 noindex; ficha válida 200. Playwright local: producto.html sin sku queda noindex,follow."
       ],
       "criterio_aceptacion": "/vehiculo sin slug redirige o es noindex; producto.html noindex o 301.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Ajustar vehiculo.js y producto.html en la rama.",
-      "bloqueos": "Desplegar requiere aprobación.",
+      "actualizado": "2026-12-10T02:50:41.339Z",
+      "siguiente_accion": "Desplegar con aprobación y verificar en producción.",
+      "bloqueos": "Desplegar requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -3181,17 +3183,18 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "implementada_sin_pruebas",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 netlify/functions/sitemap-repuestos.js:34-36 lastmod ${hoy}",
-        "2026-12-10 2026-12-10 commit 2f3e6a8: listados sin lastmod (antes 264 con la fecha del día en cada visita); prueba local del handler: 1310 URLs, 1046 con lastmod de updated_at, 0 con la fecha de hoy."
+        "2026-12-10 2026-12-10 commit 2f3e6a8: listados sin lastmod (antes 264 con la fecha del día en cada visita); prueba local del handler: 1310 URLs, 1046 con lastmod de updated_at, 0 con la fecha de hoy.",
+        "2026-12-10 2026-12-10 Deploy Preview: sitemap-repuestos 1310 URLs, 1046 con lastmod de updated_at, listados sin lastmod."
       ],
       "criterio_aceptacion": "lastmod refleja la última modificación real de cada página.",
-      "actualizado": "2026-12-10T02:45:15.537Z",
-      "siguiente_accion": "Verificar en el Deploy Preview y, tras despliegue aprobado, reenviar el sitemap en Search Console.",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T02:50:41.306Z",
+      "siguiente_accion": "Tras el despliegue aprobado, reenviar sitemaps en Search Console.",
+      "bloqueos": "Desplegar requiere aprobación de Emir.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -4575,11 +4578,12 @@
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 netlify.toml:11-21 en main (301 con misma ruta); admin/promo-auto.js:136 en main imprime 'autopartschile.cl' en la imagen; img/autos/desarme-suzuki-sx4-azul-m16a-16-4x2-mecanico-2006-2015-s1-t.webp en main muestra marca AUTOPARTSCHILE"
+        "2026-12-10 netlify.toml:11-21 en main (301 con misma ruta); admin/promo-auto.js:136 en main imprime 'autopartschile.cl' en la imagen; img/autos/desarme-suzuki-sx4-azul-m16a-16-4x2-mecanico-2006-2015-s1-t.webp en main muestra marca AUTOPARTSCHILE",
+        "2026-12-10 2026-12-10 commit e2413cc: promo-auto.js (pie y logo desarmaduria-saravia.svg), apc-marca-agua.js, disenador.html y whatsapp.html con desarmaduriasaravia.cl; render de prueba en Chromium OK."
       ],
       "criterio_aceptacion": "Ninguna pieza visible al cliente (imágenes promo, fotos de autos en desarme, textos) muestra autopartschile.cl como marca principal.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Cambiar el pie de admin/promo-auto.js a desarmaduriasaravia.cl y listar fotos de autos publicadas con la marca antigua.",
+      "actualizado": "2026-12-10T02:50:41.374Z",
+      "siguiente_accion": "Quedan fuera del código: foto publicada del SX4 azul con logo antiguo, texto del publicador en cerrador_mensaje (base de datos) y perfiles externos (SV-0209). page_url con dominio antiguo se mantiene por restricción de la tabla.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5429,8 +5433,8 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "pendiente_despliegue",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 estado inicial (análisis público, sin acceso a Search Console): http y https de autopartschile.cl responden 301 a la misma ruta en desarmaduriasaravia.cl, conservando la consulta; netlify.toml:16-29 también cubre www.autopartschile.cl. Variantes www no se pudieron probar desde el contenedor (proxy).",
@@ -5438,11 +5442,12 @@
         "2026-12-10 sitemaps: 1369 URLs (59 + 1310), 0 duplicadas, 0 de otro dominio. Revisadas las 276 estáticas y 40 de funciones: todas 200, autocanónicas, sin noindex.",
         "2026-12-10 noindex: todos los casos encontrados son intencionales (admin, pago, checkout, cuenta, buscador interno, marca o modelo vacío, vehículo sin piezas, pieza vendida). Supabase: 0 piezas disponibles con precio sin poder indexarse.",
         "2026-12-10 causa probable de 'alternativa con canónica adecuada' y 'duplicada': 767 enlaces internos a /X.html (200 con canónica a /X) más las URLs del dominio antiguo. Corregido en a7c047f: 0 enlaces .html en dist.",
-        "2026-12-10 751 piezas despublicadas respondían 404 con meta refresh instantáneo al catálogo (riesgo de soft 404). a7c047f: 404 útil con noindex,follow, búsqueda sugerida y WhatsApp; prueba local OK."
+        "2026-12-10 751 piezas despublicadas respondían 404 con meta refresh instantáneo al catálogo (riesgo de soft 404). a7c047f: 404 útil con noindex,follow, búsqueda sugerida y WhatsApp; prueba local OK.",
+        "2026-12-10 2026-12-10 commits a7c047f, 2f3e6a8, e2413cc, 798ff3d y 0b5961a. Corregidos: 767 enlaces .html, 301 .html explícitos, 404 útil sin refresh, lastmod inventado en 264 listados, /vehiculo sin slug, producto.html vacío, descripciones en singular, dominio antiguo en promos y la palabra garantía en las preguntas de categorías eléctricas (13 páginas con 0 menciones). Guardián con regla 5. Deploy Preview verificado con curl. Informe privado en scratchpad."
       ],
       "criterio_aceptacion": "Tras el despliegue aprobado: redirecciones, robots, sitemap, canónicas y páginas prioritarias verificadas con curl; sitemap reenviado; validación iniciada en Search Console; estado inicial y resultado registrados.",
-      "siguiente_accion": "Revisar páginas comerciales prioritarias, preparar reglas 301 .html (SV-0186) para Deploy Preview y escribir el informe privado.",
-      "bloqueos": "Listas exactas de URLs y validación requieren acceso de Emir a Search Console (SV-0182). Desplegar requiere aprobación.",
+      "siguiente_accion": "Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir).",
+      "bloqueos": "Despliegue y Search Console requieren a Emir (SV-0182).",
       "resultado": "",
       "verificado": false,
       "intentos": 0,
@@ -5455,9 +5460,37 @@
         "SV-0209"
       ],
       "id": "SV-0285",
-      "actualizado": "2026-12-10T02:40:49.890Z",
+      "actualizado": "2026-12-10T02:50:41.409Z",
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
+    },
+    {
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "Pieza eléctrica con la palabra garantía en su URL (#269)",
+      "descripcion": "El alternador #269 tiene garantia en el slug. El nombre visible está bien. Cambiar el slug exige un 301 desde la URL antigua y es un cambio de datos en producción.",
+      "origen": "auditoría de indexación 2026-12-10",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 lectura pública de products: 1 pieza activa con garantia en el slug y 0 en el nombre."
+      ],
+      "criterio_aceptacion": "Slug sin la palabra y la URL antigua responde 301 a la nueva.",
+      "siguiente_accion": "Preguntar a Emir si se cambia el slug (con 301) o se deja.",
+      "bloqueos": "Cambio de datos en producción.",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "SV-0285"
+      ],
+      "id": "SV-0286",
+      "actualizado": "2026-12-10T02:50:41.447Z",
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
     }
   ],
-  "actualizado": "2026-12-10T02:45:15.537Z"
+  "actualizado": "2026-12-10T02:50:41.447Z"
 }

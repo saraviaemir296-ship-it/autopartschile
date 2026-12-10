@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 02:26 UTC · activas 201 · archivadas 83
+> Actualizado: 2026-12-10 02:50 UTC · activas 203 · archivadas 83
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -78,7 +78,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0161 | precios | Emir decide los 105 precios distintos entre páginas viejas y base | requiere_aprobacion | C | Entregar a Emir el CSV ordenado por diferencia en pesos. | Solo Emir cambia precios. |
 | SV-0164 | web | Publicar razón social, RUT y correo del vendedor | bloqueada | B | Pedir los tres datos a Emir y preparar el cambio en la rama. | Datos legales de Emir. |
 | SV-0169 | pagos | Mercado Pago: revisar el webhook en el panel y vencer órdenes pendientes | parcial | B | Preparar el proceso de vencimiento en la rama y pedir a Emir la revisión del panel. | Acceso de Emir al panel de Mercado Pago. |
-| SV-0170 | pagos | Páginas de retorno de pago que confirman sin verificar y compras MP sin evento en GA4 | pendiente | A | Implementar en la rama receipt_key en los retornos de MP y la verificación en las páginas de retorno. | Desplegar requiere aprobación de Emir. |
+| SV-0170 | pagos | Páginas de retorno de pago que confirman sin verificar y compras MP sin evento en GA4 | parcial | A | Probar receipt.js con Playwright y respuestas simuladas (pending, completed, processing, cancelled, sin clave); luego queda pendiente de despliegue (B). | Desplegar requiere aprobación de Emir. |
 | SV-0171 | web | El catálogo muestra piezas con stock 0 y hay motores F8D repetidos | pendiente | A | Agregar stock=gt.0 en la rama y preguntar a Emir por el F8D. | Despliegue y respuesta de Emir. |
 | SV-0172 | inventario | Textos de garantía de piezas eléctricas en la base (206 fichas) | parcial | B | Preparar un UPDATE revisado (solo texto) y pedir aprobación a Emir. | Aprobación de Emir para escribir en la base. |
 | SV-0173 | savi | Corregir los hallazgos de la revisión del seguimiento, cerrador y freno de gasto de IA | pendiente | A | Implementar las correcciones en la rama, corregir la ruta de rollback de la línea 35 (el archivo ya está en supabase/rollback) y pedir aprobación para aplicar. | Aprobación de Emir para aplicar migraciones y desplegar. |
@@ -90,6 +90,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0231 | meta_ads | Lanzar primera prueba en Meta con anuncios 11b, 10b y 9C2 | requiere_aprobacion | C | Preguntar al dueño si subió los anuncios y pedirle los números de Meta a los 3-4 días. | Requiere que el dueño publique y pague en Meta; píxel aún sin activar. |
 | SV-0232 | marketing | Confirmar datos usados en los anuncios: desarme semanal, nota Google y 5% transferencia | requiere_aprobacion | B | Preguntar al dueño los 3 datos y revisar la nota actual de Google; corregir textos de anuncios si difieren. | Respuesta del dueño. |
 | SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | requiere_seguimiento | A | Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió. |  |
+| SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | pendiente | A | Revisar columnas reales de price_history y quién actualiza precios hoy |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -111,7 +112,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0273 | gruas | Animación de seguimiento del conductor probada solo en página de prueba | bloqueada | A | Revisarlo en el primer servicio real con seguimiento. | Espera un servicio real en curso para probarla. |
 | SV-0264 | gruas | Foto de la grúa NJ-812 sin publicar (deploy de Vercel fallido) | pendiente_despliegue | B | Confirmar con Emir si sigue queriendo publicarla y, con su permiso, redesplegar o revisar el acceso de Vercel. | Acceso al PC del dueño o a Vercel; el dueño detuvo el reintento. |
 | SV-0265 | gruas | Adjunto 'Revisa si están estas cosas' que no se pudo descargar | bloqueada | A | Pedir a Emir que reenvíe la imagen o la lista en texto. | Reenvío del adjunto por parte del dueño. |
-| SV-0251 | web | Migración AutopartsChile a Desarmaduría Saravia: restos del dominio antiguo | parcial | A | Cambiar el pie de admin/promo-auto.js a desarmaduriasaravia.cl y listar fotos de autos publicadas con la marca antigua. |  |
+| SV-0251 | web | Migración AutopartsChile a Desarmaduría Saravia: restos del dominio antiguo | parcial | A | Quedan fuera del código: foto publicada del SX4 azul con logo antiguo, texto del publicador en cerrador_mensaje (base de datos) y perfiles externos (SV-0209). page_url con dominio antiguo se mantiene por restricción de la tabla. |  |
 | SV-0151 | crm | Versionar en main el esquema del CRM ya aplicado en producción | pendiente | A | Traer los archivos a la rama de trabajo, comparar con las definiciones de producción (los nombres 02a/02b difieren) y anotar diferencias. |  |
 | SV-0197 | otro | Revisión legal de garantías y política única de garantía | requiere_aprobacion | B | Preparar para Emir las dos versiones en conflicto y las cláusulas a revisar. | Decisión de Emir y revisión legal. |
 | SV-0199 | crm | Cotizador: PDF de cotización y datos de transferencia | pendiente | B | Confirmar con Emir si sigue siendo prioridad y pedir los datos de transferencia (por el panel, no por chat). | Datos de transferencia de Emir. |
@@ -153,10 +154,10 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | pendiente | A | Implementar en la rama con pruebas de búsqueda. | Desplegar requiere aprobación. |
 | SV-0184 | web | La portada nombra marcas sin piezas y los enlaces de marca no filtran | parcial | A | Generar la lista de marcas desde la base en la rama. |  |
 | SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | parcial | A | Cambiar los textos del código en la rama; preparar el script de la base para aprobación. | Escribir en la base requiere aprobación. |
-| SV-0186 | seo | URLs .html duplicadas: la redirección /*.html no funciona | pendiente | A | Escribir reglas explícitas en la rama y probarlas con el build. | Desplegar requiere aprobación. |
-| SV-0187 | seo | Páginas indexables sin contenido: /vehiculo sin slug y producto.html | parcial | A | Ajustar vehiculo.js y producto.html en la rama. | Desplegar requiere aprobación. |
+| SV-0186 | seo | URLs .html duplicadas: la redirección /*.html no funciona | pendiente_despliegue | B | Desplegar con aprobación de Emir y repetir los curl en producción. | Desplegar a producción requiere aprobación de Emir. |
+| SV-0187 | seo | Páginas indexables sin contenido: /vehiculo sin slug y producto.html | pendiente_despliegue | B | Desplegar con aprobación y verificar en producción. | Desplegar requiere aprobación de Emir. |
 | SV-0188 | seo | JSON-LD de fichas: tarifa de envío y política de devolución mecánica | pendiente | B | Preguntar a Emir la política y preparar el cambio. | Decisión de Emir sobre devolución. |
-| SV-0189 | seo | Sitemap con lastmod real | pendiente | A | Calcular lastmod desde la base en la rama. |  |
+| SV-0189 | seo | Sitemap con lastmod real | pendiente_despliegue | B | Tras el despliegue aprobado, reenviar sitemaps en Search Console. | Desplegar requiere aprobación de Emir. |
 | SV-0190 | logistica | Empresas de envío contradictorias en fichas y páginas | pendiente | B | Confirmar con Emir la lista y revisar repuesto.js. | Lista vigente de Emir. |
 | SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | pendiente | A | Aplicar los pasos del backlog en la rama y medir con Lighthouse. |  |
 | SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente | A | Reducir campos del JSON y paralelizar consultas en la rama. |  |
@@ -225,6 +226,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0242 | marketing | Montar SAVI y sonido nuevo en videos 5, 6 y 7 largo | requiere_aprobacion | B | Descartar salvo que el dueño lo pida (el plan posterior reduce SAVI). |  |
 | SV-0243 | marketing | Avisar que el ® del logo SAVI solo se usa si la marca está registrada en INAPI | requiere_seguimiento | B | Preguntar al dueño por el registro de marca. |  |
 | SV-0024 | savi | Auditar skills existentes (usuario y proyecto): duplicados, obsoletos, contradictorios y procedimientos sin skill | pendiente | A |  |  |
+| SV-0286 | seo | Pieza eléctrica con la palabra garantía en su URL (#269) | requiere_aprobacion | B | Preguntar a Emir si se cambia el slug (con 301) o se deja. | Cambio de datos en producción. |
 
 ## Archivadas (últimas 30)
 
