@@ -45,12 +45,12 @@ globalThis.fetch = async (_url, init) => {
 
 function reset(status = "completed") {
   db = {
-    orders: [{ id: 7, status, total: 249990, customer_id: 1, payment_method: "mercadopago", created_at: new Date().toISOString(),
+    orders: [{ id: 7, status, total: 249990, subtotal: 249990, shipping: 0, delivery_method: "pickup", carrier: null, customer_id: 1, payment_method: "mercadopago", created_at: new Date().toISOString(),
       notes: JSON.stringify({ condiciones: { version: "2026-12-09-provisional", aceptadas: true, registradas_at: "2026-12-10T03:00:00Z" } }) }],
     customers: [{ id: 1, email: "cliente@example.com" }],
-    order_items: [{ order_id: 7, sku: "CIAZ-ECU-CF", name: "Computador Ciaz", quantity: 1 }],
+    order_items: [{ order_id: 7, sku: "CIAZ-ECU-CF", name: "Computador Ciaz", quantity: 1, unit_price: 249990, total_price: 249990 }],
   };
-  sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl" };
+  sent = []; brevoMode = "ok"; env = { BREVO_API_KEY: "x", CONFIRM_FROM_EMAIL: "ventas@desarmaduriasaravia.cl", VENDEDOR_RAZON_SOCIAL: "RAZON DE PRUEBA SPA", VENDEDOR_RUT: "11.111.111-1" };
 }
 const notesOf = () => JSON.parse(db.orders[0].notes);
 
@@ -60,6 +60,10 @@ const ok = (c, m) => { console.log((c ? "  OK     " : "  FALLA  ") + m); if (!c)
 
 reset(); env = {};
 ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length === 0, "sin secretos de Brevo no envía nada");
+reset(); delete env.VENDEDOR_RUT;
+ok(await enviarConfirmacion(supabase, 7, "webpay") === "omitido" && sent.length === 0, "sin RUT real del vendedor no envía (no se inventa)");
+reset(); await enviarConfirmacion(supabase, 7, "webpay");
+ok(/RAZON DE PRUEBA SPA/.test(sent[0].htmlContent) && /11\.111\.111-1/.test(sent[0].htmlContent) && /\$249\.990/.test(sent[0].htmlContent) && /Copia íntegra/.test(sent[0].htmlContent) && /7 días/.test(sent[0].htmlContent) && /5 días/.test(sent[0].htmlContent), "contenido: vendedor, RUT, precios, copia íntegra de condiciones y garantías");
 
 reset();
 let r = await enviarConfirmacion(supabase, 7, "mercadopago");

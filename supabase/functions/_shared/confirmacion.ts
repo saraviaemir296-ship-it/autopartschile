@@ -19,14 +19,21 @@ export const CONDICIONES_VERSION = "2026-12-09-provisional";
 export const MAX_INTENTOS = 3;
 const ENVIO_COLGADO_MS = 10 * 60 * 1000; // un "enviando" más viejo que esto se considera caído
 
-const CONDICIONES_HTML = `
+/**
+ * Texto ÍNTEGRO de cada versión de condiciones. Nunca se edita una versión publicada: se agrega una nueva.
+ * Así, con la versión guardada en el pedido, siempre se recupera exactamente lo que el cliente aceptó.
+ */
+export const CONDICIONES: Record<string, string> = {
+  "2026-12-09-provisional": `
 <ul>
-<li>Repuesto original <b>usado</b>, en el estado informado en la ficha, las fotos, el video y el chat.</li>
-<li><b>Derecho a retracto:</b> 10 días desde la recepción, devolviendo la pieza sin instalar ni usar más allá de su inspección y con su embalaje en buen estado. Las exclusiones legales que apliquen a una pieza se informan antes del pago.</li>
-<li>Piezas mecánicas, de carrocería e interior: 7 días de garantía de funcionamiento. Piezas eléctricas y electrónicas: se prueban antes de la entrega y se envía el video de la prueba.</li>
-<li>El retracto es independiente de las garantías legales o voluntarias.</li>
-<li>Condiciones completas: <a href="https://desarmaduriasaravia.cl/garantias">desarmaduriasaravia.cl/garantias</a></li>
-</ul>`;
+<li>Repuesto original <b>usado</b>, en el estado informado en la ficha, las fotos, el video y el chat (art. 14 de la Ley 19.496). Esto no limita los demás derechos que correspondan conforme a la ley.</li>
+<li><b>Derecho a retracto:</b> las compras realizadas mediante nuestro sitio web u otros canales de contratación a distancia están sujetas al derecho a retracto de la Ley N.º 19.496 y su normativa complementaria. Cuando corresponda, puede ejercerlo dentro de los 10 días siguientes a la recepción del producto, sin perjuicio de las extensiones de plazo que contempla la ley. Las excepciones legalmente aplicables se informan de manera expresa y destacada antes de la compra. En componentes instalados, intervenidos, modificados o utilizados más allá de su inspección, se evalúan las circunstancias particulares conforme a la normativa vigente. El derecho a retracto es independiente de las garantías legales o voluntarias.</li>
+<li><b>Garantía voluntaria:</b> piezas mecánicas, de carrocería e interior: 7 días de garantía de funcionamiento desde la entrega. Piezas eléctricas y electrónicas usadas: no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Lo anterior no limita los derechos que correspondan conforme a la legislación vigente.</li>
+<li><b>Cambio voluntario por incompatibilidad:</b> si la compatibilidad no se confirmó con foto del padrón y del número de parte, puede pedir otra pieza o un abono avisando dentro de 5 días desde la recepción, sin instalar ni intervenir. Este plazo no limita el retracto ni otros derechos legales.</li>
+<li>Si nos equivocamos (pieza distinta, estado distinto al informado o compatibilidad confirmada por escrito que no corresponde), le cambiamos la pieza o devolvemos el 100% de lo pagado por ella y pagamos el envío de vuelta.</li>
+<li>Para ejercer sus derechos: WhatsApp +56 9 5381 7335, indicando su número de pedido. Condiciones completas en desarmaduriasaravia.cl/garantias.</li>
+</ul>`,
+};
 
 const MEDIO: Record<string, string> = { webpay: "Webpay (tarjeta)", mercadopago: "Mercado Pago" };
 
@@ -55,9 +62,12 @@ export function condicionesAceptadas(input: unknown) {
 export async function enviarConfirmacion(supabase: SupabaseClient, orderId: number, medioPago: string): Promise<ResultadoConfirmacion> {
   const key = Deno.env.get("BREVO_API_KEY");
   const from = Deno.env.get("CONFIRM_FROM_EMAIL");
-  if (!key || !from) return "omitido";
+  // Razón social y RUT reales de quien vende: se cargan como secretos; sin ellos no se envía (no se inventan).
+  const razon = Deno.env.get("VENDEDOR_RAZON_SOCIAL");
+  const rutVend = Deno.env.get("VENDEDOR_RUT");
+  if (!key || !from || !razon || !rutVend) return "omitido";
   try {
-    const { data: order } = await supabase.from("orders").select("id, status, total, notes, customer_id").eq("id", orderId).single();
+    const { data: order } = await supabase.from("orders").select("id, status, total, subtotal, shipping, delivery_method, carrier, notes, customer_id, created_at").eq("id", orderId).single();
     if (!order || order.status !== "completed") return "omitido"; // solo pedidos pagados
     const notes = leerNotes(order.notes);
     const prev = notes.confirmacion_escrita as Registro | undefined;
@@ -75,19 +85,26 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
     if (claimErr || !claim || claim.length === 0) return "en_curso";
 
     const { data: cust } = await supabase.from("customers").select("email").eq("id", order.customer_id).single();
-    const { data: items } = await supabase.from("order_items").select("sku, name, quantity").eq("order_id", orderId);
+    const { data: items } = await supabase.from("order_items").select("sku, name, quantity, unit_price, total_price").eq("order_id", orderId);
     const aceptadas = notes.condiciones as { version?: string; registradas_at?: string } | undefined;
 
     let final: Registro;
     if (!cust?.email) {
       final = { ...reservando, estado: "error", error: "pedido sin correo" };
     } else {
-      const filas = (items ?? []).map((i) => `<li>${esc(i.quantity)}× ${esc(i.name)} (${esc(i.sku)})</li>`).join("");
-      const html = `<p>Gracias por su compra en Desarmaduría Saravia.</p>
-<p><b>Pedido #${esc(order.id)}</b> · Total $${Number(order.total).toLocaleString("es-CL")} · Pagado con ${esc(MEDIO[medioPago] ?? medioPago)}</p><ul>${filas}</ul>
-<p><b>Condiciones de su compra</b> (versión ${esc(aceptadas?.version ?? CONDICIONES_VERSION)}${aceptadas?.registradas_at ? `, aceptadas el ${esc(new Date(aceptadas.registradas_at).toLocaleString("es-CL", { timeZone: "America/Santiago" }))}` : ""}):</p>${CONDICIONES_HTML}
-<p>Desarmaduría Saravia · Av. Lo Blanco 1072, La Pintana, Santiago · WhatsApp +56 9 5381 7335 · desarmaduriasaravia.cl</p>
-<p>Guarde este correo como confirmación escrita de su compra.</p>`;
+      const pesos = (n: unknown) => "$" + Number(n ?? 0).toLocaleString("es-CL");
+      const filas = (items ?? []).map((i) => `<tr><td>${esc(i.name)} (SKU ${esc(i.sku)}) — usado</td><td>${esc(i.quantity)}</td><td>${pesos(i.unit_price)}</td><td>${pesos(i.total_price)}</td></tr>`).join("");
+      const version = aceptadas?.version && CONDICIONES[aceptadas.version] ? aceptadas.version : CONDICIONES_VERSION;
+      const fechaCompra = new Date(order.created_at).toLocaleString("es-CL", { timeZone: "America/Santiago" });
+      const despacho = order.delivery_method === "home_delivery" ? `Despacho a domicilio${order.carrier ? " (" + esc(order.carrier) + ")" : ""}: ${pesos(order.shipping)}` : "Retiro en Av. Lo Blanco 1072, La Pintana, coordinando día y hora por WhatsApp";
+      const html = `<p>Gracias por su compra. Esta es la confirmación escrita de su contrato.</p>
+<p><b>Vendedor:</b> ${esc(razon)} · RUT ${esc(rutVend)} · Av. Lo Blanco 1072, La Pintana, Santiago · nombre comercial Desarmaduría Saravia</p>
+<p><b>Pedido #${esc(order.id)}</b> · Fecha de compra: ${esc(fechaCompra)} · Pagado con ${esc(MEDIO[medioPago] ?? medioPago)}</p>
+<table border="1" cellpadding="4" cellspacing="0"><tr><th>Repuesto</th><th>Cant.</th><th>Precio unitario</th><th>Total</th></tr>${filas}</table>
+<p>Subtotal: ${pesos(order.subtotal)} · ${despacho} · <b>Total pagado: ${pesos(order.total)}</b></p>
+<p><b>Condiciones de su compra</b> (versión ${esc(version)}${aceptadas?.registradas_at ? `, aceptadas el ${esc(new Date(aceptadas.registradas_at).toLocaleString("es-CL", { timeZone: "America/Santiago" }))}` : ""}). Copia íntegra:</p>${CONDICIONES[version]}
+<p>Contacto: WhatsApp +56 9 5381 7335 · desarmaduriasaravia.cl</p>
+<p>Guarde o imprima este correo como confirmación escrita de su compra.</p>`;
       let res: Response | null = null;
       let out: { messageId?: string; message?: string } = {};
       try {
@@ -118,7 +135,7 @@ export async function enviarConfirmacion(supabase: SupabaseClient, orderId: numb
 
 /** Reintento controlado de confirmaciones fallidas (lo llama el reconciliador que ya existe). */
 export async function reintentarConfirmaciones(supabase: SupabaseClient, limite = 10): Promise<number> {
-  if (!Deno.env.get("BREVO_API_KEY") || !Deno.env.get("CONFIRM_FROM_EMAIL")) return 0;
+  if (!Deno.env.get("BREVO_API_KEY") || !Deno.env.get("CONFIRM_FROM_EMAIL") || !Deno.env.get("VENDEDOR_RAZON_SOCIAL") || !Deno.env.get("VENDEDOR_RUT")) return 0;
   const desde = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
   const { data } = await supabase.from("orders").select("id, payment_method, notes").eq("status", "completed").gte("created_at", desde).limit(200);
   let n = 0;
