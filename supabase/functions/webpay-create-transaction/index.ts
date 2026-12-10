@@ -195,6 +195,12 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         rut: customerInput.rut ? String(customerInput.rut).slice(0, 15) : null,
       },
       vehiculo: { vin },
+      // Evidencia de las condiciones que el cliente aceptó al pagar (retracto, garantía, estado usado).
+      condiciones: {
+        version: String(body.condiciones?.version ?? "sin-version").slice(0, 40),
+        aceptadas: body.condiciones?.aceptadas === true,
+        registradas_at: new Date().toISOString(),
+      },
     });
 
     const { data: order, error: orderErr } = await supabase

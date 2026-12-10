@@ -4,6 +4,7 @@
 
 import { createClient, SupabaseClient } from "jsr:@supabase/supabase-js@2";
 import { descontarPedido } from "../_shared/reserva.ts";
+import { enviarConfirmacion } from "../_shared/confirmacion.ts";
 
 export const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 export const SITE_URL = "https://desarmaduriasaravia.cl";
@@ -268,5 +269,7 @@ export async function settleClaimedOrder(supabase: SupabaseClient, order: Order,
   } else {
     await notify(`✅ Venta web pagada (Webpay${label}) #${order.id} por ${clp(tx.amount)}\n${lines}\nAutorización ${tx.authorization_code} · tarjeta ****${tx.card_detail?.card_number ?? "?"}`);
   }
+  // Confirmación escrita de condiciones al cliente (no bloquea; sin secretos no hace nada).
+  try { await enviarConfirmacion(supabase, order.id); } catch (_e) { /* best effort */ }
   return "completed";
 }
