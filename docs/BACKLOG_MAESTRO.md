@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 05:33 UTC · activas 205 · archivadas 84
+> Actualizado: 2026-12-10 05:44 UTC · activas 205 · archivadas 84
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -90,7 +90,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0230 | marketing | Editar anuncios 12 y 13 con las tomas reales del patio | bloqueada | A | Preguntar al dueño si grabó las tomas de tomas-manana.md y pedir que las mande como documento sin comprimir. | Faltan las grabaciones del dueño en el patio. |
 | SV-0231 | meta_ads | Lanzar primera prueba en Meta con anuncios 11b, 10b y 9C2 | requiere_aprobacion | C | Preguntar al dueño si subió los anuncios y pedirle los números de Meta a los 3-4 días. | Requiere que el dueño publique y pague en Meta; píxel aún sin activar. |
 | SV-0232 | marketing | Confirmar datos usados en los anuncios: desarme semanal, nota Google y 5% transferencia | requiere_aprobacion | B | Emir: confirmar si entra un auto a desarme cada semana (si no, quitar 'Desarme semanal' de 11 y 11b) y la nota actual de Google. | Respuesta del dueño. |
-| SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | requiere_seguimiento | A | Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió. |  |
+| SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | bloqueada | A | Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron. |  |
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |

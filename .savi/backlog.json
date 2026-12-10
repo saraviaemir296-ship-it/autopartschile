@@ -4194,16 +4194,17 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "requiere_seguimiento",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 sin evidencia (stock no consultado en esta revisión)",
-        "2026-12-10 2026-12-10 SELECT: foco Swift #170 $329.990 stock 1 desmontada activo; foco Audi #1442 $259.990 stock 1 en_vehiculo activo (y #1443 izquierdo igual). Ninguno vendido. Tabla en anuncios-meta.md (commit 421fa3e)."
+        "2026-12-10 2026-12-10 SELECT: foco Swift #170 $329.990 stock 1 desmontada activo; foco Audi #1442 $259.990 stock 1 en_vehiculo activo (y #1443 izquierdo igual). Ninguno vendido. Tabla en anuncios-meta.md (commit 421fa3e).",
+        "2026-12-10 2026-12-10 revisión de solo lectura. Meta, cuenta publicitaria: 6 anuncios entregando, todos son publicaciones de Marketplace promocionadas. Ninguno muestra los focos #170, #1442 ni #1443: los videos 9A-11b no están lanzados (SV-0231 pendiente). Dos muestran piezas únicas: motor Swift 1.2 K12B (#241, stock 1, desmontada, activo en ML; gasto 28 días $13.960) y culata SX4 M16A sin VVT (#442, stock 2, en vehículo). Ninguna se vendió. Los focos #170, #1442 y #1443 siguen con stock 1. No se pausó nada."
       ],
       "criterio_aceptacion": "Stock de ambos focos revisado (SELECT) mientras los anuncios estén activos; anuncio apagado o rehecho si stock = 0.",
-      "actualizado": "2026-12-10T03:21:52.891Z",
-      "siguiente_accion": "Consultar stock de ambos focos con SELECT y avisar al dueño si alguno se vendió.",
+      "actualizado": "2026-12-10T05:44:47.175Z",
+      "siguiente_accion": "Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -5545,5 +5546,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T05:33:17.626Z"
+  "actualizado": "2026-12-10T05:44:47.175Z"
 }
