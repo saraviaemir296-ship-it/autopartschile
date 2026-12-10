@@ -72,7 +72,9 @@ function git(args, timeoutMs) {
   return r.status === 0 ? (r.stdout || '').trim() : null;
 }
 function infoGit() {
-  const status = git(['status', '--porcelain']) || '';
+  // Sin trim: la primera línea de porcelain puede empezar con espacio (" M ruta") y trim le cortaría un carácter a la ruta.
+  const r = spawnSync('git', ['status', '--porcelain'], { cwd: REPO, encoding: 'utf8', timeout: 4000 });
+  const status = r.status === 0 ? (r.stdout || '') : '';
   return {
     rama: git(['branch', '--show-current']) || '?',
     head: git(['rev-parse', '--short', 'HEAD']) || '?',

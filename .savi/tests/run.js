@@ -179,5 +179,11 @@ prueba('18. Robustez: JSON del backlog corrupto no rompe el hook (falla abierto)
   assert.ok(fs.existsSync(path.join(x.savi, '.runtime', 'errores.log')));
 });
 
+prueba('19. Estado de git: la ruta del primer archivo modificado sale completa', (x) => {
+  fs.writeFileSync(path.join(x.repo, 'a.txt'), 'uno'); spawnSync('git', ['add', 'a.txt'], { cwd: x.repo }); spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'a'], { cwd: x.repo });
+  fs.writeFileSync(path.join(x.repo, 'a.txt'), 'dos');
+  const r = x.cli('estado'); assert.ok(/sin commit: a\.txt/.test(r.stdout), r.stdout);
+});
+
 console.log('\n' + ok + ' pruebas OK, ' + fallas + ' fallidas');
 process.exitCode = fallas ? 1 : 0;
