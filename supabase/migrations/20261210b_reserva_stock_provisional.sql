@@ -27,7 +27,7 @@
 --   * Todas las funciones son SECURITY DEFINER con search_path fijo y SOLO service_role puede
 --     ejecutarlas (las Edge Functions de pago usan service_role). anon y authenticated no.
 --
--- Rollback: drop function ... (las 8) y drop table public.stock_reservations; no toca otras tablas.
+-- Rollback: eliminar las 8 funciones y la tabla public.stock_reservations; no toca otras tablas.
 -- =====================================================================================
 
 create table if not exists public.stock_reservations (

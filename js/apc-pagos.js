@@ -13,6 +13,10 @@
     { img: "/img/pagos/mercado-pago-horizontal.svg" + V, alt: "Mercado Pago", w: 123, h: 50 },
     { img: "/img/pagos/mastercard-symbol.svg" + V, alt: "Mastercard", w: 62, h: 44 }
   ];
+  // Interruptor único (cart.js): si Mercado Pago está apagado, no se muestra su logo.
+  if (typeof window.apcMpActivo === "function" && !window.apcMpActivo()) {
+    PAGOS = PAGOS.filter(function (p) { return p.alt !== "Mercado Pago"; });
+  }
   var EXTRA = ["Transferencia bancaria", "Efectivo en local"];
   var ENVIOS = ["Starken", "Chilexpress", "Blue Express", "Pullman Cargo", "Retiro en local"];
 

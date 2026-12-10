@@ -101,9 +101,20 @@ function withAllowedOrigin(handler: (req: Request) => Promise<Response>) {
   };
 }
 
+function mpDeshabilitado(valor: string | undefined = Deno.env.get("MP_ENABLED")): boolean {
+  return String(valor ?? "").trim().toLowerCase() === "false";
+}
+
 Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  // Interruptor de servidor (SV-0002): con el secreto MP_ENABLED=false no se crean pagos nuevos
+  // por Mercado Pago, aunque un navegador tenga el botón en caché o se llame la función directo.
+  // Sin el secreto (o con cualquier otro valor) sigue funcionando como siempre. No afecta a
+  // mp-webhook: los pagos ya iniciados se siguen confirmando.
+  if (mpDeshabilitado()) {
+    return json({ error: "Mercado Pago no está disponible por ahora. Puede pagar con Webpay o escribirnos por WhatsApp al +56 9 5381 7335.", code: "mp_deshabilitado" }, 503);
+  }
 
   try {
     const body = await req.json();

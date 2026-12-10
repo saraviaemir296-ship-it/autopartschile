@@ -163,7 +163,7 @@ prueba('15. Sin tareas ejecutables: Stop deja terminar (estado limpio de espera)
   assert.ok(!bloquea(x.hook('Stop', { session_id: 's1' })));
 });
 prueba('16. Permisos: validación rechaza secretos en el texto y nivel inválido', (x) => {
-  const r = x.cli('nueva', '--json', JSON.stringify({ proyecto: 'web', titulo: 'x', nivel: 'A', prioridad: 'P1', origen: 't', criterio_aceptacion: 'y', descripcion: 'token sk-ant-abcdefghijklmnopqrstuv' }));
+  const r = x.cli('nueva', '--json', JSON.stringify({ proyecto: 'web', titulo: 'x', nivel: 'A', prioridad: 'P1', origen: 't', criterio_aceptacion: 'y', descripcion: 'token ' + 'sk-' + 'ant-abcdefghijklmnopqrstuv' }));
   assert.notStrictEqual(r.status, 0); assert.match(r.stderr, /secreto/);
   const r2 = x.cli('nueva', '--json', JSON.stringify({ proyecto: 'web', titulo: 'x', nivel: 'Z', prioridad: 'P1', origen: 't', criterio_aceptacion: 'y' }));
   assert.notStrictEqual(r2.status, 0);

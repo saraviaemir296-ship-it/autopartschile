@@ -18,3 +18,8 @@ Forma larga, Webpay (desde esta carpeta; ya no incluye ../_shared, usar run_webp
     sed 's#from "jsr:@supabase/supabase-js@2"#from "./sb_mock.ts"#' ../_shared/webpay_lib.ts > $T/webpay_lib.ts
     for f in webpay-confirm webpay-reconcile webpay-create-transaction; do sed '/functions-js\/edge-runtime/d' ../$f/index.ts > $T/$f.ts; done
     deno run --no-check --allow-env $T/webpay_test.ts
+
+Interruptor de Mercado Pago (SV-0002) y enlace antiguo de Netlify (SEC-01):
+
+    node --experimental-strip-types supabase/functions/_tests/mp_interruptor_test.mjs supabase/functions/mp-create-preference/index.ts
+    node supabase/functions/_tests/mp_legacy_netlify_test.mjs

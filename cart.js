@@ -1,4 +1,11 @@
 (function(){try{var h=location.hash;if(/access_token=|error_description=|type=(signup|recovery|magiclink)/.test(h)&&location.pathname.indexOf("/cuenta")!==0&&location.pathname.indexOf("/admin")!==0){location.replace("/cuenta"+h);}}catch(e){}})();
+// INTERRUPTOR ÚNICO de medios de pago (SV-0002). mp: true = Mercado Pago visible;
+// mp: false = se oculta en el checkout, en el modal de compra y en la franja de medios de pago.
+// Esto solo cambia la vista: el bloqueo real es el secreto MP_ENABLED=false en la función
+// mp-create-preference de Supabase. Webpay no depende de este interruptor.
+window.APC_FLAGS = window.APC_FLAGS || { mp: true };
+window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS.mp === false); };
+
 (function () {
   "use strict";
 
@@ -435,7 +442,7 @@
     document.head.appendChild(s);
   }
   function loadPagos() {
-    loadScript("/js/apc-pagos.js?v=20261019p");
+    loadScript("/js/apc-pagos.js?v=20261210a");
     // OFERTAS_ON: activar cuando exista la migración supabase/migrations/20261020_fidelizacion_ofertas.sql
     var OFERTAS_ON = false;
     if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261203a");
