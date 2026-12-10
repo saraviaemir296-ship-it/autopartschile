@@ -283,7 +283,7 @@ async function pieza(t, m) {
   const precios = ps.map((p) => Number(p.price_sale)).filter((n) => n > 0).sort((a, b) => a - b);
   // Modelos con esta pieza (para enlazar /suzuki/<pieza>/<modelo>).
   const porModelo = MODELOS.map((mm) => ({ mm, n: todos.filter((p) => deModelo(p, mm)) })).filter((x) => x.n.length);
-  const garantia = t.electrica ? 'Son piezas eléctricas: venían funcionando en el vehículo y se prueban antes de la entrega, sin garantía posventa. Le enviamos fotos o video antes de comprar.' : 'Tienen garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.';
+  const garantia = t.electrica ? 'Son piezas eléctricas o electrónicas: venían funcionando en el vehículo, se prueban antes de la entrega y le enviamos un video de la prueba.' : 'Tienen garantía de funcionamiento de 7 días. Le enviamos fotos o video antes de comprar.';
   const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, busco ' + t.uno.toLowerCase() + ' para Suzuki ' + (nomM || '') + '.\nN° de parte de mi pieza (o foto del padrón): \nModelo y año: ');
   const usad = t.fem ? 'usadas originales' : 'usados originales';
   const title = `${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
@@ -296,7 +296,8 @@ async function pieza(t, m) {
     [`¿Dónde comprar ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago). ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio en ' + url.replace('https://', '') + '.' : 'Cotízalo por WhatsApp con foto del padrón y del número de parte de su pieza.'} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Los publicados van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según modelo y estado.` : 'Depende del modelo: consulte por WhatsApp con foto del padrón y del número de parte de su pieza.'],
     ['¿Cómo sé si le sirve a mi auto?', `Cada ficha indica de qué vehículo salió (modelo, motor y años)${ps.some((p) => p.oem_number) ? ' y, si está verificado, el número de parte original (OEM)' : ''}. Antes de comprar envíe foto del padrón y del número de parte de su pieza por WhatsApp al +56 9 5381 7335 y confirmamos.`],
-    ['¿Tiene garantía?', garantia],
+    // Piezas eléctricas: nunca la palabra garantía (regla de Emir); mismo texto que la ficha de repuesto.
+    [t.electrica ? '¿Cómo sé que la pieza funciona?' : '¿Tiene garantía?', garantia],
   ];
   const ld = [
     { '@context': 'https://schema.org', ...STORE },
