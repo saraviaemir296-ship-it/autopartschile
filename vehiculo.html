@@ -284,12 +284,14 @@ function rowHtml(p) {
       '<span class="st ' + (enVeh ? 'veh' : 'ok') + '">' + (enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontada · lista para despacho') + '</span></div>' +
     '<div class="buy"><div class="pr">' + clp(p.price_sale) + '</div><div class="act">' +
       '<a class="btn-wa-mini" target="_blank" rel="noopener" data-lead="pieza" href="' + waLink('Hola, me interesa: ' + p.name + ' (' + p.sku + ') a ' + clp(p.price_sale) + '. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg></a>' +
-      '<button class="btn-add" type="button"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar</button></div></div>' +
+      (window.apcMontadaConsulta && window.apcMontadaConsulta(p.part_status)
+        ? '<a class="btn-add btn-consulta" target="_blank" rel="noopener" data-lead="pieza" href="' + esc(window.apcWaConsulta(p.name, p.sku)) + '">Consultar</a></div></div>'
+        : '<button class="btn-add" type="button"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar</button></div></div>') +
   '</div>';
 }
 
 document.addEventListener('click', function(e){
-  var add = e.target.closest('.btn-add');
+  var add = e.target.closest('.btn-add:not(.btn-consulta)');
   if (add) {
     var row = add.closest('.prow');
     var p = parts.filter(function(x){ return x.sku === row.dataset.sku; })[0];

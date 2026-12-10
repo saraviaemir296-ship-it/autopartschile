@@ -3,8 +3,17 @@
 // mp: false = se oculta en el checkout, en el modal de compra y en la franja de medios de pago.
 // Esto solo cambia la vista: el bloqueo real es el secreto MP_ENABLED=false en la función
 // mp-create-preference de Supabase. Webpay no depende de este interruptor.
-window.APC_FLAGS = window.APC_FLAGS || { mp: true };
+//
+// INTERRUPTOR de piezas montadas (SV-0012). montadas: "pago" = como hoy (se compran en línea);
+// montadas: "consulta" = las piezas que siguen en el vehículo (part_status en_vehiculo) muestran
+// "Consultar disponibilidad" por WhatsApp en vez de Comprar/Agregar. Solo cambia la vista: el bloqueo
+// real es el secreto VENDER_MONTADAS=false en webpay-create-transaction y mp-create-preference.
+window.APC_FLAGS = window.APC_FLAGS || { mp: true, montadas: "pago" };
 window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS.mp === false); };
+window.apcMontadaConsulta = function (estado) { return estado === "en_vehiculo" && !!(window.APC_FLAGS && window.APC_FLAGS.montadas === "consulta"); };
+window.apcWaConsulta = function (nombre, sku) {
+  return "https://wa.me/56953817335?text=" + encodeURIComponent("Hola, me interesa " + (nombre || "esta pieza") + (sku ? " (código " + sku + ")" : "") + ". Sigue montada en el vehículo: ¿me confirman la disponibilidad y el plazo de desmontaje?");
+};
 
 (function () {
   "use strict";
@@ -448,7 +457,21 @@ window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS
     if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261210a");
   }
 
+  // Piezas montadas en modo consulta (SV-0012). En la ficha, el bloque de compra lleva data-apc-montada
+  // (con data-sku y data-name) y lo que no aplica sin pago en línea lleva data-apc-montada-ocultar.
+  function aplicarModoMontadas() {
+    if (!window.apcMontadaConsulta("en_vehiculo")) return;
+    document.querySelectorAll("[data-apc-montada]:not([data-apc-montada-listo])").forEach(function (el) {
+      el.setAttribute("data-apc-montada-listo", "1");
+      var href = window.apcWaConsulta(el.getAttribute("data-name") || "", el.getAttribute("data-sku") || "").replace(/"/g, "&quot;");
+      el.innerHTML = '<a class="rp-buy apc-consulta" target="_blank" rel="noopener" data-lead="pieza" href="' + href + '">Consultar disponibilidad por WhatsApp</a>' +
+        '<p class="apc-consulta-nota" style="margin:.5rem 0 0;font-size:.85rem;color:#33404d">Esta pieza sigue montada en el vehículo. Le confirmamos por WhatsApp la disponibilidad y el plazo de desmontaje antes de que pague.</p>';
+    });
+    document.querySelectorAll("[data-apc-montada-ocultar]").forEach(function (el) { el.style.display = "none"; });
+  }
+
   function init() {
+    aplicarModoMontadas();
     loadPagos();
     injectCartIcon();
     injectAddButtons();
@@ -469,6 +492,7 @@ window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS
   // la función ya es idempotente (chequea .apc-add-btn existente), así que no duplica.
   if (typeof MutationObserver !== "undefined" && document.body) {
     var addBtnObserver = new MutationObserver(function () {
+      aplicarModoMontadas();
       injectAddButtons();
     });
     addBtnObserver.observe(document.body, { childList: true, subtree: true });

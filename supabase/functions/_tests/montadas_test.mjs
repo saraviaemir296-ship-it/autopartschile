@@ -1,0 +1,130 @@
+// Prueba del interruptor de piezas montadas (SV-0012) en webpay-create-transaction y mp-create-preference.
+// Sin red ni base: carga el index.ts real con dependencias simuladas que registran cada llamada.
+// Uso: node --experimental-strip-types supabase/functions/_tests/montadas_test.mjs
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { pathToFileURL } from "node:url";
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "montadas-"));
+let env = {};
+let productos = [];
+let reg = { tablas: [], reserva: 0, tbk: 0, fetch: 0 };
+
+// Cliente de base simulado: cada consulta es encadenable y al final devuelve según tabla y operación.
+function cliente() {
+  return {
+    from(tabla) {
+      const ops = [];
+      const b = new Proxy({}, {
+        get(_t, k) {
+          if (k === "then") return (res, rej) => Promise.resolve(resultado(tabla, ops)).then(res, rej);
+          return () => { ops.push(k); return b; };
+        },
+      });
+      return b;
+    },
+    rpc: async () => ({ data: null, error: null }),
+  };
+}
+function resultado(tabla, ops) {
+  reg.tablas.push(tabla + (ops.includes("insert") ? ":insert" : ops.includes("update") ? ":update" : ""));
+  if (tabla === "products") return { data: productos, error: null };
+  if (tabla === "customers" && ops.includes("insert")) return { data: { id: 5 }, error: null };
+  if (tabla === "customers") return { data: null, error: null };
+  if (tabla === "orders" && ops.includes("insert")) return { data: { id: 9 }, error: null };
+  return { data: null, error: null };
+}
+
+globalThis.__mock = {
+  createClient: () => cliente(),
+  adminClient: () => cliente(),
+  currentEnv: () => ({ env: { name: "integration" } }),
+  SUPABASE_URL: "http://sb",
+  tbkRequest: async () => { reg.tbk++; return { token: "t", url: "u" }; },
+  cotizarDespacho: () => ({ ok: true, shipping: 0 }),
+  preciosOferta: async () => new Map(),
+  liberarPedido: async () => {},
+  // La reserva responde "no disponible" a propósito: así el camino normal termina sin Transbank ni MP,
+  // pero queda registrado que la validación dejó pasar la pieza hasta la reserva.
+  reservarPedido: async () => { reg.reserva++; return { ok: false, noDisponibles: ["X"] }; },
+};
+globalThis.fetch = async () => { reg.fetch++; return new Response("{}", { status: 500 }); };
+
+async function cargar(src, nombre, deps) {
+  const code = "const { " + deps.join(", ") + " } = globalThis.__mock;\n" +
+    fs.readFileSync(src, "utf8").replace(/^import .*$/gm, "");
+  const tmp = path.join(dir, nombre + ".mts");
+  fs.writeFileSync(tmp, code);
+  let handler;
+  globalThis.Deno = { env: { get: (k) => env[k] }, serve: (h) => { handler = h; } };
+  await import(pathToFileURL(tmp).href);
+  if (typeof handler !== "function") throw new Error(nombre + ": Deno.serve no registró el handler");
+  return handler;
+}
+
+const FUNCIONES = [
+  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
+  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
+];
+const BASE_ENV = { SUPABASE_URL: "http://sb", SUPABASE_SERVICE_ROLE_KEY: "k", MP_ACCESS_TOKEN: "x" };
+const pieza = (estado) => [{ id: 1, sku: "TEST-1", name: "Pieza de prueba", price_sale: 50000, stock: 1, is_active: true, part_status: estado }];
+const cuerpo = { items: [{ sku: "TEST-1", quantity: 1 }], customer: { email: "prueba@example.com", first_name: "Prueba" }, delivery: { method: "pickup" } };
+
+let ok = 0, fallos = 0;
+const exigir = (c, m) => { if (!c) throw new Error(m); };
+async function caso(nombre, fn) {
+  for (const [fname, handler] of FUNCIONES) {
+    reg = { tablas: [], reserva: 0, tbk: 0, fetch: 0 };
+    try {
+      await fn(async (body) => {
+        const r = await handler(new Request("http://x/" + fname, { method: "POST", headers: { "content-type": "application/json", origin: "https://desarmaduriasaravia.cl" }, body: JSON.stringify(body) }));
+        return { r, j: await r.json() };
+      });
+      ok++; console.log("  ✓ [" + fname + "] " + nombre);
+    } catch (e) { fallos++; console.log("  ✗ [" + fname + "] " + nombre + " → " + e.message); }
+  }
+}
+
+await caso("VENDER_MONTADAS=false + pieza en_vehiculo: 409 pieza_montada sin crear pedido, reserva ni cobro", async (pedir) => {
+  env = { ...BASE_ENV, VENDER_MONTADAS: "false" }; productos = pieza("en_vehiculo");
+  const { r, j } = await pedir(cuerpo);
+  exigir(r.status === 409, "status " + r.status + " " + JSON.stringify(j));
+  exigir(j.code === "pieza_montada" && j.sku === "TEST-1", "respuesta " + JSON.stringify(j));
+  exigir(/WhatsApp/.test(j.error), "el mensaje debe ofrecer WhatsApp");
+  exigir(!reg.tablas.some((t) => t.startsWith("orders") || t.startsWith("customers")), "tocó pedidos/clientes: " + reg.tablas.join(","));
+  exigir(reg.reserva === 0 && reg.tbk === 0 && reg.fetch === 0, "hubo reserva/cobro: " + JSON.stringify(reg));
+  exigir(r.headers.get("access-control-allow-origin") === "https://desarmaduriasaravia.cl", "falta CORS en el 409");
+});
+await caso("VENDER_MONTADAS=' FALSE ' (mayúsculas y espacios) también activa el modo consulta", async (pedir) => {
+  env = { ...BASE_ENV, VENDER_MONTADAS: " FALSE " }; productos = pieza("en_vehiculo");
+  const { j } = await pedir(cuerpo);
+  exigir(j.code === "pieza_montada", "respuesta " + JSON.stringify(j));
+});
+await caso("VENDER_MONTADAS=false + pieza desmontada: sigue el flujo normal hasta la reserva", async (pedir) => {
+  env = { ...BASE_ENV, VENDER_MONTADAS: "false" }; productos = pieza("desmontada");
+  const { j } = await pedir(cuerpo);
+  exigir(j.code !== "pieza_montada", "bloqueó una pieza desmontada");
+  exigir(reg.reserva === 1, "no llegó a la reserva: " + JSON.stringify(reg));
+});
+await caso("Sin VENDER_MONTADAS (como hoy): la pieza en_vehiculo se vende como siempre", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("en_vehiculo");
+  const { j } = await pedir(cuerpo);
+  exigir(j.code !== "pieza_montada", "bloqueó sin el secreto");
+  exigir(reg.reserva === 1, "no llegó a la reserva: " + JSON.stringify(reg));
+});
+await caso("VENDER_MONTADAS=true: no bloquea", async (pedir) => {
+  env = { ...BASE_ENV, VENDER_MONTADAS: "true" }; productos = pieza("en_vehiculo");
+  const { j } = await pedir(cuerpo);
+  exigir(j.code !== "pieza_montada" && reg.reserva === 1, "bloqueó con true");
+});
+await caso("Carrito mixto (desmontada + montada) con VENDER_MONTADAS=false: bloquea todo el pedido", async (pedir) => {
+  env = { ...BASE_ENV, VENDER_MONTADAS: "false" };
+  productos = [{ ...pieza("desmontada")[0], sku: "OK-1", id: 2 }, ...pieza("en_vehiculo")];
+  const { r, j } = await pedir({ ...cuerpo, items: [{ sku: "OK-1", quantity: 1 }, { sku: "TEST-1", quantity: 1 }] });
+  exigir(r.status === 409 && j.code === "pieza_montada" && j.sku === "TEST-1", "respuesta " + r.status + " " + JSON.stringify(j));
+  exigir(reg.reserva === 0 && !reg.tablas.some((t) => t.startsWith("orders")), "creó pedido o reserva");
+});
+
+console.log(`\n${ok} pruebas OK, ${fallos} fallidas`);
+process.exit(fallos ? 1 : 0);

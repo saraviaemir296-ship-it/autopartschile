@@ -23,3 +23,8 @@ Interruptor de Mercado Pago (SV-0002) y enlace antiguo de Netlify (SEC-01):
 
     node --experimental-strip-types supabase/functions/_tests/mp_interruptor_test.mjs supabase/functions/mp-create-preference/index.ts
     node supabase/functions/_tests/mp_legacy_netlify_test.mjs
+
+Piezas montadas (SV-0012): con el secreto `VENDER_MONTADAS=false`, Webpay y Mercado Pago rechazan con 409
+`pieza_montada` las piezas `en_vehiculo`, antes de crear el pedido o la reserva. Sin el secreto, nada cambia.
+
+    node --experimental-strip-types supabase/functions/_tests/montadas_test.mjs

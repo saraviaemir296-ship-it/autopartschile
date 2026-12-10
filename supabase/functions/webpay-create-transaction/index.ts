@@ -56,6 +56,14 @@ function normalizeDelivery(delivery: any) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// SV-0012: con el secreto VENDER_MONTADAS=false, las piezas que siguen montadas en el vehículo
+// (part_status = en_vehiculo) no se cobran en línea: el cliente consulta por WhatsApp y se confirma
+// el desmontaje antes de cobrar. Sin el secreto (o con otro valor) se venden como siempre.
+function montadasSoloConsulta(valor: string | undefined = Deno.env.get("VENDER_MONTADAS")): boolean {
+  return String(valor ?? "").trim().toLowerCase() === "false";
+}
+const MSG_MONTADA = "Esta pieza sigue montada en el vehículo: antes de cobrarle confirmamos el desmontaje y el plazo. Escríbanos por WhatsApp al +56 9 5381 7335 y se la dejamos lista.";
+
 // Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
 // autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
 const ALLOWED_ORIGINS = new Set([
@@ -116,7 +124,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const { data: products, error: prodErr } = await supabase
       .from("products")
-      .select("id, sku, name, price_sale, stock, is_active")
+      .select("id, sku, name, price_sale, stock, is_active, part_status")
       .in("sku", [...qtyBySku.keys()]);
     if (prodErr) throw prodErr;
 
@@ -128,6 +136,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       const p: any = bySku.get(sku);
       if (!p || p.is_active === false) return jsonRes({ error: `Producto no disponible: ${sku}` }, 400);
       if (isProd && sku.startsWith("QA-")) return jsonRes({ error: `Producto no disponible: ${sku}` }, 400);
+      if (p.part_status === "en_vehiculo" && montadasSoloConsulta()) return jsonRes({ error: MSG_MONTADA, code: "pieza_montada", sku }, 409);
       if (qty > 99) return jsonRes({ error: `Cantidad inválida: ${sku}` }, 400);
       if (typeof p.stock === "number" && p.stock < qty) return jsonRes({ error: `Sin stock suficiente: ${sku}` }, 400);
       if (ofertas.has(sku) && qty > 1) return jsonRes({ error: `La oferta aceptada vale para 1 unidad: ${sku}` }, 400);
