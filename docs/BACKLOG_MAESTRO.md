@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 02:18 UTC · activas 201 · archivadas 82
+> Actualizado: 2026-12-10 02:26 UTC · activas 201 · archivadas 83
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -67,15 +67,14 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0044 | mercadolibre | Publicar en Mercado Libre los repuestos listos (foto limpia + N° de parte + precio) | parcial | B | Publicar o descartar esas 15 piezas y destrabar las 67 que están en revisión. |  |
 | SV-0057 | mercadolibre | Publicar todas las piezas con foto en ML y en la cola de Facebook | parcial | B | Unificar con T20 y T84. |  |
 | SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v23; (2) recargar compatibilidades en las 12 con vehículo en catálogo, confirmando antes que existan físicamente; (3) pausar en ML las 22 del Audi A4/Alto 800 sin catálogo y venderlas por web/Facebook; (4) revisar foto y título de 29 publicaciones. | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
-| SV-0088 | inventario | Compresor A/C Ciaz $280.000: ficha, foto e imagen con diseño | parcial | A | Asociar a #2013 las imágenes que ya están en el repo. |  |
-| SV-0090 | inventario | Fichas Vitara (guardabarro, alzavidrio, tapabarro) + flujómetro Swift 1.3: fotos a la rama | parcial | A | Cargar las imágenes del repo en #2015 a #2019. |  |
+| SV-0088 | inventario | Compresor A/C Ciaz $280.000: ficha, foto e imagen con diseño | requiere_aprobacion | B | Emir aprueba asociar las 2 fotos a #2013 (dispara publicador_preparar, que solo deja tareas pendientes). | Escritura en products de producción: requiere aprobación explícita. |
+| SV-0090 | inventario | Fichas Vitara (guardabarro, alzavidrio, tapabarro) + flujómetro Swift 1.3: fotos a la rama | requiere_aprobacion | B | Emir aprueba asociar las fotos a #2015 a #2019. | Escritura en products de producción: requiere aprobación explícita. |
 | SV-0107 | marketing | Marketplace y grupos de Facebook: dejar publicaciones listas | parcial | B | Publicar lo aprobado (requiere el agente de Chrome o a una persona) o descartarlo. |  |
 | SV-0118 | meta_ads | Prompt anuncios Meta: portada PC=celular, despacho 40k, links, precios, píxel, textos, deploy | parcial | B | Emir entrega el ID del píxel; cargarlo y comprobar los eventos. |  |
 | SV-0119 | whatsapp | Configurar el agente de IA de WhatsApp (una sola configuración para los dos negocios) | parcial | B | Terminar la configuración única y reemplazar el documento viejo. |  |
 | SV-0121 | crm | Seguimiento de leads por canal (WhatsApp, Marketplace, Messenger, Instagram) | parcial | B | Terminar, desplegar (B) y reactivar el cron. |  |
 | SV-0123 | infra | Claves y trámites de Emir: Anthropic, verificación de Meta, secretos de Meta | parcial | B | Emir completa el trámite de Meta. |  |
 | SV-0146 | infra | Publicar el build con lista blanca (dist/) en Netlify | pendiente_despliegue | B | Desplegar junto con la limpieza P0 y revisar el primer deploy de Netlify (lista de archivos y enlaces). | Aprobación de Emir para desplegar. |
-| SV-0160 | web | Validar en producción los arreglos del 9-dic ya publicados | requiere_seguimiento | A | Repetir en producción las pruebas del informe (iPhone 13) sin pagar y anotar el resultado. |  |
 | SV-0161 | precios | Emir decide los 105 precios distintos entre páginas viejas y base | requiere_aprobacion | C | Entregar a Emir el CSV ordenado por diferencia en pesos. | Solo Emir cambia precios. |
 | SV-0164 | web | Publicar razón social, RUT y correo del vendedor | bloqueada | B | Pedir los tres datos a Emir y preparar el cambio en la rama. | Datos legales de Emir. |
 | SV-0169 | pagos | Mercado Pago: revisar el webhook en el panel y vencer órdenes pendientes | parcial | B | Preparar el proceso de vencimiento en la rama y pedir a Emir la revisión del panel. | Acceso de Emir al panel de Mercado Pago. |
@@ -171,6 +170,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0240 | web | Etiqueta de despacho 'desde $5.000' no calza con express de algunas comunas | requiere_seguimiento | B | Revisar tarifas por comuna en checkout y proponer texto correcto. | No tocar políticas comerciales sin aprobación. |
 | SV-0241 | meta_ads | Calcular costo máximo por venta según margen antes de escalar anuncios | requiere_aprobacion | B | Preguntar al dueño si quiere el cálculo y pedir márgenes por categoría. | Datos de margen del dueño; el repo es público. |
 | SV-0281 | web | Hallazgos R1-R10 de la revisión del 9-dic corregidos en la rama: validar al desplegar el PR #4 | pendiente_despliegue | B | Al aprobar el PR #4, verificar los 9 puntos en producción |  |
+| SV-0284 | web | Textos del buscador y del catálogo en usted | pendiente_despliegue | B | Se publica con el PR #4 cuando Emir apruebe el merge. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 
 ## P3
@@ -230,6 +230,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0160 | Validar en producción los arreglos del 9-dic ya publicados | validada_produccion | 2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200 |
 | SV-0131 | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | completada | 2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con "[avisar si llega]" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo. |
 | SV-0009 | Verificar que Netlify conserva acceso al repo si se hace privado (app de GitHub) | completada | 2026-12-10 2026-12-10 MCP de Netlify (solo lectura), deploy de producción 6b19ce85 (9-dic): branch main, commit_url en GitHub, manual_deploy=false, public_repo=true, deploy_source=api, has_source_zip=true; existen Deploy Previews del PR #4, así que el sitio está ligado al repo. El MCP no muestra el tipo de vínculo (app de GitHub, OAuth o deploy key), y eso es lo que decide si sigue funcionando al hacer privado el repo: no verificado. |
 | SV-0063 | Arreglar las 43 publicaciones de ML en revisión | duplicada | 2026-12-10 Hoy hay 67 publicaciones de ML en under_review; eran 43 cuando se creó la tarea. |
@@ -259,4 +260,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0106 | Carritos abandonados: diagnóstico con datos y recuperación | completada | 2026-12-10 Commit ce35ff9 en main. El cron recuperador-pagos está activo (cada 15 min). |
 | SV-0105 | Seguridad anti-robots sin bloquear a Google | validada_produccion | 2026-12-10 Commits 58f3bb8, 36a1365 y b741f26 en main. robots.txt en vivo usa User-agent: * y bloquea Bytespider, Diffbot y otros. |
 | SV-0104 | Arreglar Vehículos en desarme: sin duplicados ni fichas de modelo falsas | completada | 2026-12-10 Commits 10d4a09 y e65bc1b en main. /vehiculos-en-desarme responde 200. |
-| SV-0101 | Medición: GA4 y eventos de ecommerce, purchase solo con pago confirmado | completada | 2026-12-10 Commit 88300cc en main ("purchase solo con pago confirmado por el servidor"). |

@@ -1088,16 +1088,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commits f4372f1, 56f99a1 y 3b93bd8 en main con la imagen. En la base, #2013 está activo con precio 280.000, pero tiene 0 imágenes y no tiene promo."
+        "2026-12-10 Commits f4372f1, 56f99a1 y 3b93bd8 en main con la imagen. En la base, #2013 está activo con precio 280.000, pero tiene 0 imágenes y no tiene promo.",
+        "2026-12-10 2026-12-10 Fotos verificadas: están en el repo y el sitio responde 200. La ficha #2013 sigue con 0 fotos. Intenté escribirlas en la base de producción y el control de permisos lo rechazó. El UPDATE quedó preparado en un archivo privado, condicionado a que la ficha no tenga fotos. Observación: el pie de la imagen promo todavía dice autopartschile.cl."
       ],
       "criterio_aceptacion": "Tarea #65 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Asociar a #2013 las imágenes que ya están en el repo.",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T02:22:28.744Z",
+      "siguiente_accion": "Emir aprueba asociar las 2 fotos a #2013 (dispara publicador_preparar, que solo deja tareas pendientes).",
+      "bloqueos": "Escritura en products de producción: requiere aprobación explícita.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -1144,16 +1145,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
-      "nivel": "A",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Fotos en main (956c0f0). En la base, #2015 a #2019 están activos con precio pero con 0 imágenes y sin promo; la metadata dice fotos_pendientes_publicar."
+        "2026-12-10 Fotos en main (956c0f0). En la base, #2015 a #2019 están activos con precio pero con 0 imágenes y sin promo; la metadata dice fotos_pendientes_publicar.",
+        "2026-12-10 2026-12-10 Las 20 fotos de #2015 a #2019 están en el repo y en el sitio (200). Las 5 fichas siguen con 0 fotos. El UPDATE está preparado junto con el de SV-0088. Nota: #2015 es un amortiguador de Swift, no del Vitara, y las fichas #2016 a #2018 no tienen vehiculo_id."
       ],
       "criterio_aceptacion": "Tarea #67 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Cargar las imágenes del repo en #2015 a #2019.",
-      "bloqueos": "",
+      "actualizado": "2026-12-10T02:22:28.781Z",
+      "siguiente_accion": "Emir aprueba asociar las fotos a #2015 a #2019.",
+      "bloqueos": "Escritura en products de producción: requiere aprobación explícita.",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
@@ -2440,34 +2442,6 @@
       "verificado": true,
       "intentos": 0,
       "ids_relacionados": []
-    },
-    {
-      "id": "SV-0160",
-      "proyecto": "web",
-      "departamento": "tecnologia",
-      "titulo": "Validar en producción los arreglos del 9-dic ya publicados",
-      "descripcion": "Los arreglos de la transformación (precio y stock en vivo, checkout que revalida, /privacidad, textos sin 'garantía' en eléctricas, una sola nota de Google, buscador tolerante) ya están en main. Los informes dicen que los P0 se cierran solo al validarlos en producción, junto con el guardián horario.",
-      "origen": "docs/ramas/colas: doc:docs/BACKLOG_MAESTRO.md + doc:docs/informe_cierre_p0_causaraiz_9dic.md + doc:docs/informe_transformacion_9dic.md",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P1",
-      "impacto": "alto",
-      "estado": "requiere_seguimiento",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200"
-      ],
-      "criterio_aceptacion": "Prueba en el sitio vivo de cada arreglo (precio en vivo en una página de auto, carrito corregido, ficha eléctrica) y una corrida verde del guardián.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Repetir en producción las pruebas del informe (iPhone 13) sin pagar y anotar el resultado.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "CAT-01, F01, LEG-01, F02, CAT-06, SEO-03, SEO-04, F05, F08, PRIV-01, CAT-04"
-      ]
     },
     {
       "id": "SV-0161",
@@ -5420,7 +5394,29 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Textos del buscador y del catálogo en usted",
+      "descripcion": "El buscador mostraba al cliente frases en tú: Seguimos con tu, Elige tu auto, escríbenos, Crea tu cuenta.",
+      "origen": "validación en producción SV-0160",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "pendiente_despliegue",
+      "criterio_aceptacion": "En producción el buscador y el catálogo no muestran frases en tú.",
+      "siguiente_accion": "Se publica con el PR #4 cuando Emir apruebe el merge.",
+      "evidencia": [
+        "2026-12-10 Seis frases cambiadas a usted en js/apc-store.js y la versión de caché subida a v=20261210a en index, catálogo y fichas. Verificado con node --check, reglas del guardián OK y build OK."
+      ],
+      "id": "SV-0284",
+      "actualizado": "2026-12-10T02:26:04.567Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T02:18:08.505Z"
+  "actualizado": "2026-12-10T02:26:04.568Z"
 }

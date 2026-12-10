@@ -2301,7 +2301,37 @@
       "intentos": 0,
       "ids_relacionados": [],
       "archivada": "2026-12-10T02:06:23.445Z"
+    },
+    {
+      "id": "SV-0160",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Validar en producción los arreglos del 9-dic ya publicados",
+      "descripcion": "Los arreglos de la transformación (precio y stock en vivo, checkout que revalida, /privacidad, textos sin 'garantía' en eléctricas, una sola nota de Google, buscador tolerante) ya están en main. Los informes dicen que los P0 se cierran solo al validarlos en producción, junto con el guardián horario.",
+      "origen": "docs/ramas/colas: doc:docs/BACKLOG_MAESTRO.md + doc:docs/informe_cierre_p0_causaraiz_9dic.md + doc:docs/informe_transformacion_9dic.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200",
+        "2026-12-10 2026-12-10 Validado en producción con un iPhone 13 simulado (Playwright), sin pagar. (1) Página Celerio 2008: precio en vivo, Módulo ABS a $109.990 igual que la base; 55 tarjetas visibles y 5 no vendibles ocultas; 0 botones 'Pagar ahora' visibles; 0 precios en el JSON-LD. (2) Checkout con un carrito a precio viejo, 3 unidades de una pieza única y una pieza vendida: corrige el precio a $450.000, deja 1 unidad, quita la vendida y muestra el aviso. Webpay aparece primero. (3) Ficha del sensor ABS: 0 veces 'garantía' en el texto (solo aparece en la URL /garantias del pie) y dice 'probada antes de la entrega'. (4) /privacidad responde 200 y está enlazada desde el checkout. (5) Portada y /opiniones: una sola nota, 4,7, sin AggregateRating, sin Review, sin 'miles de clientes' y sin ipapi. (6) 'swfit' da 223 resultados y 'suzuky alto', 26. (7) Ficha con caché Durable hit, TTFB de 0,2 a 0,5 s. (8) Guardián programado en main: verde el 2026-12-09 17:56, pero solo hay 2 corridas programadas en total aunque el cron es por hora."
+      ],
+      "criterio_aceptacion": "Prueba en el sitio vivo de cada arreglo (precio en vivo en una página de auto, carrito corregido, ficha eléctrica) y una corrida verde del guardián.",
+      "actualizado": "2026-12-10T02:26:04.512Z",
+      "siguiente_accion": "Repetir en producción las pruebas del informe (iPhone 13) sin pagar y anotar el resultado.",
+      "bloqueos": "",
+      "resultado": "Los arreglos del 9-dic funcionan en producción. Riesgo menor: la ficha se cachea 10 min más 1 h stale, así que una pieza recién vendida puede verse hasta ~70 min; el checkout la quita igual. El guardián 'cada hora' en la práctica casi no corre (GitHub posterga los cron).",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "CAT-01, F01, LEG-01, F02, CAT-06, SEO-03, SEO-04, F05, F08, PRIV-01, CAT-04"
+      ],
+      "archivada": "2026-12-10T02:26:04.522Z"
     }
   ],
-  "actualizado": "2026-12-10T02:06:23.446Z"
+  "actualizado": "2026-12-10T02:26:04.524Z"
 }
