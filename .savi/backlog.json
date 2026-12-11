@@ -5567,7 +5567,32 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "marketing",
+      "titulo": "Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia",
+      "descripcion": "La skill describe la cabecera AutopartsChile | Desarmaduría Saravia con fila de marcas y el pie autopartschile.cl. El logo válido es el de Emir sin fila de marcas (img/logo/desarmaduria-saravia.svg) y el dominio desarmaduriasaravia.cl. Hay que dejar la skill con el logo, dominio, fuentes y el método de reemplazo por solo-dominio.",
+      "origen": "pedido de Emir: Ese es mi logo no hay otro (2026-12-10)",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "criterio_aceptacion": "La skill nombra solo el logo Desarmaduría Saravia sin marcas y desarmaduriasaravia.cl; no menciona AutopartsChile como cabecera.",
+      "siguiente_accion": "Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta.",
+      "bloqueos": "",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0290"
+      ],
+      "id": "SV-0291",
+      "estado": "pendiente",
+      "actualizado": "2026-12-10T14:06:40.706Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T12:35:56.532Z"
+  "actualizado": "2026-12-10T14:06:40.706Z"
 }
