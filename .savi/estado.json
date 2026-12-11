@@ -4,95 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-11T13:59:43.414Z",
+      "latido": "2026-12-11T14:16:04.750Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-11T13:59:43.414Z",
+      "latido": "2026-12-11T14:16:04.750Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-11T13:59:43.414Z",
+      "latido": "2026-12-11T14:16:04.750Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-11T13:59:43.414Z",
+      "latido": "2026-12-11T14:16:04.750Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-10T19:57:56.577Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "84143c4",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json",
-        "img/repuestos/alzavidrio-electrico-conductor-suzuki-new-vitara-2015-2023-promo.jpg",
-        "img/repuestos/amortiguador-completo-delantero-derecho-suzuki-swift-1-4-japones-promo.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-01-tres-cuartos-izquierdo.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-02-frontal.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-03-lateral-derecho.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-04-trasera.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-05-tablero.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-06-asiento-delantero.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-07-asiento-trasero.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-1-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-2-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-3-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-1-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-2-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-3-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-4-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-5-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/barra-estab-1-promo-e.jpg"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
-    },
-    {
-      "cuando": "2026-12-10T20:05:07.885Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "84143c4",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json",
-        "img/repuestos/alzavidrio-electrico-conductor-suzuki-new-vitara-2015-2023-promo.jpg",
-        "img/repuestos/amortiguador-completo-delantero-derecho-suzuki-swift-1-4-japones-promo.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-01-tres-cuartos-izquierdo.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-02-frontal.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-03-lateral-derecho.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-04-trasera.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-05-tablero.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-06-asiento-delantero.jpg",
-        "img/repuestos/audi-a4-gris/fb/audi-a4-20-tfsi-07-asiento-trasero.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-1-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-2-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/abs-3-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-1-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-2-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-3-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-4-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/amortiguador-5-promo-e.jpg",
-        "img/repuestos/ciaz-2018-plata/barra-estab-1-promo-e.jpg"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
-    },
     {
       "cuando": "2026-12-11T13:16:35.559Z",
       "evento": "inicio:resume",
@@ -381,6 +319,68 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-11T14:16:04.714Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "f37cdea",
+      "modificados": [
+        "img/repuestos/a800_3_900x1600.jpg",
+        "img/repuestos/a800_4_900x1600.jpg",
+        "img/repuestos/a800_6_900x1600.jpg",
+        "img/repuestos/a800_8_900x1600.jpg",
+        "img/repuestos/asiento-conductor-electrico-audi-a4-b7.jpg",
+        "img/repuestos/asiento-trasero-cuero-audi-a4-b7.jpg",
+        "img/repuestos/foco-portalon-izquierdo-hyundai-santa-fe-2010-2012-sfe0712-011-s1.jpg",
+        "img/repuestos/foco-trasero-izquierdo-hyundai-santa-fe-2010-2012-sfe0712-009-s1.jpg",
+        "img/repuestos/foco-trasero-izquierdo-peugeot-208-2015-2019.jpg",
+        "img/repuestos/frontal-completo-suzuki-alto-800-2014-2023-cortado-torres-amortiguador-s1.jpg",
+        "img/repuestos/frontal-tapa-radiador-suzuki-sx4-m16a-1-6-2006-2015-sx40515-097-s1.jpg",
+        "img/repuestos/guardabarro-plastico-delantero-izquierdo-suzuki-swift-2018-2023-72322--s1.jpg",
+        "img/repuestos/homocinetica-derecha-suzuki-swift-12-k12m-2012-2017-44101m74l01-s1.jpg",
+        "img/repuestos/juego-asientos-cuero-hyundai-santa-fe-2007-2012-sfe0712-005-s1.jpg",
+        "img/repuestos/k10f_10_900x1600.jpg",
+        "img/repuestos/k10f_1_900x1600.jpg",
+        "img/repuestos/k10f_3_900x1600.jpg",
+        "img/repuestos/k10f_4_900x1600.jpg",
+        "img/repuestos/k10f_6_900x1600.jpg",
+        "img/repuestos/k10f_8_900x1600.jpg"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
+    },
+    {
+      "cuando": "2026-12-11T14:25:14.959Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "f37cdea",
+      "modificados": [
+        ".savi/estado.json",
+        "img/repuestos/a800_3_900x1600.jpg",
+        "img/repuestos/a800_4_900x1600.jpg",
+        "img/repuestos/a800_6_900x1600.jpg",
+        "img/repuestos/a800_8_900x1600.jpg",
+        "img/repuestos/asiento-conductor-electrico-audi-a4-b7.jpg",
+        "img/repuestos/asiento-trasero-cuero-audi-a4-b7.jpg",
+        "img/repuestos/foco-portalon-izquierdo-hyundai-santa-fe-2010-2012-sfe0712-011-s1.jpg",
+        "img/repuestos/foco-trasero-izquierdo-hyundai-santa-fe-2010-2012-sfe0712-009-s1.jpg",
+        "img/repuestos/foco-trasero-izquierdo-peugeot-208-2015-2019.jpg",
+        "img/repuestos/frontal-completo-suzuki-alto-800-2014-2023-cortado-torres-amortiguador-s1.jpg",
+        "img/repuestos/frontal-tapa-radiador-suzuki-sx4-m16a-1-6-2006-2015-sx40515-097-s1.jpg",
+        "img/repuestos/guardabarro-plastico-delantero-izquierdo-suzuki-swift-2018-2023-72322--s1.jpg",
+        "img/repuestos/homocinetica-derecha-suzuki-swift-12-k12m-2012-2017-44101m74l01-s1.jpg",
+        "img/repuestos/juego-asientos-cuero-hyundai-santa-fe-2007-2012-sfe0712-005-s1.jpg",
+        "img/repuestos/k10f_10_900x1600.jpg",
+        "img/repuestos/k10f_1_900x1600.jpg",
+        "img/repuestos/k10f_3_900x1600.jpg",
+        "img/repuestos/k10f_4_900x1600.jpg",
+        "img/repuestos/k10f_6_900x1600.jpg"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209."
     }
   ],
   "siguiente_accion": {
@@ -389,5 +389,5 @@
     "cuando": "2026-12-10T12:35:56.539Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-11T14:07:12.920Z"
+  "actualizado": "2026-12-11T14:25:14.959Z"
 }
