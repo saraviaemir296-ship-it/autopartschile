@@ -211,20 +211,30 @@ async function dibujar(opts = {}) {
   if (oem) { ctx.font = `800 34px ${F}`; const t = 'N° DE PARTE OEM  ' + oem.toUpperCase(); const s = fit(ctx, t, W - 120, 34, 22); const tw = ctx.measureText(t).width; ctx.fillStyle = '#111'; rr(ctx, 40, y - 2, tw + 40, 58, 12); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t, 60, y + 38); y += 78; }
   else { ctx.fillStyle = RED; ctx.font = `800 28px ${F}`; ctx.fillText('FALTA N° DE PARTE (regla 1: no publicar sin número)', 40, y + 30); y += 60; }
   // compatibilidad
-  if (compat) { ctx.fillStyle = '#444'; ctx.font = `700 28px ${F}`; ctx.fillText('Compatible con:', 40, y + 26); ctx.fillStyle = '#111'; ctx.font = `600 28px ${F}`; const cl = wrap(ctx, compat, W - 300, 2); let yy = y + 26; for (const l of cl) { ctx.fillText(l, 262, yy); yy += 34; } y = Math.max(y + 60, yy + 6); }
+  if (compat) { ctx.fillStyle = '#444'; ctx.font = `700 28px ${F}`; ctx.fillText('Compatible con:', 40, y + 26); const cx = Math.max(262, 40 + Math.ceil(ctx.measureText('Compatible con:').width) + 14); ctx.fillStyle = '#111'; ctx.font = `600 28px ${F}`; const cl = wrap(ctx, compat, W - 40 - cx, 2); let yy = y + 26; for (const l of cl) { ctx.fillText(l, cx, yy); yy += 34; } y = Math.max(y + 60, yy + 6); }
   // franja inferior: auto de origen + precio
   const by = Math.max(y + 10, 1095);
   ctx.fillStyle = '#f7f7f7'; ctx.fillRect(0, by, W, H - by);
   ctx.fillStyle = RED; ctx.fillRect(0, by, W, 6);
   if (auto) drawContain(ctx, auto, 40, by + 22, 330, H - by - 44, false);
   else { ctx.fillStyle = '#ddd'; rr(ctx, 40, by + 22, 330, H - by - 44, 14); ctx.fill(); ctx.fillStyle = '#888'; ctx.font = `700 22px ${F}`; ctx.textAlign = 'center'; ctx.fillText('sin foto del auto', 205, by + (H - by) / 2); ctx.textAlign = 'left'; }
-  let ry = by + 56;
-  if (vehT) { ctx.fillStyle = '#333'; ctx.font = `700 27px ${F}`; for (const l of wrap(ctx, vehT, W - 440, 2)) { ctx.fillText(l, 400, ry); ry += 33; } }
-  if (showPrice) { ctx.fillStyle = RED; ctx.font = `900 72px ${F}`; ctx.fillText(clp(p.price_sale), 400, ry + 70); ry += 86; }
-  ctx.fillStyle = '#555'; ctx.font = `600 24px ${F}`;
+  // Columna derecha calculada para que el precio no se monte sobre la garantía y nada se corte a la derecha.
+  const colW = W - 440;
+  ctx.fillStyle = '#333'; ctx.font = `700 26px ${F}`;
+  const vl = vehT ? wrap(ctx, vehT, colW, 2) : [];
+  vl.forEach((l, i) => ctx.fillText(l, 400, by + 48 + i * 31));
+  const yv = vl.length ? by + 48 + (vl.length - 1) * 31 : by + 10;
   const gar = esElectrica(p.name) ? 'Pieza eléctrica: se prueba con video antes de entregar' : 'Garantía de funcionamiento 7 días';
-  ctx.fillText(gar, 400, Math.min(ry + 30, H - 70));
-  ctx.fillText('Retiro en La Pintana o despacho por Starken · Webpay, transferencia, Mercado Pago', 400, Math.min(ry + 62, H - 34));
+  const small = [gar, 'Retiro en La Pintana o despacho por Starken', 'Pago con Webpay, transferencia o Mercado Pago'];
+  let yp = yv;
+  if (showPrice) {
+    let ps = Math.min(72, Math.floor((H - 20 - yv - 48 - 27 * (small.length - 1)) / 0.74));
+    const txt = clp(p.price_sale); ctx.fillStyle = RED; ctx.font = `900 ${ps}px ${F}`;
+    while (ctx.measureText(txt).width > colW && ps > 40) { ps -= 2; ctx.font = `900 ${ps}px ${F}`; }
+    yp = yv + 14 + Math.round(0.74 * ps); ctx.fillText(txt, 400, yp);
+  }
+  ctx.fillStyle = '#555'; ctx.font = `600 22px ${F}`;
+  small.forEach((t, i) => ctx.fillText(t, 400, yp + 34 + 27 * i));
   return cv;
 }
 
