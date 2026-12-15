@@ -175,10 +175,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0294",
-    "texto": "Emir descarga cartolas MP/Santander sep-dic y carpeta tributaria SII a la carpeta; Claude concilia",
-    "cuando": "2026-12-15T01:45:19.449Z",
+    "tarea": "SV-0127",
+    "texto": "Emir indica cuál motor se vendió; marcar vendido",
+    "cuando": "2026-12-15T01:48:04.917Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T01:45:19.449Z"
+  "actualizado": "2026-12-15T01:48:04.917Z"
 }

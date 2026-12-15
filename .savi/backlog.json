@@ -1617,11 +1617,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 Consulta del 10-dic: #1107, #745, #904, #1986, #546, #560, #567, #640 y #642 siguen con is_active=true y stock>=1. No hay tarea entre las 103 ni en el backlog SAVI.",
-        "2026-12-10 SELECT agente_tareas: finanzas/marcar_vendida pendiente = 4, la más antigua 2026-12-01"
+        "2026-12-10 SELECT agente_tareas: finanzas/marcar_vendida pendiente = 4, la más antigua 2026-12-01",
+        "2026-12-15 2026-12-15 caja finance tx 256 (04-12): motor SX4 sin VVT vendido en $850.000 (pago BCI/Mach 600k a Santander + 250k a MP); #1107 y #699 siguen activos con stock 1"
       ],
       "criterio_aceptacion": "Cada pieza queda como vendida u oculta, o Emir confirma que está en bodega. Ninguna venta anotada en caja sigue visible en la web.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Presentarle a Emir la lista para que conteste sí o no por número y proponerle ocultar #1107 mientras tanto.",
+      "actualizado": "2026-12-15T01:48:04.912Z",
+      "siguiente_accion": "Emir indica cuál motor se vendió; marcar vendido",
       "bloqueos": "Respuesta de Emir.",
       "resultado": "",
       "verificado": true,
@@ -5655,5 +5656,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T01:45:19.482Z"
+  "actualizado": "2026-12-15T01:48:04.912Z"
 }
