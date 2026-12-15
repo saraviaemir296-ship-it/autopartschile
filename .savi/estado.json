@@ -341,10 +341,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0132",
-    "texto": "Retomar cuando Emir responda SV-0303.",
-    "cuando": "2026-12-15T20:55:14.401Z",
+    "tarea": "SV-0192",
+    "texto": "Tras el merge (B): medir TTFB de 3 fichas con curl en producción; criterio < 600 ms.",
+    "cuando": "2026-12-15T21:02:58.112Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T21:01:43.084Z"
+  "actualizado": "2026-12-15T21:02:58.112Z"
 }

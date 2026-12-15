@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 20:54 UTC · activas 214 · archivadas 88
+> Actualizado: 2026-12-15 21:02 UTC · activas 214 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -153,7 +153,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0102 | web | Embudo real: tráfico, búsquedas, vistas de ficha y llegada al checkout | bloqueada | A | Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo |  |
 | SV-0122 | marketing | Agente de redes: videos e historias que se publican solos | parcial | B | Terminar la publicación automática; publicar en redes requiere aprobación. |  |
 | SV-0124 | finanzas | Boleta y factura electrónica al SII conectada al sistema | pendiente | B | Elegir proveedor de DTE y que Emir lo apruebe (cambio financiero). |  |
-| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | parcial | A | Espera la decisión de Emir en SV-0303 (consolidar con 301 hacia /vehiculo o generar tarjetas). Si consolida: preparar el mapa página->slug, las reglas 301 y el sitemap en la rama. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
+| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | bloqueada | A | Retomar cuando Emir responda SV-0303. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
 | SV-0150 | meta_ads | Revisar e integrar los anuncios Meta 5 a 11 de otra sesión | requiere_aprobacion | B | Coordinar con la sesión de anuncios antes de unir; decidir si los MP4 de ~8 MB van al repo. | Decisión de Emir sobre los anuncios; la rama sigue en uso. |
 | SV-0178 | seguridad | Restringir la lectura anónima de productos inactivos y borrados | pendiente | B | Revisar qué lecturas usan inactivos y preparar la migración. | Aprobación de Emir para aplicar. |
 | SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente_despliegue | A | Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue | Desplegar requiere aprobación. |
@@ -167,7 +167,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0189 | seo | Sitemap con lastmod real | pendiente_despliegue | B | Tras el despliegue aprobado, reenviar sitemaps en Search Console. | Desplegar requiere aprobación de Emir. |
 | SV-0190 | logistica | Empresas de envío contradictorias en fichas y páginas | pendiente | B | Confirmar con Emir la lista y revisar repuesto.js. | Lista vigente de Emir. |
 | SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | probada | A | Validar en producción con Lighthouse/PageSpeed tras el merge del PR #4 (nivel B). |  |
-| SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente | A | Reducir campos del JSON y paralelizar consultas en la rama. |  |
+| SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente_despliegue | A | Tras el merge (B): medir TTFB de 3 fichas con curl en producción; criterio < 600 ms. |  |
 | SV-0193 | web | Imágenes pesadas en vehículos en desarme y miniaturas | pendiente | A | Medir y aplicar srcset/miniaturas en la rama. |  |
 | SV-0195 | web | Botones táctiles bajo 44 px y validación visible del checkout | pendiente | A | Aplicar CSS y validación propia en la rama; probar en iPhone 13 simulado. |  |
 | SV-0198 | inventario | Fichas de piezas usadas que dicen 'nuevo' | pendiente | B | Preguntar a Emir el estado real y corregir la descripción con su aprobación. | Confirmación de Emir. |
