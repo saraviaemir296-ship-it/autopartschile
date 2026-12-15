@@ -356,10 +356,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0193",
-    "texto": "Tras merge: medir Lighthouse en producción. Opcional: revisar tamaño de miniaturas en portada, catálogo y ficha.",
-    "cuando": "2026-12-15T21:08:17.219Z",
+    "tarea": "SV-0195",
+    "texto": "Tras el merge (B): probar en un iPhone real el checkout completo hasta la pantalla de Webpay sin pagar.",
+    "cuando": "2026-12-15T21:22:03.877Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T21:22:00.386Z"
+  "actualizado": "2026-12-15T21:22:03.878Z"
 }

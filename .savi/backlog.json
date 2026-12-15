@@ -3305,15 +3305,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 checkout.html sin novalidate; selectores .rs-buy/.apc-qty-btn/.rcard-pay sin min-height:44px"
+        "2026-12-10 checkout.html sin novalidate; selectores .rs-buy/.apc-qty-btn/.rcard-pay sin min-height:44px",
+        "2026-12-15 commit 58e5bf5 · iPhone 13 simulado: controles bajo 44 px antes/después — catálogo 38→0, ficha 14→0, checkout 20→0, carrito 4→0 (scripts/pruebas/objetivos-tactiles.js) · checkout-validacion.js 10/10: novalidate, foco y scroll al primer error, aviso visible en 'Elija cómo desea recibirlo', aviso en la casilla de condiciones, radios 20 px · CLS catálogo móvil 0,002 / PC 0,016 · guardián OK, SAVI 20/20, conciliar 11/11, buscador 15/15 · revisado visualmente en móvil y PC"
       ],
       "criterio_aceptacion": "Todos los controles del embudo miden ≥ 44 px y el checkout marca el primer error.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Aplicar CSS y validación propia en la rama; probar en iPhone 13 simulado.",
+      "actualizado": "2026-12-15T21:22:03.871Z",
+      "siguiente_accion": "Tras el merge (B): probar en un iPhone real el checkout completo hasta la pantalla de Webpay sin pagar.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5774,5 +5775,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T21:08:17.215Z"
+  "actualizado": "2026-12-15T21:22:03.873Z"
 }

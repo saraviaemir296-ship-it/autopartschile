@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 21:08 UTC · activas 214 · archivadas 88
+> Actualizado: 2026-12-15 21:22 UTC · activas 214 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -169,7 +169,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | probada | A | Validar en producción con Lighthouse/PageSpeed tras el merge del PR #4 (nivel B). |  |
 | SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente_despliegue | A | Tras el merge (B): medir TTFB de 3 fichas con curl en producción; criterio < 600 ms. |  |
 | SV-0193 | web | Imágenes pesadas en vehículos en desarme y miniaturas | probada | A | Tras merge: medir Lighthouse en producción. Opcional: revisar tamaño de miniaturas en portada, catálogo y ficha. |  |
-| SV-0195 | web | Botones táctiles bajo 44 px y validación visible del checkout | pendiente | A | Aplicar CSS y validación propia en la rama; probar en iPhone 13 simulado. |  |
+| SV-0195 | web | Botones táctiles bajo 44 px y validación visible del checkout | probada | A | Tras el merge (B): probar en un iPhone real el checkout completo hasta la pantalla de Webpay sin pagar. |  |
 | SV-0198 | inventario | Fichas de piezas usadas que dicen 'nuevo' | pendiente | B | Preguntar a Emir el estado real y corregir la descripción con su aprobación. | Confirmación de Emir. |
 | SV-0208 | marketing | Reputación: protocolo de reseñas y respuesta a la reseña negativa | pendiente | C | Redactar el protocolo y un borrador de respuesta para Emir. | Respuestas públicas las aprueba Emir; clave de Places. |
 | SV-0209 | seo | Directorios que aún apuntan a AutopartsChile | pendiente | B | Listar los directorios y preparar los textos para que Emir los actualice. | Acceso de Emir a cada directorio. |
