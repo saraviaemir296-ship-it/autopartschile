@@ -23,6 +23,8 @@ gtag('config', 'G-TXKXWQCTZ1');
 .desarme-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.09);transition:transform .2s,box-shadow .2s;}
 .desarme-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.14);}
 .dcard-img-wrap img{width:100%;height:190px;object-fit:cover;display:block;}
+/* SV-0193: mientras llegan los autos de la base la grilla queda oculta y reserva una pantalla, para que las tarjetas no salten al insertarse arriba. */
+.desarmes-grid.dg-cargando{visibility:hidden;min-height:100vh;min-height:100svh}
 .dcard-info{padding:.85rem 1rem 1rem;}
 .dcard-info h3{font-size:.92rem;font-weight:700;margin:0 0 .2rem;line-height:1.3;color:#111;}
 .dcard-year{font-size:.78rem;color:#888;display:block;margin-bottom:.7rem;}
@@ -57,35 +59,7 @@ a.dcard-img-wrap{display:block}
 <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Inicio</a> › Vehículos en Desarme</div><h1>Vehículos en Desarme</h1><p class="hero-desc">Catálogo completo y actualizado de vehículos que tenemos actualmente en desarme. Compre su repuesto online seguro: consulte disponibilidad de la pieza que necesita por WhatsApp antes de pagar.</p></div></section>
 <section class="page-content"><div class="container">
 <div class="desarmes-grid" id="desarmesGrid">
-
-<div class="desarme-card">
-<div class="dcard-img-wrap"><img src="/img/repuestos/swift-k14b-plata/card-t.webp" onerror="this.onerror=null;this.src='/img/repuestos/swift-k14b-plata/card.jpg'" alt="Suzuki Swift 1.4 K14B plata en desarme" loading="lazy" width="320" height="330" decoding="async"></div>
-<div class="dcard-info">
-<h3>Suzuki Swift 1.4 K14B 2011-2018</h3>
-<span class="dcard-year">En desarme · hatchback plata</span>
-<a href="https://wa.me/56953817335?text=Hola%2C%20busco%20repuesto%20de%20Suzuki%20Swift%201.4%20K14B" class="dcard-btn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar piezas</a>
-<a href="/repuestos-suzuki-swift-14-k14b-plata" class="dcard-btn2">Ver repuestos disponibles &rarr;</a>
-</div>
-</div>
-<div class="desarme-card">
-<div class="dcard-img-wrap"><img src="/img/repuestos/tracker-2019-blanco/card-t.webp" onerror="this.onerror=null;this.src='/img/repuestos/tracker-2019-blanco/card.jpg'" alt="Chevrolet Tracker 1.8 2019 blanco en desarme" loading="lazy" width="320" height="330" decoding="async"></div>
-<div class="dcard-info">
-<h3>Chevrolet Tracker 1.8 2019 4x2</h3>
-<span class="dcard-year">En desarme · mecánico 5 velocidades</span>
-<a href="https://wa.me/56953817335?text=Hola%2C%20busco%20repuesto%20de%20Chevrolet%20Tracker%201.8%202019" class="dcard-btn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar piezas</a>
-<a href="/repuestos-chevrolet-tracker-18-2019-4x2" class="dcard-btn2">Ver repuestos disponibles &rarr;</a>
-</div>
-</div>
-
-<div class="desarme-card">
-<div class="dcard-img-wrap"><img src="/img/repuestos/sx4-hb-rojo/card-t.webp" onerror="this.onerror=null;this.src='/img/repuestos/sx4-hb-rojo/card.jpg'" alt="Suzuki SX4 hatchback 1.6 sin VVT rojo en desarme" loading="lazy" width="320" height="330" decoding="async"></div>
-<div class="dcard-info">
-<h3>Suzuki SX4 Hatchback 1.6 sin VVT</h3>
-<span class="dcard-year">En desarme · motor andando</span>
-<a href="https://wa.me/56953817335?text=Hola%2C%20busco%20repuesto%20de%20Suzuki%20SX4%20hatchback%201.6%20sin%20VVT" class="dcard-btn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar piezas</a>
-<a href="/repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt" class="dcard-btn2">Ver repuestos disponibles &rarr;</a>
-</div>
-</div>
+<script>document.getElementById('desarmesGrid').className+=' dg-cargando';</script>
 
 <div class="desarme-card">
 <div class="dcard-img-wrap"><img src="/img/portadas/suzuki-vitara-16-2019-azul-t.webp" onerror="this.onerror=null;this.src='/img/portadas/suzuki-vitara-16-2019-azul.jpg?v=20261124'" alt="Suzuki Vitara 1.6 azul en desarme, vista frontal con daño" loading="lazy" width="320" height="330" decoding="async"></div>
@@ -554,7 +528,10 @@ function tarjeta(v){
   var card = el('div', 'desarme-card');
   card.setAttribute('data-slug', v.slug);
   var wrap = el('a', 'dcard-img-wrap'); wrap.href = href;
-  var img = el('img'); img.src = v.images[0]; img.alt = title + ' en desarme'; img.loading = 'lazy'; img.width = 320; img.height = 330;
+  // Miniatura de 480 px (scripts/miniaturas.py) en vez del JPG original; si falta, se usa el original.
+  var orig = v.images[0], mt = /^((?:https:\/\/(?:www\.)?(?:desarmaduriasaravia|autopartschile)\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i.exec(orig);
+  var img = el('img'); img.alt = title + ' en desarme'; img.loading = 'lazy'; img.decoding = 'async'; img.width = 320; img.height = 330;
+  if(mt){ img.onerror = function(){ img.onerror = null; img.src = orig; }; img.src = mt[1] + '-t.webp'; } else img.src = orig;
   wrap.appendChild(img);
   var info = el('div', 'dcard-info');
   if(v._d <= DIAS_NUEVO) info.appendChild(el('span', 'dcard-new', v._d <= 0 ? 'Nuevo · ingresó hoy' : v._d === 1 ? 'Nuevo · ingresó ayer' : 'Nuevo · hace ' + v._d + ' días'));
@@ -573,6 +550,8 @@ function tarjeta(v){
 function loadDynamicVehicles(){
   var grid = document.getElementById('desarmesGrid');
   if(!grid) return;
+  function mostrar(){ grid.className = grid.className.replace(/\s*dg-cargando/g, ''); }
+  setTimeout(mostrar, 4000);
   fetch(API, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
     .then(function(r){ return r.ok ? r.json() : []; })
     .then(function(rows){
@@ -588,7 +567,7 @@ function loadDynamicVehicles(){
       var frag = document.createDocumentFragment();
       list.forEach(function(v){ frag.appendChild(tarjeta(v)); });
       grid.insertBefore(frag, grid.firstChild);
-    }).catch(function(){});
+    }).catch(function(){}).then(mostrar);
 }
 loadDynamicVehicles();
 })();
