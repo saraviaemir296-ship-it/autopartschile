@@ -3010,15 +3010,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 grep: js/apc-store.js:237,564,635,637,653; index.html:212; cart.js:192,210; catalogo.html:99; SELECT aprox. 653 descripciones con tuteo"
+        "2026-12-10 grep: js/apc-store.js:237,564,635,637,653; index.html:212; cart.js:192,210; catalogo.html:99; SELECT aprox. 653 descripciones con tuteo",
+        "2026-12-15 commit 0a28774: 71 páginas + JS público + ficha del servidor en usted; guardián regla 6 (0 'tú' inequívoco, 347 archivos OK); JSON-LD válido; build OK; Playwright 9 páginas sin errores JS, carrito 'Su carrito'. Base (997 descripciones activas) separada en tarea B."
       ],
       "criterio_aceptacion": "0 textos en tú en el embudo y la base normalizada con script revisado.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Cambiar los textos del código en la rama; preparar el script de la base para aprobación.",
+      "actualizado": "2026-12-15T19:46:18.465Z",
+      "siguiente_accion": "Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación.",
       "bloqueos": "Escribir en la base requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -5715,7 +5716,31 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-15"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Normalizar a usted las descripciones de repuestos en la base",
+      "descripcion": "997 fichas activas (1630 en total) tienen descripciones en tú. Hoy se muestran en usted solo por la transformación al vuelo de la ficha del servidor; el catálogo, los feeds y Mercado Libre leen el texto original. Preparar el script con vista previa por lote y aplicarlo con aprobación.",
+      "origen": "SV-0185",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "criterio_aceptacion": "0 descripciones activas en tú, revisadas por muestra antes de escribir.",
+      "siguiente_accion": "Emir aprueba escribir en products.description; antes, vista previa de 20 al azar.",
+      "bloqueos": "Escribir textos comerciales en la base requiere aprobación de Emir.",
+      "ids_relacionados": [
+        "SV-0185"
+      ],
+      "id": "SV-0302",
+      "actualizado": "2026-12-15T19:46:18.432Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T19:16:24.353Z"
+  "actualizado": "2026-12-15T19:46:18.465Z"
 }

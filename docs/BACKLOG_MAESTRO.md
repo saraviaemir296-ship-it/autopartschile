@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 19:16 UTC · activas 212 · archivadas 88
+> Actualizado: 2026-12-15 19:46 UTC · activas 213 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -160,7 +160,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0181 | meta_ads | Píxel de Meta apagado | bloqueada | B | Pedir a Emir el ID del píxel y pegarlo en la rama. | Emir crea el píxel. |
 | SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | pendiente | A | Implementar en la rama con pruebas de búsqueda. | Desplegar requiere aprobación. |
 | SV-0184 | web | La portada nombra marcas sin piezas y los enlaces de marca no filtran | parcial | A | Generar la lista de marcas desde la base en la rama. |  |
-| SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | parcial | A | Cambiar los textos del código en la rama; preparar el script de la base para aprobación. | Escribir en la base requiere aprobación. |
+| SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | probada | A | Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación. | Escribir en la base requiere aprobación. |
 | SV-0186 | seo | URLs .html duplicadas: la redirección /*.html no funciona | pendiente_despliegue | B | Desplegar con aprobación de Emir y repetir los curl en producción. | Desplegar a producción requiere aprobación de Emir. |
 | SV-0187 | seo | Páginas indexables sin contenido: /vehiculo sin slug y producto.html | pendiente_despliegue | B | Desplegar con aprobación y verificar en producción. | Desplegar requiere aprobación de Emir. |
 | SV-0188 | seo | JSON-LD de fichas: tarifa de envío y política de devolución mecánica | pendiente | B | Preguntar a Emir la política y preparar el cambio. | Decisión de Emir sobre devolución. |
@@ -181,6 +181,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0284 | web | Textos del buscador y del catálogo en usted | pendiente_despliegue | B | Se publica con el PR #4 cuando Emir apruebe el merge. |  |
 | SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | probada | A | Despliegue con PR #4 (nivel B). Opcional: rehacer a mano las 15 restantes. |  |
 | SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | pendiente | A | Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta. |  |
+| SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 
 ## P3
