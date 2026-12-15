@@ -958,15 +958,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "implementada_sin_pruebas",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit 698cb7e en main y prospecto_anotar existe, pero prospectos tiene 0 filas: la prueba que menciona el título no dejó rastro."
+        "2026-12-10 Commit 698cb7e en main y prospecto_anotar existe, pero prospectos tiene 0 filas: la prueba que menciona el título no dejó rastro.",
+        "2026-12-15 La prueba pide un taller real; registrar uno ficticio en producción sería inventar datos."
       ],
       "criterio_aceptacion": "Tarea #61 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Registrar un taller real y comprobar que aparece.",
+      "actualizado": "2026-12-15T22:20:34.000Z",
+      "siguiente_accion": "Que Emir o un empleado anote el primer taller real en Hoy y se verifica que aparece.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -3806,15 +3807,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 netlify/functions/repuesto.js:336 buyNow envía begin_checkout"
+        "2026-12-10 netlify/functions/repuesto.js:336 buyNow envía begin_checkout",
+        "2026-12-15 commit f64202e · eventos-embudo 7/7 (código anterior 5 fallas: 0 add_to_cart, begin_checkout x2 y x3 al recargar) · checkout-validacion OK · csp-pago OK · guardian OK 358 · SAVI 20/20"
       ],
       "criterio_aceptacion": "Una sola begin_checkout por sesión y add_to_cart al comprar ahora.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Ajustar en la rama.",
+      "actualizado": "2026-12-15T22:57:58.234Z",
+      "siguiente_accion": "Tras el merge (B): en GA4 Tiempo real, comprar ahora → ver 1 add_to_cart y 1 begin_checkout.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5751,5 +5753,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T22:20:21.677Z"
+  "actualizado": "2026-12-15T22:57:58.235Z"
 }

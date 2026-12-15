@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 22:20 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-15 22:57 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -218,7 +218,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0212 | logistica | Integraciones de couriers (Chilexpress, Starken Pro) | bloqueada | B | Recordar a Emir pedir las claves. | Claves de couriers. |
 | SV-0213 | web | Fotos y datos de Emir para la portada (autos faltantes, Jeep, Visa) | bloqueada | B | Recordar a Emir los tres pendientes. | Material de Emir. |
 | SV-0052 | inventario | Bomba de aceite sin VVT Aerio/SX4 (#453): N° de parte, recorte, autos compatibles en PNG, promo | requiere_aprobacion | A | Emir manda foto de cerca del número fundido o de la etiqueta de la tapa; entonces cargar oem_number. |  |
-| SV-0084 | crm | Hoy: anotar talleres y clientes traídos (prueba con hora del sistema) | implementada_sin_pruebas | A | Registrar un taller real y comprobar que aparece. |  |
+| SV-0084 | crm | Hoy: anotar talleres y clientes traídos (prueba con hora del sistema) | requiere_aprobacion | A | Que Emir o un empleado anote el primer taller real en Hoy y se verifica que aparece. |  |
 | SV-0095 | web | ESTACIONADO (vuelve con 1.000 visitas/mes): Mi Garaje y prompt maestro fase 3 | bloqueada | A | Retomar cuando el tráfico llegue a 1.000 visitas al mes. |  |
 | SV-0115 | web | Asistente IA en el sitio web | pendiente | A | Decidir si se hace, sabiendo que la web casi no tiene tráfico (23 búsquedas en 30 días al 8-dic). |  |
 | SV-0116 | logistica | MCP / integración con Starken, Blue Express, Chilexpress | parcial | B | Pedir credenciales de las APIs de envío o descartar la tarea. |  |
@@ -226,7 +226,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0180 | seguridad | Retirar la función heredada create-mp-preference y páginas huérfanas | parcial | A | Falta: pasar /pago-confirmado.html a usted o retirarlo, y quitar MP_ACCESS_TOKEN de Netlify si ya no se usa (B). Despliegue junto con el PR #4. | Desplegar requiere aprobación. |
 | SV-0194 | web | Caché y archivos estáticos: cart.js sin versión, favicon pesado, CSS bloqueante | pendiente | A | Aplicar en la rama y revisar cabeceras con curl. |  |
 | SV-0211 | savi | Manual de marca, sistema SAVI y roadmap del ecosistema | pendiente | B | Esperar a que avancen los puntos 1 a 9 del plan. | Autorización de Emir; la competencia requiere red permitida. |
-| SV-0216 | web | Analítica: begin_checkout duplicado y sin add_to_cart en 'Comprar ahora' | pendiente | A | Ajustar en la rama. |  |
+| SV-0216 | web | Analítica: begin_checkout duplicado y sin add_to_cart en 'Comprar ahora' | probada | A | Tras el merge (B): en GA4 Tiempo real, comprar ahora → ver 1 add_to_cart y 1 begin_checkout. |  |
 | SV-0217 | web | Vehículo completo listado entre los repuestos | pendiente | A | Ajustar en la rama. |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
 | SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | pendiente | A | Agregar en la rama. |  |
