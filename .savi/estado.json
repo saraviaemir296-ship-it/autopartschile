@@ -4,108 +4,47 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T18:54:24.066Z",
+      "latido": "2026-12-15T19:33:40.866Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T18:54:24.066Z",
+      "latido": "2026-12-15T19:33:40.866Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T18:54:24.066Z",
+      "latido": "2026-12-15T19:33:40.866Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T18:54:24.066Z",
+      "latido": "2026-12-15T19:33:40.866Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0179": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T18:46:53.541Z",
-      "latido": "2026-12-15T18:54:24.066Z",
+      "latido": "2026-12-15T19:33:40.866Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0185": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:17:57.544Z",
+      "latido": "2026-12-15T19:33:40.866Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T17:09:21.709Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f97bf45",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T17:10:25.090Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f97bf45",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T17:14:52.554Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f97bf45",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T17:36:19.817Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f97bf45",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T17:55:55.450Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f0d2280",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T17:57:01.793Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f0d2280",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
     {
       "cuando": "2026-12-15T18:01:55.701Z",
       "evento": "fin:other",
@@ -183,13 +122,121 @@
       ],
       "tarea": "SV-0019",
       "nota": "Hacer un informe por agente con tareas, errores y uso de IA."
+    },
+    {
+      "cuando": "2026-12-15T19:16:43.498Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c0a0be3",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T19:17:54.153Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c0a0be3",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T19:28:21.617Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c0a0be3",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "cart.js",
+        "catalogo.html",
+        "checkout.html",
+        "checkout.js",
+        "como-comprar.html",
+        "cotizacion.html",
+        "cuenta.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "index.html",
+        "js/apc-cuenta.js",
+        "js/apc-oferta.js",
+        "js/apc-pagos.js",
+        "js/apc-store.js",
+        "js/apc-tarjeta.js",
+        "metodos-de-pago.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T19:28:46.147Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c0a0be3",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "cart.js",
+        "catalogo.html",
+        "checkout.html",
+        "checkout.js",
+        "como-comprar.html",
+        "cotizacion.html",
+        "cuenta.html",
+        "desarmaduria-santiago.html",
+        "envios.html",
+        "faq.html",
+        "garantias.html",
+        "index.html",
+        "js/apc-cuenta.js",
+        "js/apc-oferta.js",
+        "js/apc-pagos.js",
+        "js/apc-store.js",
+        "js/apc-tarjeta.js",
+        "metodos-de-pago.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T19:33:40.864Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0a28774",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T19:46:13.115Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0a28774",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0179",
-    "texto": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue",
-    "cuando": "2026-12-15T19:16:24.358Z",
+    "tarea": "SV-0185",
+    "texto": "Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación.",
+    "cuando": "2026-12-15T19:46:18.470Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T19:16:24.358Z"
+  "actualizado": "2026-12-15T19:46:18.470Z"
 }
