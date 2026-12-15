@@ -4,117 +4,96 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0179": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T18:46:53.541Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0185": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:17:57.544Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0183": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:48:11.654Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.065Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0184": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:53:20.332Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.066Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0191": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:57:13.989Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.066Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0192": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T20:55:22.671Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.066Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0193": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T21:03:04.116Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.066Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0195": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T21:08:36.091Z",
-      "latido": "2026-12-15T21:27:56.538Z",
+      "latido": "2026-12-15T21:38:52.066Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0221": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T21:29:58.291Z",
+      "latido": "2026-12-15T21:38:52.066Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T20:03:01.384Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "5a0f8b9",
-      "modificados": [
-        ".savi/estado.json",
-        "index.html",
-        "styles.css"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Sale a producción con el merge del PR #4."
-    },
-    {
-      "cuando": "2026-12-15T20:04:06.792Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "5a0f8b9",
-      "modificados": [
-        ".savi/estado.json",
-        "index.html",
-        "styles.css"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Sale a producción con el merge del PR #4."
-    },
     {
       "cuando": "2026-12-15T20:17:13.047Z",
       "evento": "fin:other",
@@ -355,6 +334,54 @@
       ],
       "tarea": "SV-0019",
       "nota": "Tras el merge (B): probar en un iPhone real el checkout completo hasta la pantalla de Webpay sin pagar."
+    },
+    {
+      "cuando": "2026-12-15T21:38:52.064Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c738684",
+      "modificados": [
+        ".savi/estado.json",
+        "checkout.html",
+        "netlify.toml",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "scripts/guardian/rules.js",
+        "js/checkout-pagina.js",
+        "js/pagina-segura.js",
+        "js/pago-confirmado.js",
+        "js/pago-resultado.js",
+        "scripts/pruebas/csp-pago.js"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto."
+    },
+    {
+      "cuando": "2026-12-15T22:13:40.182Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c738684",
+      "modificados": [
+        ".savi/estado.json",
+        "checkout.html",
+        "netlify.toml",
+        "pago-confirmado.html",
+        "pago-exitoso.html",
+        "pago-fallido.html",
+        "pago-pendiente.html",
+        "scripts/guardian/rules.js",
+        "js/checkout-pagina.js",
+        "js/pagina-segura.js",
+        "js/pago-confirmado.js",
+        "js/pago-resultado.js",
+        "scripts/pruebas/csp-pago.js"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto."
     }
   ],
   "siguiente_accion": {
@@ -363,5 +390,5 @@
     "cuando": "2026-12-15T21:29:36.753Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T21:29:36.753Z"
+  "actualizado": "2026-12-15T22:13:40.182Z"
 }

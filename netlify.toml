@@ -630,6 +630,25 @@
     # remarketing en Google Ads.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://zlyforhywunqhitrdreo.supabase.co https://ipapi.co https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://region1.google-analytics.com https://www.google.com https://stats.g.doubleclick.net; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://zlyforhywunqhitrdreo.supabase.co https://www.google.com https://www.google.cl; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://webpay3gint.transbank.cl https://webpay3g.transbank.cl"
 
+# SV-0221: checkout y páginas de resultado de pago sin 'unsafe-inline' en script-src (lo demás igual
+# que la CSP global). Sus scripts viven en /js (pagina-segura.js, checkout-pagina.js, pago-*.js), sin
+# <script> ni onclick en línea. Netlify reemplaza solo esta cabecera; las demás vienen de "/*".
+# Antes de agregar un script en línea a estas páginas, muévalo a /js o la CSP lo bloqueará.
+[[headers]]
+  for = "/checkout"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://zlyforhywunqhitrdreo.supabase.co https://ipapi.co https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://region1.google-analytics.com https://www.google.com https://stats.g.doubleclick.net; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://zlyforhywunqhitrdreo.supabase.co https://www.google.com https://www.google.cl; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://webpay3gint.transbank.cl https://webpay3g.transbank.cl"
+
+[[headers]]
+  for = "/checkout.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://zlyforhywunqhitrdreo.supabase.co https://ipapi.co https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://region1.google-analytics.com https://www.google.com https://stats.g.doubleclick.net; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://zlyforhywunqhitrdreo.supabase.co https://www.google.com https://www.google.cl; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://webpay3gint.transbank.cl https://webpay3g.transbank.cl"
+
+[[headers]]
+  for = "/pago-*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://zlyforhywunqhitrdreo.supabase.co https://ipapi.co https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://region1.google-analytics.com https://www.google.com https://stats.g.doubleclick.net; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://zlyforhywunqhitrdreo.supabase.co https://www.google.com https://www.google.cl; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://webpay3gint.transbank.cl https://webpay3g.transbank.cl"
+
 # CSP propia para /admin/: el cliente de Supabase se sirve desde el propio sitio
 # (js/vendor/supabase.js, versión fija); ya no se permite esm.sh. Solo aplica bajo /admin/*. Además nunca se
 # indexa (X-Robots-Tag + robots.txt), y el propio backend (RLS + Supabase Auth)

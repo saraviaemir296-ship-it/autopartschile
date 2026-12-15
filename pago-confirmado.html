@@ -17,16 +17,11 @@
 .pago-sku{display:inline-block;background:#fff;border-radius:6px;padding:.3rem .7rem;font-size:.85rem;color:#555;margin-bottom:1rem;border:1px solid #ddd;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-TXKXWQCTZ1');
-</script>
+<script src="/js/pagina-segura.js?v=20261215a"></script>
 </head>
 <body>
 <header class="header"><div class="container header-inner"><div class="header-brands"><a href="/" class="brand-link brand-saravia" aria-label="Desarmaduría Saravia — Venta de repuestos multimarca"><span class="brand-saravia-plate"><img src="/img/logo/desarmaduria-saravia.svg" alt="Desarmaduría Saravia — Venta de repuestos multimarca" width="65" height="34"></span><span class="brand-indicator" aria-hidden="true"></span></a></div><div class="header-actions"><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-wa-header" target="_blank" rel="noopener"><span class="wa-full"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</span><span class="wa-short"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> WhatsApp</span></a></div></div></header>
-<nav class="nav"><div class="container"><button class="nav-toggle" onclick="document.getElementById('nl').classList.toggle('open')" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="/img/i.svg#menu"/></svg> Menú</button><ul class="nav-list" id="nl">
+<nav class="nav"><div class="container"><button class="nav-toggle" data-menu-toggle="nl" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="/img/i.svg#menu"/></svg> Menú</button><ul class="nav-list" id="nl">
 <li><a href="/catalogo">Catálogo</a></li>
 <li><a href="/vehiculos-en-desarme">Autos en desarme</a></li>
 <li><a href="/como-comprar">Cómo comprar</a></li>
@@ -49,27 +44,9 @@ gtag('config', 'G-TXKXWQCTZ1');
 <li><a href="/opiniones">Opiniones de clientes</a></li>
 </ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p></div></div></footer>
 <a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
-<script>
-(function(){
-  var params = new URLSearchParams(window.location.search);
-  var sku = params.get('sku');
-  var pendiente = params.get('pendiente');
-  if (sku) {
-    document.getElementById('pagoSku').textContent = 'SKU: ' + sku;
-    var msg = pendiente
-      ? 'Hola, mi pago quedó pendiente de confirmación. SKU: ' + sku
-      : 'Hola, acabo de pagar el repuesto con SKU: ' + sku + '. Quisiera coordinar la entrega.';
-    document.getElementById('pagoWaBtn').href = 'https://wa.me/56953817335?text=' + encodeURIComponent(msg);
-  }
-  if (pendiente) {
-    document.getElementById('pagoBox').classList.add('pendiente');
-    document.getElementById('pagoTitulo').innerHTML = '&#8987; Pago en proceso';
-    document.getElementById('pagoTexto').textContent = 'Su pago está siendo verificado por Mercado Pago. Le confirmamos por WhatsApp apenas se acredite.';
-  }
-})();
-</script>
+<script src="/js/pago-confirmado.js?v=20261215a"></script>
 <script src="/cart.js" defer></script>
-<script>(function(){var header=document.querySelector(".header");if(!header)return;var ticking=false;function onScroll(){if(!ticking){window.requestAnimationFrame(function(){header.classList.toggle("is-scrolled",window.scrollY>30);ticking=false;});ticking=true;}}window.addEventListener("scroll",onScroll,{passive:true});onScroll();})();</script>
+
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
 </body>
 </html>

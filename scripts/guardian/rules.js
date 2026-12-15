@@ -82,6 +82,27 @@ for (const f of files) {
   } catch (e) { /* sin origin/main (clon superficial): solo se revisa la consistencia */ }
 }
 
+// 8) Páginas de pago sin JavaScript en línea (SV-0221): checkout y pago-* tienen una CSP sin 'unsafe-inline'
+//    en script-src (netlify.toml), así que un <script> en línea o un onclick/onerror ahí no corre en producción.
+//    Los JSON-LD (type="application/ld+json") sí se permiten: no se ejecutan.
+{
+  for (const f of ['checkout.html', 'pago-confirmado.html', 'pago-exitoso.html', 'pago-fallido.html', 'pago-pendiente.html']) {
+    const ruta = path.join(ROOT, f);
+    if (!fs.existsSync(ruta)) continue;
+    const t = fs.readFileSync(ruta, 'utf8');
+    const enLinea = [...t.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/gi)].filter((m) => !/ld\+json/i.test(m[1]));
+    if (enLinea.length) add(f, `${enLinea.length} <script> en línea: muévalo a /js (la CSP de pago lo bloquea)`);
+    const ev = t.match(/<[^>]+\son[a-z]+\s*=/gi);
+    if (ev) add(f, `atributo on...= en línea (${ev[0].slice(0, 60)}…): use addEventListener en /js`);
+  }
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  for (const r of ['/checkout', '/checkout.html', '/pago-*']) {
+    const m = toml.match(new RegExp('for = "' + r.replace(/[.*]/g, '\\$&') + '"\\n  \\[headers.values\\]\\n    Content-Security-Policy = "([^"]+)"'));
+    if (!m) add('netlify.toml', `falta la CSP estricta para ${r}`);
+    else if (/script-src[^;]*'unsafe-inline'/.test(m[1])) add('netlify.toml', `la CSP de ${r} volvió a permitir 'unsafe-inline' en script-src`);
+  }
+}
+
 function revisarDefiner(sql) {
   const out = [];
   const re = /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?(\w+)"?\s*\(/gi;

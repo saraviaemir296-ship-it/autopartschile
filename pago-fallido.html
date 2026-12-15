@@ -19,16 +19,11 @@
 .voucher{max-width:560px;margin:1.25rem auto 0;text-align:left;background:#fff;border-radius:var(--r);padding:1.25rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.09);}.voucher-title{font-size:1.05rem;font-weight:800;margin-bottom:.75rem;color:#111;}.voucher-table{width:100%;border-collapse:collapse;font-size:.9rem;}.voucher-table th{text-align:left;color:#666;font-weight:600;padding:.45rem .5rem .45rem 0;vertical-align:top;width:45%;}.voucher-table td{color:#111;padding:.45rem 0;border-bottom:1px solid #eee;word-break:break-word;}.voucher-note{margin-top:.9rem;font-size:.85rem;color:#555;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-TXKXWQCTZ1', { page_location: location.origin + location.pathname });
-</script>
+<script src="/js/pagina-segura.js?v=20261215a" data-ga-sin-query="1"></script>
 </head>
 <body data-result="fail">
 <header class="header"><div class="container header-inner"><div class="header-brands"><a href="/" class="brand-link brand-saravia" aria-label="Desarmaduría Saravia — Venta de repuestos multimarca"><span class="brand-saravia-plate"><img src="/img/logo/desarmaduria-saravia.svg" alt="Desarmaduría Saravia — Venta de repuestos multimarca" width="65" height="34"></span><span class="brand-indicator" aria-hidden="true"></span></a></div><div class="header-actions"><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-wa-header" target="_blank" rel="noopener"><span class="wa-full"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</span><span class="wa-short"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> WhatsApp</span></a></div></div></header>
-<nav class="nav"><div class="container"><button class="nav-toggle" onclick="document.getElementById('nl').classList.toggle('open')" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="/img/i.svg#menu"/></svg> Menú</button><ul class="nav-list" id="nl">
+<nav class="nav"><div class="container"><button class="nav-toggle" data-menu-toggle="nl" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="/img/i.svg#menu"/></svg> Menú</button><ul class="nav-list" id="nl">
 <li><a href="/catalogo">Catálogo</a></li>
 <li><a href="/vehiculos-en-desarme">Autos en desarme</a></li>
 <li><a href="/como-comprar">Cómo comprar</a></li>
@@ -56,21 +51,10 @@ gtag('config', 'G-TXKXWQCTZ1', { page_location: location.origin + location.pathn
 <li><a href="/opiniones">Opiniones de clientes</a></li>
 </ul></div><div class="footer-col"><h4>Contacto</h4><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Av. Lo Blanco 1072, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Guacolda 2050, La Pintana</p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> <a href="https://wa.me/56953817335">+56 9 5381 7335</a></p><p><svg class="i" aria-hidden="true"><use href="/img/i.svg#clock"/></svg> Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class="footer-bottom"><div class="container"><p>&#169; 2026 Desarmaduría Saravia. Todos los derechos reservados.</p></div></div></footer>
 <a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
-<script>
-(function(){
-  var params = new URLSearchParams(window.location.search);
-  var order = params.get('order');
-  if (order) {
-    document.getElementById('orderBadge').textContent = 'Pedido #' + order;
-    document.getElementById('waLink').href = 'https://wa.me/56953817335?text=' + encodeURIComponent('Hola, tuve un problema pagando un repuesto por la web, mi número de pedido es #' + order);
-  } else {
-    document.getElementById('orderBadge').style.display = 'none';
-  }
-})();
-</script>
+<script src="/js/pago-resultado.js?v=20261215a" data-wa-msg="Hola, tuve un problema pagando un repuesto por la web, mi número de pedido es #"></script>
 <script src="/receipt.js?v=20261210b" defer></script>
 <script src="/cart.js" defer></script>
-<script>(function(){var header=document.querySelector(".header");if(!header)return;var ticking=false;function onScroll(){if(!ticking){window.requestAnimationFrame(function(){header.classList.toggle("is-scrolled",window.scrollY>30);ticking=false;});ticking=true;}}window.addEventListener("scroll",onScroll,{passive:true});onScroll();})();</script>
+
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
 </body>
 </html>
