@@ -5543,7 +5543,28 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-10"
+    },
+    {
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Ingreso Mitsubishi ASX 2012 4B11 2.0 automático: fotos y alta del vehículo",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "origen": "pedido de Emir 2026-12-15",
+      "criterio_aceptacion": "Vehículo registrado con datos confirmados por Emir y fotos en la galería",
+      "evidencia": [
+        "2026-12-15 42 fotos generadas (14 x web 1500x1000, IG 1080x1350, FB 1179x2556), patente de un auto de fondo tapada, entregadas a Emir. Sin línea de garantía hasta confirmar estado de motor y caja."
+      ],
+      "siguiente_accion": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos",
+      "id": "SV-0292",
+      "actualizado": "2026-12-15T01:26:02.793Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T01:20:48.728Z"
+  "actualizado": "2026-12-15T01:26:02.793Z"
 }
