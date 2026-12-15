@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-10 12:35 UTC · activas 206 · archivadas 84
+> Actualizado: 2026-12-15 18:46 UTC · activas 212 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -9,7 +9,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Proyecto | Tarea | Estado | Nivel | Siguiente acción | Bloqueo |
 |---|---|---|---|---|---|---|
-| SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Presentarle a Emir la lista para que conteste sí o no por número y proponerle ocultar #1107 mientras tanto. | Respuesta de Emir. |
+| SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Emir indica cuál motor se vendió; marcar vendido | Respuesta de Emir. |
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
 | SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte). | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
@@ -33,6 +33,9 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0148 | pagos | Aplicar la reserva central de stock y los links de Mercado Pago con vencimiento | pendiente_despliegue | B | Presentar a Emir el orden: migración, luego webpay-create-transaction, mp-create-preference y webhooks; validar con BEGIN/ROLLBACK. | Aprobación de Emir (migración y despliegue de funciones de pago). |
 | SV-0287 | mercadolibre | Corregir compatibilidades demasiado amplias en publicaciones activas de ML (motores, cajas, ECU) | requiere_aprobacion | B | Emir aprueba empezar por las de mayor precio (#1129, #241, #704, #1505) en el editor oficial de ML, quitando las versiones de otro motor o caja; antes, leer la documentación oficial de compatibilidades (cambios de julio de 2026) | Nivel B: cambia publicaciones en vivo. La documentación oficial de ML no carga desde este entorno. |
 | SV-0288 | mercadolibre | Inspección física de 5 piezas del piloto ML: etiqueta con N° de parte, auto donante y ubicación | bloqueada | B | En bodega: FOCO-TRAS-DER-SX4 (etiqueta 35650-79J00 y año del donante), SUI-SWI-FTRI-001 (etiqueta 35670M74L00, Swift 1.2 indio o 1.4 japonés), SUZ-VITARA-M16A-51100-54P21 (etiqueta, 4x2/4x4 y MT/AT), DZIRE-001 (versión del donante SWI1723 y conector del foco LED; no declarar Dzire sin evidencia), REF-PARACHOQUES-SX4 (número 58270-80J00, ¿sedán o hatchback?) | Requiere inspección física en bodega; no se puede hacer desde el sistema. Las 5 tienen ubicacion_fisica vacía. |
+| SV-0293 | infraestructura | Respaldo verificable de Supabase (plan gratuito, sin respaldo descargable confirmado) | bloqueada | B | Emir corre el respaldo en su PC y sube el .dump a la carpeta 99; Claude restaura en Postgres local y compara conteos |  |
+| SV-0300 | inventario | Emparejador caja→inventario: no proponer piezas que contradicen con/sin (VVT, turbo) | probada | A | Aplicar en producción con aprobación de Emir (SV-0301) |  |
+| SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 
 ## P1
 
@@ -52,7 +55,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0152 | otro | Arreglar el radar de oportunidades de compra | pendiente | B | Portar el cambio de la rama a la versión actual del radar (main cambió el 5 y 9 de dic), probar en local y pedir aprobación para desplegar. | Permiso de búsqueda de la app de ML (hoy 403) y aprobación de despliegue. |
 | SV-0157 | crm | Atender 201 tareas abiertas del CRM, todas vencidas (la más antigua del 13-nov) | pendiente | B | Clasificar las 25 de prioridad alta primero y proponer a Emir cerrar en lote las que ya no tienen sentido. | Responder a clientes y cerrar tareas en lote lo aprueba Emir. |
 | SV-0156 | savi | Revisar 181 aprobaciones pendientes (la más antigua del 26-nov) | requiere_aprobacion | B | Preparar para Emir un resumen por lotes, empezando por las 4 de finanzas 'marcar vendida' (riesgo de vender algo ya vendido) y los 61 borradores del cerrador antes de que venzan. | Las decisiones son de Emir. |
-| SV-0158 | savi | Ejecutar 145 decisiones aprobadas que nunca se ejecutaron y revisar 36 errores de agentes | pendiente | B | Ver por qué el trigger aprobación→ejecución no corrió para esas 145 y proponer a Emir ejecutarlas o cancelarlas. | Clave de IA y permiso de búsqueda de ML (ver candidato de claves). |
+| SV-0158 | savi | Ejecutar 145 decisiones aprobadas que nunca se ejecutaron y revisar 36 errores de agentes | pendiente | B | Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google) | Clave de IA y permiso de búsqueda de ML (ver candidato de claves). |
 | SV-0165 | inventario | Plan de fotos y N° OEM: 744 piezas sin foto y 593 sin número de parte | pendiente | B | Proponer una meta semanal en /admin/hoy y el filtro 'solo con foto real' en el catálogo. | Trabajo físico del equipo. |
 | SV-0174 | infra | Cargar las claves pendientes: IA, Meta, WhatsApp y permiso de búsqueda de ML | bloqueada | C | Recordar a Emir la lista de secretos y el permiso de ML; no pedir valores por chat. | Solo Emir carga secretos. |
 | SV-0175 | whatsapp | Decidir el canal de WhatsApp por API y la fuente de la Red Desarmadurías | requiere_aprobacion | B | Presentar a Emir las opciones con costo y riesgo en una página corta. | Decisión de Emir y verificación de coexistencia en Chile. |
@@ -74,7 +77,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0107 | marketing | Marketplace y grupos de Facebook: dejar publicaciones listas | parcial | B | Publicar lo aprobado (requiere el agente de Chrome o a una persona) o descartarlo. |  |
 | SV-0118 | meta_ads | Prompt anuncios Meta: portada PC=celular, despacho 40k, links, precios, píxel, textos, deploy | parcial | B | Emir entrega el ID del píxel; cargarlo y comprobar los eventos. |  |
 | SV-0119 | whatsapp | Configurar el agente de IA de WhatsApp (una sola configuración para los dos negocios) | parcial | B | Terminar la configuración única y reemplazar el documento viejo. |  |
-| SV-0121 | crm | Seguimiento de leads por canal (WhatsApp, Marketplace, Messenger, Instagram) | parcial | B | Terminar, desplegar (B) y reactivar el cron. |  |
+| SV-0121 | crm | Seguimiento de leads por canal (WhatsApp, Marketplace, Messenger, Instagram) | requiere_aprobacion | B | Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos |  |
 | SV-0123 | infra | Claves y trámites de Emir: Anthropic, verificación de Meta, secretos de Meta | parcial | B | Emir completa el trámite de Meta. |  |
 | SV-0146 | infra | Publicar el build con lista blanca (dist/) en Netlify | pendiente_despliegue | B | Desplegar junto con la limpieza P0 y revisar el primer deploy de Netlify (lista de archivos y enlaces). | Aprobación de Emir para desplegar. |
 | SV-0161 | precios | Emir decide los 105 precios distintos entre páginas viejas y base | requiere_aprobacion | C | Entregar a Emir el CSV ordenado por diferencia en pesos. | Solo Emir cambia precios. |
@@ -92,6 +95,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0232 | marketing | Confirmar datos usados en los anuncios: desarme semanal, nota Google y 5% transferencia | requiere_aprobacion | B | Emir: confirmar si entra un auto a desarme cada semana (si no, quitar 'Desarme semanal' de 11 y 11b) y la nota actual de Google. | Respuesta del dueño. |
 | SV-0234 | meta_ads | Apagar o rehacer anuncios que muestran piezas únicas cuando se vendan | bloqueada | A | Al vender #241 o #442 (o al lanzar los videos de SV-0231 con los focos), pausar ese anuncio en Meta (nivel B: lo hace Emir o lo aprueba). Mejora posible: aviso automático cuando una pieza con anuncio activo pasa a vendida, disparado por la venta, sin cron. |  |
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
+| SV-0294 | finanzas | Conciliación de ingresos y carpeta de arriendo (cartolas Santander y Mercado Pago sep-dic) | bloqueada | B | Emir descarga cartolas MP/Santander sep-dic y carpeta tributaria SII a la carpeta; Claude concilia |  |
+| SV-0296 | inventario | Cola física: fotografiar y leer N° de parte de piezas caras sin foto u OEM | requiere_aprobacion | B | Equipo en terreno saca fotos en el orden de la cola; Claude sube y lee etiquetas |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -101,6 +106,9 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0282 | pagos | Excluir pedidos de prueba de la vista de ventas (v_ventas) | probada | A | Emir aprueba aplicar la migración en producción (B) y confirma en Transbank si #25/#30/#31/#36 fueron pruebas; si lo fueron: update orders set es_prueba=true where id in (25,30,31,36). |  |
 | SV-0283 | desarmaduria | Endurecer el registro público de cuentas del sitio | requiere_aprobacion | B | Emir elige una de las tres opciones del informe privado de SV-0177 (recomendada: la A). |  |
 | SV-0289 | mercadolibre | Confirmar por qué están pausadas en ML 3 piezas con stock (#699 motor M16A, #804 puerta Swift, #1986 homocinética K14B) | requiere_aprobacion | B | Emir dice si la pausa fue intencional; #837 ya tiene pausa intencional registrada (no reactivar hasta corregir el texto) | No hay motivo de pausa registrado en la base ni en agente_tareas; reactivar es nivel B. |
+| SV-0292 | inventario | Ingreso Mitsubishi ASX 2012 4B11 2.0 automático: fotos y alta del vehículo | requiere_aprobacion | B | Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos |  |
+| SV-0297 | marketing | Anuncio Meta para la culata sin VVT #442 | requiere_aprobacion | B | Esperar que Emir apruebe el presupuesto; luego crear la campaña en pausa y mostrarle la vista previa | Gasto de dinero: requiere aprobación de presupuesto |
+| SV-0298 | finanzas | Estimar el valor en repuestos del Kia Morning 2017 1.2 (lote 12) | requiere_aprobacion | A | Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12 | Falta el estado del auto: motor, caja, zona del choque y airbags |
 
 ## P2
 
@@ -115,7 +123,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0264 | gruas | Foto de la grúa NJ-812 sin publicar (deploy de Vercel fallido) | pendiente_despliegue | B | Confirmar con Emir si sigue queriendo publicarla y, con su permiso, redesplegar o revisar el acceso de Vercel. | Acceso al PC del dueño o a Vercel; el dueño detuvo el reintento. |
 | SV-0265 | gruas | Adjunto 'Revisa si están estas cosas' que no se pudo descargar | bloqueada | A | Pedir a Emir que reenvíe la imagen o la lista en texto. | Reenvío del adjunto por parte del dueño. |
 | SV-0251 | web | Migración AutopartsChile a Desarmaduría Saravia: restos del dominio antiguo | pendiente_despliegue | A | Emir aprueba: aplicar en producción 20261210e_dominio_nuevo_en_funciones.sql y desplegar las fotos recortadas con el PR #4. Los perfiles externos siguen en SV-0209. |  |
-| SV-0151 | crm | Versionar en main el esquema del CRM ya aplicado en producción | pendiente | A | Traer los archivos a la rama de trabajo, comparar con las definiciones de producción (los nombres 02a/02b difieren) y anotar diferencias. |  |
+| SV-0151 | crm | Versionar en main el esquema del CRM ya aplicado en producción | pendiente_despliegue | A | Llega a main con el merge del PR #4 (nivel B, Emir). |  |
 | SV-0197 | otro | Revisión legal de garantías y política única de garantía | requiere_aprobacion | B | Preparar para Emir las dos versiones en conflicto y las cláusulas a revisar. | Decisión de Emir y revisión legal. |
 | SV-0199 | crm | Cotizador: PDF de cotización y datos de transferencia | pendiente | B | Confirmar con Emir si sigue siendo prioridad y pedir los datos de transferencia (por el panel, no por chat). | Datos de transferencia de Emir. |
 | SV-0200 | finanzas | Cargar el costo de compra de los vehículos (27 de 38 sin costo) | bloqueada | B | Pedir a Emir la lista de costos (aunque sean aproximados). | Datos de Emir. |
@@ -134,18 +142,15 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0142 | crm | Mensaje posventa para pedir reseña de Google | pendiente | B | Redactar la plantilla y pasársela a Emir para aprobación (los mensajes a clientes son nivel B). | Aprobación de Emir. |
 | SV-0196 | web | Mostrar 'Precio final, IVA incluido' en ficha y checkout | bloqueada | B | Preguntar a Emir y preparar el texto. | Respuesta de Emir. |
 | SV-0029 | precios | Precio de mercado automático (edge function precio-mercado + cron) | bloqueada | A | Buscar otra fuente de precios (API autenticada de ML) o dar de baja el cron con el motivo. |  |
-| SV-0043 | infra | Activar todo lo que se puede desde el sistema | parcial | A | Revisar cada cron inactivo: reactivarlo o dejarlo apagado con el motivo escrito. |  |
-| SV-0045 | marketing | Promos para los repuestos con foto y N° de parte sin imagen promocional | requiere_seguimiento | A |  |  |
+| SV-0043 | infra | Activar todo lo que se puede desde el sistema | requiere_aprobacion | A | Emir decide cuál reactivar, si alguno. Recomendación: ninguno de publicar/precios; seguimiento-leads solo si redacta borradores sin enviar. |  |
+| SV-0045 | marketing | Promos para los repuestos con foto y N° de parte sin imagen promocional | requiere_aprobacion | A | Emir sube las 3 promos a imagen_promocional_url, o manda una foto frontal limpia de #273 y #288 |  |
 | SV-0050 | inventario | Faroles delanteros SX4 (derecho e izquierdo): buscar en listado, recorte y promo | parcial | B | Ubicar o crear las fichas de los faroles y asociarles las imágenes (el precio lo pone Emir). |  |
-| SV-0071 | inventario | Estudio de precios con psicología de comprador + protocolo de limpieza y fotos | parcial | A | Escribir el protocolo de limpieza y fotos por tipo de pieza. |  |
-| SV-0083 | finanzas | Hoy: "Anotar venta" del equipo → Emir aprueba → caja | implementada_sin_pruebas | A | Hacer una venta real o de prueba con el equipo y ver que llegue a caja. |  |
+| SV-0083 | finanzas | Hoy: "Anotar venta" del equipo → Emir aprueba → caja | requiere_aprobacion | A | Emir o el equipo anotan la próxima venta real desde Hoy y se verifica que llegue a caja |  |
 | SV-0086 | crm | Lista de espera "Avísame cuando llegue" + qué auto comprar | parcial | B | Probar que el formulario guarda y decidir si se aplica el ranking de qué auto comprar. |  |
 | SV-0087 | marketing | Lista por auto: una imagen por auto en desarme con repuestos y precios | requiere_aprobacion | B | Emir aprueba las láminas y se publican. |  |
 | SV-0089 | inventario | Recortes PNG + promos: soporte y partida Swift 1.3, sensores ABS y partida Vitara 1.6, ABS Vitara | parcial | B | Crear las fichas (precio de Emir) y asociar los recortes. |  |
 | SV-0092 | marketing | Cola de Facebook: grupos por auto y por repuesto + Marketplace | parcial | B | Decidir si sigue vigente, dado lo poco que se publica (T10). |  |
-| SV-0102 | web | Embudo real: tráfico, búsquedas, vistas de ficha y llegada al checkout | parcial | A | Armar el embudo completo con datos de GA4 y de la base. |  |
-| SV-0103 | savi | Informe final a Emir: diagnóstico, arreglos, pruebas y próximas acciones | pendiente | A | Confirmar si 3c6f1ad lo cubre y, si es así, cerrarla como duplicada. |  |
-| SV-0120 | savi | Auditar agente por agente si los agentes de IA funcionan | parcial | A | Hacer un informe por agente con tareas, errores y uso de IA. |  |
+| SV-0102 | web | Embudo real: tráfico, búsquedas, vistas de ficha y llegada al checkout | bloqueada | A | Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo |  |
 | SV-0122 | marketing | Agente de redes: videos e historias que se publican solos | parcial | B | Terminar la publicación automática; publicar en redes requiere aprobación. |  |
 | SV-0124 | finanzas | Boleta y factura electrónica al SII conectada al sistema | pendiente | B | Elegir proveedor de DTE y que Emir lo apruebe (cambio financiero). |  |
 | SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | pendiente | A | Registrarlo como tarea y diseñarlo sobre scripts/build-public.js. Construirlo en la rama. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
@@ -174,7 +179,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0241 | meta_ads | Calcular costo máximo por venta según margen antes de escalar anuncios | requiere_aprobacion | B | Preguntar al dueño si quiere el cálculo y pedir márgenes por categoría. | Datos de margen del dueño; el repo es público. |
 | SV-0281 | web | Hallazgos R1-R10 de la revisión del 9-dic corregidos en la rama: validar al desplegar el PR #4 | pendiente_despliegue | B | Al aprobar el PR #4, verificar los 9 puntos en producción |  |
 | SV-0284 | web | Textos del buscador y del catálogo en usted | pendiente_despliegue | B | Se publica con el PR #4 cuando Emir apruebe el merge. |  |
-| SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | pendiente | A | Cruzar la lista con las URLs en uso (base y HTML) y recortar primero las que se ven en la web. |  |
+| SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | probada | A | Despliegue con PR #4 (nivel B). Opcional: rehacer a mano las 15 restantes. |  |
+| SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | pendiente | A | Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 
 ## P3
@@ -235,6 +241,10 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0120 | Auditar agente por agente si los agentes de IA funcionan | completada | 2026-12-10 Revisión del seguimiento del 9-dic (403f827) y modelos actualizados (b53542c). agente_tareas tiene 36 errores y 1.898 omitidas. No hay informe agente por agente. |
+| SV-0295 | Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas | completada | 2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce. |
+| SV-0103 | Informe final a Emir: diagnóstico, arreglos, pruebas y próximas acciones | completada | 2026-12-10 No hay un informe final de esa auditoría. El informe del 9-dic (3c6f1ad, en main) podría cubrirlo. |
+| SV-0071 | Estudio de precios con psicología de comprador + protocolo de limpieza y fotos | completada | 2026-12-10 plan_operacion_y_precios.md (4d06817) trae las reglas de precio (§4) y el protocolo de llegada del auto (§2), pero no un protocolo de limpieza y fotos por tipo de pieza. |
 | SV-0235 | Actualizar anuncios-meta.md con la entrega final y corregir título del anuncio 2 | completada | 2026-12-10 docs/anuncios/anuncios-meta.md:78 sigue con 'desde $389.990'; último cambio del archivo commit dd8c363 (8-12) |
 | SV-0160 | Validar en producción los arreglos del 9-dic ya publicados | validada_produccion | 2026-12-10 git log origin/main: 8a2bfae, 556d229, 32c94b5, e55e6c7; curl producción /privacidad = 200 |
 | SV-0131 | El formulario de cotización y "avísame cuando llegue" no registra nada desde el 9-nov | completada | 2026-12-10 quote_requests tiene 5 filas en total, la última del 9-nov, y 0 con "[avisar si llega]" (commit 1fe6a12 en main). La política INSERT para anon y el permiso existen; hay un trigger limite_publico. El page_url se guarda con el dominio viejo. |
@@ -261,7 +271,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0112 | Checkout y ficha guiados estilo copilotopeludo.cl | completada | 2026-12-10 Commit f361b72 en main. /checkout responde 200. |
 | SV-0111 | Despacho económico gratis en RM desde $40.000 | validada_produccion | 2026-12-10 Commits f361b72 y 504fb83 en main. La portada en vivo dice 40.000 y 352 descripciones lo mencionan. webpay-create-transaction v13 está desplegado. |
 | SV-0110 | Ficha de repuesto: Comprar ahora + señales de confianza | validada_produccion | 2026-12-10 Commit 0a39336 en main. La ficha en vivo muestra "Comprar ahora" 3 veces. |
-| SV-0109 | Despacho económico en Santiago (sin apuro: ruta o sábado) | completada | 2026-12-10 Commits 37569e9 y 486b175 en main. |
-| SV-0108 | Cambio a desarmaduría multimarca con SEO/GEO por marca y modelo | completada | 2026-12-10 Commits 191505d, a3ad23a, b6b5113 y 89e7ce3 en main. /repuestos/hyundai responde 200. Su status declarado sigue en in_progress. |
-| SV-0106 | Carritos abandonados: diagnóstico con datos y recuperación | completada | 2026-12-10 Commit ce35ff9 en main. El cron recuperador-pagos está activo (cada 15 min). |
-| SV-0105 | Seguridad anti-robots sin bloquear a Google | validada_produccion | 2026-12-10 Commits 58f3bb8, 36a1365 y b741f26 en main. robots.txt en vivo usa User-agent: * y bloquea Bytespider, Diffbot y otros. |

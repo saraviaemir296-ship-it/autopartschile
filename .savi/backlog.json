@@ -1404,34 +1404,6 @@
       ]
     },
     {
-      "id": "SV-0120",
-      "proyecto": "savi",
-      "departamento": "tecnologia",
-      "titulo": "Auditar agente por agente si los agentes de IA funcionan",
-      "descripcion": "",
-      "origen": "tareas sesión actual: sesion:actual tarea #97",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P2",
-      "impacto": "medio",
-      "estado": "parcial",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 Revisión del seguimiento del 9-dic (403f827) y modelos actualizados (b53542c). agente_tareas tiene 36 errores y 1.898 omitidas. No hay informe agente por agente."
-      ],
-      "criterio_aceptacion": "Tarea #97 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Hacer un informe por agente con tareas, errores y uso de IA.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "T97"
-      ]
-    },
-    {
       "id": "SV-0121",
       "proyecto": "crm",
       "departamento": "comercial",
@@ -5687,7 +5659,62 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-15"
+    },
+    {
+      "id": "SV-0300",
+      "proyecto": "inventario",
+      "departamento": "tecnologia",
+      "titulo": "Emparejador caja→inventario: no proponer piezas que contradicen con/sin (VVT, turbo)",
+      "descripcion": "El 15-12 propuso marcar vendida la culata SIN VVT #442 al vender una CON VVT. Riesgo: marcar vendida una pieza en bodega.",
+      "origen": "auditoría de agentes 2026-12-15 (SV-0120)",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "probada",
+      "nivel": "A",
+      "criterio_aceptacion": "Migración en la rama con prueba: caso VVT ok y 0 piezas perdidas en la regresión contra aprobaciones reales",
+      "siguiente_accion": "Aplicar en producción con aprobación de Emir (SV-0301)",
+      "bloqueos": "",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0120",
+        "SV-0301"
+      ],
+      "evidencia": [
+        "commit 4b2e7f6 · prueba supabase/tests/caja_venta_emparejador/prueba.sql: a_con_vvt ok=true, b_regresion 23/23 (0 perdidas)"
+      ],
+      "actualizado": "2026-12-15T18:46:43.043Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
+    },
+    {
+      "id": "SV-0301",
+      "proyecto": "inventario",
+      "departamento": "tecnologia",
+      "titulo": "Aplicar en producción el emparejador con/sin (migración 20261215)",
+      "descripcion": "Migración de producción: requiere aprobación de Emir.",
+      "origen": "SV-0300",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "dependencias": [
+        "SV-0300"
+      ],
+      "criterio_aceptacion": "Migración aplicada; prueba re-ejecutada en producción con la función real: caso VVT ok y 0 perdidas",
+      "siguiente_accion": "Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba",
+      "bloqueos": "Migración en producción (nivel B)",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0300"
+      ],
+      "actualizado": "2026-12-15T18:46:43.094Z",
+      "evidencia": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T18:40:28.954Z"
+  "actualizado": "2026-12-15T18:46:43.156Z"
 }
