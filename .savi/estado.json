@@ -4,55 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T18:01:55.702Z",
+      "latido": "2026-12-15T18:22:51.641Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T18:01:55.702Z",
+      "latido": "2026-12-15T18:22:51.641Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T18:01:55.702Z",
+      "latido": "2026-12-15T18:22:51.641Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T18:01:55.702Z",
+      "latido": "2026-12-15T18:22:51.641Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T15:01:18.112Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "76d6882",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T15:02:01.722Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "76d6882",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
     {
       "cuando": "2026-12-15T15:17:06.875Z",
       "evento": "fin:other",
@@ -164,6 +142,28 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
+    },
+    {
+      "cuando": "2026-12-15T18:22:51.640Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "fab9ec5",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12"
+    },
+    {
+      "cuando": "2026-12-15T18:32:08.557Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "fab9ec5",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12"
     }
   ],
   "siguiente_accion": {
@@ -172,5 +172,5 @@
     "cuando": "2026-12-15T18:18:06.347Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T18:18:06.348Z"
+  "actualizado": "2026-12-15T18:32:08.557Z"
 }
