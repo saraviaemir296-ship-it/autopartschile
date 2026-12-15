@@ -177,10 +177,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0102",
-    "texto": "Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo",
-    "cuando": "2026-12-15T01:20:48.733Z",
+    "tarea": "SV-0121",
+    "texto": "Emir aprueba la cola y la envía desde su PC tras confirmar stock y pagos",
+    "cuando": "2026-12-15T01:29:28.892Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T01:20:48.733Z"
+  "actualizado": "2026-12-15T01:29:28.893Z"
 }

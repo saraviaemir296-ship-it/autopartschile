@@ -1442,15 +1442,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 seguimiento-leads v8 está desplegado, pero el avance del commit 7972c03 no; el cron seguimiento-leads-1h está inactivo."
+        "2026-12-10 seguimiento-leads v8 está desplegado, pero el avance del commit 7972c03 no; el cron seguimiento-leads-1h está inactivo.",
+        "2026-12-15 2026-12-15: 201 de 211 seguimientos del CRM vencidos; 90 chats de la desarmaduría esperando al 1-dic; 39 de potencial alto. Cola de 15 seguimientos (unos $5,8M cotizados) preparada en un archivo privado fuera del repo."
       ],
       "criterio_aceptacion": "Tarea #98 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Terminar, desplegar (B) y reactivar el cron.",
+      "actualizado": "2026-12-15T01:29:28.888Z",
+      "siguiente_accion": "Emir aprueba la cola y la envía desde su PC tras confirmar stock y pagos",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5564,7 +5565,49 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-15"
+    },
+    {
+      "proyecto": "infraestructura",
+      "departamento": "tecnologia",
+      "titulo": "Respaldo verificable de Supabase (plan gratuito, sin respaldo descargable confirmado)",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "bloqueada",
+      "nivel": "B",
+      "origen": "prompt maestro de Emir 2026-12-15, frente B",
+      "criterio_aceptacion": "Archivo de respaldo restaurado con éxito en una base local",
+      "evidencia": [
+        "2026-12-15 organización en plan free; 1.823 productos y el CRM sin respaldo verificable conocido"
+      ],
+      "siguiente_accion": "Emir corre pg_dump en su PC con la contraseña de la base (sin pegarla en el chat) o aprueba pasar a plan Pro",
+      "id": "SV-0293",
+      "actualizado": "2026-12-15T01:29:28.817Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
+    },
+    {
+      "proyecto": "finanzas",
+      "departamento": "administracion",
+      "titulo": "Conciliación de ingresos y carpeta de arriendo (cartolas Santander y Mercado Pago sep-dic)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "bloqueada",
+      "nivel": "B",
+      "origen": "prompt maestro de Emir 2026-12-15, frente C",
+      "criterio_aceptacion": "Ingresos por mes acreditados con documento, sin doble conteo de transferencias propias, y lo no acreditado marcado",
+      "evidencia": [
+        "2026-12-15 en la base hay $431.050 en ventas registradas (web $61.050 en 90 días y manual $370.000); las cartolas no llegan por correo; la cifra de $25M no se puede verificar sin ellas"
+      ],
+      "siguiente_accion": "Emir descarga cartolas, movimientos de Mercado Pago y carpeta tributaria del SII a una carpeta privada de Drive",
+      "id": "SV-0294",
+      "actualizado": "2026-12-15T01:29:28.855Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T01:26:02.793Z"
+  "actualizado": "2026-12-15T01:29:28.888Z"
 }
