@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 22:19 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-15 22:20 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -217,7 +217,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0155 | infra | Archivar las ramas ya integradas o de respaldo | requiere_aprobacion | B | Pedir a Emir autorización para archivarlas (no se tocó ninguna). | Autorización de Emir (borrar ramas es irreversible). |
 | SV-0212 | logistica | Integraciones de couriers (Chilexpress, Starken Pro) | bloqueada | B | Recordar a Emir pedir las claves. | Claves de couriers. |
 | SV-0213 | web | Fotos y datos de Emir para la portada (autos faltantes, Jeep, Visa) | bloqueada | B | Recordar a Emir los tres pendientes. | Material de Emir. |
-| SV-0052 | inventario | Bomba de aceite sin VVT Aerio/SX4 (#453): N° de parte, recorte, autos compatibles en PNG, promo | parcial | A | Leer el N° de parte en la pieza o en una foto y cargarlo. |  |
+| SV-0052 | inventario | Bomba de aceite sin VVT Aerio/SX4 (#453): N° de parte, recorte, autos compatibles en PNG, promo | requiere_aprobacion | A | Emir manda foto de cerca del número fundido o de la etiqueta de la tapa; entonces cargar oem_number. |  |
 | SV-0084 | crm | Hoy: anotar talleres y clientes traídos (prueba con hora del sistema) | implementada_sin_pruebas | A | Registrar un taller real y comprobar que aparece. |  |
 | SV-0095 | web | ESTACIONADO (vuelve con 1.000 visitas/mes): Mi Garaje y prompt maestro fase 3 | bloqueada | A | Retomar cuando el tráfico llegue a 1.000 visitas al mes. |  |
 | SV-0115 | web | Asistente IA en el sitio web | pendiente | A | Decidir si se hace, sabiendo que la web casi no tiene tráfico (23 búsquedas en 30 días al 8-dic). |  |

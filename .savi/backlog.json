@@ -810,15 +810,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit ee4eed2 en main. En la base, #453 tiene precio 100.000 y promo, pero no tiene N° de parte."
+        "2026-12-10 Commit ee4eed2 en main. En la base, #453 tiene precio 100.000 y promo, pero no tiene N° de parte.",
+        "2026-12-15 2026-12-15: única foto real (-1.jpg) revisada; no hay N° de parte legible (solo 'AERIO 1.6' a plumón). oem_number y brand_part siguen null; no se inventa."
       ],
       "criterio_aceptacion": "Tarea #28 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Leer el N° de parte en la pieza o en una foto y cargarlo.",
+      "actualizado": "2026-12-15T22:20:21.675Z",
+      "siguiente_accion": "Emir manda foto de cerca del número fundido o de la etiqueta de la tapa; entonces cargar oem_number.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5750,5 +5751,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T22:19:39.731Z"
+  "actualizado": "2026-12-15T22:20:21.677Z"
 }
