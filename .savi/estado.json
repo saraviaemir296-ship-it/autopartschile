@@ -245,10 +245,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0183",
+    "tarea": "SV-0184",
     "texto": "Sale a producción con el merge del PR #4.",
-    "cuando": "2026-12-15T19:52:58.969Z",
+    "cuando": "2026-12-15T19:56:59.467Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T19:53:20.350Z"
+  "actualizado": "2026-12-15T19:56:59.467Z"
 }

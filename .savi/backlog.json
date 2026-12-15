@@ -2983,15 +2983,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 index.html:210 lista de marcas; SELECT: 15 piezas activas con Kia o Hyundai en el nombre"
+        "2026-12-10 index.html:210 lista de marcas; SELECT: 15 piezas activas con Kia o Hyundai en el nombre",
+        "2026-12-15 commits 6648cca+64f8533: tarjetas de marca desde el inventario publicado (sin modelos inventados), enlaces /catalogo?marca= en todas las páginas, marcas del encabezado enlazadas. Playwright con catálogo real: Suzuki 793, Audi 181, Chevrolet 13, Hyundai 13, Peugeot 11, Kia 3, Jeep 1; sin errores JS."
       ],
       "criterio_aceptacion": "Cada marca nombrada en portada tiene piezas publicadas y su enlace filtra el catálogo.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Generar la lista de marcas desde la base en la rama.",
+      "actualizado": "2026-12-15T19:56:59.462Z",
+      "siguiente_accion": "Sale a producción con el merge del PR #4.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5743,5 +5744,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T19:52:58.964Z"
+  "actualizado": "2026-12-15T19:56:59.462Z"
 }
