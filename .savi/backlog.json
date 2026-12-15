@@ -1450,10 +1450,11 @@
         "2026-12-15 2026-12-15: 201 de 211 seguimientos del CRM vencidos; 90 chats de la desarmaduría esperando al 1-dic; 39 de potencial alto. Cola de 15 seguimientos (unos $5,8M cotizados) preparada en un archivo privado fuera del repo.",
         "2026-12-15 2026-12-15 pestaña Seguimientos en la hoja privada Dirección General Saravia: 18 oportunidades verificadas contra stock. Cuerpo acel. SX4 #450 vendido 01-12 y motor G13B #105 vendido 05-12 (no cobrar ni ofrecer). Caja Swift #738 única cotizada a 4. Posible error de caja Alto K10. Mensajes listos, no enviados.",
         "2026-12-15 2026-12-15 Misión recuperación WhatsApp: la sesión en la nube no puede enviar (Cloud API sin claves wa_*; WhatsApp solo en el PC de Emir). Pestaña privada 'Envío WhatsApp' en Dirección General Saravia con los 196 chats de la desarmaduría en revisión (decisión ENVIAR / NO ENVIAR / EMIR DECIDE + mensaje). Instructivo privado de envío para Claude in Chrome en el Drive de Emir (máx. 30 por día, solo filas ENVIAR, fase 2 sin envío).",
-        "2026-12-15 2026-12-15 'Envío WhatsApp' completa: 196 chats revisados por 4 agentes contra caja, stock y precio web. Tras deduplicar 39 teléfonos repetidos y apartar los mensajes con foto: ENVIAR 71 · EMIR ADJUNTA FOTO 13 · EMIR DECIDE 67 · NO ENVIAR 45. Instructivo privado v2 (máx. 30/día, salta duplicados y fotos)."
+        "2026-12-15 2026-12-15 'Envío WhatsApp' completa: 196 chats revisados por 4 agentes contra caja, stock y precio web. Tras deduplicar 39 teléfonos repetidos y apartar los mensajes con foto: ENVIAR 71 · EMIR ADJUNTA FOTO 13 · EMIR DECIDE 67 · NO ENVIAR 45. Instructivo privado v2 (máx. 30/día, salta duplicados y fotos).",
+        "2026-12-15 2026-12-15 Cruce de caja con avisos de pago del correo: motor SX4 sin VVT (caja #256, 4-dic) lo pagó otra persona, no el chat 43; foco SX4 (caja #246) calza con el pago MP de $79.990 del chat 19; la homocinética del 1-dic fue de Swift 1.4 (no del chat 232); el parasol del Ciaz (chat 34) se vendió con la caja #238. 4 casos resueltos: ENVIAR 72 · FOTO 13 · EMIR DECIDE 63 · NO ENVIAR 48."
       ],
       "criterio_aceptacion": "Tarea #98 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-15T02:02:44.607Z",
+      "actualizado": "2026-12-15T05:21:39.392Z",
       "siguiente_accion": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos",
       "bloqueos": "",
       "resultado": "",
@@ -5658,5 +5659,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T02:02:44.607Z"
+  "actualizado": "2026-12-15T05:21:39.392Z"
 }
