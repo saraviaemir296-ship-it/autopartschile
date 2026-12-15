@@ -2397,11 +2397,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 SELECT ... FROM agente_tareas WHERE estado_aprobacion IN ('aprobada','editada'): 145 con ejecutado_at nulo; resultado='error': 36",
-        "2026-12-15 15-12: las 141 'proponer_publicacion' aprobadas sin ejecutar fueron auto-aprobadas por regla (salida.aprobada_por_regla) hasta el 7-dic; sus 141 publicaciones de ML sí están publicadas y 279 de Marketplace/grupos/Google siguen en pendiente_aprobacion porque la tarea nació aprobada y el trigger de UPDATE nunca corrió. No se ejecutan: Emir prohibió aprobar publicaciones automáticamente. Errores 7 días: solo 2 (catalogador, falta ANTHROPIC_API_KEY, 9-dic). BD 88 MB/500, storage 175 MB/1 GB."
+        "2026-12-15 15-12: las 141 'proponer_publicacion' aprobadas sin ejecutar fueron auto-aprobadas por regla (salida.aprobada_por_regla) hasta el 7-dic; sus 141 publicaciones de ML sí están publicadas y 279 de Marketplace/grupos/Google siguen en pendiente_aprobacion porque la tarea nació aprobada y el trigger de UPDATE nunca corrió. No se ejecutan: Emir prohibió aprobar publicaciones automáticamente. Errores 7 días: solo 2 (catalogador, falta ANTHROPIC_API_KEY, 9-dic). BD 88 MB/500, storage 175 MB/1 GB.",
+        "2026-12-15 15-12: por orden explícita de Emir ('Aprueba publicaciones automáticamente', reemplaza su regla anterior) se aprobaron 336 publicaciones (marketplace 126, grupos FB 132, Google 78) que pasan la validación de la base (OEM, fotos, imagen promo, precio fijado, stock) + precio del texto = precio actual + sin 'garantía' en piezas eléctricas. aprobada_por queda nulo (no se firmó como Emir). Quedan 26 pendientes: 14 eléctricas con 'garantía' en el texto, 5 sin OEM o sin stock, 10 de ML excluidas por el problema de compatibilidades (SV-0287)."
       ],
       "criterio_aceptacion": "Cada decisión aprobada queda ejecutada o cancelada con motivo, y sin errores nuevos por claves faltantes.",
-      "actualizado": "2026-12-15T12:39:35.178Z",
-      "siguiente_accion": "Emir decide si revisa en lote las 279 publicaciones pendientes (FB/Marketplace/Google) o se descartan",
+      "actualizado": "2026-12-15T14:44:08.764Z",
+      "siguiente_accion": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)",
       "bloqueos": "Clave de IA y permiso de búsqueda de ML (ver candidato de claves).",
       "resultado": "",
       "verificado": true,
@@ -5639,5 +5640,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T12:39:35.178Z"
+  "actualizado": "2026-12-15T14:44:08.764Z"
 }
