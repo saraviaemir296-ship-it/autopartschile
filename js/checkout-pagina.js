@@ -318,9 +318,17 @@
 
   // Medición: llegó al checkout con productos.
   (function () {
+    // SV-0216: una sola begin_checkout por sesión (recargar o volver del pago no la repite).
     var c = getCart();
-    if (c.length && window.apcTrack && window.apcTrack.cartEvent) window.apcTrack.cartEvent("begin_checkout", c);
-    else if (c.length) document.addEventListener("DOMContentLoaded", function () { if (window.apcTrack) window.apcTrack.cartEvent("begin_checkout", getCart()); });
+    if (!c.length) return;
+    try { if (sessionStorage.getItem("apc_bc_enviado")) return; } catch (e) {}
+    function enviar() {
+      if (!window.apcTrack || !window.apcTrack.cartEvent) return;
+      window.apcTrack.cartEvent("begin_checkout", getCart());
+      try { sessionStorage.setItem("apc_bc_enviado", "1"); } catch (e) {}
+    }
+    if (window.apcTrack && window.apcTrack.cartEvent) enviar();
+    else document.addEventListener("DOMContentLoaded", enviar);
   })();
 
   // "Sin stock suficiente: SKU" → mensaje con el nombre del repuesto.
