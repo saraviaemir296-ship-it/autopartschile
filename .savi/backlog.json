@@ -1701,15 +1701,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 No hay commits del generador. El backlog SAVI (24 tareas) no lo incluye; solo se menciona en docs/informe_cierre_p0_causaraiz_9dic.md (rama)."
+        "2026-12-10 No hay commits del generador. El backlog SAVI (24 tareas) no lo incluye; solo se menciona en docs/informe_cierre_p0_causaraiz_9dic.md (rama).",
+        "2026-12-15 Etapa 1 en rama: scripts/conciliar-repuestos.js corre dentro de build-public.js y concilia las 44 páginas repuestos-*.html de dist/ contra Supabase (precio visible = price_sale; quita tarjetas no vendibles y su entrada del ItemList JSON-LD; misma regla vendible() que js/apc-vivo.js). Medición previa: de 169 SKU horneados, 94 con precio distinto a la base y 12 no vendibles todavía en el HTML que lee Google. Build real: 88 precios actualizados, 12 tarjetas quitadas, JSON-LD válido en las 44 páginas, precios verificados contra la base (CELAZ-002, CEL0813-004, SWGLX-001, CIAZ-001). Validación: base caída => build sale con código 1 (Netlify mantiene el deploy anterior); si la base devuelve menos de la mitad de los SKU, no se publica; --sin-base solo local, prohibido con NETLIFY. Pruebas: scripts/pruebas/conciliar-repuestos.js 11/11, guardián OK, SAVI 20/20, buscador 15/15."
       ],
       "criterio_aceptacion": "El generador produce las páginas en dist/ desde la base y mantiene URL, canonical y JSON-LD. Una validación bloquea la publicación si falla, y se prueba en Deploy Preview.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Registrarlo como tarea y diseñarlo sobre scripts/build-public.js. Construirlo en la rama.",
+      "actualizado": "2026-12-15T20:51:34.911Z",
+      "siguiente_accion": "Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga.",
       "bloqueos": "Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos.",
       "resultado": "",
       "verificado": true,
@@ -5745,5 +5746,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T20:41:15.602Z"
+  "actualizado": "2026-12-15T20:51:34.911Z"
 }

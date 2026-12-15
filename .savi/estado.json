@@ -4,100 +4,74 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0179": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T18:46:53.541Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0185": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:17:57.544Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0183": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:48:11.654Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0184": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:53:20.332Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0191": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:57:13.989Z",
-      "latido": "2026-12-15T20:17:13.049Z",
+      "latido": "2026-12-15T20:51:16.698Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
+    },
+    "SV-0132": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T20:51:34.862Z",
+      "latido": "2026-12-15T20:51:34.862Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T18:54:24.064Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "428f3dc",
-      "modificados": [
-        ".savi/estado.json",
-        "admin/admin-common.js",
-        "netlify.toml",
-        "supabase/migrations/20261215_caja_venta_emparejador_estricto.sql",
-        "scripts/pruebas/"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Hacer un informe por agente con tareas, errores y uso de IA."
-    },
-    {
-      "cuando": "2026-12-15T19:16:14.411Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "428f3dc",
-      "modificados": [
-        ".savi/estado.json",
-        "admin/admin-common.js",
-        "netlify.toml",
-        "supabase/migrations/20261215_caja_venta_emparejador_estricto.sql",
-        "scripts/pruebas/"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Hacer un informe por agente con tareas, errores y uso de IA."
-    },
     {
       "cuando": "2026-12-15T19:16:43.498Z",
       "evento": "precompact:auto",
@@ -295,13 +269,42 @@
       ],
       "tarea": "SV-0019",
       "nota": "Sale a producción con el merge del PR #4."
+    },
+    {
+      "cuando": "2026-12-15T20:51:16.697Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "607ef11",
+      "modificados": [
+        "scripts/build-public.js",
+        "scripts/conciliar-repuestos.js",
+        "scripts/pruebas/conciliar-repuestos.js"
+      ],
+      "tarea": "SV-0019",
+      "nota": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo."
+    },
+    {
+      "cuando": "2026-12-15T20:51:31.426Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "607ef11",
+      "modificados": [
+        ".savi/estado.json",
+        "scripts/build-public.js",
+        "scripts/conciliar-repuestos.js",
+        "scripts/pruebas/conciliar-repuestos.js"
+      ],
+      "tarea": "SV-0019",
+      "nota": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0191",
-    "texto": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo.",
-    "cuando": "2026-12-15T20:41:15.609Z",
+    "tarea": "SV-0132",
+    "texto": "Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga.",
+    "cuando": "2026-12-15T20:51:34.917Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T20:41:15.609Z"
+  "actualizado": "2026-12-15T20:51:34.917Z"
 }

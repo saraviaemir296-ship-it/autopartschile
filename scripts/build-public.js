@@ -137,9 +137,23 @@ function validar() {
 }
 
 // ---- Main ------------------------------------------------------------------
+(async () => {
 const soloCheck = process.argv.includes('--check');
 const copiados = soloCheck ? null : build();
+// SV-0132: precios y piezas de las páginas repuestos-*.html salen de la base en cada build.
+// --sin-base (solo local, nunca en Netlify) permite construir sin red; queda avisado.
+const erroresBase = [];
+if (!soloCheck) {
+  const sinBase = process.argv.includes('--sin-base');
+  if (sinBase && process.env.NETLIFY) erroresBase.push('--sin-base no se permite en Netlify');
+  else if (sinBase) console.log('build-public: AVISO, --sin-base: páginas de repuestos sin conciliar con la base (no publicar así)');
+  else {
+    try { erroresBase.push(...(await require('./conciliar-repuestos').conciliarDist(DIST, ROOT)).errores); }
+    catch (e) { erroresBase.push('conciliación con la base falló: ' + e.message); }
+  }
+}
 const r = validar();
+r.errores.push(...erroresBase);
 // Enlaces rotos: se comparan con la lista conocida (enlaces que ya estaban rotos antes del cambio).
 // Un enlace roto NUEVO detiene el deploy; uno ya conocido solo se avisa.
 const conocidosPath = path.join(__dirname, 'build-public.enlaces-conocidos.json');
@@ -161,3 +175,4 @@ if (r.errores.length) {
   process.exit(1);
 }
 console.log('build-public: OK');
+})();

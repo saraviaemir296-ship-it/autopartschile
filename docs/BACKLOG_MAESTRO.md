@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 20:41 UTC · activas 213 · archivadas 88
+> Actualizado: 2026-12-15 20:51 UTC · activas 213 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -153,7 +153,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0102 | web | Embudo real: tráfico, búsquedas, vistas de ficha y llegada al checkout | bloqueada | A | Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo |  |
 | SV-0122 | marketing | Agente de redes: videos e historias que se publican solos | parcial | B | Terminar la publicación automática; publicar en redes requiere aprobación. |  |
 | SV-0124 | finanzas | Boleta y factura electrónica al SII conectada al sistema | pendiente | B | Elegir proveedor de DTE y que Emir lo apruebe (cambio financiero). |  |
-| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | pendiente | A | Registrarlo como tarea y diseñarlo sobre scripts/build-public.js. Construirlo en la rama. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
+| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | parcial | A | Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
 | SV-0150 | meta_ads | Revisar e integrar los anuncios Meta 5 a 11 de otra sesión | requiere_aprobacion | B | Coordinar con la sesión de anuncios antes de unir; decidir si los MP4 de ~8 MB van al repo. | Decisión de Emir sobre los anuncios; la rama sigue en uso. |
 | SV-0178 | seguridad | Restringir la lectura anónima de productos inactivos y borrados | pendiente | B | Revisar qué lecturas usan inactivos y preparar la migración. | Aprobación de Emir para aplicar. |
 | SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente_despliegue | A | Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue | Desplegar requiere aprobación. |
