@@ -4,79 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T02:27:00.307Z",
+      "latido": "2026-12-15T10:20:07.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T02:27:00.307Z",
+      "latido": "2026-12-15T10:20:07.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T02:27:00.307Z",
+      "latido": "2026-12-15T10:20:07.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T02:27:00.307Z",
+      "latido": "2026-12-15T10:20:07.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T01:37:18.748Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "9cdba99",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos"
-    },
-    {
-      "cuando": "2026-12-15T01:38:58.705Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "9cdba99",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos"
-    },
-    {
-      "cuando": "2026-12-15T01:41:33.325Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "9cdba99",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos"
-    },
-    {
-      "cuando": "2026-12-15T01:42:26.413Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "9cdba99",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos"
-    },
     {
       "cuando": "2026-12-15T01:52:10.708Z",
       "evento": "precompact:auto",
@@ -164,6 +118,48 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos"
+    },
+    {
+      "cuando": "2026-12-15T05:37:25.113Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "b48c069",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T10:15:19.448Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "b48c069",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T10:20:07.876Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "b48c069",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T11:40:12.644Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "b48c069",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
     }
   ],
   "siguiente_accion": {
@@ -172,5 +168,5 @@
     "cuando": "2026-12-15T05:32:23.863Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T05:32:23.863Z"
+  "actualizado": "2026-12-15T11:40:12.644Z"
 }
