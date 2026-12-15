@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 21:29 UTC · activas 214 · archivadas 88
+> Actualizado: 2026-12-15 22:13 UTC · activas 214 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -189,7 +189,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Proyecto | Tarea | Estado | Nivel | Siguiente acción | Bloqueo |
 |---|---|---|---|---|---|---|
-| SV-0221 | seguridad | Quitar 'unsafe-inline' de la CSP al menos en las páginas de pago | pendiente | A | Mover scripts inline en la rama y probar el pago simulado. |  |
+| SV-0221 | seguridad | Quitar 'unsafe-inline' de la CSP al menos en las páginas de pago | probada | A | Tras el merge (B): curl -sI a /checkout y /pago-exitoso para confirmar la cabecera; compra de prueba hasta la pantalla de Webpay y de Mercado Pago sin pagar, mirando la consola. |  |
 | SV-0280 | otro | Servidor local de VectCutAPI sin levantar | requiere_aprobacion | B | Preguntar a Emir si quiere usar VectCutAPI; si no, marcar obsoleta. | Decisión del dueño; código de terceros sin verificar. |
 | SV-0278 | otro | Verificar los MCP de Blender y Playwright en una conversación nueva | requiere_seguimiento | A | Confirmar con Emir si todavía usa Blender/Playwright en su PC; si no, marcar obsoleta. | Acceso al PC del dueño. |
 | SV-0279 | otro | After Effects no instalado: la skill ae-motion solo genera scripts | bloqueada | C | Preguntar a Emir si la necesita; si no, marcar obsoleta. | Licencia e instalación por el dueño. |

@@ -3976,15 +3976,16 @@
       "fecha_origen": "2026-08-19",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 netlify.toml: 4 cabeceras Content-Security-Policy con 'unsafe-inline'"
+        "2026-12-10 netlify.toml: 4 cabeceras Content-Security-Policy con 'unsafe-inline'",
+        "2026-12-15 commit d949813 · checkout y pago-* con 0 scripts y 0 on...= en línea · CSP de /checkout, /checkout.html y /pago-* sin 'unsafe-inline' en script-src · csp-pago.js 12/12 con la CSP real (0 violaciones, control de bloqueo OK) · checkout-validacion 10/10, objetivos táctiles 0, buscador 15/15, SAVI 20/20, conciliar 11/11 · guardián regla 8 probada en ambos sentidos · logo de transporte caído se quita igual"
       ],
       "criterio_aceptacion": "Checkout y pago-* sin 'unsafe-inline' y funcionando.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Mover scripts inline en la rama y probar el pago simulado.",
+      "actualizado": "2026-12-15T22:13:43.717Z",
+      "siguiente_accion": "Tras el merge (B): curl -sI a /checkout y /pago-exitoso para confirmar la cabecera; compra de prueba hasta la pantalla de Webpay y de Mercado Pago sin pagar, mirando la consola.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5777,5 +5778,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T21:29:36.749Z"
+  "actualizado": "2026-12-15T22:13:43.718Z"
 }
