@@ -329,7 +329,7 @@ ${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Co
 ${FOOTER}
 ${WAFLOAT}
 <script src="/js/apc-store.js?v=20261215a" defer></script>
-<script src="/cart.js" defer></script>
+<script src="/cart.js?v=20261215a" defer></script>
 <script src="/js/apc-oferta.js?v=20261210a" defer></script>
 <script>
 (function(){

@@ -82,6 +82,35 @@ for (const f of files) {
   } catch (e) { /* sin origin/main (clon superficial): solo se revisa la consistencia */ }
 }
 
+// 9) Caché de cart.js y /js/*.js (SV-0194): van "immutable" un año (netlify.toml), así que toda referencia
+//    debe llevar ?v=, cada archivo con una sola versión en todo el sitio, y si el archivo cambió respecto
+//    de main, su versión también. /js/vendor/* queda fuera (caché de un día, se carga sin versión).
+{
+  const refs = {};
+  for (const f of files) {
+    if (!/\.(html|js|ts)$/.test(f) || f.startsWith('dist/')) continue;
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of t.matchAll(/["'=]\/(cart\.js|js\/(?!vendor\/)[A-Za-z0-9._-]+\.js)(\?v=([0-9A-Za-z]+))?/g)) {
+      const r = (refs[m[1]] = refs[m[1]] || { vers: {}, sin: [] });
+      if (m[3]) (r.vers[m[3]] = r.vers[m[3]] || []).push(f); else r.sin.push(f);
+    }
+  }
+  let main = null;
+  try { main = execFileSync('git', ['rev-parse', '--verify', '-q', 'origin/main'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) {}
+  for (const [js, r] of Object.entries(refs)) {
+    if (r.sin.length) add(js, `se pide sin ?v= en ${r.sin.length} archivo(s), p. ej. ${r.sin[0]}: con caché immutable no se actualizaría`);
+    const lista = Object.keys(r.vers);
+    if (lista.length > 1) add(js, `versiones distintas: ${lista.map((v) => `${v} (${r.vers[v].length}, p. ej. ${r.vers[v][0]})`).join(', ')}`);
+    if (!main || lista.length !== 1) continue;
+    try {
+      const cambio = execFileSync('git', ['diff', '--name-only', main, '--', js], { cwd: ROOT }).toString().trim();
+      if (!cambio) continue;
+      const enMain = execFileSync('git', ['grep', '-h', '-o', '-E', `/${js.replace(/\./g, '\\.')}\\?v=[0-9A-Za-z]+`, main], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+      if (enMain.includes(`?v=${lista[0]}`)) add(js, `cambió respecto de main pero sigue con ?v=${lista[0]}: súbale la versión en todas las páginas`);
+    } catch (e) { /* archivo nuevo o sin referencias versionadas en main */ }
+  }
+}
+
 // 8) Páginas de pago sin JavaScript en línea (SV-0221): checkout y pago-* tienen una CSP sin 'unsafe-inline'
 //    en script-src (netlify.toml), así que un <script> en línea o un onclick/onerror ahí no corre en producción.
 //    Los JSON-LD (type="application/ld+json") sí se permiten: no se ejecutan.
