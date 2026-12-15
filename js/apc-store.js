@@ -234,7 +234,7 @@
     var img = p.img
       ? '<img ' + imgAttrs(p.img, 't') + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="320" height="240">'
       : (window.APCRef ? APCRef.thumb(p) + '<small class="apc-ref-note">Imagen referencial · pide la foto real por WhatsApp</small>'
-        : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pide la foto real por WhatsApp</small></div>');
+        : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pida la foto real por WhatsApp</small></div>');
     return '<article class="apc-card">' +
       '<a class="apc-card-img" href="' + p.href + '">' + img + '</a>' +
       '<button type="button" class="apc-fav' + (isFav(p.sku) ? ' on' : '') + '" data-sku="' + esc(p.sku) + '" aria-pressed="' + isFav(p.sku) + '" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg></button>' +
@@ -322,7 +322,7 @@
               '<span class="apc-sug-txt"><b>' + esc(p.name) + '</b><small>' + esc(p.veh || 'Compatibilidad por confirmar') + '</small></span>' +
               '<span class="apc-sug-price">' + money(p.price) + '</span></a>';
           }).join('') + '<button type="button" class="apc-sug-all">Ver ' + (r.res.length === 1 ? 'el resultado' : 'los ' + r.res.length + ' resultados') + ' ›</button>'
-        : '<p class="apc-sug-none">No tenemos "' + esc(text) + '" publicado todavía. <a href="' + waLink('Hola, busco ' + text + '. ¿Lo tienen?') + '" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>: hay piezas en bodega sin publicar.</p>';
+        : '<p class="apc-sug-none">No tenemos "' + esc(text) + '" publicado todavía. <a href="' + waLink('Hola, busco ' + text + '. ¿Lo tienen?') + '" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a>: hay piezas en bodega sin publicar.</p>';
       box.hidden = false; q.setAttribute('aria-expanded', 'true'); sel = -1;
     }
     q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 120); });
@@ -533,9 +533,9 @@
             '<span class="apc-slide-name">' + esc(p.veh || p.name) + '</span><span class="apc-slide-price">' + money(p.price) + '</span></a>';
         }).join('') + '</div></div>';
     });
-    slides.push('<div class="apc-slide apc-slide-card" role="group" aria-roledescription="banner" aria-label="Tarjeta Saravia"><div class="apc-slide-copy"><span class="apc-slide-kicker">Talleres, mecánicos y clientes frecuentes</span><h2>TARJETA SARAVIA</h2><p>Precio preferente acordado contigo, aviso de autos que entran a desarme y atención prioritaria.</p><a class="apc-btn apc-btn-red" href="/tarjeta-saravia">Solicítala gratis ›</a></div>' +
-      '<div class="apc-slide-items apc-slide-cardwrap"><div class="sar-card"><div class="sar-card-top"><span class="sar-card-brand">SARAVIA</span><span class="sar-card-kind">TALLER</span></div><div class="sar-card-chip"></div><div class="sar-card-code">SAR-000000</div><div class="sar-card-bottom"><span>TU TALLER</span><span>Desarmaduría Saravia</span></div></div></div></div>');
-    slides.push('<div class="apc-slide apc-slide-ship" role="group" aria-roledescription="banner" aria-label="Despacho"><div class="apc-slide-copy"><span class="apc-slide-kicker">Retiro en La Pintana o despacho</span><h2>DESPACHO A TODO CHILE</h2><p>Enviamos con el transportista que prefieras y también al extranjero por DHL. Embalamos cada pieza para que llegue bien.</p><a class="apc-btn apc-btn-red" href="/envios">Cómo enviamos ›</a></div>' +
+    slides.push('<div class="apc-slide apc-slide-card" role="group" aria-roledescription="banner" aria-label="Tarjeta Saravia"><div class="apc-slide-copy"><span class="apc-slide-kicker">Talleres, mecánicos y clientes frecuentes</span><h2>TARJETA SARAVIA</h2><p>Precio preferente acordado con usted, aviso de autos que entran a desarme y atención prioritaria.</p><a class="apc-btn apc-btn-red" href="/tarjeta-saravia">Solicítela gratis ›</a></div>' +
+      '<div class="apc-slide-items apc-slide-cardwrap"><div class="sar-card"><div class="sar-card-top"><span class="sar-card-brand">SARAVIA</span><span class="sar-card-kind">TALLER</span></div><div class="sar-card-chip"></div><div class="sar-card-code">SAR-000000</div><div class="sar-card-bottom"><span>SU TALLER</span><span>Desarmaduría Saravia</span></div></div></div></div>');
+    slides.push('<div class="apc-slide apc-slide-ship" role="group" aria-roledescription="banner" aria-label="Despacho"><div class="apc-slide-copy"><span class="apc-slide-kicker">Retiro en La Pintana o despacho</span><h2>DESPACHO A TODO CHILE</h2><p>Enviamos con el transportista que prefiera y también al extranjero por DHL. Embalamos cada pieza para que llegue bien.</p><a class="apc-btn apc-btn-red" href="/envios">Cómo enviamos ›</a></div>' +
       '<div class="apc-slide-items apc-ship-list"><span>Starken</span><span>Chilexpress</span><span>Blue Express</span><span>DHL (internacional)</span><span>Retiro en local</span></div></div>');
     el.innerHTML = '<div class="apc-promo" aria-roledescription="carrusel" aria-label="Destacados"><div class="apc-promo-track">' + slides.join('') + '</div>' +
       '<button class="apc-promo-arrow prev" aria-label="Anterior">‹</button><button class="apc-promo-arrow next" aria-label="Siguiente">›</button>' +
@@ -636,9 +636,9 @@
       medirBusqueda(state.q, res.length, partial, veh);
       empty.hidden = res.length > 0;
       var note = el.querySelector('.apc-note'), msgs = [];
-      if (r.relaxed) msgs.push('No hay piezas publicadas que digan ' + veh.replace(/ ?\d{4}$/, '') + '. Te mostramos las demás: algunas pueden servir, confírmalo por WhatsApp.');
+      if (r.relaxed) msgs.push('No hay piezas publicadas que digan ' + veh.replace(/ ?\d{4}$/, '') + '. Le mostramos las demás: algunas pueden servir, confírmelo por WhatsApp.');
       if (r.year && r.otrosAnios && res.length > r.otrosAnios) msgs.push('Primero las que calzan con el año ' + r.year + '; al final, las de otros años.');
-      else if (r.year && r.otrosAnios && res.length === r.otrosAnios) msgs.push('Ninguna ficha publicada dice el año ' + r.year + '. Te mostramos las de otros años: muchas piezas sirven igual, pregúntanos.');
+      else if (r.year && r.otrosAnios && res.length === r.otrosAnios) msgs.push('Ninguna ficha publicada dice el año ' + r.year + '. Le mostramos las de otros años: muchas piezas sirven igual, pregúntenos.');
       note.textContent = msgs.join(' '); note.hidden = !msgs.length;
       empty.querySelector('a').href = waLink('Hola, busco ' + (state.q || state.cat || 'un repuesto') + (veh ? ' para ' + veh : '') + '. ¿Lo tienen?');
       var s = new URLSearchParams(); Object.keys(state).forEach(function (k) { if (state[k]) s.set(k, state[k]); });
@@ -657,7 +657,7 @@
   }
 
   function askForm(el) {
-    el.innerHTML = '<form class="apc-ask" novalidate><div class="apc-ask-head"><h2>¿No encuentras tu repuesto?</h2>' +
+    el.innerHTML = '<form class="apc-ask" novalidate><div class="apc-ask-head"><h2>¿No encuentra su repuesto?</h2>' +
       '<p>Tenemos más piezas en bodega de las que están publicadas. Déjenos los datos y le respondemos por WhatsApp con foto y precio. Si hoy no la tenemos, le avisamos cuando llegue un vehículo que la traiga. No confirmamos una pieza hasta revisar stock y compatibilidad.</p></div>' +
       '<div class="apc-ask-grid">' +
       '<label>Su nombre<input name="nombre" autocomplete="given-name" required></label>' +
@@ -704,7 +704,7 @@
   }
 
   function fail(el) {
-    el.innerHTML = '<p class="apc-error">No pudimos cargar el catálogo en este momento. <a href="' + waLink('Hola, busco un repuesto') + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te respondemos al tiro.</p>';
+    el.innerHTML = '<p class="apc-error">No pudimos cargar el catálogo en este momento. <a href="' + waLink('Hola, busco un repuesto') + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a> y le respondemos al tiro.</p>';
   }
 
   function init() {

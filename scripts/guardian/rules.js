@@ -45,6 +45,23 @@ for (const f of files) {
   }
 }
 
+// 6) Trato de usted (SV-0185): el texto que ve el cliente no tutea. Se revisan las páginas de la raíz y el JS público
+//    (sin comentarios, URLs ni href/src). Solo marcas inequívocas de "tú"; los imperativos se revisan a mano.
+{
+  const TU = /(?<![\wáéíóúñ/-])(tu|tus|tú|te|ti|contigo|tienes|puedes|quieres|necesitas|buscas|escríbenos|envíanos|mándanos|llámanos|déjanos|contáctanos|cuéntanos|pídenos|pregúntanos|tuyo|tuya|tuyos|tuyas)(?![\wáéíóúñ/-])/i;
+  const publicos = files.filter((f) => /^[^\/]+\.html$/.test(f) || /^js\/apc-[\w-]+\.js$/.test(f) || f === 'cart.js' || f === 'checkout.js');
+  for (const f of publicos) {
+    let t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    t = t.replace(/<meta\s+name="keywords"[^>]*>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/\b(href|src|srcset|action|data-[\w-]+)\s*=\s*("[^"]*"|'[^']*')/gi, ' ')
+      .replace(/https?:\/\/[^\s"'<>)]+/g, ' ')
+      .replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:\\'"])\/\/[^\n]*/g, '$1');
+    const lineas = t.split('\n');
+    const i = lineas.findIndex((l) => TU.test(l));
+    if (i >= 0) add(f, `texto en "tú" para el cliente: "${lineas[i].replace(/<[^>]+>/g, ' ').trim().slice(0, 90)}"`);
+  }
+}
+
 function revisarDefiner(sql) {
   const out = [];
   const re = /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?(\w+)"?\s*\(/gi;

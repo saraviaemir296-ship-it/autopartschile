@@ -95,8 +95,8 @@
     overlay.innerHTML =
       '<div class="apc-modal">' +
       '<button type="button" class="apc-close" aria-label="Cerrar">&times;</button>' +
-      "<h3>Elige tu método de pago</h3>" +
-      '<p class="apc-sub">Completa tus datos para generar el link de pago seguro.</p>' +
+      "<h3>Elija su método de pago</h3>" +
+      '<p class="apc-sub">Complete sus datos para generar el link de pago seguro.</p>' +
       '<div class="apc-item-summary"><strong>' + (productName || "Repuesto") + "</strong>" + (priceText || "") + "</div>" +
       '<form id="apc-form">' +
       '<div class="apc-field"><label>Nombre</label><input type="text" name="first_name" autocomplete="given-name" required value="' + (saved.first_name || "") + '"></div>' +

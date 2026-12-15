@@ -59,7 +59,7 @@
       '<div class="apc-pg-row">' + PAGOS.map(tile).join("") +
       EXTRA.map(function (t) { return '<div class="apc-pg-txt">' + t + "</div>"; }).join("") +
       '</div><a class="apc-pg-link" href="/metodos-de-pago">Ver métodos de pago</a></div>' +
-      '<div class="apc-pg-in"><h4>Envíos a todo Chile</h4><p class="apc-pg-sub">Despachamos con el transportista que prefieras</p>' +
+      '<div class="apc-pg-in"><h4>Envíos a todo Chile</h4><p class="apc-pg-sub">Despachamos con el transportista que prefiera</p>' +
       '<div class="apc-pg-row">' + ENVIOS.map(function (t) { return '<span class="apc-pg-chip">' + t + "</span>"; }).join("") +
       '</div><a class="apc-pg-link" href="/envios">Ver condiciones de despacho</a></div>' +
       "</div>";

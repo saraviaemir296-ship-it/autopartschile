@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cotiza tu Repuesto Online | Desarmaduría Saravia</title>
+<title>Cotice su Repuesto Online | Desarmaduría Saravia</title>
 <link rel="icon" href="/img/favicon.png">
-<meta name="description" content="Cotiza en menos de 1 minuto tu repuesto usado Suzuki, Kia, Hyundai o Chevrolet. Completa el formulario y te contactamos al instante por WhatsApp con precio y disponibilidad.">
+<meta name="description" content="Cotice en menos de 1 minuto su repuesto usado Suzuki, Kia, Hyundai o Chevrolet. Completa el formulario y le contactamos al instante por WhatsApp con precio y disponibilidad.">
 <meta name="keywords" content="cotizar repuesto usado, cotización repuestos Suzuki, desarmaduría La Pintana, repuestos por WhatsApp">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://desarmaduriasaravia.cl/cotizacion">
@@ -46,28 +46,28 @@ gtag('config', 'G-TXKXWQCTZ1');
 <li><a href="/envios">Envíos</a></li>
 <li><a href="/sucursales">Sucursales</a></li>
 <li><a href="/opiniones">Opiniones</a></li>
-<li><a href="/vende-tu-auto">Vende tu auto</a></li>
+<li><a href="/vende-tu-auto">Venda su auto</a></li>
 </ul></div></nav>
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Inicio</a> › Cotización</div><h1>Cotiza tu repuesto en menos de 1 minuto</h1><p class="hero-desc">Cuéntanos qué pieza necesitas y para qué auto. Te respondemos por WhatsApp con precio y disponibilidad, normalmente en minutos dentro de nuestro horario de atención.</p></div></section>
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Inicio</a> › Cotización</div><h1>Cotice su repuesto en menos de 1 minuto</h1><p class="hero-desc">Cuéntenos qué pieza necesita y para qué auto. Le respondemos por WhatsApp con precio y disponibilidad, normalmente en minutos dentro de nuestro horario de atención.</p></div></section>
 <section class="page-content"><div class="container cotiz-wrap">
 
 <form class="cotiz-form" id="cotizForm" novalidate>
 <input name="web" tabindex="-1" autocomplete="off" class="apc-hp" aria-hidden="true">
   <div class="cotiz-field">
-    <label for="cf-nombre">Tu nombre <span class="req">*</span></label>
+    <label for="cf-nombre">Su nombre <span class="req">*</span></label>
     <input type="text" id="cf-nombre" name="nombre" required maxlength="100" autocomplete="name">
   </div>
 
   <div class="cotiz-field">
     <label for="cf-telefono">WhatsApp de contacto <span class="req">*</span></label>
     <input type="tel" id="cf-telefono" name="telefono" required maxlength="20" placeholder="+56 9 1234 5678" autocomplete="tel">
-    <span class="cotiz-hint">Te escribimos a este número para confirmar precio y stock.</span>
+    <span class="cotiz-hint">Le escribimos a este número para confirmar precio y stock.</span>
   </div>
 
   <div class="cotiz-field">
     <label for="cf-vehiculo">Vehículo</label>
     <select id="cf-vehiculo" name="vehiculo">
-      <option value="">Selecciona tu vehículo</option>
+      <option value="">Seleccione su vehículo</option>
       <optgroup label="Suzuki">
         <option>Suzuki Celerio 2008-2014 1.0 K10B</option>
         <option>Suzuki Celerio 2015-2023 1.0 K10B</option>
@@ -93,24 +93,24 @@ gtag('config', 'G-TXKXWQCTZ1');
   </div>
 
   <div class="cotiz-field">
-    <label for="cf-pieza">¿Qué repuesto necesitas? <span class="req">*</span></label>
+    <label for="cf-pieza">¿Qué repuesto necesita? <span class="req">*</span></label>
     <textarea id="cf-pieza" name="pieza" required maxlength="300" placeholder="Ej: Alternador, foco delantero derecho, caja de cambios..."></textarea>
   </div>
 
   <div class="cotiz-field">
     <label for="cf-comentario">Comentario adicional (opcional)</label>
-    <textarea id="cf-comentario" name="comentario" maxlength="500" placeholder="Año exacto, color, algún detalle que ayude a identificar tu auto..."></textarea>
+    <textarea id="cf-comentario" name="comentario" maxlength="500" placeholder="Año exacto, color, algún detalle que ayude a identificar su auto..."></textarea>
   </div>
 
   <p class="cotiz-error" id="cf-error"></p>
 
   <button type="submit" class="btn-primary btn-lg cotiz-submit" id="cf-submit"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Enviar cotización por WhatsApp</button>
-  <p class="cotiz-note">Al enviar te llevamos directo a WhatsApp con tu mensaje ya escrito. No se hace ningún cobro.</p>
+  <p class="cotiz-note">Al enviar le llevamos directo a WhatsApp con su mensaje ya escrito. No se hace ningún cobro.</p>
 </form>
 
 <div class="cotiz-trust">
   <span><svg class="i" aria-hidden="true"><use href="/img/i.svg#check"/></svg> Compatibilidad confirmada antes de pagar</span>
-  <span><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Ven a verla antes de comprar: 2 sucursales en La Pintana</span>
+  <span><svg class="i" aria-hidden="true"><use href="/img/i.svg#pin"/></svg> Venga a verla antes de comprar: 2 sucursales en La Pintana</span>
   <span><svg class="i i-fill" aria-hidden="true"><use href="/img/i.svg#star"/></svg> 4,8/5 con 16 reseñas reales en Google</span>
 </div>
 
@@ -154,9 +154,9 @@ gtag('config', 'G-TXKXWQCTZ1');
     var pieza = document.getElementById('cf-pieza').value.trim();
     var comentario = document.getElementById('cf-comentario').value.trim();
 
-    if (nombre.length < 2){ showError('Escribe tu nombre.'); return; }
-    if (telefono.replace(/[^0-9]/g,'').length < 8){ showError('Escribe un WhatsApp válido.'); return; }
-    if (pieza.length < 2){ showError('Cuéntanos qué repuesto necesitas.'); return; }
+    if (nombre.length < 2){ showError('Escriba su nombre.'); return; }
+    if (telefono.replace(/[^0-9]/g,'').length < 8){ showError('Escriba un WhatsApp válido.'); return; }
+    if (pieza.length < 2){ showError('Cuéntenos qué repuesto necesita.'); return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Enviando...';

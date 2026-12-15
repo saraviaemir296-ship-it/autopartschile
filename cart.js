@@ -205,7 +205,7 @@ window.apcWaConsulta = function (nombre, sku) {
     panelEl = document.createElement("div");
     panelEl.className = "apc-panel";
     panelEl.innerHTML =
-      '<div class="apc-panel-head"><h3>Tu carrito</h3><button type="button" class="apc-panel-close" aria-label="Cerrar">&times;</button></div>' +
+      '<div class="apc-panel-head"><h3>Su carrito</h3><button type="button" class="apc-panel-close" aria-label="Cerrar">&times;</button></div>' +
       '<div class="apc-panel-items"></div>' +
       '<div class="apc-panel-foot">' +
       '<div class="apc-subtotal-row"><span>Subtotal</span><span class="apc-subtotal-val">$0</span></div>' +
@@ -223,7 +223,7 @@ window.apcWaConsulta = function (nombre, sku) {
     var subtotalEl = panelEl.querySelector(".apc-subtotal-val");
     var cart = getCart();
     if (cart.length === 0) {
-      itemsEl.innerHTML = '<p class="apc-panel-empty">Tu carrito está vacío.</p>';
+      itemsEl.innerHTML = '<p class="apc-panel-empty">Su carrito está vacío.</p>';
     } else {
       itemsEl.innerHTML = "";
       cart.forEach(function (it) {

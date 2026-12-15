@@ -186,7 +186,7 @@
         if (!o) {
           box.innerHTML = "<svg class=i aria-hidden=true><use href=/img/i.svg#lock></use></svg> <b>Precio socio</b> exclusivo con <a href=\"/tarjeta-saravia\">Tarjeta Saravia</a>.";
         } else {
-          box.innerHTML = "<svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> <b>Tu precio socio: " + clp(o.precio_socio) + "</b> <s style=\"color:#888\">" + clp(d.price) + "</s>" +
+          box.innerHTML = "<svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> <b>Su precio socio: " + clp(o.precio_socio) + "</b> <s style=\"color:#888\">" + clp(d.price) + "</s>" +
             (o.nota ? "<br><small>" + esc(o.nota) + "</small>" : "") + (o.hasta ? "<br><small>Válido hasta " + esc(o.hasta.split("-").reverse().join("-")) + "</small>" : "") +
             '<br><a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Hola, soy socio (" + (s.user && s.user.email) + ") y quiero comprar " + d.name + " (" + d.sku + ") a precio socio " + clp(o.precio_socio) + ".") + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Comprar a precio socio por WhatsApp</a>';
         }

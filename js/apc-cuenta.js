@@ -14,8 +14,8 @@
   function errText(e) {
     var m = (e && e.message) || String(e);
     if (/Invalid login/i.test(m)) return 'Correo o contraseña incorrectos.';
-    if (/Email not confirmed/i.test(m)) return 'Aún no confirmas tu correo. Revisa tu bandeja (y spam) y aprieta el enlace que te enviamos.';
-    if (/already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Ingresa o recupera tu contraseña.';
+    if (/Email not confirmed/i.test(m)) return 'Aún no confirma su correo. Revise su bandeja (y spam) y apriete el enlace que le enviamos.';
+    if (/already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Ingrese o recupere su contraseña.';
     if (/Password should be/i.test(m)) return 'La contraseña debe tener al menos 8 caracteres.';
     if (/rate limit/i.test(m)) return 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
     return 'No se pudo completar: ' + m;
@@ -33,7 +33,7 @@
         '<form id="fLogin" class="acc-form"><label>Correo<input type="email" name="email" autocomplete="email" required></label>' +
         '<label>Contraseña<input type="password" name="pass" autocomplete="current-password" required minlength="8"></label>' +
         '<button class="apc-btn apc-btn-red" type="submit">Ingresar</button>' +
-        '<button type="button" class="acc-link" id="forgot">¿Olvidaste tu contraseña?</button><p class="acc-msg" role="status"></p></form>'
+        '<button type="button" class="acc-link" id="forgot">¿Olvidó su contraseña?</button><p class="acc-msg" role="status"></p></form>'
         :
         '<form id="fSignup" class="acc-form"><label>Nombre<input name="nombre" autocomplete="name" required maxlength="100"></label>' +
         '<label>Correo<input type="email" name="email" autocomplete="email" required></label>' +
@@ -41,7 +41,7 @@
         '<label>Contraseña (mínimo 8)<input type="password" name="pass" autocomplete="new-password" required minlength="8"></label>' +
         '<label class="acc-check"><input type="checkbox" name="ofertas"> Quiero recibir avisos de ofertas y vehículos nuevos en desarme</label>' +
         '<button class="apc-btn apc-btn-red" type="submit">Crear mi cuenta</button><p class="acc-msg" role="status"></p></form>') +
-      '<ul class="acc-perks"><li><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Accede a ofertas exclusivas para socios</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Haz ofertas por repuestos y sigue su estado</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Guarda tus repuestos favoritos</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg> Registra tus vehículos y encuentra piezas más rápido</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Revisa tu Tarjeta Saravia</li></ul></div>';
+      '<ul class="acc-perks"><li><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Acceda a ofertas exclusivas para socios</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Haga ofertas por repuestos y sigue su estado</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Guarda sus repuestos favoritos</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg> Registra sus vehículos y encuentra piezas más rápido</li><li><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Revise su Tarjeta Saravia</li></ul></div>';
     root.querySelectorAll('.acc-tabs button').forEach(function (b) { b.onclick = function () { renderAuth(b.dataset.m); }; });
     var fl = document.getElementById('fLogin'), fs = document.getElementById('fSignup');
     if (fl) {
@@ -51,20 +51,20 @@
       };
       document.getElementById('forgot').onclick = function () {
         var m = fl.querySelector('.acc-msg'), em = fl.email.value.trim();
-        if (!em) { say(m, 'Escribe tu correo arriba y vuelve a apretar “¿Olvidaste tu contraseña?”.'); return; }
+        if (!em) { say(m, 'Escriba su correo arriba y vuelva a apretar “¿Olvidó su contraseña?”.'); return; }
         sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/cuenta' }).then(function (r) {
-          say(m, r.error ? errText(r.error) : 'Si el correo tiene cuenta, te llegará un enlace para crear una nueva contraseña.', !r.error);
+          say(m, r.error ? errText(r.error) : 'Si el correo tiene cuenta, le llegará un enlace para crear una nueva contraseña.', !r.error);
         });
       };
     }
     if (fs) {
       fs.onsubmit = function (e) {
-        e.preventDefault(); var m = fs.querySelector('.acc-msg'); say(m, 'Creando tu cuenta…', true);
+        e.preventDefault(); var m = fs.querySelector('.acc-msg'); say(m, 'Creando su cuenta…', true);
         sb.auth.signUp({ email: fs.email.value.trim(), password: fs.pass.value, options: { emailRedirectTo: location.origin + '/cuenta', data: { nombre: fs.nombre.value.trim(), telefono: fs.tel.value.trim(), acepta_ofertas: fs.ofertas.checked } } })
           .then(function (r) {
             if (r.error) return say(m, errText(r.error));
             if (r.data.session) return; // confirmación desactivada: entra directo
-            say(m, '¡Listo! Te enviamos un correo a ' + fs.email.value.trim() + '. Aprieta el enlace para activar tu cuenta (revisa spam).', true);
+            say(m, '¡Listo! Le enviamos un correo a ' + fs.email.value.trim() + '. Apriete el enlace para activar su cuenta (revise spam).', true);
             if (window.gtag) try { gtag('event', 'sign_up', { method: 'email' }); } catch (x) {}
           });
       };
@@ -72,7 +72,7 @@
   }
 
   function renderNewPassword() {
-    root.innerHTML = '<form id="fNew" class="acc-form acc-auth"><h2>Crea tu nueva contraseña</h2><label>Nueva contraseña<input type="password" name="pass" minlength="8" required autocomplete="new-password"></label>' +
+    root.innerHTML = '<form id="fNew" class="acc-form acc-auth"><h2>Cree su nueva contraseña</h2><label>Nueva contraseña<input type="password" name="pass" minlength="8" required autocomplete="new-password"></label>' +
       '<button class="apc-btn apc-btn-red" type="submit">Guardar contraseña</button><p class="acc-msg" role="status"></p></form>';
     var f = document.getElementById('fNew');
     f.onsubmit = function (e) {
@@ -122,11 +122,11 @@
     var nombre = (perfil && perfil.nombre) || (user.email || '').split('@')[0];
     var tHtml;
     if (tarjeta && tarjeta.estado === 'aprobada' && tarjeta.codigo) {
-      tHtml = cardHTML(tarjeta) + '<p class="acc-note"><b>Tu beneficio:</b> ' + esc(tarjeta.beneficio || 'por confirmar') + '. Muestra el código en el local o dilo por WhatsApp al comprar.</p>';
+      tHtml = cardHTML(tarjeta) + '<p class="acc-note"><b>Su beneficio:</b> ' + esc(tarjeta.beneficio || 'por confirmar') + '. Muestre el código en el local o dígalo por WhatsApp al comprar.</p>';
     } else if (tarjeta && tarjeta.estado === 'pendiente') {
-      tHtml = '<p class="acc-note"><svg class=i aria-hidden=true><use href=/img/i.svg#hourglass></use></svg> Tu solicitud está en revisión. Te avisamos por WhatsApp cuando la aprobemos.</p>';
+      tHtml = '<p class="acc-note"><svg class=i aria-hidden=true><use href=/img/i.svg#hourglass></use></svg> Su solicitud está en revisión. Le avisamos por WhatsApp cuando la aprobemos.</p>';
     } else {
-      tHtml = '<p class="acc-note">¿Tienes taller, flota o compras seguido? Solicita tu Tarjeta Saravia y accede a precio preferente.</p><a class="apc-btn apc-btn-red" href="/tarjeta-saravia">Solicitar Tarjeta Saravia</a>';
+      tHtml = '<p class="acc-note">¿Tiene taller, flota o compras seguido? Solicite su Tarjeta Saravia y acceda a precio preferente.</p><a class="apc-btn apc-btn-red" href="/tarjeta-saravia">Solicitar Tarjeta Saravia</a>';
     }
     var veh = (perfil && perfil.vehiculos) || [];
     root.innerHTML =
@@ -136,17 +136,17 @@
       '<section class="acc-box"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg> Mis vehículos</h3><div id="vehList">' + (veh.length ? veh.map(function (v, i) {
         var q = new URLSearchParams({ marca: v.marca || '', modelo: v.modelo || '', anio: v.anio || '' });
         return '<div class="acc-veh"><a href="/catalogo?' + q + '#resultados">' + esc([v.marca, v.modelo, v.anio].join(' ')) + ' → ver repuestos</a><button data-i="' + i + '" class="acc-x" aria-label="Quitar">✕</button></div>';
-      }).join('') : '<p class="acc-note">Agrega tu auto y te mostramos solo los repuestos que le sirven.</p>') + '</div>' +
+      }).join('') : '<p class="acc-note">Agregue su auto y le mostramos solo los repuestos que le sirven.</p>') + '</div>' +
       '<form id="fVeh" class="acc-inline"><input name="marca" placeholder="Marca" required maxlength="30"><input name="modelo" placeholder="Modelo" required maxlength="40"><input name="anio" placeholder="Año" inputmode="numeric" maxlength="4" required><button class="apc-btn apc-btn-red">Agregar</button></form></section>' +
-      '<section class="acc-box acc-wide"><h3><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Ofertas exclusivas para socios</h3><div id="sociosList" class="apc-grid"><p class="acc-note">' + (socios.length ? 'Cargando…' : 'Aún no hay ofertas exclusivas publicadas. Te avisaremos cuando salgan' + (perfil && perfil.acepta_ofertas ? '.' : ' si activas “Recibir avisos de ofertas” en Mis datos.')) + '</p></div></section>' +
+      '<section class="acc-box acc-wide"><h3><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Ofertas exclusivas para socios</h3><div id="sociosList" class="apc-grid"><p class="acc-note">' + (socios.length ? 'Cargando…' : 'Aún no hay ofertas exclusivas publicadas. Le avisaremos cuando salgan' + (perfil && perfil.acepta_ofertas ? '.' : ' si activas “Recibir avisos de ofertas” en Mis datos.')) + '</p></div></section>' +
       '<section class="acc-box acc-wide"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Mis ofertas</h3>' + (misOfertas.length ? '<div class="acc-ofs">' + misOfertas.map(function (o) {
-        var st = { pendiente: '<svg class=i aria-hidden=true><use href=/img/i.svg#hourglass></use></svg> En revisión', aceptada: '<svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Aceptada', rechazada: '<svg class=i aria-hidden=true><use href=/img/i.svg#x></use></svg> No aceptada', contraoferta: '<svg class=i aria-hidden=true><use href=/img/i.svg#repeat></use></svg> Te hicimos una contraoferta' }[o.estado] || o.estado;
+        var st = { pendiente: '<svg class=i aria-hidden=true><use href=/img/i.svg#hourglass></use></svg> En revisión', aceptada: '<svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Aceptada', rechazada: '<svg class=i aria-hidden=true><use href=/img/i.svg#x></use></svg> No aceptada', contraoferta: '<svg class=i aria-hidden=true><use href=/img/i.svg#repeat></use></svg> Le hicimos una contraoferta' }[o.estado] || o.estado;
         var wa = 'https://wa.me/56953817335?text=' + encodeURIComponent('Hola, sobre mi oferta #' + o.id + ' por ' + (o.product_name || o.sku) + (o.estado === 'contraoferta' && o.contraoferta ? ': acepto la contraoferta de ' + money(o.contraoferta) + '.' : o.estado === 'aceptada' ? ': quiero coordinar el pago.' : '.'));
         return '<div class="acc-of"><div><b>' + esc(o.product_name || o.sku) + '</b><br><small>Ofreciste ' + money(o.monto) + (o.precio_publicado ? ' · precio ' + money(o.precio_publicado) : '') + '</small>' +
           (o.contraoferta ? '<br><small>Contraoferta: <b>' + money(o.contraoferta) + '</b></small>' : '') + (o.respuesta ? '<br><small>' + esc(o.respuesta) + '</small>' : '') + '</div>' +
           '<div class="acc-of-st"><span>' + st + '</span>' + (o.estado === 'aceptada' || o.estado === 'contraoferta' ? '<a class="apc-btn apc-btn-red" target="_blank" rel="noopener" href="' + wa + '">' + (o.estado === 'aceptada' ? 'Coordinar pago' : 'Responder') + '</a>' : '') + '</div></div>';
-      }).join('') + '</div>' : '<p class="acc-note">Aún no haces ofertas. En cada repuesto disponible aprieta “<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta”.</p>') + '</section>' +
-      '<section class="acc-box acc-wide"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Mis favoritos</h3><div id="favList" class="apc-grid"><p class="acc-note">' + (favs.length ? 'Cargando…' : 'Aún no guardas repuestos. Aprieta el <svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> en cualquier repuesto del catálogo.') + '</p></div></section>' +
+      }).join('') + '</div>' : '<p class="acc-note">Aún no hace ofertas. En cada repuesto disponible apriete “<svg class=i aria-hidden=true><use href=/img/i.svg#banknote></use></svg> Hacer una oferta”.</p>') + '</section>' +
+      '<section class="acc-box acc-wide"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> Mis favoritos</h3><div id="favList" class="apc-grid"><p class="acc-note">' + (favs.length ? 'Cargando…' : 'Aún no guarda repuestos. Apriete el <svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> en cualquier repuesto del catálogo.') + '</p></div></section>' +
       '<section class="acc-box"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#user></use></svg> Mis datos</h3><form id="fPerfil" class="acc-form">' +
       '<label>Nombre<input name="nombre" maxlength="100" value="' + esc(perfil && perfil.nombre) + '"></label>' +
       '<label>Teléfono<input name="telefono" maxlength="30" value="' + esc(perfil && perfil.telefono) + '"></label>' +
@@ -154,7 +154,7 @@
       '<label>Comuna<input name="comuna" maxlength="60" value="' + esc(perfil && perfil.comuna) + '"></label>' +
       '<label class="acc-check"><input type="checkbox" name="ofertas"' + (perfil && perfil.acepta_ofertas ? ' checked' : '') + '> Recibir avisos de ofertas</label>' +
       '<p class="acc-note">Correo: ' + esc(user.email) + '</p><button class="apc-btn apc-btn-red">Guardar</button><p class="acc-msg" role="status"></p></form></section>' +
-      '<section class="acc-box"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#package></use></svg> Mis compras</h3><p class="acc-note">Para revisar el estado de un pedido escríbenos con tu número de orden y te respondemos al tiro.</p><a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, quiero consultar el estado de mi pedido. Mi correo es ' + user.email) + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar mi pedido</a></section>' +
+      '<section class="acc-box"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#package></use></svg> Mis compras</h3><p class="acc-note">Para revisar el estado de un pedido escríbanos con su número de orden y le respondemos al tiro.</p><a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, quiero consultar el estado de mi pedido. Mi correo es ' + user.email) + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar mi pedido</a></section>' +
       '</div>';
     document.getElementById('logout').onclick = function () { sb.auth.signOut().then(function () { renderAuth(); }); };
     document.getElementById('fPerfil').onsubmit = function (e) {
@@ -189,7 +189,7 @@
               '<p class="apc-card-price">' + money(o.precio_socio) + ' <s style="color:#999;font-size:.8em;font-weight:600">' + money(p.price_sale) + '</s></p>' +
               (o.nota ? '<p class="acc-note" style="margin:.2rem 0">' + esc(o.nota) + '</p>' : '') +
               '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" target="_blank" rel="noopener" href="' + wa + '">Comprar a precio socio</a></div></div></article>';
-          }).join('') || '<p class="acc-note">Las ofertas exclusivas de hoy ya se vendieron. Vuelve pronto.</p>';
+          }).join('') || '<p class="acc-note">Las ofertas exclusivas de hoy ya se vendieron. Vuelva pronto.</p>';
         });
     }
     if (favs.length) {
@@ -204,7 +204,7 @@
               '<div class="apc-card-body"><h3 class="apc-card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
               '<p class="apc-card-price">' + (sold ? 'Vendido' : money(p.price_sale)) + '</p>' +
               '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + href + '">Ver</a><button class="apc-btn acc-unfav" data-sku="' + esc(p.sku) + '" aria-label="Quitar de favoritos">✕</button></div></div></article>';
-          }).join('') || '<p class="acc-note">Tus favoritos ya no están publicados.</p>';
+          }).join('') || '<p class="acc-note">Sus favoritos ya no están publicados.</p>';
           el.querySelectorAll('.acc-unfav').forEach(function (b) {
             b.onclick = function () {
               sb.from('clientes_favoritos').delete().eq('user_id', user.id).eq('sku', b.dataset.sku).then(function () {
@@ -223,6 +223,6 @@
   });
   if (/error_description=/.test(location.hash)) {
     var d = decodeURIComponent((location.hash.match(/error_description=([^&]+)/) || [])[1] || '').replace(/\+/g, ' ');
-    renderAuth(); var m = root.querySelector('.acc-msg'); if (m) say(m, /expired|invalid/i.test(d) ? 'El enlace venció o ya se usó. Ingresa o pide uno nuevo.' : d);
+    renderAuth(); var m = root.querySelector('.acc-msg'); if (m) say(m, /expired|invalid/i.test(d) ? 'El enlace venció o ya se usó. Ingrese o pida uno nuevo.' : d);
   } else if (recovering) renderNewPassword(); else load();
 })();

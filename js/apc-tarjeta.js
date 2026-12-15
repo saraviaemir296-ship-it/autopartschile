@@ -20,7 +20,7 @@
     e.preventDefault();
     if (f.web.value) return; // anti-spam
     var tel = f.telefono.value.trim();
-    if (f.nombre.value.trim().length < 2 || tel.replace(/\D/g, '').length < 8) { msg.textContent = 'Escribe tu nombre y un teléfono válido.'; msg.className = 'acc-msg err'; return; }
+    if (f.nombre.value.trim().length < 2 || tel.replace(/\D/g, '').length < 8) { msg.textContent = 'Escriba su nombre y un teléfono válido.'; msg.className = 'acc-msg err'; return; }
     var row = { nombre: f.nombre.value.trim(), telefono: tel, email: f.email.value.trim() || null, rut: f.rut.value.trim() || null, tipo: f.tipo.value, negocio: f.negocio.value.trim() || null, comuna: f.comuna.value.trim() || null, mensaje: f.mensaje.value.trim() || null };
     var ses = session();
     if (ses && ses.expires_at * 1000 > Date.now()) row.user_id = ses.user.id; else ses = null;
@@ -34,8 +34,8 @@
       btn.disabled = false;
       if (!r.ok) throw new Error('HTTP ' + r.status);
       if (window.gtag) try { gtag('event', 'generate_lead', { method: 'tarjeta_saravia' }); } catch (x) {}
-      f.innerHTML = '<div class="tj-ok"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Recibimos tu solicitud</h3><p>La revisamos y te contactamos por WhatsApp al ' + tel.replace(/[<>&]/g, '') + '. ' +
-        (ses ? 'Cuando esté aprobada la verás en <a href="/cuenta">Mi cuenta</a>.' : 'Si <a href="/cuenta">creas tu cuenta</a> con el mismo correo, podrás ver tu tarjeta ahí.') + '</p>' +
+      f.innerHTML = '<div class="tj-ok"><h3><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> Recibimos su solicitud</h3><p>La revisamos y le contactamos por WhatsApp al ' + tel.replace(/[<>&]/g, '') + '. ' +
+        (ses ? 'Cuando esté aprobada la verá en <a href="/cuenta">Mi cuenta</a>.' : 'Si <a href="/cuenta">crea su cuenta</a> con el mismo correo, podrá ver su tarjeta ahí.') + '</p>' +
         '<a class="apc-btn apc-btn-wa-full" target="_blank" rel="noopener" href="https://wa.me/56953817335?text=' + encodeURIComponent('Hola, acabo de solicitar la Tarjeta Saravia (' + row.tipo + ') a nombre de ' + row.nombre + '.') + '"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Avisar por WhatsApp para agilizar</a></div>';
     }).catch(function () {
       btn.disabled = false;
