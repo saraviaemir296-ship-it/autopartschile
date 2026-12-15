@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 18:46 UTC · activas 212 · archivadas 88
+> Actualizado: 2026-12-15 19:16 UTC · activas 212 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -156,7 +156,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | pendiente | A | Registrarlo como tarea y diseñarlo sobre scripts/build-public.js. Construirlo en la rama. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
 | SV-0150 | meta_ads | Revisar e integrar los anuncios Meta 5 a 11 de otra sesión | requiere_aprobacion | B | Coordinar con la sesión de anuncios antes de unir; decidir si los MP4 de ~8 MB van al repo. | Decisión de Emir sobre los anuncios; la rama sigue en uso. |
 | SV-0178 | seguridad | Restringir la lectura anónima de productos inactivos y borrados | pendiente | B | Revisar qué lecturas usan inactivos y preparar la migración. | Aprobación de Emir para aplicar. |
-| SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente | A | Cambiar el import en la rama y probar el login del admin. | Desplegar requiere aprobación. |
+| SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente_despliegue | A | Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue | Desplegar requiere aprobación. |
 | SV-0181 | meta_ads | Píxel de Meta apagado | bloqueada | B | Pedir a Emir el ID del píxel y pegarlo en la rama. | Emir crea el píxel. |
 | SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | pendiente | A | Implementar en la rama con pruebas de búsqueda. | Desplegar requiere aprobación. |
 | SV-0184 | web | La portada nombra marcas sin piezas y los enlaces de marca no filtran | parcial | A | Generar la lista de marcas desde la base en la rama. |  |

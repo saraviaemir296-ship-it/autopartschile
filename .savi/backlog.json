@@ -2835,15 +2835,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "pendiente_despliegue",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 admin/admin-common.js:3 import desde esm.sh/@supabase/supabase-js@2; netlify.toml:282 CSP con esm.sh"
+        "2026-12-10 admin/admin-common.js:3 import desde esm.sh/@supabase/supabase-js@2; netlify.toml:282 CSP con esm.sh",
+        "2026-12-15 commit 4547db9 · Playwright con esm.sh bloqueado y CSP /admin: librería carga, 0 pedidos esm.sh, 0 errores CSP; guardián OK"
       ],
       "criterio_aceptacion": "El admin carga la librería desde el sitio o con versión exacta, sin esm.sh en la CSP.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Cambiar el import en la rama y probar el login del admin.",
+      "actualizado": "2026-12-15T19:16:24.353Z",
+      "siguiente_accion": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue",
       "bloqueos": "Desplegar requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -5716,5 +5717,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T18:46:43.156Z"
+  "actualizado": "2026-12-15T19:16:24.353Z"
 }
