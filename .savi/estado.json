@@ -4,77 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T11:48:11.424Z",
+      "latido": "2026-12-15T12:02:01.188Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T11:48:11.424Z",
+      "latido": "2026-12-15T12:02:01.188Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T11:48:11.424Z",
+      "latido": "2026-12-15T12:02:01.188Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T11:48:11.424Z",
+      "latido": "2026-12-15T12:02:01.188Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T02:08:35.792Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "ff155bf",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos"
-    },
-    {
-      "cuando": "2026-12-15T02:20:09.546Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "ff155bf",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos"
-    },
-    {
-      "cuando": "2026-12-15T02:27:00.305Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "ff155bf",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos"
-    },
-    {
-      "cuando": "2026-12-15T05:21:31.288Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "ff155bf",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos"
-    },
     {
       "cuando": "2026-12-15T05:22:02.284Z",
       "evento": "precompact:auto",
@@ -160,13 +116,59 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T11:53:56.719Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "21ab1c0",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T11:56:09.942Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "21ab1c0",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T12:02:01.187Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "21ab1c0",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T12:39:30.902Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "21ab1c0",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0295",
-    "texto": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones",
-    "cuando": "2026-12-15T05:32:23.863Z",
+    "tarea": "SV-0158",
+    "texto": "Emir decide si revisa en lote las 279 publicaciones pendientes (FB/Marketplace/Google) o se descartan",
+    "cuando": "2026-12-15T12:39:35.184Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T11:49:01.671Z"
+  "actualizado": "2026-12-15T12:39:35.184Z"
 }

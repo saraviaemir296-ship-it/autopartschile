@@ -2419,7 +2419,31 @@
         "T80"
       ],
       "archivada": "2026-12-15T01:20:23.994Z"
+    },
+    {
+      "proyecto": "inventario",
+      "departamento": "ventas",
+      "titulo": "Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "B",
+      "origen": "notas de caja de Emir 2026-12-15",
+      "criterio_aceptacion": "#601, #283 y #1133 en vendida con stock 0 y fuera del sitio; venta anotada en caja",
+      "evidencia": [
+        "2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce.",
+        "2026-12-15 15-12: venta ML tercera luz Celerio = #149 (confirmado por Emir). Caja: #273 anulada con #274 (reverso del bot) y re-registrada como #275 en DES-MP; neto BANCO 0, MP +19.000. Marcar #149 vendida: tarea 3152 pendiente de aprobación de Emir (agente_tareas exige decisión humana); 3151 queda obsoleta (tx anulada)",
+        "2026-12-15 15-12: #149 marcada vendida (stock 0, part_status vendida, metadata vendida_caja_tx=275) por pedido explícito de Emir ('haz todo tú mismo'); ML ya estaba closed. Tareas 3151/3152 quedan en cola sin efecto (el trigger salta piezas ya vendidas)."
+      ],
+      "siguiente_accion": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones",
+      "id": "SV-0295",
+      "actualizado": "2026-12-15T12:39:35.127Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15",
+      "archivada": "2026-12-15T12:39:35.137Z"
     }
   ],
-  "actualizado": "2026-12-15T01:20:23.996Z"
+  "actualizado": "2026-12-15T12:39:35.141Z"
 }

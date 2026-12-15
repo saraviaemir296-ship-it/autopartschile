@@ -2396,11 +2396,12 @@
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 SELECT ... FROM agente_tareas WHERE estado_aprobacion IN ('aprobada','editada'): 145 con ejecutado_at nulo; resultado='error': 36"
+        "2026-12-10 SELECT ... FROM agente_tareas WHERE estado_aprobacion IN ('aprobada','editada'): 145 con ejecutado_at nulo; resultado='error': 36",
+        "2026-12-15 15-12: las 141 'proponer_publicacion' aprobadas sin ejecutar fueron auto-aprobadas por regla (salida.aprobada_por_regla) hasta el 7-dic; sus 141 publicaciones de ML sí están publicadas y 279 de Marketplace/grupos/Google siguen en pendiente_aprobacion porque la tarea nació aprobada y el trigger de UPDATE nunca corrió. No se ejecutan: Emir prohibió aprobar publicaciones automáticamente. Errores 7 días: solo 2 (catalogador, falta ANTHROPIC_API_KEY, 9-dic). BD 88 MB/500, storage 175 MB/1 GB."
       ],
       "criterio_aceptacion": "Cada decisión aprobada queda ejecutada o cancelada con motivo, y sin errores nuevos por claves faltantes.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Ver por qué el trigger aprobación→ejecución no corrió para esas 145 y proponer a Emir ejecutarlas o cancelarlas.",
+      "actualizado": "2026-12-15T12:39:35.178Z",
+      "siguiente_accion": "Emir decide si revisa en lote las 279 publicaciones pendientes (FB/Marketplace/Google) o se descartan",
       "bloqueos": "Clave de IA y permiso de búsqueda de ML (ver candidato de claves).",
       "resultado": "",
       "verificado": true,
@@ -5618,28 +5619,6 @@
     },
     {
       "proyecto": "inventario",
-      "departamento": "ventas",
-      "titulo": "Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas",
-      "prioridad": "P0",
-      "impacto": "alto",
-      "estado": "requiere_aprobacion",
-      "nivel": "B",
-      "origen": "notas de caja de Emir 2026-12-15",
-      "criterio_aceptacion": "#601, #283 y #1133 en vendida con stock 0 y fuera del sitio; venta anotada en caja",
-      "evidencia": [
-        "2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce.",
-        "2026-12-15 15-12: venta ML tercera luz Celerio = #149 (confirmado por Emir). Caja: #273 anulada con #274 (reverso del bot) y re-registrada como #275 en DES-MP; neto BANCO 0, MP +19.000. Marcar #149 vendida: tarea 3152 pendiente de aprobación de Emir (agente_tareas exige decisión humana); 3151 queda obsoleta (tx anulada)"
-      ],
-      "siguiente_accion": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones",
-      "id": "SV-0295",
-      "actualizado": "2026-12-15T05:32:23.859Z",
-      "dependencias": [],
-      "intentos": 0,
-      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "fecha_origen": "2026-12-15"
-    },
-    {
-      "proyecto": "inventario",
       "departamento": "operaciones",
       "titulo": "Cola física: fotografiar y leer N° de parte de piezas caras sin foto u OEM",
       "prioridad": "P1",
@@ -5660,5 +5639,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T05:32:23.859Z"
+  "actualizado": "2026-12-15T12:39:35.178Z"
 }
