@@ -301,10 +301,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0132",
-    "texto": "Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga.",
-    "cuando": "2026-12-15T20:51:34.917Z",
+    "tarea": "SV-0191",
+    "texto": "Validar en producción con Lighthouse/PageSpeed tras el merge del PR #4 (nivel B).",
+    "cuando": "2026-12-15T20:54:57.525Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T20:51:34.917Z"
+  "actualizado": "2026-12-15T20:54:57.525Z"
 }

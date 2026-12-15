@@ -1706,11 +1706,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 No hay commits del generador. El backlog SAVI (24 tareas) no lo incluye; solo se menciona en docs/informe_cierre_p0_causaraiz_9dic.md (rama).",
-        "2026-12-15 Etapa 1 en rama: scripts/conciliar-repuestos.js corre dentro de build-public.js y concilia las 44 páginas repuestos-*.html de dist/ contra Supabase (precio visible = price_sale; quita tarjetas no vendibles y su entrada del ItemList JSON-LD; misma regla vendible() que js/apc-vivo.js). Medición previa: de 169 SKU horneados, 94 con precio distinto a la base y 12 no vendibles todavía en el HTML que lee Google. Build real: 88 precios actualizados, 12 tarjetas quitadas, JSON-LD válido en las 44 páginas, precios verificados contra la base (CELAZ-002, CEL0813-004, SWGLX-001, CIAZ-001). Validación: base caída => build sale con código 1 (Netlify mantiene el deploy anterior); si la base devuelve menos de la mitad de los SKU, no se publica; --sin-base solo local, prohibido con NETLIFY. Pruebas: scripts/pruebas/conciliar-repuestos.js 11/11, guardián OK, SAVI 20/20, buscador 15/15."
+        "2026-12-15 Etapa 1 en rama: scripts/conciliar-repuestos.js corre dentro de build-public.js y concilia las 44 páginas repuestos-*.html de dist/ contra Supabase (precio visible = price_sale; quita tarjetas no vendibles y su entrada del ItemList JSON-LD; misma regla vendible() que js/apc-vivo.js). Medición previa: de 169 SKU horneados, 94 con precio distinto a la base y 12 no vendibles todavía en el HTML que lee Google. Build real: 88 precios actualizados, 12 tarjetas quitadas, JSON-LD válido en las 44 páginas, precios verificados contra la base (CELAZ-002, CEL0813-004, SWGLX-001, CIAZ-001). Validación: base caída => build sale con código 1 (Netlify mantiene el deploy anterior); si la base devuelve menos de la mitad de los SKU, no se publica; --sin-base solo local, prohibido con NETLIFY. Pruebas: scripts/pruebas/conciliar-repuestos.js 11/11, guardián OK, SAVI 20/20, buscador 15/15.",
+        "2026-12-15 Etapa 2 investigada (15-12): ya existe la ficha dinámica /vehiculo?slug= (netlify/functions/vehiculo.js) que el servidor arma con TODAS las piezas vendibles del auto desde la base. Las 44 repuestos-*.html son un sistema paralelo: cubren bien Celerio azul (55 tarjetas / 54 vendibles, v33) y Celerio 2008 (59 / 51, v31), pero el inventario grande solo está en fichas dinámicas: SX4 azul v23 229 vendibles, Audi A4 v41 181, Swift indio gris v30 174, con 0-2 tarjetas en páginas fijas. Generar tarjetas en las páginas viejas duplicaría vehiculo.js; 20 de las 44 no tienen SKU y su vehículo no se puede deducir sin criterio humano."
       ],
       "criterio_aceptacion": "El generador produce las páginas en dist/ desde la base y mantiene URL, canonical y JSON-LD. Una validación bloquea la publicación si falla, y se prueba en Deploy Preview.",
-      "actualizado": "2026-12-15T20:51:34.911Z",
-      "siguiente_accion": "Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga.",
+      "actualizado": "2026-12-15T20:53:12.839Z",
+      "siguiente_accion": "Espera la decisión de Emir en SV-0303 (consolidar con 301 hacia /vehiculo o generar tarjetas). Si consolida: preparar el mapa página->slug, las reglas 301 y el sitemap en la rama.",
       "bloqueos": "Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos.",
       "resultado": "",
       "verificado": true,
@@ -3187,16 +3188,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 index.html:12 preload hero-suzuki-vitara.jpg sigue presente",
-        "2026-12-15 Lighthouse 12.2.1 móvil, build local, 2 pasadas: antes score 0,52-0,53 · LCP 5,9-6,3 s · CLS 0,589 · TBT 160-190 ms; después score 0,90-0,93 · LCP 3,1-3,2 s · CLS 0,003 · TBT 110-180 ms. Playwright con PerformanceObserver: CLS móvil 0,170→0,005, PC 0,236→0,002; LCP = h2.hm-tit original pintado con el FCP (148 ms sin throttling). Cambios: reserva de alto para buscador, barra de categorías y portada guiada en espera (no en carga lenta), hm() actualiza cinta/título/subtítulo en el mismo nodo, imagen del carrusel fuera de pantalla en lazy, sin preload inútil. styles.css ?v unificado a 20261215a (había 26 páginas en 20261111lg y 3 commits de CSS sin subir la versión, con caché immutable de 1 año) + regla 7 del guardián probada en positivo y negativo. Guardián OK, SAVI 20/20, buscador 15/15."
+        "2026-12-15 Lighthouse 12.2.1 móvil, build local, 2 pasadas: antes score 0,52-0,53 · LCP 5,9-6,3 s · CLS 0,589 · TBT 160-190 ms; después score 0,90-0,93 · LCP 3,1-3,2 s · CLS 0,003 · TBT 110-180 ms. Playwright con PerformanceObserver: CLS móvil 0,170→0,005, PC 0,236→0,002; LCP = h2.hm-tit original pintado con el FCP (148 ms sin throttling). Cambios: reserva de alto para buscador, barra de categorías y portada guiada en espera (no en carga lenta), hm() actualiza cinta/título/subtítulo en el mismo nodo, imagen del carrusel fuera de pantalla en lazy, sin preload inútil. styles.css ?v unificado a 20261215a (había 26 páginas en 20261111lg y 3 commits de CSS sin subir la versión, con caché immutable de 1 año) + regla 7 del guardián probada en positivo y negativo. Guardián OK, SAVI 20/20, buscador 15/15.",
+        "2026-12-15 Medición con servidor que comprime (gzip, como Netlify): HTML portada 82 KB -> 21,9 KB y styles.css 70 KB -> 15 KB transferidos. Lighthouse 12.2.1 móvil, 3 pasadas válidas: score 0,97/0,97/0,98 · LCP 1,9/1,6/1,6 s · CLS 0,003 · TBT 170/200/140 ms (una 4.ª pasada con TBT 3.130 ms por arranque en frío, descartada). Criterios CLS<0,1 y LCP<2,5 s cumplidos en la rama (commit 607ef11). El 3,1 s anterior era artefacto del servidor local sin compresión."
       ],
       "criterio_aceptacion": "Lighthouse móvil de la portada con CLS < 0,1 y LCP < 2,5 s.",
-      "actualizado": "2026-12-15T20:41:15.602Z",
-      "siguiente_accion": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo.",
+      "actualizado": "2026-12-15T20:54:57.520Z",
+      "siguiente_accion": "Validar en producción con Lighthouse/PageSpeed tras el merge del PR #4 (nivel B).",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5744,7 +5746,30 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-15"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "origen": "investigación SV-0132 etapa 2 (sesión actual)",
+      "titulo": "Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas",
+      "descripcion": "Las páginas fijas por vehículo repiten lo que /vehiculo?slug= ya arma desde la base, y cubren poco del inventario grande (SX4 azul 229 piezas, Audi 181, Swift indio 174 solo en fichas dinámicas). Opción A (recomendada): redirigir con 301 cada página fija a la ficha de su auto; una sola fuente y sin contenido duplicado, a cambio de un posible bajón temporal en Google. Opción B: mantenerlas y generar sus tarjetas desde la base (más código, contenido duplicado). Cambia URLs públicas: decide Emir.",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "criterio_aceptacion": "Emir elige A o B. Si A: mapa página->slug revisado, 301 en netlify.toml, sitemap sin las páginas fijas y prueba en Deploy Preview.",
+      "siguiente_accion": "Presentar a Emir con recomendación A, riesgos y alternativa.",
+      "ids_relacionados": [
+        "SV-0132"
+      ],
+      "id": "SV-0303",
+      "actualizado": "2026-12-15T20:53:18.639Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T20:51:34.911Z"
+  "actualizado": "2026-12-15T20:54:57.521Z"
 }

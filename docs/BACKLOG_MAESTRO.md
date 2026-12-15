@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 20:51 UTC · activas 213 · archivadas 88
+> Actualizado: 2026-12-15 20:54 UTC · activas 214 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -153,7 +153,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0102 | web | Embudo real: tráfico, búsquedas, vistas de ficha y llegada al checkout | bloqueada | A | Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo |  |
 | SV-0122 | marketing | Agente de redes: videos e historias que se publican solos | parcial | B | Terminar la publicación automática; publicar en redes requiere aprobación. |  |
 | SV-0124 | finanzas | Boleta y factura electrónica al SII conectada al sistema | pendiente | B | Elegir proveedor de DTE y que Emir lo apruebe (cambio financiero). |  |
-| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | parcial | A | Etapa 2: generar las tarjetas nuevas desde la base por vehículo (mapear cada página a vehiculo_id) para que una pieza publicada aparezca sin tocar HTML. Luego probar en Deploy Preview: los commits llevan [skip netlify] para no gastar minutos de build; pedir a Emir un build de preview cuando convenga. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
+| SV-0132 | web | Generador automático de páginas desde la base (Arquitectura A) | parcial | A | Espera la decisión de Emir en SV-0303 (consolidar con 301 hacia /vehiculo o generar tarjetas). Si consolida: preparar el mapa página->slug, las reglas 301 y el sitemap en la rama. | Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos. |
 | SV-0150 | meta_ads | Revisar e integrar los anuncios Meta 5 a 11 de otra sesión | requiere_aprobacion | B | Coordinar con la sesión de anuncios antes de unir; decidir si los MP4 de ~8 MB van al repo. | Decisión de Emir sobre los anuncios; la rama sigue en uso. |
 | SV-0178 | seguridad | Restringir la lectura anónima de productos inactivos y borrados | pendiente | B | Revisar qué lecturas usan inactivos y preparar la migración. | Aprobación de Emir para aplicar. |
 | SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente_despliegue | A | Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue | Desplegar requiere aprobación. |
@@ -166,7 +166,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0188 | seo | JSON-LD de fichas: tarifa de envío y política de devolución mecánica | pendiente | B | Preguntar a Emir la política y preparar el cambio. | Decisión de Emir sobre devolución. |
 | SV-0189 | seo | Sitemap con lastmod real | pendiente_despliegue | B | Tras el despliegue aprobado, reenviar sitemaps en Search Console. | Desplegar requiere aprobación de Emir. |
 | SV-0190 | logistica | Empresas de envío contradictorias en fichas y páginas | pendiente | B | Confirmar con Emir la lista y revisar repuesto.js. | Lista vigente de Emir. |
-| SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | parcial | A | LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo. |  |
+| SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | probada | A | Validar en producción con Lighthouse/PageSpeed tras el merge del PR #4 (nivel B). |  |
 | SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente | A | Reducir campos del JSON y paralelizar consultas en la rama. |  |
 | SV-0193 | web | Imágenes pesadas en vehículos en desarme y miniaturas | pendiente | A | Medir y aplicar srcset/miniaturas en la rama. |  |
 | SV-0195 | web | Botones táctiles bajo 44 px y validación visible del checkout | pendiente | A | Aplicar CSS y validación propia en la rama; probar en iPhone 13 simulado. |  |
@@ -182,6 +182,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | probada | A | Despliegue con PR #4 (nivel B). Opcional: rehacer a mano las 15 restantes. |  |
 | SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | pendiente | A | Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta. |  |
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
+| SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 
 ## P3
