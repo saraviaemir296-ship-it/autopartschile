@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 21:22 UTC · activas 214 · archivadas 88
+> Actualizado: 2026-12-15 21:29 UTC · activas 214 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -180,7 +180,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0281 | web | Hallazgos R1-R10 de la revisión del 9-dic corregidos en la rama: validar al desplegar el PR #4 | pendiente_despliegue | B | Al aprobar el PR #4, verificar los 9 puntos en producción |  |
 | SV-0284 | web | Textos del buscador y del catálogo en usted | pendiente_despliegue | B | Se publica con el PR #4 cuando Emir apruebe el merge. |  |
 | SV-0290 | web | Quitar la plantilla AutopartsChile de las fotos publicadas que la conservan | probada | A | Despliegue con PR #4 (nivel B). Opcional: rehacer a mano las 15 restantes. |  |
-| SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | pendiente | A | Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta. |  |
+| SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | requiere_aprobacion | A | Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto. |  |
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |

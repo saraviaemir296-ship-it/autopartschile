@@ -5521,16 +5521,18 @@
       "impacto": "medio",
       "nivel": "A",
       "criterio_aceptacion": "La skill nombra solo el logo Desarmaduría Saravia sin marcas y desarmaduriasaravia.cl; no menciona AutopartsChile como cabecera.",
-      "siguiente_accion": "Redactar la versión nueva y dejarla en la rama o presentarla a Emir si la skill es sincronizada desde su cuenta.",
+      "siguiente_accion": "Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto.",
       "bloqueos": "",
       "resultado": "",
       "ids_relacionados": [
         "SV-0290"
       ],
       "id": "SV-0291",
-      "estado": "pendiente",
-      "actualizado": "2026-12-10T14:06:40.706Z",
-      "evidencia": [],
+      "estado": "requiere_aprobacion",
+      "actualizado": "2026-12-15T21:29:36.747Z",
+      "evidencia": [
+        "2026-12-15 commit dd38d3c · borrador en docs/skills/plantilla-fotos-desarme/SKILL.md: solo logo desarmaduria-saravia.svg, desarmaduriasaravia.cl (7 menciones), AutopartsChile solo como prohibido, usted, sin 'garantía' en eléctricas, Barlow Condensed, método de reemplazo solo-dominio · la skill es sincronizada desde la cuenta de Emir (no está en disco): no se puede editar desde la sesión"
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -5775,5 +5777,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T21:22:03.873Z"
+  "actualizado": "2026-12-15T21:29:36.749Z"
 }
