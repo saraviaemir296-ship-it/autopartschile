@@ -8,7 +8,7 @@
 <meta name="description" content="Finalice su compra de repuestos usados en Desarmaduría Saravia. Pago seguro con Webpay o Mercado Pago.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://desarmaduriasaravia.cl/checkout">
-<link rel="stylesheet" href="/styles.css?v=20261215b">
+<link rel="stylesheet" href="/styles.css?v=20261215c">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -40,6 +40,7 @@ gtag('config', 'G-TXKXWQCTZ1');
 .co-error-text{color:#c0392b;font-size:.76rem;margin-top:.25rem;display:none}
 .co-field.invalid input,.co-field.invalid select{border-color:#c0392b}
 .co-field.invalid .co-error-text{display:block}
+.co-step.invalid>.co-step-err{display:block}.co-step.invalid .co-delivery-opt{border-color:#c0392b}
 .co-delivery-opt{display:flex;gap:.7rem;align-items:flex-start;border:1.5px solid var(--gray-border);border-radius:8px;padding:.8rem;margin-bottom:.6rem;cursor:pointer}
 .co-delivery-opt.selected{border-color:var(--red);background:#fff6f6}
 .co-delivery-opt input{margin-top:.15rem}
@@ -100,7 +101,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   <p style="color:#666;margin-bottom:1rem">Agregue repuestos desde el <a href="/catalogo">catálogo</a> o desde una página de <a href="/vehiculos-en-desarme">vehículo en desarme</a>.</p>
 </div>
 
-<form id="co-form" style="display:none">
+<form id="co-form" style="display:none" novalidate>
   <ol class="co-progress" id="co-progress" aria-label="Pasos de la compra"><li data-s="datos" class="active"><i>1</i>Sus datos</li><li data-s="entrega"><i>2</i>Entrega</li><li data-s="pago"><i>3</i>Pago</li></ol>
 
   <div class="co-step">
@@ -143,6 +144,7 @@ gtag('config', 'G-TXKXWQCTZ1');
       <div><div class="label">Retiro en La Pintana <span class="co-tag">$0</span></div><div class="desc">Av. Lo Blanco 1072 o Guacolda 2050. Le avisamos por WhatsApp cuando esté listo.</div></div>
     </label>
     <input type="hidden" name="delivery_method" value="pickup">
+    <p class="co-error-text co-step-err" role="alert">Elija cómo desea recibir su pedido.</p>
 
     <div id="co-address-fields">
       <p class="co-protegido"><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg><span><b>Envío protegido.</b> Antes de cerrar la caja grabamos la pieza y el embalaje, y le enviamos por WhatsApp el número de seguimiento y la foto del bulto.</span></p>
@@ -184,6 +186,7 @@ gtag('config', 'G-TXKXWQCTZ1');
   <div class="co-step">
     <h2><span class="n">5</span>Método de pago</h2>
     <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem;color:#333;margin:0 0 1rem;line-height:1.4"><input type="checkbox" name="acepta_usado" required style="margin-top:.2rem;flex-shrink:0"> <span>Entiendo que los repuestos son <b>usados</b>. Las piezas mecánicas tienen <b>7 días de garantía</b>; las eléctricas y electrónicas se prueban antes del envío y me envían un video de la prueba. Las compras <b>no tienen retracto por arrepentimiento</b>. <a href="/garantias" target="_blank" rel="noopener" style="color:#D10B0C">Ver condiciones de venta</a> · <a href="/privacidad" target="_blank" rel="noopener" style="color:#D10B0C">Cómo usamos sus datos</a></span></label>
+    <p class="co-error-text co-step-err" role="alert" style="margin:-.6rem 0 .9rem">Marque esta casilla para poder pagar.</p>
     <button type="submit" class="co-pay-btn co-pay-webpay" name="gateway" value="webpay" id="co-pay-webpay-btn" data-label="con Webpay" data-logo="/img/pagos/webpay-plus-fondo-claro-t.webp"><span class="co-pay-logo"><img src="/img/pagos/webpay-plus-fondo-claro-t.webp" alt="Webpay Plus"></span><span>Pagar con Webpay Plus</span></button>
     <button type="submit" class="co-pay-btn co-pay-mp" name="gateway" value="mercadopago" data-label="con Mercado Pago" data-logo="/img/pagos/mercado-pago-horizontal.svg"><span class="co-pay-logo"><img src="/img/pagos/mercado-pago-horizontal.svg" alt="Mercado Pago"></span><span>Pagar con Mercado Pago</span></button>
     <div class="co-trust"><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#lock"/></svg>Pago seguro</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#shield"/></svg>Envío protegido</span><span><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"/></svg>Foto y video antes de enviar</span></div>
@@ -440,30 +443,49 @@ gtag('config', 'G-TXKXWQCTZ1');
   })();
 
   function clearErrors() {
-    formEl.querySelectorAll(".co-field.invalid").forEach(function (f) { f.classList.remove("invalid"); });
+    formEl.querySelectorAll(".co-field.invalid,.co-step.invalid").forEach(function (f) { f.classList.remove("invalid"); });
     globalErrorEl.style.display = "none";
   }
+  // Al corregir la entrega o marcar la casilla, se quita el aviso de ese paso.
+  formEl.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && (t.name === "delivery_opt" || t.name === "acepta_usado")) { var st = t.closest(".co-step"); if (st) st.classList.remove("invalid"); }
+  });
   function markInvalid(fieldName) {
     var field = formEl.querySelector('[data-field="' + fieldName + '"]');
     if (field) field.classList.add("invalid");
   }
 
+  // Validación propia (el formulario lleva novalidate): marca cada error en su campo,
+  // lleva la pantalla al primero y deja el foco ahí.
   function validate(fd) {
     clearErrors();
-    var ok = true;
-    if (!fd.get("first_name")) { markInvalid("first_name"); ok = false; }
-    if (!fd.get("last_name")) { markInvalid("last_name"); ok = false; }
-    if (!validRut(fd.get("rut"))) { markInvalid("rut"); ok = false; }
-    if (!validEmail(fd.get("email"))) { markInvalid("email"); ok = false; }
-    if (!validPhone(fd.get("phone"))) { markInvalid("phone"); ok = false; }
+    var ok = true, first = null;
+    function bad(name) { markInvalid(name); ok = false; if (!first) first = formEl.querySelector('[data-field="' + name + '"]'); }
+    function badStep(input) { var st = input && input.closest(".co-step"); if (!st) return; st.classList.add("invalid"); ok = false; if (!first) first = st; }
+    if (!fd.get("first_name")) bad("first_name");
+    if (!fd.get("last_name")) bad("last_name");
+    if (!validRut(fd.get("rut"))) bad("rut");
+    if (!validEmail(fd.get("email"))) bad("email");
+    if (!validPhone(fd.get("phone"))) bad("phone");
     var opt = currentOpt();
-    if (!opt) { globalErrorEl.textContent = "Elija cómo desea recibir su pedido."; globalErrorEl.style.display = "block"; ok = false; }
-    if (opt === "santiago" && typeof TARIFAS[fd.get("comuna_rm")] !== "number") { markInvalid("comuna_rm"); ok = false; }
+    if (!opt) badStep(formEl.querySelector('input[name="delivery_opt"]'));
+    if (opt === "santiago" && typeof TARIFAS[fd.get("comuna_rm")] !== "number") bad("comuna_rm");
     if (opt === "regiones") {
-      if (!fd.get("region")) { markInvalid("region"); ok = false; }
-      if (!String(fd.get("comuna") || "").trim()) { markInvalid("comuna"); ok = false; }
+      if (!fd.get("region")) bad("region");
+      if (!String(fd.get("comuna") || "").trim()) bad("comuna");
     }
-    if ((opt === "santiago" || opt === "regiones") && String(fd.get("direccion") || "").trim().length < 4) { markInvalid("direccion"); ok = false; }
+    if ((opt === "santiago" || opt === "regiones") && String(fd.get("direccion") || "").trim().length < 4) bad("direccion");
+    if (!fd.get("acepta_usado")) badStep(formEl.querySelector('input[name="acepta_usado"]'));
+    if (!ok) {
+      globalErrorEl.textContent = "Revise lo marcado en rojo para continuar.";
+      globalErrorEl.style.display = "block";
+      if (first) {
+        first.scrollIntoView({ block: "center", behavior: "smooth" });
+        var foco = first.querySelector("input:not([type=hidden]),select");
+        if (foco) try { foco.focus({ preventScroll: true }); } catch (e) { foco.focus(); }
+      }
+    }
     return ok;
   }
 

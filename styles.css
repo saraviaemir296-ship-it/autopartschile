@@ -893,3 +893,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .hm:has(.hm-skel):not(.hm-lento){min-height:1100px}
 /* SV-0192: mientras el catálogo carga, la zona de resultados ocupa una pantalla; así lo de abajo no salta al llegar las piezas. */
 [data-apc-catalog]:has(> .apc-cargando){min-height:100vh;min-height:100svh}
+/* SV-0195: objetivos táctiles de al menos 44 px en el embudo (encabezado, catálogo, ficha, carrito y checkout). */
+.brand-link,.nav-toggle,.apc-cart-btn,.btn-wa-header{min-height:44px;box-sizing:border-box}
+.btn-wa-header{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav-toggle,.apc-cart-btn{display:inline-flex;align-items:center}
+@media (min-width:769px){.nav-toggle{display:none}}
+.apc-chip,.apc-btn,.apc-more{min-height:44px;box-sizing:border-box}
+.apc-btn-wa{min-width:44px}
+.apc-seeall{display:inline-flex;align-items:center;min-height:44px}
+.apc-fav{width:44px;height:44px}
+[data-apc-catalog] select,[data-apc-catalog] input,[data-apc-finder] select,[data-apc-finder] input{min-height:44px;box-sizing:border-box}
+.apc-card-name{display:block;-webkit-line-clamp:unset;overflow:visible}
+.apc-card-name a{display:flex;align-items:flex-start;min-height:44px}
+.apc-card-name .apc-cn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apc-promo-dots{gap:0;bottom:.2rem}
+.apc-promo-dots button,.apc-promo-dots button.on{position:relative;width:32px;height:44px;background:none}
+.apc-promo-dots button::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:9px;transform:translate(-50%,-50%);background:rgba(255,255,255,.45);transition:width .2s}
+.apc-promo-dots button.on::before{width:26px;background:var(--red)}
+.rs-buy,.rp-fav,.rp-google,.rp-mas{min-height:44px;box-sizing:border-box}
+.rp-google,.rp-mas{display:inline-flex;align-items:center}
+.rp-faq summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
+.co-field input,.co-field select{min-height:44px}
+.co-pat-wa{min-height:44px}
+.co-sug-it button,.co-step button,.co-sticky button{min-height:44px}
+.co-sug-it .tx a{min-height:44px}
+.apc-acct-btn{min-width:44px;justify-content:center}
+.co-delivery-opt input[type=radio],.co-chips input[type=radio],.co-chips-2 input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none}

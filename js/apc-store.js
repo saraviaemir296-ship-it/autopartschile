@@ -240,7 +240,7 @@
       '<a class="apc-card-img" href="' + p.href + '">' + img + '</a>' +
       '<button type="button" class="apc-fav' + (isFav(p.sku) ? ' on' : '') + '" data-sku="' + esc(p.sku) + '" aria-pressed="' + isFav(p.sku) + '" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg></button>' +
       '<div class="apc-card-body">' +
-      '<h3 class="apc-card-name"><a href="' + p.href + '">' + esc(p.name) + '</a></h3>' +
+      '<h3 class="apc-card-name"><a href="' + p.href + '"><span class="apc-cn">' + esc(p.name) + '</span></a></h3>' +
       '<p class="apc-card-veh">' + (p.veh ? esc(p.veh) : 'Compatibilidad por confirmar') + '</p>' +
       '<p class="apc-card-price">' + money(p.price) + '</p>' +
       // Señales reales: pieza usada de una sola unidad y despacho gratis en Santiago sobre $40.000.

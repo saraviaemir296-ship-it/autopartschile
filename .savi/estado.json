@@ -4,142 +4,89 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0179": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T18:46:53.541Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0185": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:17:57.544Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0183": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:48:11.654Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0184": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:53:20.332Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0191": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:57:13.989Z",
-      "latido": "2026-12-15T20:51:16.698Z",
+      "latido": "2026-12-15T21:21:07.186Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0192": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T20:55:22.671Z",
-      "latido": "2026-12-15T20:55:22.671Z",
-      "rama": "claude/autopartschile-ai-team-64yelo"
+      "latido": "2026-12-15T21:21:07.186Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
     },
     "SV-0193": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T21:03:04.116Z",
-      "latido": "2026-12-15T21:03:04.116Z",
-      "rama": "claude/autopartschile-ai-team-64yelo"
+      "latido": "2026-12-15T21:21:07.186Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0195": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T21:08:36.091Z",
+      "latido": "2026-12-15T21:21:07.186Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T19:28:21.617Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "c0a0be3",
-      "modificados": [
-        ".savi/estado.json",
-        "404.html",
-        "cart.js",
-        "catalogo.html",
-        "checkout.html",
-        "checkout.js",
-        "como-comprar.html",
-        "cotizacion.html",
-        "cuenta.html",
-        "desarmaduria-santiago.html",
-        "envios.html",
-        "faq.html",
-        "garantias.html",
-        "index.html",
-        "js/apc-cuenta.js",
-        "js/apc-oferta.js",
-        "js/apc-pagos.js",
-        "js/apc-store.js",
-        "js/apc-tarjeta.js",
-        "metodos-de-pago.html"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
-    },
-    {
-      "cuando": "2026-12-15T19:28:46.147Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "c0a0be3",
-      "modificados": [
-        ".savi/estado.json",
-        "404.html",
-        "cart.js",
-        "catalogo.html",
-        "checkout.html",
-        "checkout.js",
-        "como-comprar.html",
-        "cotizacion.html",
-        "cuenta.html",
-        "desarmaduria-santiago.html",
-        "envios.html",
-        "faq.html",
-        "garantias.html",
-        "index.html",
-        "js/apc-cuenta.js",
-        "js/apc-oferta.js",
-        "js/apc-pagos.js",
-        "js/apc-store.js",
-        "js/apc-tarjeta.js",
-        "metodos-de-pago.html"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
-    },
     {
       "cuando": "2026-12-15T19:33:40.864Z",
       "evento": "fin:other",
@@ -344,6 +291,68 @@
       ],
       "tarea": "SV-0019",
       "nota": "Retomar cuando Emir responda SV-0303."
+    },
+    {
+      "cuando": "2026-12-15T21:21:07.185Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "cba3950",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "admin/despiece.html",
+        "admin/index.html",
+        "admin/login.html",
+        "admin/mercadolibre.html",
+        "admin/ofertas.html",
+        "admin/papelera.html",
+        "admin/producto.html",
+        "admin/productos.html",
+        "admin/qa-webpay-test.html",
+        "admin/set-password.html",
+        "admin/tarjetas.html",
+        "admin/vehiculo.html",
+        "admin/vehiculos.html",
+        "cart.js",
+        "catalogo.html",
+        "checkout.html",
+        "como-comprar.html",
+        "cotizacion.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Tras merge: medir Lighthouse en producción. Opcional: revisar tamaño de miniaturas en portada, catálogo y ficha."
+    },
+    {
+      "cuando": "2026-12-15T21:22:00.386Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "cba3950",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "admin/despiece.html",
+        "admin/index.html",
+        "admin/login.html",
+        "admin/mercadolibre.html",
+        "admin/ofertas.html",
+        "admin/papelera.html",
+        "admin/producto.html",
+        "admin/productos.html",
+        "admin/qa-webpay-test.html",
+        "admin/set-password.html",
+        "admin/tarjetas.html",
+        "admin/vehiculo.html",
+        "admin/vehiculos.html",
+        "cart.js",
+        "catalogo.html",
+        "checkout.html",
+        "como-comprar.html",
+        "cotizacion.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Tras merge: medir Lighthouse en producción. Opcional: revisar tamaño de miniaturas en portada, catálogo y ficha."
     }
   ],
   "siguiente_accion": {
@@ -352,5 +361,5 @@
     "cuando": "2026-12-15T21:08:17.219Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T21:08:17.219Z"
+  "actualizado": "2026-12-15T21:22:00.386Z"
 }

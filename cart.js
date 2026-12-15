@@ -113,7 +113,7 @@ window.apcWaConsulta = function (nombre, sku) {
       ".apc-panel.open{transform:translateX(0)}" +
       ".apc-panel-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.1rem;border-bottom:1px solid var(--gray-border,#E0E0E0)}" +
       ".apc-panel-head h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--black,#111)}" +
-      ".apc-panel-close{background:none;border:none;font-size:1.4rem;color:#888;cursor:pointer;line-height:1}" +
+      ".apc-panel-close{background:none;border:none;font-size:1.4rem;color:#888;cursor:pointer;line-height:1;min-width:44px;min-height:44px;margin:-.6rem -.6rem -.6rem 0}" +
       ".apc-panel-items{flex:1;overflow-y:auto;padding:.5rem 1.1rem}" +
       ".apc-panel-empty{color:#777;font-size:.9rem;padding:2rem 0;text-align:center}" +
       ".apc-item{display:flex;gap:.7rem;padding:.85rem 0;border-bottom:1px solid var(--gray-border,#E0E0E0)}" +
@@ -121,9 +121,9 @@ window.apcWaConsulta = function (nombre, sku) {
       ".apc-item-info h4{margin:0 0 .25rem;font-size:.88rem;font-weight:700;color:var(--black,#111);line-height:1.25}" +
       ".apc-item-price{font-size:.85rem;color:var(--red,#E31E24);font-weight:800;margin:0 0 .4rem}" +
       ".apc-item-qty{display:flex;align-items:center;gap:.4rem}" +
-      ".apc-qty-btn{width:36px;height:36px;font-size:1rem;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
+      ".apc-qty-btn{width:44px;height:44px;font-size:1rem;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
       ".apc-qty-val{min-width:20px;text-align:center;font-size:.85rem;font-weight:700}" +
-      ".apc-item-remove{background:none;border:none;color:#777;font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:.3rem;padding:.55rem .2rem;min-height:40px}" +
+      ".apc-item-remove{background:none;border:none;color:#777;font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:.3rem;padding:.55rem .2rem;min-height:44px}" +
       ".apc-panel-foot{border-top:1px solid var(--gray-border,#E0E0E0);padding:1rem 1.1rem;background:var(--gray-light,#F5F5F5)}" +
       ".apc-subtotal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}" +
       ".apc-subtotal-row span:first-child{font-size:.85rem;color:#555;font-weight:600}" +

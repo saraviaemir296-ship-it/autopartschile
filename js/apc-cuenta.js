@@ -185,7 +185,7 @@
             var href = p.slug ? '/repuesto/' + encodeURIComponent(p.slug) : '/producto?sku=' + encodeURIComponent(p.sku);
             var wa = 'https://wa.me/56953817335?text=' + encodeURIComponent('Hola, soy socio (' + user.email + ') y quiero comprar ' + p.name + ' (' + p.sku + ') a precio socio ' + money(o.precio_socio) + '.');
             return '<article class="apc-card"><a class="apc-card-img" href="' + href + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span></div>') + '</a>' +
-              '<div class="apc-card-body"><h3 class="apc-card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+              '<div class="apc-card-body"><h3 class="apc-card-name"><a href="' + href + '"><span class="apc-cn">' + esc(p.name) + '</span></a></h3>' +
               '<p class="apc-card-price">' + money(o.precio_socio) + ' <s style="color:#999;font-size:.8em;font-weight:600">' + money(p.price_sale) + '</s></p>' +
               (o.nota ? '<p class="acc-note" style="margin:.2rem 0">' + esc(o.nota) + '</p>' : '') +
               '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" target="_blank" rel="noopener" href="' + wa + '">Comprar a precio socio</a></div></div></article>';
@@ -201,7 +201,7 @@
             var sold = !p.is_active || /vendid|no_disponible/.test(p.part_status || '');
             var href = p.slug ? '/repuesto/' + encodeURIComponent(p.slug) : '/producto?sku=' + encodeURIComponent(p.sku);
             return '<article class="apc-card"><a class="apc-card-img" href="' + href + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span></div>') + '</a>' +
-              '<div class="apc-card-body"><h3 class="apc-card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+              '<div class="apc-card-body"><h3 class="apc-card-name"><a href="' + href + '"><span class="apc-cn">' + esc(p.name) + '</span></a></h3>' +
               '<p class="apc-card-price">' + (sold ? 'Vendido' : money(p.price_sale)) + '</p>' +
               '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + href + '">Ver</a><button class="apc-btn acc-unfav" data-sku="' + esc(p.sku) + '" aria-label="Quitar de favoritos">✕</button></div></div></article>';
           }).join('') || '<p class="acc-note">Sus favoritos ya no están publicados.</p>';
