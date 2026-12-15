@@ -959,15 +959,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "implementada_sin_pruebas",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit 698cb7e en main y venta_equipo_anotar existe, pero ventas_equipo tiene 0 filas: nunca se usó."
+        "2026-12-10 Commit 698cb7e en main y venta_equipo_anotar existe, pero ventas_equipo tiene 0 filas: nunca se usó.",
+        "2026-12-15 2026-12-15: la prueba de punta a punta escribe en la caja de producción; necesita una venta real del equipo o el visto bueno de Emir para una de prueba con reverso."
       ],
       "criterio_aceptacion": "Tarea #60 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Hacer una venta real o de prueba con el equipo y ver que llegue a caja.",
+      "actualizado": "2026-12-15T01:20:15.713Z",
+      "siguiente_accion": "Emir o el equipo anotan la próxima venta real desde Hoy y se verifica que llegue a caja",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -1242,49 +1243,22 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit 10d4a09 en main (medición de búsquedas). search_logs tiene 54 búsquedas del canal web desde el 3-dic. No verifiqué la medición de vistas de ficha ni de llegada al checkout."
+        "2026-12-10 Commit 10d4a09 en main (medición de búsquedas). search_logs tiene 54 búsquedas del canal web desde el 3-dic. No verifiqué la medición de vistas de ficha ni de llegada al checkout.",
+        "2026-12-15 2026-12-15 base, últimos 30 días: 65 búsquedas web (5 sin resultado), 2 pedidos que llegaron a pagar (1 Webpay completado, 1 Mercado Pago pendiente). Las visitas y las vistas de ficha no están en la base, solo en GA4, y esta sesión no tiene acceso a GA4: no medido."
       ],
       "criterio_aceptacion": "Tarea #79 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Armar el embudo completo con datos de GA4 y de la base.",
+      "actualizado": "2026-12-15T01:20:48.728Z",
+      "siguiente_accion": "Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
       "intentos": 0,
       "ids_relacionados": [
         "T79"
-      ]
-    },
-    {
-      "id": "SV-0103",
-      "proyecto": "savi",
-      "departamento": "tecnologia",
-      "titulo": "Informe final a Emir: diagnóstico, arreglos, pruebas y próximas acciones",
-      "descripcion": "",
-      "origen": "tareas sesión actual: sesion:actual tarea #80",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P2",
-      "impacto": "medio",
-      "estado": "pendiente",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 No hay un informe final de esa auditoría. El informe del 9-dic (3c6f1ad, en main) podría cubrirlo."
-      ],
-      "criterio_aceptacion": "Tarea #80 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Confirmar si 3c6f1ad lo cubre y, si es así, cerrarla como duplicada.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "T80"
       ]
     },
     {
@@ -5571,5 +5545,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-15T01:20:03.377Z"
+  "actualizado": "2026-12-15T01:20:48.728Z"
 }

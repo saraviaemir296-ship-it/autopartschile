@@ -2389,7 +2389,37 @@
         "T48"
       ],
       "archivada": "2026-12-15T01:20:03.377Z"
+    },
+    {
+      "id": "SV-0103",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Informe final a Emir: diagnóstico, arreglos, pruebas y próximas acciones",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #80",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 No hay un informe final de esa auditoría. El informe del 9-dic (3c6f1ad, en main) podría cubrirlo.",
+        "2026-12-15 Cubierta por docs/informe_transformacion_9dic.md (3c6f1ad: diagnóstico, arreglos con prueba, lo que solo decide el dueño, riesgos) y docs/informe_cierre_p0_causaraiz_9dic.md (validación P0, causa raíz, §6 aprobaciones). Revisado el 2026-12-15."
+      ],
+      "criterio_aceptacion": "Tarea #80 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-15T01:20:23.985Z",
+      "siguiente_accion": "Confirmar si 3c6f1ad lo cubre y, si es así, cerrarla como duplicada.",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T80"
+      ],
+      "archivada": "2026-12-15T01:20:23.994Z"
     }
   ],
-  "actualizado": "2026-12-15T01:20:03.379Z"
+  "actualizado": "2026-12-15T01:20:23.996Z"
 }
