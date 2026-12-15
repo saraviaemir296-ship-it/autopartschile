@@ -3248,15 +3248,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 index.html: src=\"/cart.js\" sin versión; img/favicon.png 33.712 bytes; index.html y vehiculos-en-desarme.html con supabase.co/rest"
+        "2026-12-10 index.html: src=\"/cart.js\" sin versión; img/favicon.png 33.712 bytes; index.html y vehiculos-en-desarme.html con supabase.co/rest",
+        "2026-12-15 commit 89c13e3 · guardián OK 359 y regla 9 probada en ambos sentidos (sin ?v= y versión distinta fallan) · eventos-embudo 7/7 · checkout-validacion OK · buscador OK · favicon 33.712 → 1.660 bytes"
       ],
       "criterio_aceptacion": "Assets versionados con caché immutable, favicon < 3 KB y lecturas vía función con caché CDN.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Aplicar en la rama y revisar cabeceras con curl.",
+      "actualizado": "2026-12-15T23:01:32.258Z",
+      "siguiente_accion": "Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5753,5 +5754,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T22:57:58.235Z"
+  "actualizado": "2026-12-15T23:01:32.259Z"
 }

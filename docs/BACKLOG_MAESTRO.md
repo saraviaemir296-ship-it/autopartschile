@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 22:57 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-15 23:01 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -224,7 +224,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0116 | logistica | MCP / integración con Starken, Blue Express, Chilexpress | parcial | B | Pedir credenciales de las APIs de envío o descartar la tarea. |  |
 | SV-0125 | web | Búsqueda por patente en el panel y en el sitio | pendiente | A | Definir de dónde se obtienen los datos de la patente y diseñar la búsqueda. |  |
 | SV-0180 | seguridad | Retirar la función heredada create-mp-preference y páginas huérfanas | parcial | A | Falta: pasar /pago-confirmado.html a usted o retirarlo, y quitar MP_ACCESS_TOKEN de Netlify si ya no se usa (B). Despliegue junto con el PR #4. | Desplegar requiere aprobación. |
-| SV-0194 | web | Caché y archivos estáticos: cart.js sin versión, favicon pesado, CSS bloqueante | pendiente | A | Aplicar en la rama y revisar cabeceras con curl. |  |
+| SV-0194 | web | Caché y archivos estáticos: cart.js sin versión, favicon pesado, CSS bloqueante | parcial | A | Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir. |  |
 | SV-0211 | savi | Manual de marca, sistema SAVI y roadmap del ecosistema | pendiente | B | Esperar a que avancen los puntos 1 a 9 del plan. | Autorización de Emir; la competencia requiere red permitida. |
 | SV-0216 | web | Analítica: begin_checkout duplicado y sin add_to_cart en 'Comprar ahora' | probada | A | Tras el merge (B): en GA4 Tiempo real, comprar ahora → ver 1 add_to_cart y 1 begin_checkout. |  |
 | SV-0217 | web | Vehículo completo listado entre los repuestos | pendiente | A | Ajustar en la rama. |  |
