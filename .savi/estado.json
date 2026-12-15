@@ -4,57 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T15:01:18.114Z",
+      "latido": "2026-12-15T15:17:06.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T15:01:18.114Z",
+      "latido": "2026-12-15T15:17:06.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T15:01:18.114Z",
+      "latido": "2026-12-15T15:17:06.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T15:01:18.114Z",
+      "latido": "2026-12-15T15:17:06.877Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T12:02:01.187Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "21ab1c0",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
-    },
-    {
-      "cuando": "2026-12-15T12:39:30.902Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "21ab1c0",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
-    },
     {
       "cuando": "2026-12-15T12:44:26.405Z",
       "evento": "fin:other",
@@ -164,6 +140,26 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
+    },
+    {
+      "cuando": "2026-12-15T15:17:06.875Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e870875",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
+    },
+    {
+      "cuando": "2026-12-15T17:07:17.082Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "e870875",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
     }
   ],
   "siguiente_accion": {
@@ -172,5 +168,5 @@
     "cuando": "2026-12-15T14:44:08.770Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T15:02:01.722Z"
+  "actualizado": "2026-12-15T17:07:17.082Z"
 }
