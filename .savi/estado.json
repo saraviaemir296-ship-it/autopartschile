@@ -177,10 +177,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0121",
-    "texto": "Emir aprueba la cola y la envía desde su PC tras confirmar stock y pagos",
-    "cuando": "2026-12-15T01:29:28.892Z",
+    "tarea": "SV-0292",
+    "texto": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos",
+    "cuando": "2026-12-15T01:31:14.774Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T01:29:28.893Z"
+  "actualizado": "2026-12-15T01:31:14.774Z"
 }

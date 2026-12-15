@@ -5556,11 +5556,12 @@
       "origen": "pedido de Emir 2026-12-15",
       "criterio_aceptacion": "Vehículo registrado con datos confirmados por Emir y fotos en la galería",
       "evidencia": [
-        "2026-12-15 42 fotos generadas (14 x web 1500x1000, IG 1080x1350, FB 1179x2556), patente de un auto de fondo tapada, entregadas a Emir. Sin línea de garantía hasta confirmar estado de motor y caja."
+        "2026-12-15 42 fotos generadas (14 x web 1500x1000, IG 1080x1350, FB 1179x2556), patente de un auto de fondo tapada, entregadas a Emir. Sin línea de garantía hasta confirmar estado de motor y caja.",
+        "2026-12-15 2026-12-15: costo de compra $400.000 según las notas de caja de Emir (viernes 11-dic)."
       ],
       "siguiente_accion": "Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos",
       "id": "SV-0292",
-      "actualizado": "2026-12-15T01:26:02.793Z",
+      "actualizado": "2026-12-15T01:31:14.769Z",
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -5607,7 +5608,28 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-15"
+    },
+    {
+      "proyecto": "inventario",
+      "departamento": "ventas",
+      "titulo": "Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "origen": "notas de caja de Emir 2026-12-15",
+      "criterio_aceptacion": "#601, #283 y #1133 en vendida con stock 0 y fuera del sitio; venta anotada en caja",
+      "evidencia": [
+        "2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce."
+      ],
+      "siguiente_accion": "Emir confirma los IDs y se marcan como vendidas",
+      "id": "SV-0295",
+      "actualizado": "2026-12-15T01:31:14.806Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T01:29:28.888Z"
+  "actualizado": "2026-12-15T01:31:14.806Z"
 }
