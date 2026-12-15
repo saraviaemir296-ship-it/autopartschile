@@ -727,15 +727,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit a6bf5f8 en main. Varios cron están activos, pero 5 siguen inactivos: seguimiento-leads-1h, cerrador-diario, precio-mercado-semanal, meta-outbox-5min y ref-fotos-buscar (algunos se apagaron a propósito; ver 403f827)."
+        "2026-12-10 Commit a6bf5f8 en main. Varios cron están activos, pero 5 siguen inactivos: seguimiento-leads-1h, cerrador-diario, precio-mercado-semanal, meta-outbox-5min y ref-fotos-buscar (algunos se apagaron a propósito; ver 403f827).",
+        "2026-12-15 2026-12-15 consulta cron.job: 21 activos, 13 inactivos (agente-autoaprobar, catalogador-vision, cerrador, estratega, grupos-auto-del-dia, meli-publicar-aprobadas, meta-outbox, precio-antiguedad, precio-mercado, precio-regla-nuevo, radar-oportunidades, ref-fotos-buscar, seguimiento-leads). Motivo de que sigan apagados: Emir congeló las automatizaciones ('No reactives las automatizaciones congeladas', 'no vuelvas a aprobar publicaciones automáticamente'); autoaprobar y meli-publicar publican sin humano; precio-* tocan precios (decisión de Emir). Reactivar cualquiera es nivel B."
       ],
       "criterio_aceptacion": "Tarea #19 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Revisar cada cron inactivo: reactivarlo o dejarlo apagado con el motivo escrito.",
+      "actualizado": "2026-12-15T01:15:26.339Z",
+      "siguiente_accion": "Emir decide cuál reactivar, si alguno. Recomendación: ninguno de publicar/precios; seguimiento-leads solo si redacta borradores sin enviar.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -783,15 +784,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "requiere_seguimiento",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 completada_sin_verificar: Hay 158 productos con imagen_promocional_url (reglas R5/R6 en 84841b9), pero no medí cuántos elegibles siguen sin promo."
+        "2026-12-10 completada_sin_verificar: Hay 158 productos con imagen_promocional_url (reglas R5/R6 en 84841b9), pero no medí cuántos elegibles siguen sin promo.",
+        "2026-12-15 3 promos generadas (#273 39510-68L10 $85.000, #174 33920-76M30 $168.000, #288 34101-68K20 $45.000), precios de la base sin cambios, sin 'garantía' (eléctricas). Las fotos s1 de #273 y #288 traían precios viejos impresos ($84.990 y $64.990), así que se usaron las fotos de la etiqueta. Archivos entregados a Emir; falta que él los suba (no hay acceso a Storage)."
       ],
       "criterio_aceptacion": "Tarea #21 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "",
+      "actualizado": "2026-12-15T01:18:38.263Z",
+      "siguiente_accion": "Emir sube las 3 promos a imagen_promocional_url, o manda una foto frontal limpia de #273 y #288",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -944,34 +946,6 @@
         "T47",
         "SV-0206",
         "SV-0063"
-      ]
-    },
-    {
-      "id": "SV-0071",
-      "proyecto": "inventario",
-      "departamento": "operaciones",
-      "titulo": "Estudio de precios con psicología de comprador + protocolo de limpieza y fotos",
-      "descripcion": "",
-      "origen": "tareas sesión actual: sesion:actual tarea #48",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P2",
-      "impacto": "medio",
-      "estado": "parcial",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 plan_operacion_y_precios.md (4d06817) trae las reglas de precio (§4) y el protocolo de llegada del auto (§2), pero no un protocolo de limpieza y fotos por tipo de pieza."
-      ],
-      "criterio_aceptacion": "Tarea #48 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Escribir el protocolo de limpieza y fotos por tipo de pieza.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "T48"
       ]
     },
     {
@@ -2252,15 +2226,16 @@
       "fecha_origen": "2026-11-12",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "pendiente_despliegue",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 list_migrations: crm_00..crm_06 aplicadas 12-13 nov; git cat-file: supabase/migrations/20261112*_crm_* y functions/crm-outbox-worker ausentes en main; cron crm-outbox-worker-5min activo"
+        "2026-12-10 list_migrations: crm_00..crm_06 aplicadas 12-13 nov; git cat-file: supabase/migrations/20261112*_crm_* y functions/crm-outbox-worker ausentes en main; cron crm-outbox-worker-5min activo",
+        "2026-12-15 commit 6a840f3: 8 migraciones CRM con versión/nombre de producción; md5 normalizado = producción 8/8 (consulta a schema_migrations 2026-12-15). Diferencia única con crm/fase-2: crm_is_service (se dejó la de producción). crm-outbox-worker copiado; marcadores iguales a v2 desplegada."
       ],
       "criterio_aceptacion": "Los archivos del CRM y de crm-outbox-worker están en la rama de trabajo y coinciden con lo desplegado.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Traer los archivos a la rama de trabajo, comparar con las definiciones de producción (los nombres 02a/02b difieren) y anotar diferencias.",
+      "actualizado": "2026-12-15T01:15:01.955Z",
+      "siguiente_accion": "Llega a main con el merge del PR #4 (nivel B, Emir).",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5556,13 +5531,15 @@
       "origen": "SV-0251 revisión 2026-12-10",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "criterio_aceptacion": "Las fotos en uso en la web (verificar en products.images, vehiculos.images y HTML) no muestran autopartschile.cl ni el horario contradictorio; recorte verificado visualmente; build OK.",
-      "siguiente_accion": "Cruzar la lista con las URLs en uso (base y HTML) y recortar primero las que se ven en la web.",
+      "siguiente_accion": "Despliegue con PR #4 (nivel B). Opcional: rehacer a mano las 15 restantes.",
       "id": "SV-0290",
-      "actualizado": "2026-12-10T12:35:24.971Z",
-      "evidencia": [],
+      "actualizado": "2026-12-15T01:11:56.737Z",
+      "evidencia": [
+        "2026-12-15 commits cca155c, f49615e, b530b6d: 147+49+147 fotos con plantilla nueva (fb 4:5, 1200, 900x1600, 1080x1920, 1500x1000) + 402 miniaturas; hojas de contacto revisadas; guardian OK; build OK. Quedan 15 sin cambiar: 5 con plantilla antigua de logo doble (Ciaz 2018, Swift K14B; g1 no la reconoce) y 10 de tamaños sueltos (480x853, 640x1138, etc.). Observado para Emir: footer de sfe_2 dice horario 09:30-18:30 / Sáb 10-16 (viene del diseño original); promo asiento conductor eléctrico Audi dice GARANTÍA 7 días."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -5594,5 +5571,5 @@
       "fecha_origen": "2026-12-10"
     }
   ],
-  "actualizado": "2026-12-10T14:06:40.706Z"
+  "actualizado": "2026-12-15T01:20:03.377Z"
 }

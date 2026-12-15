@@ -2359,7 +2359,37 @@
       "intentos": 0,
       "ids_relacionados": [],
       "archivada": "2026-12-10T03:21:52.862Z"
+    },
+    {
+      "id": "SV-0071",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "titulo": "Estudio de precios con psicología de comprador + protocolo de limpieza y fotos",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #48",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 plan_operacion_y_precios.md (4d06817) trae las reglas de precio (§4) y el protocolo de llegada del auto (§2), pero no un protocolo de limpieza y fotos por tipo de pieza.",
+        "2026-12-15 docs/equipo-ia/protocolo_limpieza_fotos.md: reglas generales (N° de parte primero, sin precio ni patente en fotos, video en eléctricas), 5 fotos mínimas, limpieza y fotos extra para 7 tipos de pieza, checklist antes de subir. El estudio de precios ya estaba en plan_operacion_y_precios.md §4 (4d06817). Guardián OK."
+      ],
+      "criterio_aceptacion": "Tarea #48 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-15T01:20:03.369Z",
+      "siguiente_accion": "Escribir el protocolo de limpieza y fotos por tipo de pieza.",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T48"
+      ],
+      "archivada": "2026-12-15T01:20:03.377Z"
     }
   ],
-  "actualizado": "2026-12-10T03:21:52.863Z"
+  "actualizado": "2026-12-15T01:20:03.379Z"
 }
