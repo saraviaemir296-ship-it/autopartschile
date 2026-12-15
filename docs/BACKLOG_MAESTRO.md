@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 19:56 UTC · activas 213 · archivadas 88
+> Actualizado: 2026-12-15 20:41 UTC · activas 213 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -166,7 +166,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0188 | seo | JSON-LD de fichas: tarifa de envío y política de devolución mecánica | pendiente | B | Preguntar a Emir la política y preparar el cambio. | Decisión de Emir sobre devolución. |
 | SV-0189 | seo | Sitemap con lastmod real | pendiente_despliegue | B | Tras el despliegue aprobado, reenviar sitemaps en Search Console. | Desplegar requiere aprobación de Emir. |
 | SV-0190 | logistica | Empresas de envío contradictorias en fichas y páginas | pendiente | B | Confirmar con Emir la lista y revisar repuesto.js. | Lista vigente de Emir. |
-| SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | pendiente | A | Aplicar los pasos del backlog en la rama y medir con Lighthouse. |  |
+| SV-0191 | web | Rendimiento de la portada: salto de contenido, LCP y preload inútil | parcial | A | LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo. |  |
 | SV-0192 | web | Rendimiento del catálogo y fichas: JSON de 810 KB, TBT y TTFB | pendiente | A | Reducir campos del JSON y paralelizar consultas en la rama. |  |
 | SV-0193 | web | Imágenes pesadas en vehículos en desarme y miniaturas | pendiente | A | Medir y aplicar srcset/miniaturas en la rama. |  |
 | SV-0195 | web | Botones táctiles bajo 44 px y validación visible del checkout | pendiente | A | Aplicar CSS y validación propia en la rama; probar en iPhone 13 simulado. |  |

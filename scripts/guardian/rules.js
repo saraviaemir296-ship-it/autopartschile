@@ -1,5 +1,5 @@
 // Guardián: reglas que ningún cambio puede romper. Sale con código 1 si encuentra algo.
-const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
+const fs = require('fs'), path = require('path'), { execSync, execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const files = execSync('git ls-files', { cwd: ROOT }).toString().split('\n')
   .filter(f => /\.(js|ts|html|css|json|toml|md|sql|txt|yml|yaml|sh|py)$/.test(f) && !f.startsWith('scripts/guardian/'));
@@ -60,6 +60,26 @@ for (const f of files) {
     const i = lineas.findIndex((l) => TU.test(l));
     if (i >= 0) add(f, `texto en "tú" para el cliente: "${lineas[i].replace(/<[^>]+>/g, ' ').trim().slice(0, 90)}"`);
   }
+}
+
+// 7) Caché de styles.css (SV-0191): Netlify lo sirve "immutable" por un año, así que el navegador solo baja
+//    el CSS nuevo si cambia el ?v=. Todas las páginas deben pedir la misma versión, y si styles.css cambió
+//    respecto de main, la versión también tiene que cambiar.
+{
+  const vers = {};
+  for (const f of files) {
+    if (!/\.(html|js|ts)$/.test(f) || f.startsWith('dist/')) continue;
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of t.matchAll(/styles\.css\?v=([0-9A-Za-z]+)/g)) (vers[m[1]] = vers[m[1]] || []).push(f);
+  }
+  const lista = Object.keys(vers);
+  if (lista.length > 1) add('styles.css', `páginas con versiones distintas del CSS: ${lista.map((v) => `${v} (${vers[v].length}, p. ej. ${vers[v][0]})`).join(', ')}`);
+  try {
+    const main = execFileSync('git', ['rev-parse', '--verify', '-q', 'origin/main'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const cambio = execFileSync('git', ['diff', '--name-only', main, '--', 'styles.css'], { cwd: ROOT }).toString().trim();
+    const vMain = (execFileSync('git', ['show', `${main}:index.html`], { cwd: ROOT }).toString().match(/styles\.css\?v=([0-9A-Za-z]+)/) || [])[1];
+    if (cambio && lista.length === 1 && lista[0] === vMain) add('styles.css', `cambió respecto de main pero sigue con ?v=${vMain}: súbale la versión en todas las páginas`);
+  } catch (e) { /* sin origin/main (clon superficial): solo se revisa la consistencia */ }
 }
 
 function revisarDefiner(sql) {

@@ -254,7 +254,7 @@ exports.handler = async (event) => {
 <meta name="robots" content="${sold ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large'}">
 <meta property="og:site_name" content="Desarmaduría Saravia"><meta property="og:type" content="product"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
 <meta property="product:price:amount" content="${price}"><meta property="product:price:currency" content="CLP">
-<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261208d">
+<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261215a">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TXKXWQCTZ1');gtag('event','view_item',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},item_name:${jsStr(p.name)},price:${price}}]});</script>
@@ -355,7 +355,7 @@ function notFound(slug) {
   const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, busco " + (q || "un repuesto") + ". ¿Tienen otra unidad?");
   return {
     statusCode: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=600" },
-    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261208d"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
+    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261215a"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
   };
 }
 

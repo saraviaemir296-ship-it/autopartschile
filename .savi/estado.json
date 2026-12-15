@@ -4,105 +4,68 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0179": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T18:46:53.541Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0185": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:17:57.544Z",
-      "latido": "2026-12-15T19:33:40.866Z",
+      "latido": "2026-12-15T20:17:13.049Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0183": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:48:11.654Z",
-      "latido": "2026-12-15T19:48:11.654Z",
-      "rama": "claude/autopartschile-ai-team-64yelo"
+      "latido": "2026-12-15T20:17:13.049Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
     },
     "SV-0184": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-15T19:53:20.332Z",
-      "latido": "2026-12-15T19:53:20.333Z",
-      "rama": "claude/autopartschile-ai-team-64yelo"
+      "latido": "2026-12-15T20:17:13.049Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0191": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:57:13.989Z",
+      "latido": "2026-12-15T20:17:13.049Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T18:01:55.701Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f0d2280",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T18:16:54.085Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "f0d2280",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google)"
-    },
-    {
-      "cuando": "2026-12-15T18:22:51.640Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "fab9ec5",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12"
-    },
-    {
-      "cuando": "2026-12-15T18:32:08.557Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "fab9ec5",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12"
-    },
     {
       "cuando": "2026-12-15T18:54:24.064Z",
       "evento": "fin:other",
@@ -242,13 +205,103 @@
       ],
       "tarea": "SV-0019",
       "nota": "Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue"
+    },
+    {
+      "cuando": "2026-12-15T20:03:01.384Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "5a0f8b9",
+      "modificados": [
+        ".savi/estado.json",
+        "index.html",
+        "styles.css"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4."
+    },
+    {
+      "cuando": "2026-12-15T20:04:06.792Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "5a0f8b9",
+      "modificados": [
+        ".savi/estado.json",
+        "index.html",
+        "styles.css"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4."
+    },
+    {
+      "cuando": "2026-12-15T20:17:13.047Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "5a0f8b9",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "admin/despiece.html",
+        "admin/index.html",
+        "admin/login.html",
+        "admin/mercadolibre.html",
+        "admin/ofertas.html",
+        "admin/papelera.html",
+        "admin/producto.html",
+        "admin/productos.html",
+        "admin/qa-webpay-test.html",
+        "admin/set-password.html",
+        "admin/tarjetas.html",
+        "admin/vehiculo.html",
+        "admin/vehiculos.html",
+        "catalogo.html",
+        "checkout.html",
+        "como-comprar.html",
+        "cotizacion.html",
+        "cuenta.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4."
+    },
+    {
+      "cuando": "2026-12-15T20:41:11.844Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "5a0f8b9",
+      "modificados": [
+        ".savi/estado.json",
+        "404.html",
+        "admin/despiece.html",
+        "admin/index.html",
+        "admin/login.html",
+        "admin/mercadolibre.html",
+        "admin/ofertas.html",
+        "admin/papelera.html",
+        "admin/producto.html",
+        "admin/productos.html",
+        "admin/qa-webpay-test.html",
+        "admin/set-password.html",
+        "admin/tarjetas.html",
+        "admin/vehiculo.html",
+        "admin/vehiculos.html",
+        "catalogo.html",
+        "checkout.html",
+        "como-comprar.html",
+        "cotizacion.html",
+        "cuenta.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Sale a producción con el merge del PR #4."
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0184",
-    "texto": "Sale a producción con el merge del PR #4.",
-    "cuando": "2026-12-15T19:56:59.467Z",
+    "tarea": "SV-0191",
+    "texto": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo.",
+    "cuando": "2026-12-15T20:41:15.609Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T19:56:59.467Z"
+  "actualizado": "2026-12-15T20:41:15.609Z"
 }

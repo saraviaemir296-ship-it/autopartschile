@@ -452,7 +452,7 @@
     var motores = items.filter(function (p) { return p.cat === 'Motores y componentes' && /^motor\b/i.test(p.name); });
     var catsTop = CATS.filter(function (c) { return cats[c[0]] && FOTO_CAT[c[0]]; })
       .sort(function (a, b) { return cats[b[0]] - cats[a[0]]; }).slice(0, 8);
-    el.innerHTML =
+    var html =
       '<p class="hm-cinta"><svg class="i" aria-hidden="true"><use href="/img/i.svg#truck"></use></svg> Despacho gratuito en Santiago sobre $40.000</p>' +
       '<div class="hm-in hm-dark">' +
       '<h2 class="hm-tit">Encuentre el repuesto para su vehículo</h2>' +
@@ -479,6 +479,20 @@
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#camera"></use></svg>Fotografía y video de su pieza antes del envío</li>' +
       '<li><svg class="i" aria-hidden="true"><use href="/img/i.svg#store"></use></svg>Dos locales en La Pintana, Santiago</li></ul>' +
       '</div>';
+    // SV-0191: la cinta, el título y el subtítulo ya vienen en el HTML. Se actualizan en el mismo nodo
+    // (no se recrean) para que el título siga siendo el LCP pintado al inicio y no el que llega con los datos.
+    var tpl = document.createElement('div'); tpl.innerHTML = html;
+    var vC = el.querySelector(':scope > .hm-cinta'), vD = el.querySelector(':scope > .hm-dark'),
+      vT = vD && vD.querySelector(':scope > .hm-tit'), vS = vD && vD.querySelector(':scope > .hm-sub'),
+      nD = tpl.querySelector(':scope > .hm-dark'), nS = nD.querySelector(':scope > .hm-sub');
+    if (vC && vT && vS) {
+      vC.innerHTML = tpl.querySelector(':scope > .hm-cinta').innerHTML;
+      vS.innerHTML = nS.innerHTML;
+      while (vS.nextSibling) vD.removeChild(vS.nextSibling);
+      while (nS.nextSibling) vD.appendChild(nS.nextSibling);
+      while (vD.nextSibling) el.removeChild(vD.nextSibling);
+      while (nD.nextSibling) el.appendChild(nD.nextSibling);
+    } else el.innerHTML = html;
     var paso = el.querySelector('[data-hm-paso]'), inicial = paso.innerHTML;
     function verMarcas() { paso.innerHTML = inicial; paso.classList.remove('hm-anim'); void paso.offsetWidth; paso.classList.add('hm-anim'); }
     function verModelos(m) {

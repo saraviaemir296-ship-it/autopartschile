@@ -3186,15 +3186,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 index.html:12 preload hero-suzuki-vitara.jpg sigue presente"
+        "2026-12-10 index.html:12 preload hero-suzuki-vitara.jpg sigue presente",
+        "2026-12-15 Lighthouse 12.2.1 móvil, build local, 2 pasadas: antes score 0,52-0,53 · LCP 5,9-6,3 s · CLS 0,589 · TBT 160-190 ms; después score 0,90-0,93 · LCP 3,1-3,2 s · CLS 0,003 · TBT 110-180 ms. Playwright con PerformanceObserver: CLS móvil 0,170→0,005, PC 0,236→0,002; LCP = h2.hm-tit original pintado con el FCP (148 ms sin throttling). Cambios: reserva de alto para buscador, barra de categorías y portada guiada en espera (no en carga lenta), hm() actualiza cinta/título/subtítulo en el mismo nodo, imagen del carrusel fuera de pantalla en lazy, sin preload inútil. styles.css ?v unificado a 20261215a (había 26 páginas en 20261111lg y 3 commits de CSS sin subir la versión, con caché immutable de 1 año) + regla 7 del guardián probada en positivo y negativo. Guardián OK, SAVI 20/20, buscador 15/15."
       ],
       "criterio_aceptacion": "Lighthouse móvil de la portada con CLS < 0,1 y LCP < 2,5 s.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Aplicar los pasos del backlog en la rama y medir con Lighthouse.",
+      "actualizado": "2026-12-15T20:41:15.602Z",
+      "siguiente_accion": "LCP simulado 3,1 s > 2,5 s: queda por HTML 82 KB + CSS 70 KB que bloquean el render en 4G lenta. Siguiente: CSS crítico de la portada en línea o minificar styles.css en build-public.js y medir de nuevo.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5744,5 +5745,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T19:56:59.462Z"
+  "actualizado": "2026-12-15T20:41:15.602Z"
 }

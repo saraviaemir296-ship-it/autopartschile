@@ -884,3 +884,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .hm-marcas,.hm-modelos,.hm-skel{grid-template-columns:repeat(3,1fr)}
 }
 .hero-subtext a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* SV-0191: el buscador y la barra de categorías los arma el JS; se reserva su alto para que la portada no salte (CLS). */
+[data-apc-finder]:empty{min-height:70.4px}
+[data-apc-catnav]:empty{min-height:55.7px}
+@media (max-width:900px){[data-apc-finder]:empty{min-height:126.4px}}
+/* Mientras la portada guiada espera el catálogo, reserva casi su alto final (1.151 px o más según el ancho):
+   así lo de abajo queda fuera de pantalla y no salta al llegar los datos. */
+.hm:has(.hm-skel):not(.hm-lento){min-height:1100px}
