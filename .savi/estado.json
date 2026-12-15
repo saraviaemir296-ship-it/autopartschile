@@ -168,9 +168,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0298",
-    "texto": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12",
-    "cuando": "2026-12-15T18:18:06.347Z",
+    "texto": "Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12",
+    "cuando": "2026-12-15T18:40:28.961Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T18:32:08.557Z"
+  "actualizado": "2026-12-15T18:40:28.961Z"
 }

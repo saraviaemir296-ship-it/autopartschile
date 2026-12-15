@@ -5670,17 +5670,18 @@
       "origen": "chat Emir 2026-12-15",
       "prioridad": "P1",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "criterio_aceptacion": "Lista de piezas con precio de mercado y fuente; total estimado cargado en estimated_value del lote 12 con visto bueno de Emir",
-      "siguiente_accion": "Emir elige el valor estimado (recomendado $1.270.000) y se carga en estimated_value del lote 12",
+      "siguiente_accion": "Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12",
       "bloqueos": "Falta el estado del auto: motor, caja, zona del choque y airbags",
       "resultado": "",
       "ids_relacionados": [],
       "id": "SV-0298",
-      "actualizado": "2026-12-15T18:18:06.343Z",
+      "actualizado": "2026-12-15T18:40:28.954Z",
       "evidencia": [
-        "2026-12-15 Estimación 15-12 con medianas de nuestro catálogo (autos chicos: Celerio/Alto/Swift/i10/Spark), 27 piezas: lista $3.184.910; realista 40-60% = $1,27M-$1,91M. Motor excluido (desarmado, falla no medida). Airbag acompañante y llantas: no medido."
+        "2026-12-15 Estimación 15-12 con medianas de nuestro catálogo (autos chicos: Celerio/Alto/Swift/i10/Spark), 27 piezas: lista $3.184.910; realista 40-60% = $1,27M-$1,91M. Motor excluido (desarmado, falla no medida). Airbag acompañante y llantas: no medido.",
+        "2026-12-15 Estimación entregada a Emir 15-12; espera que elija el valor"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5688,5 +5689,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T18:18:06.343Z"
+  "actualizado": "2026-12-15T18:40:28.954Z"
 }
