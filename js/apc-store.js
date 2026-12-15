@@ -417,6 +417,23 @@
     'Ópticos y focos': 'opticos', 'Cajas de cambio y transmisión': 'caja', 'Combustible': 'combustible', 'Vidrios y alzavidrios': 'vidrios',
     'Suspensión y ejes': 'suspension', 'Airbags y seguridad': 'airbag', 'Espejos': 'espejos' };
   function fotoModelo(m) { var x = plain(m); for (var i = 0; i < FOTO_MODELO.length; i++) if (FOTO_MODELO[i][0].test(x)) return '/img/autos/' + FOTO_MODELO[i][1] + '.webp'; return ''; }
+  // SV-0184: tarjetas "También trabajamos" con las marcas y modelos que de verdad tienen piezas publicadas.
+  // El HTML trae una versión fija (para buscadores y sin JS); aquí se reemplaza con el inventario del momento.
+  function otrasMarcas(el, items) {
+    var m = {};
+    items.forEach(function (p) {
+      var mc = p.v.marca; if (!mc || /suzuki/i.test(mc) || !/^[a-záéíóúñ -]+$/i.test(mc)) return;
+      var x = m[mc] = m[mc] || { n: 0, mods: {} }; x.n++;
+      if (p.v.modelo) x.mods[p.v.modelo] = (x.mods[p.v.modelo] || 0) + 1;
+    });
+    var lista = Object.keys(m).sort(function (a, b) { return m[b].n - m[a].n; });
+    if (!lista.length) return;
+    el.innerHTML = lista.map(function (mc) {
+      var mods = Object.keys(m[mc].mods).sort(function (a, b) { return m[mc].mods[b] - m[mc].mods[a]; }).slice(0, 3);
+      return '<div class="also-card"><h3>' + esc(mc) + '</h3><p>' + (mods.length ? esc(mods.join(', ')) + ' · ' : '') + m[mc].n.toLocaleString('es-CL') + (m[mc].n === 1 ? ' repuesto' : ' repuestos') + '</p>' +
+        '<a href="/catalogo?' + new URLSearchParams({ marca: mc }) + '#resultados" class="also-cta">Ver repuestos →</a></div>';
+    }).join('');
+  }
   function hm(el, items) {
     var marcas = {}, modelos = {}, cats = {};
     items.forEach(function (p) {
@@ -770,6 +787,7 @@
       document.querySelectorAll('[data-apc-auto]').forEach(function (el) { autoFinder(el, items); });
       nEls.forEach(function (el) { catNav(el, items); });
       document.querySelectorAll('[data-apc-hm]').forEach(function (el) { hm(el, items); });
+      document.querySelectorAll('[data-apc-marcas]').forEach(function (el) { otrasMarcas(el, items); });
       if (rEl) rows(rEl, items);
       if (pEl) promo(pEl, items);
     }).catch(function () { clearTimeout(hmT); hmLento(); if (cEl) fail(cEl); if (rEl) rEl.innerHTML = ''; if (pEl) pEl.innerHTML = ''; });
