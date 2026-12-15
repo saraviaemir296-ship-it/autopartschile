@@ -3248,15 +3248,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 sin evidencia (no medido en esta pasada)"
+        "2026-12-10 sin evidencia (no medido en esta pasada)",
+        "2026-12-15 commit 7ce9a84 · Lighthouse móvil local con gzip /vehiculos-en-desarme: imágenes 6.231 KiB (14 JPG originales) → 963 KiB (0 JPG); puntaje 0,97→1,0; LCP 2,6→1,9 s; CLS 0 (2 corridas) · PC scroll completo 6,86 MB → 1,5 MB · base caída o colgada: grilla visible con 39 tarjetas fijas · guardián OK, SAVI 20/20 · pendiente: miniaturas de portada/catálogo/ficha (parte secundaria de la descripción)"
       ],
       "criterio_aceptacion": "Menos de 1 MB de imágenes en /vehiculos-en-desarme según Lighthouse.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Medir y aplicar srcset/miniaturas en la rama.",
+      "actualizado": "2026-12-15T21:08:17.214Z",
+      "siguiente_accion": "Tras merge: medir Lighthouse en producción. Opcional: revisar tamaño de miniaturas en portada, catálogo y ficha.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -5773,5 +5774,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T21:02:58.108Z"
+  "actualizado": "2026-12-15T21:08:17.215Z"
 }
