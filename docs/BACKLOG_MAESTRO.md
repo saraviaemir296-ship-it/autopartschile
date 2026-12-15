@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 22:13 UTC · activas 214 · archivadas 88
+> Actualizado: 2026-12-15 22:19 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -191,14 +191,14 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 |---|---|---|---|---|---|---|
 | SV-0221 | seguridad | Quitar 'unsafe-inline' de la CSP al menos en las páginas de pago | probada | A | Tras el merge (B): curl -sI a /checkout y /pago-exitoso para confirmar la cabecera; compra de prueba hasta la pantalla de Webpay y de Mercado Pago sin pagar, mirando la consola. |  |
 | SV-0280 | otro | Servidor local de VectCutAPI sin levantar | requiere_aprobacion | B | Preguntar a Emir si quiere usar VectCutAPI; si no, marcar obsoleta. | Decisión del dueño; código de terceros sin verificar. |
-| SV-0278 | otro | Verificar los MCP de Blender y Playwright en una conversación nueva | requiere_seguimiento | A | Confirmar con Emir si todavía usa Blender/Playwright en su PC; si no, marcar obsoleta. | Acceso al PC del dueño. |
+| SV-0278 | otro | Verificar los MCP de Blender y Playwright en una conversación nueva | requiere_aprobacion | A | Preguntar a Emir si todavía los usa; si no, marcar obsoleta. | Acceso al PC del dueño. |
 | SV-0279 | otro | After Effects no instalado: la skill ae-motion solo genera scripts | bloqueada | C | Preguntar a Emir si la necesita; si no, marcar obsoleta. | Licencia e instalación por el dueño. |
 | SV-0154 | gruas | Decidir el destino del proyecto de reels de Grúas Saravia | requiere_aprobacion | B | Preguntar a Emir si el proyecto de reels sigue vivo. | Decisión de Emir. |
 | SV-0253 | gruas | Traer fotos reales de operadores y textos del sitio gruasaravia.cl para los Reels | bloqueada | A | Probar si gruasaravia.cl es accesible hoy desde el entorno; si no, pedir fotos al dueño. | Acceso de red a gruasaravia.cl o fotos del dueño. |
 | SV-0254 | gruas | Subir los audios de Krea para los videos de Grúas | requiere_seguimiento | B | Preguntar al dueño si esos audios siguen siendo necesarios. | Acceso a app-uploads.krea.ai o subida manual del dueño. |
 | SV-0271 | gruas | Borrar 2 registros de prueba en /admin/servicios de Grúas | requiere_aprobacion | B | Pedir confirmación a Emir antes de borrar. | Confirmación del dueño. |
 | SV-0277 | gruas | Wordmark horizontal de Grúas Saravia en el pie de página | requiere_aprobacion | B | Proponerlo junto con otras mejoras visuales. | Aprobación del dueño. |
-| SV-0274 | gruas | Pasada de accesibilidad del sitio de Grúas a medio hacer | parcial | A | Retomar la auditoría del DOM del sitio público cuando haya acceso al repo. | Acceso al repo gruas-saravia-web. |
+| SV-0274 | gruas | Pasada de accesibilidad del sitio de Grúas a medio hacer | bloqueada | A | Retomar en una sesión con el repo de Grúas. | Acceso al repo gruas-saravia-web. |
 | SV-0275 | gruas | Pasada de rendimiento y más contenido SEO por comuna en Grúas | requiere_aprobacion | B | Proponer a Emir si se hace. | Aprobación del dueño. |
 | SV-0276 | gruas | Escena 3D (Spline) de la grúa solo para escritorio | requiere_aprobacion | B | Dejar como idea; solo retomar si Emir lo pide. | Modelo 3D y aprobación del dueño. |
 | SV-0256 | gruas | Video Contrapeso de Grúas: pendientes antes de publicar | requiere_aprobacion | B | Preguntar al dueño si publicó el video y si quiere la versión corta. | Decisión del dueño. |
@@ -206,7 +206,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0258 | gruas | Material pendiente del dueño para videos de Grúas: clip de patrulla 9:16 y MP3 de la canción | requiere_seguimiento | B | Preguntar si sigue interesado; si no, cerrar como obsoleta. | Material del dueño. |
 | SV-0249 | otro | Armar números de importación de repuestos de alta gama cuando el dueño responda | requiere_seguimiento | B | Preguntar al dueño si sigue interesado y pedir capital, socio y volumen de consultas de alta gama. | Respuestas del dueño. |
 | SV-0250 | otro | Piloto de importación de repuestos usados sueltos con pedidos previos | requiere_aprobacion | C | Mantener como idea; no actuar sin decisión del dueño. | Decisión y capital del dueño; validación aduanera. |
-| SV-0260 | web | Plantilla de fotos de autos en desarme no quedó en el repositorio | requiere_seguimiento | A | Confirmar si reels/fichas-desarme/ficha.py reemplaza esa plantilla; si no, recrearla con la marca actual. |  |
+| SV-0260 | web | Plantilla de fotos de autos en desarme no quedó en el repositorio | requiere_aprobacion | A | Emir confirma si el skill basta o manda las fotos base para versionar la plantilla. |  |
 | SV-0153 | otro | Decidir el destino de las skills de diseño de terceros | requiere_aprobacion | B | Preguntar a Emir si se usan; si no, proponer archivar la rama. | Decisión de Emir. |
 | SV-0245 | otro | Podar skills de diseño (67 design-style-*) por costo de contexto | requiere_aprobacion | B | Incluir en la decisión sobre la rama de skills. | Decisión del dueño sobre la rama. |
 | SV-0246 | otro | Ejecutar verificación de dependencias de brand-identity | bloqueada | C | Solo si la rama se fusiona, recordar al dueño el chequeo. | Código externo bloqueado para Claude; depende de la decisión sobre la rama. |
@@ -217,7 +217,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0155 | infra | Archivar las ramas ya integradas o de respaldo | requiere_aprobacion | B | Pedir a Emir autorización para archivarlas (no se tocó ninguna). | Autorización de Emir (borrar ramas es irreversible). |
 | SV-0212 | logistica | Integraciones de couriers (Chilexpress, Starken Pro) | bloqueada | B | Recordar a Emir pedir las claves. | Claves de couriers. |
 | SV-0213 | web | Fotos y datos de Emir para la portada (autos faltantes, Jeep, Visa) | bloqueada | B | Recordar a Emir los tres pendientes. | Material de Emir. |
-| SV-0038 | savi | Lista de lo que solo Emir puede hacer + compras | parcial | A | Mostrarla en Hoy o en el Centro de Mando, o cerrarla si basta con el documento. |  |
 | SV-0052 | inventario | Bomba de aceite sin VVT Aerio/SX4 (#453): N° de parte, recorte, autos compatibles en PNG, promo | parcial | A | Leer el N° de parte en la pieza o en una foto y cargarlo. |  |
 | SV-0084 | crm | Hoy: anotar talleres y clientes traídos (prueba con hora del sistema) | implementada_sin_pruebas | A | Registrar un taller real y comprobar que aparece. |  |
 | SV-0095 | web | ESTACIONADO (vuelve con 1.000 visitas/mes): Mi Garaje y prompt maestro fase 3 | bloqueada | A | Retomar cuando el tráfico llegue a 1.000 visitas al mes. |  |
@@ -243,6 +242,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0038 | Lista de lo que solo Emir puede hacer + compras | completada | 2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel. |
 | SV-0120 | Auditar agente por agente si los agentes de IA funcionan | completada | 2026-12-10 Revisión del seguimiento del 9-dic (403f827) y modelos actualizados (b53542c). agente_tareas tiene 36 errores y 1.898 omitidas. No hay informe agente por agente. |
 | SV-0295 | Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas | completada | 2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce. |
 | SV-0103 | Informe final a Emir: diagnóstico, arreglos, pruebas y próximas acciones | completada | 2026-12-10 No hay un informe final de esa auditoría. El informe del 9-dic (3c6f1ad, en main) podría cubrirlo. |
@@ -272,4 +272,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0113 | Logos Webpay y Mercado Pago en los botones de pago | validada_produccion | 2026-12-10 Commit 557c048 en main. El checkout en vivo muestra los logos de Webpay y Mercado Pago. |
 | SV-0112 | Checkout y ficha guiados estilo copilotopeludo.cl | completada | 2026-12-10 Commit f361b72 en main. /checkout responde 200. |
 | SV-0111 | Despacho económico gratis en RM desde $40.000 | validada_produccion | 2026-12-10 Commits f361b72 y 504fb83 en main. La portada en vivo dice 40.000 y 352 descripciones lo mencionan. webpay-create-transaction v13 está desplegado. |
-| SV-0110 | Ficha de repuesto: Comprar ahora + señales de confianza | validada_produccion | 2026-12-10 Commit 0a39336 en main. La ficha en vivo muestra "Comprar ahora" 3 veces. |

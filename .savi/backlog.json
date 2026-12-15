@@ -686,37 +686,6 @@
       ]
     },
     {
-      "id": "SV-0038",
-      "proyecto": "savi",
-      "departamento": "tecnologia",
-      "titulo": "Lista de lo que solo Emir puede hacer + compras",
-      "descripcion": "",
-      "origen": "tareas sesión actual: sesion:actual tarea #14",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P3",
-      "impacto": "bajo",
-      "estado": "parcial",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel.",
-        "2026-12-10 Es el mismo entregable que T14 (232edbd)."
-      ],
-      "criterio_aceptacion": "Tarea #14 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Mostrarla en Hoy o en el Centro de Mando, o cerrarla si basta con el documento.",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "T14",
-        "T31",
-        "tareas sesión actual: sesion:actual tarea #31"
-      ]
-    },
-    {
       "id": "SV-0043",
       "proyecto": "infra",
       "departamento": "tecnologia",
@@ -4745,15 +4714,16 @@
       "fecha_origen": "2026-10-20",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "requiere_seguimiento",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 git ls-tree en todas las ramas remotas: no existe estilo.py ni carpeta sx4-azul/estilo"
+        "2026-12-10 git ls-tree en todas las ramas remotas: no existe estilo.py ni carpeta sx4-azul/estilo",
+        "2026-12-15 Archivo original no existe en ninguna rama ni carpeta reels/. La plantilla quedó documentada con la marca nueva en el borrador docs/skills/plantilla-fotos-desarme/SKILL.md (commit dd38d3c, SV-0291)."
       ],
       "criterio_aceptacion": "Plantilla versionada en el repo (sin marca antigua) o confirmación de que se usa otra.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Confirmar si reels/fichas-desarme/ficha.py reemplaza esa plantilla; si no, recrearla con la marca actual.",
+      "actualizado": "2026-12-15T22:19:39.730Z",
+      "siguiente_accion": "Emir confirma si el skill basta o manda las fotos base para versionar la plantilla.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5083,15 +5053,16 @@
       "fecha_origen": "2026-10-02",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Mensajes 2026-10-02 13:24-13:25 en la sesión"
+        "2026-12-10 Mensajes 2026-10-02 13:24-13:25 en la sesión",
+        "2026-12-15 El repo del sitio de Grúas no está en esta sesión (negocio aparte, proyecto gruas)."
       ],
       "criterio_aceptacion": "Auditoría del DOM sin imágenes sin alt, inputs sin etiqueta ni botones sin nombre accesible.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Retomar la auditoría del DOM del sitio público cuando haya acceso al repo.",
+      "actualizado": "2026-12-15T22:19:39.687Z",
+      "siguiente_accion": "Retomar en una sesión con el repo de Grúas.",
       "bloqueos": "Acceso al repo gruas-saravia-web.",
       "resultado": "",
       "verificado": false,
@@ -5187,15 +5158,16 @@
       "fecha_origen": "2026-09-08",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "requiere_seguimiento",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Cierre de la sesión 2026-09-08 22:16; INTEGRATION_AUDIT.md y TOOLS.md en la carpeta .claude del PC del dueño (no accesible aquí)"
+        "2026-12-10 Cierre de la sesión 2026-09-08 22:16; INTEGRATION_AUDIT.md y TOOLS.md en la carpeta .claude del PC del dueño (no accesible aquí)",
+        "2026-12-15 No verificable desde la nube: los MCP de Blender/Playwright corren en el PC de Emir."
       ],
       "criterio_aceptacion": "Prueba real: Playwright navega una página y Blender crea, modifica, captura y elimina un objeto desde una sesión.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Confirmar con Emir si todavía usa Blender/Playwright en su PC; si no, marcar obsoleta.",
+      "actualizado": "2026-12-15T22:19:39.650Z",
+      "siguiente_accion": "Preguntar a Emir si todavía los usa; si no, marcar obsoleta.",
       "bloqueos": "Acceso al PC del dueño.",
       "resultado": "",
       "verificado": false,
@@ -5778,5 +5750,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T22:13:43.718Z"
+  "actualizado": "2026-12-15T22:19:39.731Z"
 }

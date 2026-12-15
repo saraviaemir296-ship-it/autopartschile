@@ -2473,7 +2473,40 @@
         "T97"
       ],
       "archivada": "2026-12-15T18:46:43.156Z"
+    },
+    {
+      "id": "SV-0038",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Lista de lo que solo Emir puede hacer + compras",
+      "descripcion": "",
+      "origen": "tareas sesión actual: sesion:actual tarea #14",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P3",
+      "impacto": "bajo",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel.",
+        "2026-12-10 Es el mismo entregable que T14 (232edbd).",
+        "2026-12-15 docs/equipo-ia/mejoras_y_compras.md:5 sección 'Lo que solo Emir puede hacer' + compras (commit 7ccd59e). Mostrarlo en Hoy no era parte del criterio."
+      ],
+      "criterio_aceptacion": "Tarea #14 cumplida con evidencia (commit, consulta o prueba)",
+      "actualizado": "2026-12-15T22:19:39.606Z",
+      "siguiente_accion": "Mostrarla en Hoy o en el Centro de Mando, o cerrarla si basta con el documento.",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "T14",
+        "T31",
+        "tareas sesión actual: sesion:actual tarea #31"
+      ],
+      "archivada": "2026-12-15T22:19:39.616Z"
     }
   ],
-  "actualizado": "2026-12-15T18:46:43.159Z"
+  "actualizado": "2026-12-15T22:19:39.619Z"
 }
