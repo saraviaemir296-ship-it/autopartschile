@@ -2954,15 +2954,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 js/apc-store.js:630 título 'Lo más parecido a'; sin detección de cilindrada ni ?orden= en apc-store.js"
+        "2026-12-10 js/apc-store.js:630 título 'Lo más parecido a'; sin detección de cilindrada ni ?orden= en apc-store.js",
+        "2026-12-15 commit 0272e96: cilindrada (1.2/1,4) ordena como el año con aviso; aviso visible en coincidencias parciales; ?orden= y ?pag= en la URL. scripts/pruebas/buscador-catalogo.js 15/15 OK; revisado con catálogo real ('motor swift 1.2' → K12M primero). Pendiente menor: 'culata' trae 'apoyacabezas' por el sinónimo 'cabeza' (coincidencia por subcadena)."
       ],
       "criterio_aceptacion": "Aviso 'no son para X' visible, 'motor swift 1.2' prioriza 1.2, y ?orden= funciona.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Implementar en la rama con pruebas de búsqueda.",
+      "actualizado": "2026-12-15T19:52:58.964Z",
+      "siguiente_accion": "Sale a producción con el merge del PR #4.",
       "bloqueos": "Desplegar requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -5742,5 +5743,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T19:46:18.465Z"
+  "actualizado": "2026-12-15T19:52:58.964Z"
 }

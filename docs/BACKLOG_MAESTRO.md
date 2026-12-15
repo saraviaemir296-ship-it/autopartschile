@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 19:46 UTC · activas 213 · archivadas 88
+> Actualizado: 2026-12-15 19:52 UTC · activas 213 · archivadas 88
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -158,7 +158,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0178 | seguridad | Restringir la lectura anónima de productos inactivos y borrados | pendiente | B | Revisar qué lecturas usan inactivos y preparar la migración. | Aprobación de Emir para aplicar. |
 | SV-0179 | seguridad | Fijar la versión de supabase-js en el panel /admin | pendiente_despliegue | A | Sale a producción con el merge del PR #4 (aprobación de Emir); verificar login real del panel tras el despliegue | Desplegar requiere aprobación. |
 | SV-0181 | meta_ads | Píxel de Meta apagado | bloqueada | B | Pedir a Emir el ID del píxel y pegarlo en la rama. | Emir crea el píxel. |
-| SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | pendiente | A | Implementar en la rama con pruebas de búsqueda. | Desplegar requiere aprobación. |
+| SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | probada | A | Sale a producción con el merge del PR #4. | Desplegar requiere aprobación. |
 | SV-0184 | web | La portada nombra marcas sin piezas y los enlaces de marca no filtran | parcial | A | Generar la lista de marcas desde la base en la rama. |  |
 | SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | probada | A | Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación. | Escribir en la base requiere aprobación. |
 | SV-0186 | seo | URLs .html duplicadas: la redirección /*.html no funciona | pendiente_despliegue | B | Desplegar con aprobación de Emir y repetir los curl en producción. | Desplegar a producción requiere aprobación de Emir. |
