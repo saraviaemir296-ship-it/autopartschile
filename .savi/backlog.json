@@ -1701,17 +1701,18 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P2",
       "impacto": "medio",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 No hay commits del generador. El backlog SAVI (24 tareas) no lo incluye; solo se menciona en docs/informe_cierre_p0_causaraiz_9dic.md (rama).",
         "2026-12-15 Etapa 1 en rama: scripts/conciliar-repuestos.js corre dentro de build-public.js y concilia las 44 páginas repuestos-*.html de dist/ contra Supabase (precio visible = price_sale; quita tarjetas no vendibles y su entrada del ItemList JSON-LD; misma regla vendible() que js/apc-vivo.js). Medición previa: de 169 SKU horneados, 94 con precio distinto a la base y 12 no vendibles todavía en el HTML que lee Google. Build real: 88 precios actualizados, 12 tarjetas quitadas, JSON-LD válido en las 44 páginas, precios verificados contra la base (CELAZ-002, CEL0813-004, SWGLX-001, CIAZ-001). Validación: base caída => build sale con código 1 (Netlify mantiene el deploy anterior); si la base devuelve menos de la mitad de los SKU, no se publica; --sin-base solo local, prohibido con NETLIFY. Pruebas: scripts/pruebas/conciliar-repuestos.js 11/11, guardián OK, SAVI 20/20, buscador 15/15.",
-        "2026-12-15 Etapa 2 investigada (15-12): ya existe la ficha dinámica /vehiculo?slug= (netlify/functions/vehiculo.js) que el servidor arma con TODAS las piezas vendibles del auto desde la base. Las 44 repuestos-*.html son un sistema paralelo: cubren bien Celerio azul (55 tarjetas / 54 vendibles, v33) y Celerio 2008 (59 / 51, v31), pero el inventario grande solo está en fichas dinámicas: SX4 azul v23 229 vendibles, Audi A4 v41 181, Swift indio gris v30 174, con 0-2 tarjetas en páginas fijas. Generar tarjetas en las páginas viejas duplicaría vehiculo.js; 20 de las 44 no tienen SKU y su vehículo no se puede deducir sin criterio humano."
+        "2026-12-15 Etapa 2 investigada (15-12): ya existe la ficha dinámica /vehiculo?slug= (netlify/functions/vehiculo.js) que el servidor arma con TODAS las piezas vendibles del auto desde la base. Las 44 repuestos-*.html son un sistema paralelo: cubren bien Celerio azul (55 tarjetas / 54 vendibles, v33) y Celerio 2008 (59 / 51, v31), pero el inventario grande solo está en fichas dinámicas: SX4 azul v23 229 vendibles, Audi A4 v41 181, Swift indio gris v30 174, con 0-2 tarjetas en páginas fijas. Generar tarjetas en las páginas viejas duplicaría vehiculo.js; 20 de las 44 no tienen SKU y su vehículo no se puede deducir sin criterio humano.",
+        "2026-12-15 Etapa 1 hecha (commit 3ed731e). Etapa 2 depende de la decisión de Emir en SV-0303 (consolidar con 301 o generar tarjetas)."
       ],
       "criterio_aceptacion": "El generador produce las páginas en dist/ desde la base y mantiene URL, canonical y JSON-LD. Una validación bloquea la publicación si falla, y se prueba en Deploy Preview.",
-      "actualizado": "2026-12-15T20:53:12.839Z",
-      "siguiente_accion": "Espera la decisión de Emir en SV-0303 (consolidar con 301 hacia /vehiculo o generar tarjetas). Si consolida: preparar el mapa página->slug, las reglas 301 y el sitemap en la rama.",
+      "actualizado": "2026-12-15T20:55:14.396Z",
+      "siguiente_accion": "Retomar cuando Emir responda SV-0303.",
       "bloqueos": "Desplegarlo a main es nivel B. Conviene hacerlo después de los P0 de pagos.",
       "resultado": "",
       "verificado": true,
@@ -5771,5 +5772,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T20:54:57.521Z"
+  "actualizado": "2026-12-15T20:55:14.397Z"
 }

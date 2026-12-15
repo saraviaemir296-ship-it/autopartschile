@@ -89,13 +89,18 @@ exports.handler = async (event) => {
   const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
   if (!p) return notFound(slug);
-  let v = null;
-  let related = [];
-  if (p.vehiculo_id) {
-    const vs = await api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,is_active&id=eq.' + p.vehiculo_id);
-    v = vs[0] || null;
-    related = await api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&part_status=not.in.(vendida,no_disponible)&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12');
-  }
+  // SV-0192: las consultas que dependen solo de la pieza van en paralelo (antes eran 4 viajes seguidos a la base).
+  // Vehículo y relacionados fallan igual que antes (la ficha no se arma); las dos de fotos son opcionales.
+  const foto0 = Array.isArray(p.images) && typeof p.images[0] === 'string' ? p.images[0] : '';
+  const oemTok = String(p.oem_number || '').split(/[\s,;\/()+:]+/).map((t) => t.replace(/[^A-Za-z0-9-]/g, '')).find((t) => t.replace(/-/g, '').length >= 7 && /\d/.test(t));
+  const [vs, relRows, otras, rf] = await Promise.all([
+    p.vehiculo_id ? api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,is_active&id=eq.' + p.vehiculo_id) : [],
+    p.vehiculo_id ? api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&part_status=not.in.(vendida,no_disponible)&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12') : [],
+    foto0 ? api('products?select=id&is_active=eq.true&deleted_at=is.null&id=neq.' + p.id + '&images=cs.' + encodeURIComponent(JSON.stringify([foto0])) + '&limit=1').catch(() => null) : null,
+    oemTok ? api('ref_fotos?select=fuente,image_url,page_url,licencia,licencia_url,autor&estado=eq.encontrada&oem=eq.' + encodeURIComponent(oemTok) + '&limit=1').catch(() => null) : null,
+  ]);
+  const v = (vs && vs[0]) || null;
+  const related = relRows || [];
   const veh = vehText(p, v);
   const modelName = (v && v.modelo) || (p.vehicle_compatibility && !Array.isArray(p.vehicle_compatibility) && typeof p.vehicle_compatibility === 'object' && p.vehicle_compatibility.model) || '';
   const nameHasVeh = !!modelName && p.name.toLowerCase().includes(String(modelName).toLowerCase());
@@ -105,14 +110,10 @@ exports.handler = async (event) => {
   const h1 = nameHasVeh || vehYaEnNombre || !veh ? p.name : p.name + ' ' + veh;
   const imgs = realImgs(p.images);
   // ¿La primera foto la usa otra pieza activa? (fotos generales del auto: tablero, frontal...)
-  let fotoCompartida = false;
-  const foto0 = Array.isArray(p.images) && typeof p.images[0] === 'string' ? p.images[0] : '';
-  if (foto0) { try { const otras = await api('products?select=id&is_active=eq.true&deleted_at=is.null&id=neq.' + p.id + '&images=cs.' + encodeURIComponent(JSON.stringify([foto0])) + '&limit=1'); fotoCompartida = Array.isArray(otras) && otras.length > 0; } catch (e) {} }
+  const fotoCompartida = Array.isArray(otras) && otras.length > 0;
   // Imagen de referencia: foto libre por N° de parte si existe (tabla ref_fotos); si no, ilustración del tipo de pieza.
   const ref = APCRef.info(p);
-  let refFoto = null;
-  const oemTok = String(p.oem_number || '').split(/[\s,;\/()+:]+/).map((t) => t.replace(/[^A-Za-z0-9-]/g, '')).find((t) => t.replace(/-/g, '').length >= 7 && /\d/.test(t));
-  if (oemTok) { try { const rf = await api('ref_fotos?select=fuente,image_url,page_url,licencia,licencia_url,autor&estado=eq.encontrada&oem=eq.' + encodeURIComponent(oemTok) + '&limit=1'); refFoto = (rf && rf[0]) || null; } catch (e) { refFoto = null; } }
+  const refFoto = (rf && rf[0]) || null;
   const refDatos = [p.oem_number ? 'N° de parte ' + p.oem_number : '', p.brand || '', (v && v.modelo) || ''].filter(Boolean).join(' · ');
   const refHtml = refFoto
     ? `<figure class="rp-ref"><span class="rp-ref-tag">Foto de referencia</span><img src="${esc(refFoto.image_url)}" alt="${esc('Foto de referencia del N° de parte ' + oemTok + ' (no es la unidad en venta)')}" loading="lazy"><figcaption><b>Foto de referencia del mismo N° de parte.</b> No es la unidad que vendemos. ${esc(refDatos)}<br>Foto: ${esc(refFoto.autor || '')} · <a href="${esc(refFoto.licencia_url || refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.licencia || 'licencia libre')}</a> · <a href="${esc(refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.fuente || 'fuente')}</a></figcaption></figure>`
@@ -254,7 +255,7 @@ exports.handler = async (event) => {
 <meta name="robots" content="${sold ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large'}">
 <meta property="og:site_name" content="Desarmaduría Saravia"><meta property="og:type" content="product"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
 <meta property="product:price:amount" content="${price}"><meta property="product:price:currency" content="CLP">
-<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261215a">
+<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261215b">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TXKXWQCTZ1');gtag('event','view_item',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},item_name:${jsStr(p.name)},price:${price}}]});</script>
@@ -355,7 +356,7 @@ function notFound(slug) {
   const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, busco " + (q || "un repuesto") + ". ¿Tienen otra unidad?");
   return {
     statusCode: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=600" },
-    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261215a"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
+    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261215b"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
   };
 }
 

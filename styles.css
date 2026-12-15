@@ -891,3 +891,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Mientras la portada guiada espera el catálogo, reserva casi su alto final (1.151 px o más según el ancho):
    así lo de abajo queda fuera de pantalla y no salta al llegar los datos. */
 .hm:has(.hm-skel):not(.hm-lento){min-height:1100px}
+/* SV-0192: mientras el catálogo carga, la zona de resultados ocupa una pantalla; así lo de abajo no salta al llegar las piezas. */
+[data-apc-catalog]:has(> .apc-cargando){min-height:100vh;min-height:100svh}
