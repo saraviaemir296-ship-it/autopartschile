@@ -70,3 +70,7 @@ begin
   end loop;
   return out;
 end $function$;
+
+-- Permisos explícitos, iguales a los de producción al 15-12 (función interna: solo service_role).
+revoke execute on function public.caja_venta_candidatos(text) from public, anon, authenticated;
+grant execute on function public.caja_venta_candidatos(text) to service_role;
