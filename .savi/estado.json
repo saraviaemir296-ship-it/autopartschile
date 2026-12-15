@@ -176,9 +176,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0121",
-    "texto": "Emir pega el instructivo en Claude in Chrome en su PC; revisar columna L y responder los EMIR DECIDE",
-    "cuando": "2026-12-15T01:57:18.121Z",
+    "texto": "Emir corre el instructivo v2 en Claude in Chrome; decide los 67 EMIR DECIDE y adjunta las 13 fotos",
+    "cuando": "2026-12-15T02:02:44.614Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T01:57:18.121Z"
+  "actualizado": "2026-12-15T02:02:44.614Z"
 }
