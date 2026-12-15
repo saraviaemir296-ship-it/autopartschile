@@ -4,55 +4,33 @@
     "SV-0019": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T05:45:34.593Z",
-      "latido": "2026-12-15T10:20:07.877Z",
+      "latido": "2026-12-15T11:48:11.424Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0251": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:29:07.511Z",
-      "latido": "2026-12-15T10:20:07.877Z",
+      "latido": "2026-12-15T11:48:11.424Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0151": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T12:38:24.252Z",
-      "latido": "2026-12-15T10:20:07.877Z",
+      "latido": "2026-12-15T11:48:11.424Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
     "SV-0290": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-10T14:06:40.648Z",
-      "latido": "2026-12-15T10:20:07.877Z",
+      "latido": "2026-12-15T11:48:11.424Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T01:52:10.708Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "17c5eb3",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Emir indica cuál motor se vendió; marcar vendido"
-    },
-    {
-      "cuando": "2026-12-15T01:53:42.099Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "17c5eb3",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Emir indica cuál motor se vendió; marcar vendido"
-    },
     {
       "cuando": "2026-12-15T02:08:35.792Z",
       "evento": "fin:other",
@@ -160,6 +138,28 @@
       "modificados": [],
       "tarea": "SV-0019",
       "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T11:48:11.423Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "773aceb",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
+    },
+    {
+      "cuando": "2026-12-15T11:49:01.671Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "773aceb",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba la tarea 3152 y rechaza la 3151 en /admin/equipo-ia.html#aprobaciones"
     }
   ],
   "siguiente_accion": {
@@ -168,5 +168,5 @@
     "cuando": "2026-12-15T05:32:23.863Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-15T11:40:12.644Z"
+  "actualizado": "2026-12-15T11:49:01.671Z"
 }
