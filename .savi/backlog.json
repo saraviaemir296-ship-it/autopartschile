@@ -5982,13 +5982,15 @@
       "impacto": "alto",
       "titulo": "Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación",
       "descripcion": "Diseño de la estación y procedimiento paso a paso para el equipo.",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "criterio_aceptacion": "Procedimiento escrito y probado con una pieza real cuando llegue el equipo.",
-      "siguiente_accion": "Redactar procedimiento según el equipo recomendado.",
+      "siguiente_accion": "Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html.",
       "id": "SV-0314",
-      "actualizado": "2026-12-16T10:58:11.612Z",
-      "evidencia": [],
+      "actualizado": "2026-12-16T11:44:57.268Z",
+      "evidencia": [
+        "2026-12-16 docs/equipo-ia/procedimiento_estacion_foto_etiqueta.md: estación + 9 pasos con responsable y registro; reutiliza protocolo_limpieza_fotos.md y etiquetas.html. Falta probarlo con una pieza real (equipo SV-0312) y los botones de existencia (tras SV-0316)."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6081,5 +6083,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T11:43:40.317Z"
+  "actualizado": "2026-12-16T11:44:57.268Z"
 }

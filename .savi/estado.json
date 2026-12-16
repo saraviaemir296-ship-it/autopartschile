@@ -284,10 +284,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0317",
-    "texto": "Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real.",
-    "cuando": "2026-12-16T11:43:40.322Z",
+    "tarea": "SV-0314",
+    "texto": "Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html.",
+    "cuando": "2026-12-16T11:44:57.274Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T11:43:40.322Z"
+  "actualizado": "2026-12-16T11:44:57.274Z"
 }
