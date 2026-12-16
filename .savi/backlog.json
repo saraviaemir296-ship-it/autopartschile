@@ -6055,13 +6055,14 @@
       "impacto": "alto",
       "titulo": "Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes",
       "descripcion": "Consultas de solo lectura sobre finance.transactions/lots/cash_counts y public.v_ventas: venta día/semana/mes, utilidad bruta solo donde hay costo de compra (si no: no medido), capital inmovilizado en autos en desarme, gasto personal separado del negocio, decisiones de Emir. Se integra al vigía programado (AU-010) en vez de crear otro informe.",
-      "estado": "probada",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "criterio_aceptacion": "Las 9 preguntas del documento respondidas con cifra real o no medido; probado contra la base con SELECT; sin datos personales en el repo.",
-      "siguiente_accion": "Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real.",
-      "actualizado": "2026-12-16T11:43:40.316Z",
+      "siguiente_accion": "Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito.",
+      "actualizado": "2026-12-16T13:51:47.185Z",
       "evidencia": [
-        "2026-12-16 Consulta .savi/informe_ejecutivo.sql probada contra producción con SELECT (16-12): 13 métricas + recuperación por auto; cifras solo en el informe al dueño, nunca en el repo. Integrada a .savi/vigia.md (la vigía programada la corre sola)."
+        "2026-12-16 Consulta .savi/informe_ejecutivo.sql probada contra producción con SELECT (16-12): 13 métricas + recuperación por auto; cifras solo en el informe al dueño, nunca en el repo. Integrada a .savi/vigia.md (la vigía programada la corre sola).",
+        "2026-12-16 2026-12-16 13:33 la tarea programada vigía (trig_01XoXgMETzTkWXcHpVNcq5d5) que corría el informe fue borrada por orden de Emir ('Borra las weas programadas'). La consulta .savi/informe_ejecutivo.sql sigue probada, pero hoy nada la ejecuta sola."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6111,5 +6112,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T13:16:15.866Z"
+  "actualizado": "2026-12-16T13:51:47.185Z"
 }
