@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 12:47 UTC · activas 229 · archivadas 89
+> Actualizado: 2026-12-16 12:50 UTC · activas 229 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -39,7 +39,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
 | SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba primero SV-0319 (permisos) y después migración + fichas. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | probada | A | Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real. |  |
-| SV-0319 | seguridad | Endurecer permisos de generar_despiece en producción | requiere_aprobacion | B | Emir aprueba aplicar la migración 20261216a en producción. |  |
+| SV-0319 | seguridad | Endurecer permisos de generar_despiece en producción | requiere_seguimiento | B | Verificar con una cuenta de cliente de prueba (requiere crear usuario en producción: preguntar a Emir) o revisar logs de la API la próxima vez que el panel use el despiece. |  |
 
 ## P1
 
