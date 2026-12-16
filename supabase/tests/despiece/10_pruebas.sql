@@ -76,4 +76,4 @@ exception when raise_exception then
   raise notice 'OK: sin código del auto pide el código (%)', sqlerrm;
 end $$;
 
-\copy (select vid, sistema, subsistema, pieza, lado, sku, confirmar, motivo, seguridad, parte_de, existente_id from d order by vid, sku) to 'salida_despiece.csv' with csv header
+\copy (select d.vid, d.sistema, d.subsistema, d.pieza, d.lado, d.sku, d.confirmar, d.motivo, d.seguridad, d.parte_de, pc.pieza as parte_de_pieza, d.existente_id from d left join part_catalog pc on pc.id = d.parte_de order by d.vid, d.sku) to 'salida_despiece.csv' with csv header

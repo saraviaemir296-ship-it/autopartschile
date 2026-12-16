@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 11:37 UTC · activas 226 · archivadas 89
+> Actualizado: 2026-12-16 11:40 UTC · activas 228 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -38,6 +38,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Esperar aprobación de SV-0316 para producción; luego botones de existencia en carpeta/ingreso y etiquetas. |  |
 | SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba migración + fichas. |  |
+| SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | pendiente | A | Mapear columnas de finance.transactions y lots (solo lectura) y escribir las consultas en .savi/vigia.md. |  |
 
 ## P1
 
@@ -110,6 +111,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Presentar presupuesto recomendado. |  |
 | SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
 | SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | pendiente | A | Redactar procedimiento según el equipo recomendado. |  |
+| SV-0318 | operacion | Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir | pendiente | A | Armar la lista desde el historial del backlog y la operación diaria. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
