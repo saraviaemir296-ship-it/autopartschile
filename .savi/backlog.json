@@ -6010,10 +6010,11 @@
       "estado": "probada",
       "nivel": "A",
       "criterio_aceptacion": "Migración idempotente + rollback + pruebas locales pasan; ninguna pieza teórica puede quedar publicada; no escribe precios.",
-      "siguiente_accion": "Esperar aprobación de SV-0316 para producción; luego botones de existencia en carpeta/ingreso y etiquetas.",
-      "actualizado": "2026-12-16T11:37:40.135Z",
+      "siguiente_accion": "Aplicar en producción vía SV-0319 (primero) y SV-0316.",
+      "actualizado": "2026-12-16T12:47:31.638Z",
       "evidencia": [
-        "2026-12-16 supabase/tests/despiece/run.sh: 29/29 OK + migración idempotente (catálogo 317 activas); propuesta de fichas probada en seco con rollback"
+        "2026-12-16 supabase/tests/despiece/run.sh: 29/29 OK + migración idempotente (catálogo 317 activas); propuesta de fichas probada en seco con rollback",
+        "2026-12-16 commit 4c39ed5 · revisión independiente: 14 hallazgos, 13 corregidos en rama (etiqueta_marcar ya conectada en etiquetas.html) · pruebas despiece 46 OK + 3 rollback, SAVI 21/21, guardián OK"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6032,11 +6033,12 @@
       "estado": "requiere_aprobacion",
       "nivel": "B",
       "criterio_aceptacion": "Emir aprueba; despiece_tareas devuelve conteos por auto; 0 productos teóricos activos.",
-      "siguiente_accion": "Emir aprueba migración + fichas.",
+      "siguiente_accion": "Emir aprueba primero SV-0319 (permisos) y después migración + fichas.",
       "dependencias": [
-        "SV-0315"
+        "SV-0315",
+        "SV-0319"
       ],
-      "actualizado": "2026-12-16T11:37:40.094Z",
+      "actualizado": "2026-12-16T12:47:31.717Z",
       "evidencia": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6085,7 +6087,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "origen": "SV-0315",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "titulo": "Endurecer permisos de generar_despiece en producción",
+      "descripcion": "Aplicar supabase/migrations/20261216a_endurecer_permisos_despiece.sql (misma función, solo cambia la condición de acceso). Independiente del despiece exhaustivo y debe ir antes. Detalle en el informe privado.",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "criterio_aceptacion": "Emir aprueba; tras aplicar, el personal sigue generando el despiece y una cuenta sin staff recibe no autorizado.",
+      "siguiente_accion": "Emir aprueba aplicar la migración 20261216a en producción.",
+      "id": "SV-0319",
+      "actualizado": "2026-12-16T12:47:24.509Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T11:46:34.233Z"
+  "actualizado": "2026-12-16T12:47:31.718Z"
 }
