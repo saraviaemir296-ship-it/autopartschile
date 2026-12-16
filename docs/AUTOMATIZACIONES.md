@@ -4,15 +4,14 @@
 
 Prioridad = impacto ÷ complejidad (mayor primero). Horas/mes son estimaciones con su supuesto; "no medido" si no hay base.
 
-Oportunidad detectada: 8 · En investigación: 0 · En desarrollo: 1 · En pruebas: 1 · Implementada: 0 · Activa: 0 · En optimización: 0 · Bloqueada: 0 · Descartada: 1
+Oportunidad detectada: 7 · En investigación: 0 · En desarrollo: 1 · En pruebas: 1 · Implementada: 0 · Activa: 1 · En optimización: 0 · Bloqueada: 0 · Descartada: 1
 
-## Oportunidad detectada (8)
+## Oportunidad detectada (7)
 
 | ID | Automatización | Área | Impacto | Complejidad | Horas/mes | Nivel | Tarea | Siguiente paso |
 |---|---|---|---|---|---|---|---|---|
 | AU-001 | Vigía de integridad: piezas activas sin stock y vendidas aún publicadas | inventario | alto | baja | no medido | A | SV-0171 | Incluir en .savi/vigia.md (hecho) y correr en cada revisión. |
 | AU-006 | Asignar estante a piezas desmontadas | bodega | medio | baja | no medido | A | SV-0202 | Agregar captura de estante al flujo de etiqueta. |
-| AU-010 | Revisión programada del motor SAVI (vigía de solo lectura) | savi | medio | baja | no medido | A | — | Crear la tarea programada. |
 | AU-002 | Conciliación de ventas y vehículos con lotes de finanzas | finanzas | alto | media | no medido | A | SV-0099 | Agregar la consulta de propuesta de lote. |
 | AU-004 | Cola de trabajo de fotos para la estación fotográfica | catalogo | alto | media | no medido | A | SV-0165 | Definir la lista junto con el procedimiento de SV-0314. |
 | AU-005 | Captura de número OEM desde foto de la etiqueta de la pieza | catalogo | medio | media | no medido | A | SV-0165 | Probar con 10 fotos reales de etiquetas. |
@@ -30,6 +29,12 @@ Oportunidad detectada: 8 · En investigación: 0 · En desarrollo: 1 · En prueb
 | ID | Automatización | Área | Impacto | Complejidad | Horas/mes | Nivel | Tarea | Siguiente paso |
 |---|---|---|---|---|---|---|---|---|
 | AU-003 | Etiquetas por vehículo con código de barras y QR | operacion | alto | baja | no medido | A | SV-0313 | Probar con la impresora térmica cuando llegue. |
+
+## Activa (1)
+
+| ID | Automatización | Área | Impacto | Complejidad | Horas/mes | Nivel | Tarea | Siguiente paso |
+|---|---|---|---|---|---|---|---|---|
+| AU-010 | Revisión programada del motor SAVI (vigía de solo lectura) | savi | medio | baja | no medido | A | — | Emir agrega el conector Supabase en la configuración de la tarea; revisar el primer informe. |
 
 ## Descartada (1)
 
