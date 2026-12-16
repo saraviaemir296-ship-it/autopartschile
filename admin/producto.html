@@ -66,6 +66,7 @@ button:disabled{opacity:.6;}
 <label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">📷 Sacar foto<input type="file" id="rpCam" accept="image/*" capture="environment" style="display:none"></label>
 <label class="secondary" style="display:inline-block;padding:.8rem 1.2rem;border-radius:9px;background:#eee;font-weight:700;cursor:pointer;margin:0">🖼️ Subir fotos<input type="file" id="rpGal" accept="image/*" multiple style="display:none"></label>
 </div>
+<div style="margin-top:.6rem"><a id="rpEtq" class="secondary" style="display:block;text-align:center;padding:.6rem;border:1px solid #999;border-radius:8px;text-decoration:none;color:inherit" href="/admin/etiquetas.html">🏷️ Imprimir etiqueta de esta pieza</a></div>
 <div style="margin-top:.8rem"><button type="button" class="primary" id="rpPromo" style="width:100%">🎨 Foto limpia y promoción</button></div>
 <div id="rpPromoRes" style="margin-top:.6rem"></div>
 <p class="msg" id="rpMsg"></p>
@@ -272,6 +273,7 @@ function pintarRapido(p) {
   var ult = ''; try { ult = localStorage.getItem('apc_estante') || ''; } catch (e) {}
   document.getElementById('rpEstante').value = p.ubicacion_fisica || ult;
   document.getElementById('rpDesmontar').style.display = p.part_status === 'en_vehiculo' ? 'inline-block' : 'none';
+  document.getElementById('rpEtq').href = '/admin/etiquetas.html?id=' + encodeURIComponent(p.id);
 }
 function rpEstanteVal() { var v = document.getElementById('rpEstante').value.trim().toUpperCase(); try { if (v) localStorage.setItem('apc_estante', v); } catch (e) {} return v; }
 document.getElementById('rpUbicar').addEventListener('click', async function () {

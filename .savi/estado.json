@@ -159,6 +159,12 @@
       "desde": "2026-12-16T10:51:41.214Z",
       "latido": "2026-12-16T10:51:41.214Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0313": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T11:03:20.094Z",
+      "latido": "2026-12-16T11:03:20.095Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
@@ -300,10 +306,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0219",
-    "texto": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada.",
-    "cuando": "2026-12-16T10:48:09.249Z",
+    "tarea": "SV-0313",
+    "texto": "Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver.",
+    "cuando": "2026-12-16T11:03:20.173Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T10:51:41.232Z"
+  "actualizado": "2026-12-16T11:03:20.173Z"
 }

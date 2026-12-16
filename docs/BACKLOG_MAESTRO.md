@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 10:51 UTC · activas 220 · archivadas 89
+> Actualizado: 2026-12-16 11:03 UTC · activas 224 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -104,6 +104,10 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0308 | inventario | Listado de precios — Chevrolet Tracker blanca (vehículo 36) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
 | SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
 | SV-0310 | inventario | Listado de precios — Jeep Grand Cherokee N.º 2 (sin datos: identificar) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0311 | operacion | Investigar y cotizar equipamiento de etiquetado y fotografía (impresora térmica, etiquetas, ribbon, foco LED, fondo, trípode, soporte) | pendiente | A | Investigación en curso. |  |
+| SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Presentar presupuesto recomendado. |  |
+| SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
+| SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | pendiente | A | Redactar procedimiento según el equipo recomendado. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
