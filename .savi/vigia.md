@@ -11,14 +11,14 @@ Lista de chequeo que corre cada revisión del motor (manual o programada). **Sol
 ## Señales (proyecto Supabase zlyforhywunqhitrdreo)
 | Señal | Consulta (resumen) | Automatización |
 |---|---|---|
-| Activas sin stock | `products` con `active` y `stock <= 0` | AU-001 |
-| Vendidas aún activas | `part_status = 'vendida'` y `active` | AU-001 |
+| Activas sin stock | `products` con `is_active` y `stock <= 0` | AU-001 |
+| Vendidas aún activas | `part_status = 'vendida'` y `is_active` | AU-001 |
 | Disponibles sin foto | disponibles con `images` vacío (`jsonb_array_length`) | AU-004 |
 | Disponibles sin precio | disponibles con `price_sale` nulo o 0 (solo contar) | AU-007 |
-| Disponibles sin OEM | disponibles con `oem` vacío | AU-005 |
-| Desmontadas sin estante | `part_status = 'desmontada'` sin ubicación | AU-006 |
+| Disponibles sin OEM | disponibles con `oem_number` vacío | AU-005 |
+| Desmontadas sin estante | `part_status = 'desmontada'` con `ubicacion_fisica` vacía | AU-006 |
 | Ventas del mes sin lote | `finance.transactions` del mes con `lot_id` nulo | AU-002 |
-| Vehículos en desarme sin lote | vehículos `en_desarme` sin fila en `finance.lots` | AU-002 |
+| Vehículos en desarme sin lote | `vehiculos.estado = 'en_desarme'` sin fila en `finance.lots` | AU-002 |
 | Lotes sin vehículo | `finance.lots` con `vehiculo_id` nulo | AU-002 |
 | Jobs de precio | `cron.job` 24, 27, 38 deben seguir `active = false` | AU-011 |
 
