@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 11:45 UTC · activas 228 · archivadas 89
+> Actualizado: 2026-12-16 11:46 UTC · activas 228 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -110,7 +110,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0311 | operacion | Investigar y cotizar equipamiento de etiquetado y fotografía (impresora térmica, etiquetas, ribbon, foco LED, fondo, trípode, soporte) | requiere_aprobacion | A | Emir elige kit y paga (SV-0312). |  |
 | SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Presentar presupuesto recomendado. |  |
 | SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
-| SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | parcial | A | Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html. |  |
+| SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | bloqueada | A | Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html. | Prueba con pieza real requiere el equipo (SV-0312, pago de Emir) y los botones de existencia requieren aplicar SV-0316. |
 | SV-0318 | operacion | Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir | requiere_aprobacion | A | Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
@@ -235,7 +235,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0052 | inventario | Bomba de aceite sin VVT Aerio/SX4 (#453): N° de parte, recorte, autos compatibles en PNG, promo | requiere_aprobacion | A | Emir manda foto de cerca del número fundido o de la etiqueta de la tapa; entonces cargar oem_number. |  |
 | SV-0084 | crm | Hoy: anotar talleres y clientes traídos (prueba con hora del sistema) | requiere_aprobacion | A | Que Emir o un empleado anote el primer taller real en Hoy y se verifica que aparece. |  |
 | SV-0095 | web | ESTACIONADO (vuelve con 1.000 visitas/mes): Mi Garaje y prompt maestro fase 3 | bloqueada | A | Retomar cuando el tráfico llegue a 1.000 visitas al mes. |  |
-| SV-0115 | web | Asistente IA en el sitio web | pendiente | A | Decidir si se hace, sabiendo que la web casi no tiene tráfico (23 búsquedas en 30 días al 8-dic). |  |
+| SV-0115 | web | Asistente IA en el sitio web | requiere_aprobacion | A | Emir decide; se reevalúa cuando la web pase de 1.000 visitas/mes (mismo criterio que Mi Garaje). |  |
 | SV-0116 | logistica | MCP / integración con Starken, Blue Express, Chilexpress | parcial | B | Pedir credenciales de las APIs de envío o descartar la tarea. |  |
 | SV-0125 | web | Búsqueda por patente en el panel y en el sitio | pendiente | A | Definir de dónde se obtienen los datos de la patente y diseñar la búsqueda. |  |
 | SV-0180 | seguridad | Retirar la función heredada create-mp-preference y páginas huérfanas | parcial | A | Falta: pasar /pago-confirmado.html a usted o retirarlo, y quitar MP_ACCESS_TOKEN de Netlify si ya no se usa (B). Despliegue junto con el PR #4. | Desplegar requiere aprobación. |

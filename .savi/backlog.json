@@ -1271,16 +1271,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 No encontré ningún widget de asistente IA en el sitio.",
-        "2026-12-10 git grep 'asistente' en js/*.js e index.html: sin resultados"
+        "2026-12-10 git grep 'asistente' en js/*.js e index.html: sin resultados",
+        "2026-12-16 Recomendación: no hacerlo ahora. Con ~23 búsquedas en 30 días no hay a quién atender en la web; el tiempo rinde más en WhatsApp/Marketplace, donde están los clientes."
       ],
       "criterio_aceptacion": "Tarea #92 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Decidir si se hace, sabiendo que la web casi no tiene tráfico (23 búsquedas en 30 días al 8-dic).",
+      "actualizado": "2026-12-16T11:46:34.233Z",
+      "siguiente_accion": "Emir decide; se reevalúa cuando la web pase de 1.000 visitas/mes (mismo criterio que Mi Garaje).",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5982,19 +5983,20 @@
       "impacto": "alto",
       "titulo": "Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación",
       "descripcion": "Diseño de la estación y procedimiento paso a paso para el equipo.",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "nivel": "A",
       "criterio_aceptacion": "Procedimiento escrito y probado con una pieza real cuando llegue el equipo.",
       "siguiente_accion": "Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html.",
       "id": "SV-0314",
-      "actualizado": "2026-12-16T11:44:57.268Z",
+      "actualizado": "2026-12-16T11:46:02.434Z",
       "evidencia": [
         "2026-12-16 docs/equipo-ia/procedimiento_estacion_foto_etiqueta.md: estación + 9 pasos con responsable y registro; reutiliza protocolo_limpieza_fotos.md y etiquetas.html. Falta probarlo con una pieza real (equipo SV-0312) y los botones de existencia (tras SV-0316)."
       ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "fecha_origen": "2026-12-16"
+      "fecha_origen": "2026-12-16",
+      "bloqueos": "Prueba con pieza real requiere el equipo (SV-0312, pago de Emir) y los botones de existencia requieren aplicar SV-0316."
     },
     {
       "id": "SV-0315",
@@ -6085,5 +6087,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T11:45:43.166Z"
+  "actualizado": "2026-12-16T11:46:34.233Z"
 }

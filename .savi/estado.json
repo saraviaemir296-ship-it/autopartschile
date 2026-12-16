@@ -284,10 +284,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0318",
-    "texto": "Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo.",
-    "cuando": "2026-12-16T11:45:43.171Z",
+    "tarea": "SV-0115",
+    "texto": "Emir decide; se reevalúa cuando la web pase de 1.000 visitas/mes (mismo criterio que Mi Garaje).",
+    "cuando": "2026-12-16T11:46:34.239Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T11:45:43.171Z"
+  "actualizado": "2026-12-16T11:46:34.239Z"
 }
