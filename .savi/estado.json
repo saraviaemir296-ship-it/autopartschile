@@ -139,31 +139,15 @@
       "desde": "2026-12-16T12:58:53.541Z",
       "latido": "2026-12-16T12:58:53.541Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0180": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T13:07:42.996Z",
+      "latido": "2026-12-16T13:07:42.996Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-16T10:32:47.721Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "e3860dd",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir."
-    },
-    {
-      "cuando": "2026-12-16T10:39:10.246Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "e3860dd",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir."
-    },
     {
       "cuando": "2026-12-16T10:49:30.374Z",
       "evento": "precompact:auto",
@@ -311,6 +295,30 @@
       "modificados": [],
       "tarea": "SV-0019",
       "nota": "Emir decide; se reevalúa cuando la web pase de 1.000 visitas/mes (mismo criterio que Mi Garaje)."
+    },
+    {
+      "cuando": "2026-12-16T13:08:05.472Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "ae0ec26",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva)."
+    },
+    {
+      "cuando": "2026-12-16T13:09:35.810Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "ae0ec26",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva)."
     }
   ],
   "siguiente_accion": {
@@ -319,5 +327,5 @@
     "cuando": "2026-12-16T13:07:16.350Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T13:07:16.350Z"
+  "actualizado": "2026-12-16T13:09:35.810Z"
 }

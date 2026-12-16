@@ -4,7 +4,7 @@
 
 Prioridad = impacto ÷ complejidad (mayor primero). Horas/mes son estimaciones con su supuesto; "no medido" si no hay base.
 
-Oportunidad detectada: 7 · En investigación: 0 · En desarrollo: 1 · En pruebas: 2 · Implementada: 0 · Activa: 0 · En optimización: 0 · Bloqueada: 0 · Descartada: 1
+Oportunidad detectada: 7 · En investigación: 0 · En desarrollo: 1 · En pruebas: 1 · Implementada: 0 · Activa: 0 · En optimización: 0 · Bloqueada: 1 · Descartada: 1
 
 ## Oportunidad detectada (7)
 
@@ -24,11 +24,16 @@ Oportunidad detectada: 7 · En investigación: 0 · En desarrollo: 1 · En prueb
 |---|---|---|---|---|---|---|---|---|
 | AU-007 | Propuestas de precio en planilla anclada al original nuevo en Chile | precios | alto | media | no medido | B | SV-0304 | Entregar planillas de los 7 vehículos. |
 
-## En pruebas (2)
+## En pruebas (1)
 
 | ID | Automatización | Área | Impacto | Complejidad | Horas/mes | Nivel | Tarea | Siguiente paso |
 |---|---|---|---|---|---|---|---|---|
 | AU-003 | Etiquetas por vehículo con código de barras y QR | operacion | alto | baja | no medido | A | SV-0313 | Probar con la impresora térmica cuando llegue. |
+
+## Bloqueada (1)
+
+| ID | Automatización | Área | Impacto | Complejidad | Horas/mes | Nivel | Tarea | Siguiente paso |
+|---|---|---|---|---|---|---|---|---|
 | AU-010 | Revisión programada del motor SAVI (vigía de solo lectura) | savi | medio | baja | no medido | A | — | Revisar la primera ejecución (list_sessions / push). Solo con una ejecución exitosa pasa a activa. |
 
 ## Descartada (1)
