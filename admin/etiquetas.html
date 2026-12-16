@@ -156,7 +156,9 @@ function blankTh() {
 }
 
 const URLP = new URLSearchParams(location.search);
-const solo = URLP.get('id') || URLP.get('sku') || '';
+// ?id=, ?sku= o ?ids=1,2,3 (lista elegida en la carpeta del vehículo). Vacío = todas según filtros.
+const SOLO = new Set([URLP.get('id'), URLP.get('sku'), ...(URLP.get('ids') || '').split(',')].map((x) => (x || '').trim()).filter(Boolean));
+const solo = SOLO.size > 0;
 function render() {
   const fmt = $('fmt').value, a4 = fmt === 'a4';
   document.body.className = a4 ? 'a4' : 'th ' + fmt + ($('barra').checked ? ' conbc' : '');
@@ -164,7 +166,7 @@ function render() {
   $('pagesize').textContent = a4 ? '@page{size:A4;margin:0}' : '@page{size:' + dims[fmt] + ';margin:0}';
   const veh = $('veh').value, cat = $('cat').value, q = $('q').value.trim().toLowerCase(), nf = $('nofoto').checked, pend = $('pend').checked;
   const rows = all.filter((p) => {
-    if (solo && String(p.id) !== solo && p.sku !== solo) return false;
+    if (solo && !SOLO.has(String(p.id)) && !SOLO.has(p.sku)) return false;
     if (!solo && !pend && !p.is_active) return false;
     if (veh && String(p.vehiculo_id || 0) !== veh) return false;
     if (cat && p.category !== cat) return false;
@@ -207,7 +209,7 @@ async function cargar() {
     .map((k) => '<option value="' + k + '">' + esc(vs[k].name) + ' — ' + vs[k].n + ' piezas, ' + vs[k].sin + ' sin foto limpia</option>').join('');
   $('cat').innerHTML = '<option value="">Todas</option>' + Object.keys(cs).sort().map((c) => '<option>' + esc(c) + '</option>').join('');
   const pre = new URLSearchParams(location.search).get('v'); if (pre && vs[pre]) $('veh').value = pre;
-  try { const f = localStorage.getItem('etq_fmt'); if (f && [...$('fmt').options].some((o) => o.value === f)) $('fmt').value = f; } catch {}
+  try { const f = URLP.get('fmt') || localStorage.getItem('etq_fmt'); if (f && [...$('fmt').options].some((o) => o.value === f)) $('fmt').value = f; } catch {}
   render();
 }
 

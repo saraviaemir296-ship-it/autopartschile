@@ -5948,9 +5948,10 @@
       "criterio_aceptacion": "Página de impresión probada en la rama con SKU real y código legible por lector.",
       "siguiente_accion": "Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver.",
       "id": "SV-0313",
-      "actualizado": "2026-12-16T11:03:20.167Z",
+      "actualizado": "2026-12-16T11:05:27.344Z",
       "evidencia": [
-        "2026-12-16 admin/etiquetas.html: Code128 del SKU (opción, activada por defecto) en formatos térmicos 50x30/60x40/100x50 + impresión de una sola pieza con ?id= o ?sku=; botón en la ficha (admin/producto.html). Prueba scripts/pruebas/etiquetas.js 5/5 (sin desbordes); QR y Code128 leídos con zxing-cpp a resolución equivalente a 203 dpi en los 3 tamaños."
+        "2026-12-16 admin/etiquetas.html: Code128 del SKU (opción, activada por defecto) en formatos térmicos 50x30/60x40/100x50 + impresión de una sola pieza con ?id= o ?sku=; botón en la ficha (admin/producto.html). Prueba scripts/pruebas/etiquetas.js 5/5 (sin desbordes); QR y Code128 leídos con zxing-cpp a resolución equivalente a 203 dpi en los 3 tamaños.",
+        "2026-12-16 Sección '🏷️ Etiquetas de este vehículo' en la carpeta de cada auto (admin/carpeta.html#etq): formato, botones Todas/Desmontadas/Sin estante/En el auto/Seleccionadas y casillas por pieza; accesos desde admin/vehiculo.html y admin/vehiculos.html; etiquetas.html acepta ids= y fmt=. Prueba scripts/pruebas/etiquetas-carpeta.js 7/7 y etiquetas.js 5/5."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5978,5 +5979,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T11:03:20.167Z"
+  "actualizado": "2026-12-16T11:05:27.344Z"
 }

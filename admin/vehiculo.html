@@ -118,6 +118,7 @@ button:disabled{opacity:.6;}
 </div>
 <div id="despieceBox" style="display:none;margin-top:1.2rem;padding-top:1rem;border-top:1px solid #eee">
 <a id="despieceLink" class="primary" style="display:inline-block;text-decoration:none;background:var(--red);color:#fff;padding:.8rem 1.4rem;border-radius:9px;font-weight:800">🧩 Abrir despiece (piezas, precios y fotos)</a>
+<a id="etqLink" style="display:inline-block;text-decoration:none;background:#222;color:#fff;padding:.8rem 1.4rem;border-radius:9px;font-weight:800;margin-left:.5rem">🏷️ Etiquetas de este auto</a>
 </div>
 </div>
 
@@ -244,6 +245,7 @@ async function loadExisting() {
   document.querySelectorAll('.tx').forEach(function(c){ c.checked = (v.transmisiones || []).indexOf(c.value) >= 0; });
   document.getElementById('despieceBox').style.display = 'block';
   document.getElementById('despieceLink').href = '/admin/despiece.html?id=' + v.id;
+  document.getElementById('etqLink').href = '/admin/carpeta.html?id=' + v.id + '#etq';
   images = Array.isArray(v.images) ? v.images.slice() : [];
   renderImages();
 }
