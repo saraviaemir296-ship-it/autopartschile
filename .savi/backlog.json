@@ -6177,7 +6177,30 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "atencion",
+      "titulo": "Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram",
+      "descripcion": "La versión desplegada de meta-agent (26-nov) trata de tú a los clientes y promete 'te la dejo reservada' sin abono. La de la rama ya usa usted y reserva solo con abono recibido. whatsapp-webhook desplegado (v7) ya está corregido.",
+      "origen": "Revisión 16-12 de las funciones desplegadas (get_edge_function)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "criterio_aceptacion": "meta-agent desplegado con recepcion.ts de la rama (textos en usted, sin reserva sin abono); evento sin firma sigue rechazado con 403.",
+      "siguiente_accion": "Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403).",
+      "ids_relacionados": [
+        "SV-0174"
+      ],
+      "id": "SV-0325",
+      "actualizado": "2026-12-16T16:00:03.039Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T15:29:20.838Z"
+  "actualizado": "2026-12-16T16:00:03.040Z"
 }
