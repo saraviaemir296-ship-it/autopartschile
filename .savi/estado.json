@@ -288,10 +288,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0322",
-    "texto": "Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia.",
-    "cuando": "2026-12-16T16:59:34.825Z",
+    "tarea": "SV-0180",
+    "texto": "Solo falta (B) quitar MP_ACCESS_TOKEN de Netlify si ya no se usa, y desplegar junto con el PR #4.",
+    "cuando": "2026-12-16T17:01:29.973Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T16:59:34.825Z"
+  "actualizado": "2026-12-16T17:01:29.973Z"
 }

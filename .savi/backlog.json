@@ -2818,11 +2818,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 netlify/functions/create-mp-preference.js existe; curl producción: 302 a wa.me; /pago-confirmado.html 200; cotizacion.html existe",
-        "2026-12-10 commit eb04873: la función ya no cobra; redirige a la ficha o a WhatsApp. Prueba mp_legacy_netlify_test 5/5, que falla contra la versión anterior. No desplegado."
+        "2026-12-10 commit eb04873: la función ya no cobra; redirige a la ficha o a WhatsApp. Prueba mp_legacy_netlify_test 5/5, que falla contra la versión anterior. No desplegado.",
+        "2026-12-16 16-12: /pago-confirmado.html y js/pago-confirmado.js ya están en usted ('Escríbanos', 'Su pago', 'Le confirmamos'). Prueba scripts/pruebas/csp-pago.js cubre la página."
       ],
       "criterio_aceptacion": "La función responde 410 o redirige a /checkout y las páginas huérfanas ya no se publican.",
-      "actualizado": "2026-12-10T01:15:22.848Z",
-      "siguiente_accion": "Falta: pasar /pago-confirmado.html a usted o retirarlo, y quitar MP_ACCESS_TOKEN de Netlify si ya no se usa (B). Despliegue junto con el PR #4.",
+      "actualizado": "2026-12-16T17:01:29.968Z",
+      "siguiente_accion": "Solo falta (B) quitar MP_ACCESS_TOKEN de Netlify si ya no se usa, y desplegar junto con el PR #4.",
       "bloqueos": "Desplegar requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -6231,5 +6232,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T16:59:34.819Z"
+  "actualizado": "2026-12-16T17:01:29.968Z"
 }
