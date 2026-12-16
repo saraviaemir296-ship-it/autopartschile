@@ -2,9 +2,9 @@
 -- Nunca se corre en producción. Funciones copiadas de pg_get_functiondef del proyecto.
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql as $$ select null::uuid $$;
-create or replace function auth.role() returns text language sql as $$ select coalesce(current_setting('test.role', true), 'service_role') $$;
-create or replace function public.is_admin() returns boolean language sql as $$ select coalesce(current_setting('test.admin', true), 'true')::boolean $$;
-create or replace function public.is_staff() returns boolean language sql as $$ select coalesce(current_setting('test.staff', true), 'true')::boolean $$;
+create or replace function auth.role() returns text language sql as $$ select coalesce(nullif(current_setting('test.role', true), ''), 'service_role') $$;
+create or replace function public.is_admin() returns boolean language sql as $$ select coalesce(nullif(current_setting('test.admin', true), ''), 'true')::boolean $$;
+create or replace function public.is_staff() returns boolean language sql as $$ select coalesce(nullif(current_setting('test.staff', true), ''), 'true')::boolean $$;
 do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
 do $$ begin create role anon; exception when duplicate_object then null; end $$;
 do $$ begin create role service_role; exception when duplicate_object then null; end $$;

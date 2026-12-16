@@ -104,7 +104,7 @@ button:disabled{opacity:.6;}
 <div class="grid3">
 <div><label for="frenos_traseros">Frenos traseros *</label><select id="frenos_traseros" required><option value="">—</option><option value="tambor">Tambor</option><option value="disco">Disco</option></select></div>
 <div><label for="puertas">Puertas</label><select id="puertas"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option></select></div>
-<div><label for="carroceria">Carrocería</label><select id="carroceria"><option value="">Auto / SUV</option><option value="pickup">Camioneta pick-up</option><option value="van">Furgón</option></select></div>
+<div><label for="carroceria">Carrocería</label><select id="carroceria"><option value="">Sin dato</option><option value="sedan">Sedán</option><option value="hatchback">Hatchback</option><option value="suv">SUV / jeep</option><option value="pickup">Camioneta pick-up</option><option value="furgon">Furgón / van</option></select></div>
 </div>
 <label>Caja de cambios de ESTE auto *</label>
 <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.3rem">
@@ -238,7 +238,12 @@ async function loadExisting() {
   document.getElementById('seo_title').value = v.seo_title || '';
   document.getElementById('meta_description').value = v.meta_description || '';
   document.getElementById('is_active').checked = !!v.is_active;
-  ['traccion','combustible','direccion','frenos_traseros','carroceria'].forEach(function(k){ document.getElementById(k).value = v[k] || ''; });
+  ['traccion','combustible','direccion','frenos_traseros','carroceria'].forEach(function(k){
+    var el = document.getElementById(k), val = v[k] || '';
+    // Un valor guardado que no está en la lista (p. ej. 'van' antiguo) se conserva: si no, guardar lo borraría.
+    if (val && !Array.prototype.some.call(el.options, function(o){ return o.value === val; })) { var o = document.createElement('option'); o.value = val; o.textContent = val; el.appendChild(o); }
+    el.value = val;
+  });
   document.getElementById('puertas').value = String(v.puertas || 5);
   document.getElementById('turbo').checked = !!v.turbo;
   document.getElementById('hibrido').checked = !!v.hibrido;

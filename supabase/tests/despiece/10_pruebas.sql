@@ -76,4 +76,101 @@ exception when raise_exception then
   raise notice 'OK: sin código del auto pide el código (%)', sqlerrm;
 end $$;
 
+
+-- ───── Correcciones de la revisión independiente (16-12) ─────
+-- R1: un cliente con cuenta (authenticated, sin staff) NO puede ver ni aplicar el despiece.
+set test.staff = 'false';
+set test.role = 'authenticated';
+set session authorization authenticated;
+do $$ begin
+  perform * from generar_despiece(42);
+  raise exception 'FALLA: un cliente sin staff pudo generar el despiece';
+exception when raise_exception then
+  if sqlerrm like 'FALLA%' then raise; end if;
+  raise notice 'OK: un cliente con cuenta (sin staff) no puede generar el despiece (%)', sqlerrm;
+end $$;
+do $$ begin
+  perform * from aplicar_despiece(42);
+  raise exception 'FALLA: un cliente sin staff pudo aplicar el despiece';
+exception when raise_exception then
+  if sqlerrm like 'FALLA%' then raise; end if;
+  raise notice 'OK: un cliente con cuenta (sin staff) no puede aplicar el despiece (%)', sqlerrm;
+end $$;
+reset session authorization;
+set test.role = 'ninguno';   -- ni staff ni service_role: solo pasa por ser sesión de administración (session_user postgres)
+-- R9: desde el editor SQL / MCP (sesión postgres, sin staff ni service_role) sí funciona.
+select pg_temp.ok((select count(*) from generar_despiece(42)) > 0, 'sesión de administración directa (editor SQL / MCP) puede generar el despiece');
+reset test.staff;
+reset test.role;
+
+-- R3: valores que guardan los formularios ('van', 'mecanica') se traducen a los de las reglas.
+insert into vehiculos (id, codigo, marca, modelo, combustible, transmisiones, carroceria, traccion) values
+  (904, 'VAN904', 'X', 'Furgon', 'diesel', '{mecanica}', 'van', 'fwd');
+select pg_temp.ok(exists (select 1 from generar_despiece(904) where pieza = 'Puerta lateral corrediza')
+              and not exists (select 1 from generar_despiece(904) where pieza = 'Puerta trasera'),
+  'carrocería "van" del formulario se trata como furgón');
+select pg_temp.ok(exists (select 1 from generar_despiece(904) where pieza = 'Caja de cambios mecánica' and not confirmar),
+  'caja "mecanica" del formulario se trata como mecánica (salen caja y embrague)');
+
+-- R4: aplicar NO crea lo que está por confirmar ni alternativas que se excluyen; nace con stock 0.
+insert into vehiculos (id, codigo, marca, modelo) values (905, 'SOLO905', 'X', 'Solo codigo');
+select * from aplicar_despiece(905);
+select pg_temp.ok(not exists (select 1 from products where vehiculo_id = 905 and (metadata ? 'confirmar')),
+  'aplicar no crea piezas "por confirmar" (auto con solo código: ' || (select count(*) from products where vehiculo_id = 905) || ' creadas)');
+select pg_temp.ok((select count(*) from products where vehiculo_id = 905 and catalog_id in (21,22)) <= 1
+              and not exists (select 1 from products where vehiculo_id = 905 and name ilike 'Caja CVT%'),
+  'aplicar no crea a la vez caja mecánica, automática y CVT');
+select pg_temp.ok(not exists (select 1 from products where metadata->>'origen' = 'despiece' and metadata->>'existencia' = 'teorica' and coalesce(stock,0) <> 0),
+  'las piezas teóricas nacen con stock 0 (no inflan el stock ni la lista de espera)');
+
+-- R5: cada producto existente se asigna a la pieza que mejor calza (no al caliper o asiento "general").
+insert into products (sku, name, vehiculo_id, part_status, is_active, price_sale) values
+  ('GCZ9298-901', 'Caliper trasero izquierdo', 21, 'desmontada', false, null),
+  ('GCZ9298-902', 'Asiento delantero conductor', 21, 'desmontada', false, null),
+  ('GCZ9298-903', 'Vidrio puerta trasera derecha', 21, 'desmontada', false, null);
+create temp table d21 as select * from generar_despiece(21);
+select pg_temp.ok((select existente_id from d21 where pieza = 'Caliper trasero' and lado = 'izquierdo') = (select id from products where sku = 'GCZ9298-901')
+              and (select existente_id from d21 where pieza = 'Caliper' and lado = 'izquierdo') is null,
+  '"Caliper trasero izquierdo" se vincula a Caliper trasero, no al caliper general');
+select pg_temp.ok((select existente_id from d21 where pieza = 'Asiento delantero' and lado = 'izquierdo') = (select id from products where sku = 'GCZ9298-902')
+              and (select existente_id from d21 where pieza = 'Asientos') is null,
+  '"Asiento delantero conductor" se vincula a Asiento delantero izquierdo');
+select pg_temp.ok((select existente_id from d21 where pieza = 'Vidrio de puerta trasera' and lado = 'derecho') = (select id from products where sku = 'GCZ9298-903')
+              and (select count(*) from d21 where existente_id = (select id from products where sku = 'GCZ9298-903')) = 1,
+  '"Vidrio puerta trasera derecha" se vincula a una sola pieza (vidrio trasero derecho)');
+
+-- R7: el candado no se salta borrando la clave ni con mayúsculas.
+do $$ declare pid bigint := (select id from products where vehiculo_id = 49 and metadata->>'existencia' = 'teorica' order by id limit 1); begin
+  begin
+    update products set is_active = true, metadata = metadata - 'existencia' where id = pid;
+    raise exception 'FALLA: se publicó una teórica borrando la clave existencia';
+  exception when raise_exception then if sqlerrm like 'FALLA%' then raise; end if; end;
+  begin
+    update products set is_active = true, metadata = jsonb_set(metadata, '{existencia}', '"Teorica "') where id = pid;
+    raise exception 'FALLA: se publicó una teórica escrita con mayúscula';
+  exception when raise_exception then if sqlerrm like 'FALLA%' then raise; end if; end;
+  begin
+    update products set is_active = true, metadata = metadata - 'existencia' - 'origen' where id = pid;
+    raise exception 'FALLA: se publicó una teórica borrando existencia y origen';
+  exception when raise_exception then if sqlerrm like 'FALLA%' then raise; end if; end;
+  raise notice 'OK: el candado no se salta borrando la clave, con mayúsculas ni borrando el origen';
+end $$;
+do $$ declare pid bigint := (select id from products where vehiculo_id = 49 and metadata->>'existencia' = 'teorica' order by id desc limit 1); begin
+  perform pieza_existencia(pid, 'confirmada', 'vista en el auto');
+  perform pg_temp.ok((select stock from products where id = pid) = 1, 'confirmada en el auto: la pieza del despiece pasa de stock 0 a 1');
+  perform pieza_existencia(pid, 'no_comercializable', 'no estaba');
+  perform pg_temp.ok((select stock from products where id = pid) = 0, 'no comercializable: vuelve a stock 0');
+end $$;
+
+-- R10: una pieza reservada (con abono) no cambia de estado comercial al marcarla dañada.
+update products set part_status = 'reservada', is_active = true where sku = 'P208PT-007';
+select pieza_existencia((select id from products where sku = 'P208PT-007'), 'danada', 'prueba');
+select pg_temp.ok((select part_status from products where sku = 'P208PT-007') = 'reservada',
+  'dañada no pasa a "no disponible" una pieza reservada');
+
+-- R12: un valor mal escrito en equipamiento poco común no deja la pieza "en duda": no se lista.
+update vehiculos set equipamiento = '{"suspension_neumatica": "quizas"}' where id = 905;
+select pg_temp.ok(not exists (select 1 from generar_despiece(905) where pieza = 'Componentes de suspensión neumática'),
+  'equipamiento raro mal escrito no se lista');
+
 \copy (select d.vid, d.sistema, d.subsistema, d.pieza, d.lado, d.sku, d.confirmar, d.motivo, d.seguridad, d.parte_de, pc.pieza as parte_de_pieza, d.existente_id from d left join part_catalog pc on pc.id = d.parte_de order by d.vid, d.sku) to 'salida_despiece.csv' with csv header

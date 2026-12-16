@@ -46,6 +46,9 @@ button:disabled{opacity:.55;cursor:default;}
 .row input.price.sug{border-style:dashed;}
 .row select{width:100%;padding:.5rem;border:1.5px solid #ddd;border-radius:8px;font-size:.82rem;}
 .row .pub{display:flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:700;}
+.row .ex{grid-column:1/-1;font-size:.75rem;background:#fff6e0;border:1px solid #f0d58a;border-radius:6px;padding:.4rem .55rem;}
+.row .ex button{margin:.3rem .3rem 0 0;padding:.3rem .6rem;border-radius:6px;border:1px solid #bbb;background:#fff;font-size:.75rem;cursor:pointer;}
+.row .ex .exSi{border-color:#1a7f37;color:#1a7f37;font-weight:700;}
 .row .pub input{width:18px;height:18px;}
 .row.saving{opacity:.6;}
 .row.saved{background:#f0fbf3;}
@@ -139,6 +142,13 @@ const STATUS = { en_vehiculo: 'En el vehículo', desmontada: 'Desmontada', vendi
 let veh = null, parts = [], sugByCat = {};
 
 function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+// Existencia física (despiece exhaustivo): una pieza teórica (que el modelo "debería" tener) no se publica hasta confirmarla en el auto.
+const EX_BLOQ = ['teorica', 'pendiente_inspeccion', 'danada', 'no_comercializable'];
+function existencia(p) { return String((p.metadata || {}).existencia || '').trim().toLowerCase(); }
+function sinVerificar(p) {
+  const ex = existencia(p);
+  return EX_BLOQ.includes(ex) || ((p.metadata || {}).origen === 'despiece' && ex && !['confirmada', 'desmontada', 'probada'].includes(ex));
+}
 function realImages(p) { return (Array.isArray(p.images) ? p.images : []).filter(u => typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u)); }
 
 async function loadVehicle() {
@@ -170,7 +180,7 @@ async function loadSuggested() {
 
 async function loadParts() {
   const { data, error } = await supabase.from('products')
-    .select('id, sku, name, price_sale, stock, is_active, images, part_status, lado, catalog_id, oem_number, part_catalog(sistema, pieza, orden)')
+    .select('id, sku, name, price_sale, stock, is_active, images, part_status, lado, catalog_id, oem_number, metadata, part_catalog(sistema, pieza, orden)')
     .eq('vehiculo_id', vehId).is('deleted_at', null).order('sku');
   if (error) { toast('Error cargando piezas: ' + error.message, 'err'); return; }
   parts = data || [];
@@ -194,7 +204,7 @@ function render() {
     const hasPrice = Number(p.price_sale) > 0, hasPhoto = realImages(p).length > 0;
     if (f === 'noprice' && hasPrice) return;
     if (f === 'nophoto' && hasPhoto) return;
-    if (f === 'ready' && (!hasPrice || p.is_active)) return;
+    if (f === 'ready' && (!hasPrice || p.is_active || sinVerificar(p))) return;
     if (f === 'pub' && !p.is_active) return;
     const s = p.part_catalog?.sistema || 'Otras piezas (ya existían)';
     (groups[s] = groups[s] || []).push(p);
@@ -223,8 +233,18 @@ function rowEl(p) {
     <div class="nm">${esc(p.name)}<small>${esc(p.sku || '')}</small><input class="oem" type="text" placeholder="N° OEM (de la etiqueta)" value="${esc(p.oem_number || '')}" maxlength="40"></div>
     <div class="pc"><input class="price ${sug ? 'sug' : ''}" type="number" inputmode="numeric" min="0" step="10" placeholder="${sug ? sug : 'Precio'}" value="${Number(p.price_sale) > 0 ? Math.round(p.price_sale) : ''}"></div>
     <div class="st"><select>${Object.entries(STATUS).map(([v, t]) => `<option value="${v}" ${p.part_status === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-    <label class="pub"><input type="checkbox" ${p.is_active ? 'checked' : ''}> Publicada</label>`;
+    <label class="pub"><input type="checkbox" ${p.is_active ? 'checked' : ''}> Publicada</label>
+    ${sinVerificar(p) ? `<div class="ex">Teórica: ${esc((p.metadata || {}).confirmar || 'confirmar que está en el auto')}
+      <button type="button" class="exSi">Está en el auto</button> <button type="button" class="exNo">No está / no sirve</button></div>` : ''}`;
   el.querySelector('.ph').onclick = () => pickPhotos(p);
+  const marcar = async (estado) => {
+    const { error } = await supabase.rpc('pieza_existencia', { p_id: p.id, p_estado: estado, p_nota: 'desde despiece.html' });
+    if (error) { toast('No se guardó: ' + error.message, 'err'); return; }
+    toast(estado === 'confirmada' ? 'Confirmada: ya se puede fotografiar, etiquetar y ponerle precio.' : 'Marcada como no comercializable (queda oculta).', 'ok');
+    await loadParts();
+  };
+  el.querySelector('.exSi')?.addEventListener('click', () => marcar('confirmada'));
+  el.querySelector('.exNo')?.addEventListener('click', () => marcar('no_comercializable'));
   const price = el.querySelector('input.price');
   if (sug) price.addEventListener('focus', () => { if (!price.value) { price.value = sug; price.select(); } }, { once: true });
   price.addEventListener('change', () => {
@@ -248,6 +268,7 @@ function rowEl(p) {
     save(p, upd, el);
   });
   el.querySelector('.pub input').addEventListener('change', e => {
+    if (e.target.checked && sinVerificar(p)) { e.target.checked = false; toast('Primero confirma que la pieza está en el auto.', 'err'); return; }
     if (e.target.checked && !(Number(p.price_sale) > 0)) { e.target.checked = false; toast('Ponle precio antes de publicar.', 'err'); return; }
     if (e.target.checked && (p.part_status === 'vendida' || p.part_status === 'no_disponible')) { e.target.checked = false; toast('Está marcada como ' + STATUS[p.part_status] + '.', 'err'); return; }
     save(p, { is_active: e.target.checked }, el);
@@ -257,7 +278,7 @@ function rowEl(p) {
 
 async function save(p, upd, el) {
   el.classList.remove('saved', 'err'); el.classList.add('saving');
-  const { data, error } = await supabase.from('products').update(upd).eq('id', p.id).select('id, price_sale, stock, is_active, part_status, images, oem_number').single();
+  const { data, error } = await supabase.from('products').update(upd).eq('id', p.id).select('id, price_sale, stock, is_active, part_status, images, oem_number, metadata').single();
   el.classList.remove('saving');
   if (error) { el.classList.add('err'); toast('No se guardó: ' + error.message, 'err'); return; }
   Object.assign(p, data);
@@ -329,7 +350,8 @@ document.getElementById('btnApply').onclick = async () => {
 };
 
 document.getElementById('btnPublish').onclick = async () => {
-  const ids = parts.filter(p => Number(p.price_sale) > 0 && !p.is_active && p.part_status !== 'vendida' && p.part_status !== 'no_disponible').map(p => p.id);
+  // Las teóricas no van: el candado de la base rechazaría el lote entero.
+  const ids = parts.filter(p => Number(p.price_sale) > 0 && !p.is_active && !sinVerificar(p) && p.part_status !== 'vendida' && p.part_status !== 'no_disponible').map(p => p.id);
   if (!ids.length) { toast('No hay piezas con precio pendientes de publicar.', 'err'); return; }
   if (!confirm(`¿Publicar ${ids.length} piezas en la web?`)) return;
   const { error } = await supabase.from('products').update({ is_active: true }).in('id', ids);

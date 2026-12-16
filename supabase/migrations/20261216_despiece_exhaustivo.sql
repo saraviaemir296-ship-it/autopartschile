@@ -37,6 +37,15 @@ alter table public.part_catalog
   add column if not exists seguridad boolean not null default false,   -- airbag, cinturón, estructural: inspección especializada antes de vender
   add column if not exists parte_de integer references public.part_catalog(id); -- componente de un conjunto (no suma dos veces al valorizar)
 
+-- Control previo: el catálogo de producción debe ser el que se probó (183 piezas, máx. id 183) o esta misma migración ya aplicada.
+-- Si alguien agregó piezas entre medio, se detiene: el rollback identifica las piezas nuevas por id > 183.
+do $$ begin
+  if (select max(id) from public.part_catalog) > 183
+     and not exists (select 1 from public.part_catalog where pieza = 'Tapa de distribución') then
+    raise exception 'El catálogo cambió desde la prueba (máx. id %): revisar antes de aplicar', (select max(id) from public.part_catalog);
+  end if;
+end $$;
+
 -- ───────────────────────── 3) Reglas con tres respuestas ─────────────────────────
 -- Devuelve true / false / null (null = el auto no tiene ese dato cargado).
 create or replace function public.regla_clave(k text, val jsonb, v public.vehiculos)
@@ -67,7 +76,7 @@ begin
     -- equipamiento común: si no se sabe, queda en duda (se confirma mirando el auto)
     when 'equipo'          then (v.equipamiento ->> (val #>> '{}'))::boolean
     -- equipamiento poco común (premium): si no se sabe, se asume que NO lo tiene y no se lista
-    when 'equipo_raro'     then coalesce((v.equipamiento ->> (val #>> '{}'))::boolean, false)
+    when 'equipo_raro'     then coalesce(case lower(btrim(v.equipamiento ->> (val #>> '{}'))) when 'true' then true when 'false' then false end, false)
     else false end;
 exception when others then
   e := sqlerrm;  -- un valor mal escrito en el equipamiento no debe botar el despiece entero
@@ -111,7 +120,13 @@ $$;
 
 -- ───────────────────────── 4) Ajustes a piezas existentes ─────────────────────────
 -- Reactivar lo que estaba apagado: Emir pidió el listado completo (16-12).
-update public.part_catalog set activo = true where id in (7,8,15,16,24,26,27,28,41,136,137,140,142,157,165) and not activo;
+-- Solo en la primera aplicación (si no existen todavía las piezas nuevas): así una segunda corrida no pisa lo que Emir apague después.
+do $$ begin
+  if not exists (select 1 from public.part_catalog where pieza = 'Tapa de distribución') then
+    update public.part_catalog set activo = true where id in (7,8,15,16,24,26,27,28,41,136,137,140,142,157,165) and not activo;
+    update public.part_catalog set seguridad = true where id in (63,114,115,116,117,106,107);
+  end if;
+end $$;
 -- Evitar duplicados bencina/diésel: el diésel tiene sus propios inyectores, riel y portafiltro.
 update public.part_catalog set no_si = '{"combustible":"diesel"}' where id in (52,53) and no_si = '{}'::jsonb;
 -- El TCM también existe en CVT, doble embrague y AMT.
@@ -123,8 +138,7 @@ update public.part_catalog set no_si = '{"traccion_in":["fwd","4x4","awd"]}' whe
 update public.part_catalog set no_si = '{"carroceria":"furgon"}' where id = 94 and no_si = '{}'::jsonb;
 -- La gata y herramientas existen en todos los autos, no solo en pickup.
 update public.part_catalog set solo_si = '{}'::jsonb where id = 183 and solo_si = '{"carroceria":"pickup"}'::jsonb;
--- Seguridad: inspección especializada y requisitos legales antes de vender.
-update public.part_catalog set seguridad = true where id in (63,114,115,116,117,106,107);
+-- Seguridad (inspección especializada antes de vender): se marca arriba, solo en la primera aplicación.
 
 -- ───────────────────────── 5) Piezas nuevas ─────────────────────────
 -- (sistema, subsistema, pieza, como_busca, solo_si, no_si, por_lado, seguridad). Solo se insertan si no existe ya una con ese nombre.
@@ -317,6 +331,38 @@ update public.part_catalog c set parte_de = (select id from public.part_catalog 
 
 -- ───────────────────────── 6) Generar despiece (reemplaza la versión anterior) ─────────────────────────
 -- Cambia la firma: agrega subsistema, confirmar, motivo, seguridad y parte_de. Solo exige el código del auto (prefijo de SKU).
+-- Quién puede usar el despiece: equipo (is_staff), service_role, o una sesión de administración directa (editor SQL / MCP).
+-- Autorización: personal del local, service_role o una sesión de administración (session_user, la sesión real).
+create or replace function public.despiece_autorizado()
+returns boolean language sql stable set search_path = public as $$
+  select coalesce(public.is_staff(), false) or coalesce(auth.role(), '') = 'service_role' or session_user in ('postgres', 'supabase_admin')
+$$;
+revoke execute on function public.despiece_autorizado() from public, anon;
+grant execute on function public.despiece_autorizado() to authenticated, service_role;
+
+-- Los formularios guardan valores distintos a los de las reglas ('van', 'mecanica', 'automatica'): se traducen aquí.
+create or replace function public.vehiculo_normalizado(v public.vehiculos)
+returns public.vehiculos language plpgsql immutable set search_path = public as $$
+begin
+  v.carroceria := case lower(btrim(coalesce(v.carroceria, '')))
+    when '' then null when 'van' then 'furgon' when 'furgón' then 'furgon' when 'camioneta' then 'pickup' when 'pick-up' then 'pickup'
+    else lower(btrim(v.carroceria)) end;
+  v.transmisiones := (select array_agg(distinct case lower(btrim(t))
+      when 'mecanica' then 'mt' when 'mecánica' then 'mt' when 'manual' then 'mt'
+      when 'automatica' then 'auto' when 'automática' then 'auto'
+      else lower(btrim(t)) end)
+    from unnest(coalesce(v.transmisiones, '{}'::text[])) t where btrim(coalesce(t, '')) <> '');
+  return v;
+end $$;
+
+-- Qué tan bien calza el nombre de un producto con una pieza del catálogo: largo del término que calza (0 = no calza).
+-- Sirve para que "Caliper trasero izquierdo" se asigne a "Caliper trasero" y no al caliper general.
+create or replace function public.nombre_pieza_puntaje(p_name text, c public.part_catalog)
+returns integer language sql stable set search_path = public as $$
+  select case when public.txt_norm(p_name) ~ '(\+|\mkit\M|\mconjunto\M|\mcon\M)' then 0 else
+    coalesce((select max(length(t)) from unnest(public.catalog_terms(c)) t where public.txt_norm(p_name) ~ ('^\s*' || t || '\M')), 0) end
+$$;
+
 drop function if exists public.aplicar_despiece(bigint);
 drop function if exists public.generar_despiece(bigint, boolean);
 create function public.generar_despiece(p_vehiculo_id bigint, p_preview boolean default true)
@@ -325,11 +371,10 @@ returns table(catalog_id integer, sistema text, subsistema text, pieza text, lad
 language plpgsql security definer set search_path = public as $$
 declare v public.vehiculos; anios text; base text;
 begin
-  if not (public.is_staff() or auth.role() = 'service_role' or current_user in ('postgres','supabase_admin')) then
-    raise exception 'no autorizado';
-  end if;
+  if not public.despiece_autorizado() then raise exception 'no autorizado'; end if;
   select * into v from public.vehiculos where id = p_vehiculo_id;
   if not found then raise exception 'vehículo % no existe', p_vehiculo_id; end if;
+  v := public.vehiculo_normalizado(v);
   if coalesce(v.codigo, '') = '' then raise exception 'Primero ponle un código al auto (sección 1 del ingreso)'; end if;
   anios := case when v.anio_desde is null then '' when v.anio_hasta is null or v.anio_hasta = v.anio_desde then v.anio_desde::text else v.anio_desde || '-' || v.anio_hasta end;
   base := trim(v.marca || ' ' || v.modelo || ' ' || coalesce(v.motor,'') || ' ' || anios);
@@ -343,14 +388,25 @@ begin
     from public.part_catalog c
     cross join lateral (select unnest(case when c.por_lado then array['izquierdo','derecho'] else array[null::text] end) as lado) l
     where c.activo
+  ), asig as (
+    -- Producto existente → su mejor pieza del catálogo: la que ya tiene en catalog_id, o la de término más largo.
+    select distinct on (pr.id) pr.id as pid, c.id as cid, pr.lado as plado, public.txt_norm(pr.name) as pnom
+    from public.products pr
+    join public.part_catalog c on c.activo and (pr.catalog_id = c.id or (pr.catalog_id is null and public.nombre_pieza_puntaje(pr.name, c) > 0))
+    where pr.vehiculo_id = v.id and pr.deleted_at is null
+    order by pr.id, (pr.catalog_id = c.id) desc nulls last, public.nombre_pieza_puntaje(pr.name, c) desc, c.orden
+  ), calce as (
+    -- Cada producto calza con un solo lado (si es pieza por lado) y cada pieza/lado toma un solo producto.
+    select distinct on (p.cid, p.clado) p.cid, p.clado, a.pid
+    from piezas p join asig a on a.cid = p.cid
+    where p.est <> 'no'
+      and (p.clado is null or a.plado = p.clado
+           or (a.plado is null and a.pnom ~ (case p.clado when 'izquierdo' then '\m(izq|izquierd|lh|piloto|conductor)' else '\m(der|derech|rh|copiloto|acompanante)' end)))
+    order by p.cid, p.clado, a.pid
   ), cand as (
-    select p.*,
-      (select pr.id from public.products pr
-        where pr.vehiculo_id = v.id and pr.deleted_at is null
-          and (pr.catalog_id = p.cid or (pr.catalog_id is null and public.nombre_es_pieza(pr.name, p.cat)))
-          and (p.clado is null or pr.lado = p.clado or (pr.lado is null and public.txt_norm(pr.name) ~ (case p.clado when 'izquierdo' then '\m(izq|izquierd|lh|piloto|conductor)' else '\m(der|derech|rh|copiloto|acompanante)' end)))
-        order by (pr.catalog_id = p.cid) desc nulls last, pr.id limit 1) as ex_id
-    from piezas p where p.est <> 'no'
+    select p.*, k.pid as ex_id
+    from piezas p left join calce k on k.cid = p.cid and k.clado is not distinct from p.clado
+    where p.est <> 'no'
   )
   select c.cid, c.csis, c.csub, c.cpz, c.clado,
     -- "-C" separa las piezas del catálogo de los SKU manuales correlativos (EXPL221-034 manual ≠ EXPL221-C034).
@@ -368,10 +424,13 @@ returns table(creadas integer, vinculadas integer)
 language plpgsql security definer set search_path = public as $$
 declare v public.vehiculos; r record; nc int := 0; nv int := 0; anios text; slug_base text;
 begin
-  if not (public.is_staff() or auth.role() = 'service_role') then raise exception 'no autorizado'; end if;
+  if not public.despiece_autorizado() then raise exception 'no autorizado'; end if;
   select * into v from public.vehiculos where id = p_vehiculo_id;
   anios := case when v.anio_desde is null then null when v.anio_hasta is null or v.anio_hasta = v.anio_desde then v.anio_desde::text else v.anio_desde || '-' || v.anio_hasta end;
   for r in select * from public.generar_despiece(p_vehiculo_id, true) loop
+    -- Lo que está "por confirmar" (falta un dato del auto) NO se crea: se ve en la lista y se confirma en el auto.
+    -- Así no nacen a la vez caja mecánica, automática y CVT, ni piezas de pickup en un sedán.
+    if r.confirmar then continue; end if;
     if r.existente_id is not null then
       update public.products set catalog_id = r.catalog_id, lado = coalesce(lado, r.lado)
         where id = r.existente_id and catalog_id is null;
@@ -381,9 +440,9 @@ begin
     slug_base := lower(regexp_replace(regexp_replace(translate(r.nombre,'áéíóúüñÁÉÍÓÚÜÑ','aeiouunAEIOUUN'),'[^a-zA-Z0-9]+','-','g'),'(^-|-$)','','g'));
     insert into public.products (sku, name, brand, category, vehicle_compatibility, price_sale, stock, is_own_stock, is_active,
       slug, seo_title, meta_description, description, tags, vehiculo_cod, vehiculo_id, catalog_id, lado, part_status, precio_estado, metadata)
-    values (r.sku, r.nombre, v.marca, r.sistema,
+    select r.sku, r.nombre, v.marca, r.sistema,
       jsonb_build_object('make', v.marca, 'model', v.modelo, 'years', anios, 'engine', v.motor),
-      null, 1, true, false,
+      null, 0, true, false,   -- stock 0: una pieza teórica no es stock hasta confirmarla en el auto
       left(slug_base, 90) || '-' || lower(r.sku),
       left(r.nombre, 60),
       left('Compre ' || lower(r.pieza) || coalesce(' lado ' || r.lado, '') || ' original usado para ' || v.marca || ' ' || v.modelo || coalesce(' ' || anios, '') || '. Repuesto de desarme, despacho a todo Chile y pago con Webpay.', 158),
@@ -392,8 +451,8 @@ begin
       v.codigo, v.id, r.catalog_id, r.lado, 'en_vehiculo', 'pendiente',
       jsonb_strip_nulls(jsonb_build_object('origen','despiece', 'existencia','teorica', 'confirmar', r.motivo,
         'requiere_inspeccion_especializada', case when r.seguridad then true end,
-        'subsistema', r.subsistema, 'parte_de_catalogo', r.parte_de)))
-    on conflict (sku) do nothing;
+        'subsistema', r.subsistema, 'parte_de_catalogo', r.parte_de))
+    where not exists (select 1 from public.products x where x.sku = r.sku);   -- sin depender de un índice único en sku
     if found then nc := nc + 1; end if;
   end loop;
   return query select nc, nv;
@@ -410,6 +469,7 @@ returns text language plpgsql security definer set search_path = public as $$
 declare p public.products; meta jsonb; nuevo text := p_estado;
 begin
   if not public.is_staff() then raise exception 'no autorizado'; end if;
+  nuevo := lower(btrim(coalesce(nuevo, '')));
   if nuevo not in ('teorica','pendiente_inspeccion','confirmada','desmontada','probada','danada','no_comercializable') then
     raise exception 'Estado de existencia inválido: %', nuevo;
   end if;
@@ -422,11 +482,17 @@ begin
   if nuevo not in ('teorica','pendiente_inspeccion') then meta := meta - 'confirmar'; end if;
   update public.products set
     metadata = meta,
+    -- Una pieza vendida o reservada (con abono) no cambia de estado comercial por esto: se revisa a mano.
     part_status = case
-      when nuevo in ('danada','no_comercializable') and part_status not in ('vendida') then 'no_disponible'
+      when nuevo in ('danada','no_comercializable') and part_status not in ('vendida','reservada') then 'no_disponible'
       when nuevo = 'desmontada' and part_status = 'en_vehiculo' then 'desmontada'
       else part_status end,
+    -- Se oculta siempre (también si está reservada: una reservada no se ofrece igual); el estado comercial queda como estaba.
     is_active = case when nuevo in ('danada','no_comercializable','teorica','pendiente_inspeccion') then false else is_active end,
+    -- Las piezas del despiece nacen con stock 0; al confirmarlas físicamente pasan a 1. Nunca se toca el stock de las demás.
+    stock = case when meta->>'origen' = 'despiece' and nuevo in ('confirmada','desmontada','probada') and coalesce(stock,0) = 0 then 1
+                 when meta->>'origen' = 'despiece' and nuevo in ('teorica','pendiente_inspeccion','danada','no_comercializable') and part_status not in ('vendida','reservada') then 0
+                 else stock end,
     updated_at = now()
   where id = p_id;
   return nuevo;
@@ -447,9 +513,25 @@ end $$;
 -- Candado: una pieza que la IA "cree" que existe, o que está dañada, nunca queda publicada.
 create or replace function public.products_candado_existencia()
 returns trigger language plpgsql set search_path = public as $$
+declare
+  bloq constant text[] := array['teorica','pendiente_inspeccion','danada','no_comercializable'];
+  ok constant text[] := array['confirmada','desmontada','probada'];
+  ex_new text := lower(btrim(coalesce(new.metadata->>'existencia', '')));
+  ex_old text := case when tg_op = 'UPDATE' then lower(btrim(coalesce(old.metadata->>'existencia', ''))) else '' end;
 begin
-  if new.is_active and coalesce(new.metadata->>'existencia', '') in ('teorica','pendiente_inspeccion','danada','no_comercializable') then
-    raise exception 'La pieza % (%) no se puede publicar: existencia "%" sin verificación física', new.sku, new.name, new.metadata->>'existencia';
+  if new.is_active then
+    -- Bloquea con mayúsculas o espacios ("Teorica ").
+    if ex_new = any(bloq) then
+      raise exception 'La pieza % (%) no se puede publicar: existencia "%" sin verificación física', new.sku, new.name, ex_new;
+    end if;
+    -- Bloquea el atajo de borrar o cambiar la clave: si venía bloqueada, solo sale con un estado verificado (vía pieza_existencia).
+    if ex_old = any(bloq) and not (ex_new = any(ok)) then
+      raise exception 'La pieza % (%) estaba "%": primero confirme su existencia en el auto', new.sku, new.name, ex_old;
+    end if;
+    -- Una pieza creada por el despiece nunca se publica sin estado de existencia verificado.
+    if coalesce(new.metadata->>'origen', '') = 'despiece' and not (ex_new = any(ok)) then
+      raise exception 'La pieza % (%) viene del despiece y no tiene existencia verificada', new.sku, new.name;
+    end if;
   end if;
   return new;
 end $$;
