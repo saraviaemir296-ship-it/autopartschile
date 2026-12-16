@@ -6215,15 +6215,17 @@
       "bloqueos": [
         "Paso 0 requiere la API key y el account_id de Unipile de Emir: corre paso0_unipile.ps1 en su PC (solo lectura)."
       ],
-      "siguiente_accion": "Emir corre paso0_unipile.ps1 y pega el resultado (solo conteos). Si no hay Marketplace: detener el proyecto.",
+      "siguiente_accion": "Emir corre paso0_unipile.ps1. Si hay chats de Marketplace: construir en claude/unipile-bot con CRM + bot_borradores + bot_config, modo borrador, 5 webhooks simulados.",
       "id": "SV-0326",
-      "actualizado": "2026-12-16T16:09:19.348Z",
-      "evidencia": [],
+      "actualizado": "2026-12-16T16:39:42.198Z",
+      "evidencia": [
+        "2026-12-16 2026-12-16 Decisión de Emir: chats de Marketplace en el mismo CRM (crm_conversations/crm_messages, canal 'marketplace' ya existe en crm_channels) y borradores en tabla nueva bot_borradores; reemplaza la regla 6 del prompt (solo tablas nuevas)."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T16:09:19.349Z"
+  "actualizado": "2026-12-16T16:39:42.198Z"
 }

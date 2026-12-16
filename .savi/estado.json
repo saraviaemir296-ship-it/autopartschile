@@ -288,10 +288,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0174",
-    "texto": "Emir carga en Supabase: ANTHROPIC_API_KEY, META_APP_SECRET, META_VERIFY_TOKEN, META_PAGE_ACCESS_TOKEN, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_VERIFY_TOKEN; luego Claude prueba cada canal.",
-    "cuando": "2026-12-16T15:29:20.843Z",
+    "tarea": "SV-0326",
+    "texto": "Emir corre paso0_unipile.ps1. Si hay chats de Marketplace: construir en claude/unipile-bot con CRM + bot_borradores + bot_config, modo borrador, 5 webhooks simulados.",
+    "cuando": "2026-12-16T16:39:42.204Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T16:38:23.645Z"
+  "actualizado": "2026-12-16T16:39:42.204Z"
 }
