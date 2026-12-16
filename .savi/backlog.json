@@ -6110,7 +6110,54 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "id": "SV-0321",
+      "proyecto": "desarmaduria",
+      "departamento": "finanzas",
+      "titulo": "Panel equipo IA: ventas desde la caja real y dossier de la Mente Maestra al día",
+      "descripcion": "Las tarjetas Ventas hoy/semana/mes leían v_ventas (pedidos web + manual_sales, abandonada el 18-nov) y mostraban $0; finanzas_resumen contaba ventas anuladas en el N° de ventas; el dossier listaba anuladas; el panel mostraba el dossier guardado del 07-12 (cron del estratega pausado, sin clave de IA).",
+      "origen": "Emir 16-12: 'Esta wea de mente maestra está más desactualizado'",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "probada",
+      "nivel": "A",
+      "criterio_aceptacion": "Panel muestra ventas de caja vigentes (dic: 21 ventas $2.708.500 al 16-12) y el dossier del momento; clientes y anónimos sin acceso.",
+      "evidencia": [
+        "2026-12-16 migración supabase/migrations/20261216c_panel_ventas_caja_y_dossier_vivo.sql probada en producción dentro de transacción abortada (nada quedó aplicado): mes n=21 $2.708.500, semana n=9 $791.500, hoy n=0 $0 (antes -65.000 por anulación), ventas_n 27→21, dossier ya no lista la venta anulada; cliente autenticado sin admin → 'no autorizado'; caja_ventas_desde directa → permission denied; anónimo → permission denied. Panel: renderMente pide dossier_al_dia y oculta análisis de más de 7 días; sintaxis OK, guardián OK, SAVI 21/21. No probado en navegador con sesión de admin."
+      ],
+      "siguiente_accion": "Emir aprueba aplicar la migración 20261216c en producción (SV-0322) y desplegar el panel con el PR #4.",
+      "ids_relacionados": [
+        "SV-0317"
+      ],
+      "actualizado": "2026-12-16T15:06:25.121Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
+    },
+    {
+      "id": "SV-0322",
+      "proyecto": "desarmaduria",
+      "departamento": "finanzas",
+      "titulo": "Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día)",
+      "descripcion": "Ejecución de nivel B de SV-0321: apply_migration 20261216c y verificar el panel /admin/equipo-ia.html con sesión de Emir.",
+      "origen": "SV-0321",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "dependencias": [
+        "SV-0321"
+      ],
+      "criterio_aceptacion": "Tras aplicar: dashboard_equipo_ia ventas_mes = caja vigente del mes; dossier_al_dia responde a Emir y rechaza a no admin.",
+      "siguiente_accion": "Con 'Aprobado' de Emir: apply_migration y repetir las consultas de verificación de SV-0321.",
+      "actualizado": "2026-12-16T15:06:25.174Z",
+      "evidencia": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T13:51:47.185Z"
+  "actualizado": "2026-12-16T15:06:25.174Z"
 }

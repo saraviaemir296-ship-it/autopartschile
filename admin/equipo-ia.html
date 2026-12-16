@@ -200,11 +200,27 @@ async function renderMente() {
   const el = $('#mente'); el.innerHTML = '<div class="empty">cargando…</div>';
   const { data, error } = await supabase.from('agente_tareas').select('id,accion,propuesta,created_at,resultado,error').eq('agente', 'estratega').in('accion', ['informe_semanal', 'dossier_semanal']).order('id', { ascending: false }).limit(3);
   if (error) { el.innerHTML = '<div class="empty">' + esc(error.message) + '</div>'; return; }
-  const inf = (data || []).find(t => t.accion === 'informe_semanal' && t.propuesta) || (data || []).find(t => t.accion === 'dossier_semanal');
-  if (!inf) { el.innerHTML = '<div class="empty">Todavía no hay informe. Corre los lunes 7:30; necesita la clave de Anthropic en Supabase para analizar.</div>'; return; }
-  const esDossier = inf.accion === 'dossier_semanal';
-  el.innerHTML = `<div class="meta"><span class="tag ${esDossier ? 'warn' : 'ok'}">${esDossier ? 'dossier sin analizar (falta ANTHROPIC_API_KEY)' : 'informe'}</span><span>${fecha(inf.created_at)}</span>${esDossier ? '<button class="btn ghost" id="copiarDossier">Copiar dossier para pegar en ChatGPT/Claude</button>' : ''}</div><pre style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(inf.propuesta || '')}</pre>`;
-  const b = $('#copiarDossier'); if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(inf.propuesta); toast('Dossier copiado. El prompt está en docs/equipo-ia/mente_maestra_prompt.md'); } catch (e) { toast('No se pudo copiar', 'err'); } };
+  // El análisis guardado solo se muestra si tiene menos de 7 días; los números siempre se piden al momento
+  // (dossier_al_dia), para no mostrar cifras viejas como si fueran de hoy (SV-0321).
+  const DIAS_VIGENTE = 7;
+  const analisis = (data || []).find(t => t.accion === 'informe_semanal' && t.propuesta && t.resultado === 'ok');
+  const vigente = analisis && (Date.now() - new Date(analisis.created_at)) < DIAS_VIGENTE * 864e5;
+  const vivo = await supabase.rpc('dossier_al_dia');
+  let html = '';
+  if (vigente) html += `<div class="meta"><span class="tag ok">análisis</span><span>${fecha(analisis.created_at)}</span></div><pre style="white-space:pre-wrap;max-height:40vh;overflow:auto">${esc(analisis.propuesta)}</pre>`;
+  else html += `<div class="note">Sin análisis de esta semana: el estratega automático está pausado y no tiene clave de IA. Copia los números de abajo y pégalos con el prompt de docs/equipo-ia/mente_maestra_prompt.md en Claude o ChatGPT.</div>`;
+  let texto = '';
+  if (!vivo.error && vivo.data) {
+    texto = vivo.data;
+    html += `<div class="meta"><span class="tag ok">números al momento</span><span>${fecha(new Date().toISOString())}</span><button class="btn ghost" id="copiarDossier">Copiar dossier</button></div>`;
+  } else {
+    const viejo = (data || []).find(t => t.accion === 'dossier_semanal' && t.propuesta);
+    if (!viejo) { el.innerHTML = html + `<div class="empty">No se pudieron leer los números: ${esc(vivo.error?.message || 'sin datos')}</div>`; return; }
+    texto = viejo.propuesta.replace(/^[\s\S]*?(?=# DOSSIER)/, '');
+    html += `<div class="meta"><span class="tag red">desactualizado: guardado el ${fecha(viejo.created_at)}</span><button class="btn ghost" id="copiarDossier">Copiar dossier</button></div>`;
+  }
+  el.innerHTML = html + `<pre style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(texto)}</pre>`;
+  const b = $('#copiarDossier'); if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(texto); toast('Dossier copiado. El prompt está en docs/equipo-ia/mente_maestra_prompt.md'); } catch (e) { toast('No se pudo copiar', true); } };
 }
 function renderFinanzas() {
   const f = D.finanzas; if (!f) { $('#finanzas').innerHTML = '<div class="empty">Sin datos de caja.</div>'; return; }

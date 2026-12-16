@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 13:51 UTC · activas 229 · archivadas 90
+> Actualizado: 2026-12-16 15:06 UTC · activas 231 · archivadas 90
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -112,6 +112,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
 | SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | bloqueada | A | Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html. | Prueba con pieza real requiere el equipo (SV-0312, pago de Emir) y los botones de existencia requieren aplicar SV-0316. |
 | SV-0318 | operacion | Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir | requiere_aprobacion | A | Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo. |  |
+| SV-0321 | desarmaduria | Panel equipo IA: ventas desde la caja real y dossier de la Mente Maestra al día | probada | A | Emir aprueba aplicar la migración 20261216c en producción (SV-0322) y desplegar el panel con el PR #4. |  |
+| SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Con 'Aprobado' de Emir: apply_migration y repetir las consultas de verificación de SV-0321. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
