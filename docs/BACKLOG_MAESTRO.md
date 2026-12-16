@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 11:24 UTC · activas 224 · archivadas 89
+> Actualizado: 2026-12-16 11:37 UTC · activas 226 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -36,6 +36,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0293 | infraestructura | Respaldo verificable de Supabase (plan gratuito, sin respaldo descargable confirmado) | bloqueada | B | Emir corre el respaldo en su PC y sube el .dump a la carpeta 99; Claude restaura en Postgres local y compara conteos |  |
 | SV-0300 | inventario | Emparejador caja→inventario: no proponer piezas que contradicen con/sin (VVT, turbo) | probada | A | Aplicar en producción con aprobación de Emir (SV-0301) |  |
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
+| SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Esperar aprobación de SV-0316 para producción; luego botones de existencia en carpeta/ingreso y etiquetas. |  |
+| SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba migración + fichas. |  |
 
 ## P1
 
