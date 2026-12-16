@@ -24,6 +24,27 @@ Lista de chequeo que corre cada revisión del motor (manual o programada). **Sol
 
 "Disponibles" = `part_status` distinto de `vendida` y `no_disponible`, y `stock > 0`.
 
+## Informe ejecutivo diario (SV-0317) — solo Desarmaduría (entidad DES)
+Responde las 9 preguntas de Emir con cifras reales; lo que no está registrado se escribe "no medido".
+Grúas Saravia (GRU) no entra en este informe: va aparte y nunca se mezcla.
+
+**Las cifras financieras van SOLO en el informe final al dueño. Nunca se escriben en commits, en el backlog, en `docs/` ni en el registro de automatizaciones** (el repositorio puede ser público).
+
+Consulta (solo lectura): `.savi/informe_ejecutivo.sql`. Cómo leerla:
+- Libro de doble partida: los ingresos están en negativo; la consulta ya los da vuelta.
+- "Ventas menos gastos" **no es utilidad**: no hay costo de lo vendido registrado (cuenta cogs vacía). La utilidad real por auto es vendido − costo de compra, y solo cuando el auto ya se terminó de vender.
+- "Capital en autos comprados" es inventario valorizado al costo, **no plata disponible**.
+- "Gastos registrados" son los anotados en la caja, no necesariamente todos los reales.
+
+Formato del informe (máximo 12 líneas):
+1. ¿Cuánto vendimos? hoy / semana / mes y N.º de ventas.
+2. ¿Cuánto ganamos realmente? "no medido" mientras no haya costo de lo vendido; dar ventas − gastos registrados con esa advertencia.
+3. ¿Dónde perdimos dinero? autos con 0% recuperado y más de 21 días; ventas sin auto asignado.
+4. ¿Qué clientes recuperamos? solo ventas confirmadas atribuidas a un seguimiento; si no hay registro, "no medido".
+5. ¿Qué problemas resolvimos? / 6. ¿Qué procesos automatizamos? / 7. ¿Cuánto trabajo manual eliminamos? → desde el backlog y el registro de automatizaciones (solo con evidencia; horas = "no medido" si no se midieron).
+8. ¿Qué oportunidades descubrimos? señales nuevas de esta revisión.
+9. ¿Qué decisiones debo tomar? top 3 de `requiere_aprobacion`.
+
 ## Salida
 1. Comparar con la última medición registrada (evidencia de cada AU). Si una cifra empeora, anotarlo; si una señal nueva aparece, crear la AU con `auto nueva` (revisa duplicados sola).
 2. `auto render`, commit y push a la rama de trabajo.

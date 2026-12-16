@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 11:40 UTC · activas 228 · archivadas 89
+> Actualizado: 2026-12-16 11:43 UTC · activas 228 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -38,7 +38,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Esperar aprobación de SV-0316 para producción; luego botones de existencia en carpeta/ingreso y etiquetas. |  |
 | SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba migración + fichas. |  |
-| SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | pendiente | A | Mapear columnas de finance.transactions y lots (solo lectura) y escribir las consultas en .savi/vigia.md. |  |
+| SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | probada | A | Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real. |  |
 
 ## P1
 

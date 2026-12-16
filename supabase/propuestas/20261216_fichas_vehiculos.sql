@@ -24,6 +24,12 @@ select v.* from (values
 ) v(codigo, marca, modelo, motor, anio_desde, anio_hasta, combustible, transmisiones, turbo, hibrido, carroceria, estado, confianza)
 where not exists (select 1 from vehiculos x where x.codigo = v.codigo);
 
+-- Ligar las compras de la caja con su auto (hoy salen como "sin auto asignado" en el informe diario):
+-- lote 11 = compra de la Expert ($1.000.000), lote 12 = compra del Kia Morning ($325.000).
+update finance.lots set vehiculo_id = 49 where id = 11 and vehiculo_id is null and entity = 'DES' and purchase_cost = 1000000;
+update finance.lots set vehiculo_id = (select id from vehiculos where codigo = 'MOR1712')
+ where id = 12 and vehiculo_id is null and entity = 'DES' and purchase_cost = 325000;
+
 -- Revisión antes de decidir COMMIT:
 select id, codigo, marca, modelo, carroceria, traccion, transmisiones, direccion, frenos_traseros, equipamiento
   from vehiculos where codigo in ('GCZ9298','TRK19BL','P208PT','EXPL221','MOR1712','ASX12AT') order by id;

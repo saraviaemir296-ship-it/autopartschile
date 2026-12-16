@@ -123,6 +123,12 @@
       "desde": "2026-12-16T11:03:20.094Z",
       "latido": "2026-12-16T11:03:20.095Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0317": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T11:41:16.974Z",
+      "latido": "2026-12-16T11:41:16.975Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
@@ -278,10 +284,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0315",
-    "texto": "Esperar aprobación de SV-0316 para producción; luego botones de existencia en carpeta/ingreso y etiquetas.",
-    "cuando": "2026-12-16T11:37:40.141Z",
+    "tarea": "SV-0317",
+    "texto": "Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real.",
+    "cuando": "2026-12-16T11:43:40.322Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T11:37:40.141Z"
+  "actualizado": "2026-12-16T11:43:40.322Z"
 }
