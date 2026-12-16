@@ -6071,17 +6071,19 @@
       "impacto": "alto",
       "titulo": "Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir",
       "descripcion": "Partir de lo que Emir hace hoy (chats, caja, ingreso de autos, precios, publicaciones) y asignar responsable y herramienta existente. Solo propone; reasignar tareas a personas es decisión de Emir.",
-      "estado": "pendiente",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "criterio_aceptacion": "Tabla con tarea, frecuencia, horas estimadas marcadas como estimación, responsable propuesto y herramienta existente.",
-      "siguiente_accion": "Armar la lista desde el historial del backlog y la operación diaria.",
-      "actualizado": "2026-12-16T11:40:33.006Z",
-      "evidencia": [],
+      "siguiente_accion": "Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo.",
+      "actualizado": "2026-12-16T11:45:43.166Z",
+      "evidencia": [
+        "2026-12-16 docs/equipo-ia/mapa_independencia_dueno.md: 14 tareas con responsable propuesto y herramienta existente verificada en el repo; horas = no medido."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T11:44:57.268Z"
+  "actualizado": "2026-12-16T11:45:43.166Z"
 }
