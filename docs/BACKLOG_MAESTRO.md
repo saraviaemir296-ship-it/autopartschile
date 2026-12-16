@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 12:50 UTC · activas 229 · archivadas 89
+> Actualizado: 2026-12-16 12:56 UTC · activas 228 · archivadas 90
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -39,7 +39,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
 | SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba primero SV-0319 (permisos) y después migración + fichas. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | probada | A | Emir agrega el conector Supabase a la tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5; sin eso el informe automático dice 'no medido'. Luego verificar la primera ejecución real. |  |
-| SV-0319 | seguridad | Endurecer permisos de generar_despiece en producción | requiere_seguimiento | B | Verificar con una cuenta de cliente de prueba (requiere crear usuario en producción: preguntar a Emir) o revisar logs de la API la próxima vez que el panel use el despiece. |  |
 
 ## P1
 
@@ -258,6 +257,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0319 | Endurecer permisos de generar_despiece en producción | validada_produccion | 2026-12-16 Aprobado por Emir 16-12. Aplicada en producción (apply_migration 20261216a_endurecer_permisos_despiece). Antes de aplicar: cuerpo en producción = arreglo salvo la línea de acceso (md5 2b648ff7 idéntico al probado en local). Después: cuerpo md5 2b648ff7, security definer, anon sin execute, admin 158 filas (Expert #21… vehículo 21). Ruta cliente (session authenticator) verificada solo en local: en producción no se puede simular sin crear una cuenta real. |
 | SV-0038 | Lista de lo que solo Emir puede hacer + compras | completada | 2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel. |
 | SV-0120 | Auditar agente por agente si los agentes de IA funcionan | completada | 2026-12-10 Revisión del seguimiento del 9-dic (403f827) y modelos actualizados (b53542c). agente_tareas tiene 36 errores y 1.898 omitidas. No hay informe agente por agente. |
 | SV-0295 | Marcar vendidas las piezas de las notas de caja del 10 al 11 de diciembre que siguen publicadas | completada | 2026-12-15 vendidas según las notas: barras de techo SX4 (#601), foco trasero derecho SX4 (#283) y llantas Ciaz (#1133). Las tres siguen activas y con stock 1 en la base. La palanca Swift 1.4, la moldura Vitara y la culata Santa Fe no tienen ficha que calce. |
@@ -287,4 +287,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0114 | Política de devoluciones anti-abuso para repuestos usados | completada | 2026-12-10 Commits 6f19b1d y e47add3 en main. /garantias responde 200. El commit 6f19b1d dice "borrador": falta confirmar que Emir aprobó la política (nivel B). |
 | SV-0113 | Logos Webpay y Mercado Pago en los botones de pago | validada_produccion | 2026-12-10 Commit 557c048 en main. El checkout en vivo muestra los logos de Webpay y Mercado Pago. |
 | SV-0112 | Checkout y ficha guiados estilo copilotopeludo.cl | completada | 2026-12-10 Commit f361b72 en main. /checkout responde 200. |
-| SV-0111 | Despacho económico gratis en RM desde $40.000 | validada_produccion | 2026-12-10 Commits f361b72 y 504fb83 en main. La portada en vivo dice 40.000 y 352 descripciones lo mencionan. webpay-create-transaction v13 está desplegado. |

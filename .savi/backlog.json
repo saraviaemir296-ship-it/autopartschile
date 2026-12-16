@@ -6087,30 +6087,7 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
-    },
-    {
-      "proyecto": "seguridad",
-      "departamento": "tecnologia",
-      "origen": "SV-0315",
-      "prioridad": "P0",
-      "impacto": "alto",
-      "titulo": "Endurecer permisos de generar_despiece en producción",
-      "descripcion": "Aplicar supabase/migrations/20261216a_endurecer_permisos_despiece.sql (misma función, solo cambia la condición de acceso). Independiente del despiece exhaustivo y debe ir antes. Detalle en el informe privado.",
-      "estado": "requiere_seguimiento",
-      "nivel": "B",
-      "criterio_aceptacion": "Emir aprueba; tras aplicar, el personal sigue generando el despiece y una cuenta sin staff recibe no autorizado.",
-      "siguiente_accion": "Verificar con una cuenta de cliente de prueba (requiere crear usuario en producción: preguntar a Emir) o revisar logs de la API la próxima vez que el panel use el despiece.",
-      "id": "SV-0319",
-      "actualizado": "2026-12-16T12:50:24.913Z",
-      "evidencia": [
-        "2026-12-16 Aprobado por Emir 16-12. Aplicada en producción (apply_migration 20261216a_endurecer_permisos_despiece). Antes de aplicar: cuerpo en producción = arreglo salvo la línea de acceso (md5 2b648ff7 idéntico al probado en local). Después: cuerpo md5 2b648ff7, security definer, anon sin execute, admin 158 filas (Expert #21… vehículo 21). Ruta cliente (session authenticator) verificada solo en local: en producción no se puede simular sin crear una cuenta real.",
-        "2026-12-16 Corrección: la prueba de admin fue con el vehículo #21 (Jeep ZJ), no el Expert."
-      ],
-      "dependencias": [],
-      "intentos": 0,
-      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T12:50:24.914Z"
+  "actualizado": "2026-12-16T12:56:30.874Z"
 }
