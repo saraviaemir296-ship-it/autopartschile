@@ -126,6 +126,8 @@ exports.handler = async (event) => {
   const nuevoCl = Math.round(Number(md.precio_nuevo_cl) || 0);
   const ahorro = nuevoCl > price * 1.15 && price > 0 ? nuevoCl - price : 0;
   const ahorroPct = ahorro ? Math.round((ahorro / nuevoCl) * 100) : 0;
+  // SV-0217: un vehículo completo no se despacha como repuesto (sin despacho gratis ni courier).
+  const esVehiculo = /veh[ií]culo completo/i.test(p.category || '');
   const sold = p.part_status === 'vendida' || p.part_status === 'no_disponible' || !(p.stock > 0) || !(price > 0);
   const enVeh = p.part_status === 'en_vehiculo';
   const url = SITE + '/repuesto/' + p.slug;
@@ -213,9 +215,11 @@ exports.handler = async (event) => {
       hasMerchantReturnPolicy: hasWarranty
         ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnInStore', returnFees: 'https://schema.org/FreeReturn', description: warrantyText + '. Cambio o reembolso si la pieza no es la publicada.' }
         : { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted', description: elecNoWarranty ? 'Pieza eléctrica o electrónica: se prueba antes de la entrega y se envía video de la prueba. Cambio o reembolso solo si la pieza recibida no es la publicada.' : warrantyText + ' Cambio o reembolso solo si la pieza recibida no es la publicada.' },
-      shippingDetails: [
-        { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
-      ],
+      ...(esVehiculo ? {} : {
+        shippingDetails: [
+          { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
+        ],
+      }),
       seller: {
         '@type': 'AutoPartsStore', '@id': SITE + '/#tienda', name: 'Desarmaduría Saravia', alternateName: 'AutopartsChile', url: SITE, telephone: '+56953817335',
         address: { '@type': 'PostalAddress', streetAddress: 'Av. Lo Blanco 1072', addressLocality: 'La Pintana', addressRegion: 'Región Metropolitana', addressCountry: 'CL' },
@@ -313,7 +317,7 @@ ${sold ? '' : `<div data-apc-oferta${enVeh ? ' data-apc-montada-ocultar' : ''} d
 <div class="rp-trust">
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#shield></use></svg> Compra protegida</b><span>Pago con Webpay o Mercado Pago en la web, o en el local. Confirmamos stock y compatibilidad antes de despachar.</span></div>
 ${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica: probada antes de la entrega</b><span>Le enviamos un video de la prueba. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía posventa</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
-<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $40.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress, Blue Express, TVP o Varmontt por pagar. Retiro gratis en La Pintana.</span></div>
+${esVehiculo ? '<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Retiro</b><span>Vehículo completo: se retira en Av. Lo Blanco 1072, La Pintana. Escríbanos por WhatsApp antes de comprar para coordinar la entrega.</span></div>' : `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $40.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress, Blue Express, TVP o Varmontt por pagar. Retiro gratis en La Pintana.</span></div>`}
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Medios de pago</b><span>Webpay, Mercado Pago o transferencia (5% de descuento en los productos)</span></div>
 </div>
 <a class="rp-google" href="https://www.google.com/maps?cid=17947887919721508836" target="_blank" rel="noopener"><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Ver opiniones de clientes en Google</a>
@@ -328,7 +332,7 @@ ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h
 ${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy"${enVeh ? ' data-apc-montada-ocultar' : ''}>Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261215a" defer></script>
+<script src="/js/apc-store.js?v=20261216a" defer></script>
 <script src="/cart.js?v=20261215a" defer></script>
 <script src="/js/apc-oferta.js?v=20261210a" defer></script>
 <script>

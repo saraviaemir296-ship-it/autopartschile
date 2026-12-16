@@ -244,7 +244,9 @@
       '<p class="apc-card-veh">' + (p.veh ? esc(p.veh) : 'Compatibilidad por confirmar') + '</p>' +
       '<p class="apc-card-price">' + money(p.price) + '</p>' +
       // Señales reales: pieza usada de una sola unidad y despacho gratis en Santiago sobre $40.000.
-      ((p.stock === 1 || p.price >= 40000) ? '<p class="apc-card-tags">' + (p.stock === 1 ? '<span class="apc-tag-unica">Pieza única</span>' : '') +
+      // SV-0217: un vehículo completo no se despacha como un repuesto: sin "Envío gratis" y con su propia etiqueta.
+      (p.cat === 'Vehículo completo' ? '<p class="apc-card-tags"><span class="apc-tag-unica">Vehículo completo · retiro en La Pintana</span></p>' :
+      (p.stock === 1 || p.price >= 40000) ? '<p class="apc-card-tags">' + (p.stock === 1 ? '<span class="apc-tag-unica">Pieza única</span>' : '') +
         (p.price >= 40000 ? '<span class="apc-tag-envio">Envío gratis Santiago</span>' : '') + '</p>' : '') +
       '<div class="apc-card-actions"><a class="apc-btn apc-btn-red" href="' + p.href + '">Ver repuesto</a>' +
       '<a class="apc-btn apc-btn-wa" target="_blank" rel="noopener" href="' + waLink('Hola, me interesa: ' + p.name + (p.veh ? ' (' + p.veh + ')' : '') + ' — ' + money(p.price) + ' [' + p.sku + ']. ¿Está disponible?') + '" aria-label="Consultar por WhatsApp"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg></a></div>' +
