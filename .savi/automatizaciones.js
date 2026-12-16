@@ -26,6 +26,7 @@ function guardar(r) { r.actualizado = L.ahora(); L.escribirJSON('automatizacione
 function norm(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function puntaje(a) { return (NIVEL3[a.impacto] || 1) / (COMPLEJ[a.complejidad] || 2); }
 
+const EJECUTO = /ejecuci[oó]n (real|exitosa)|corri[oó] (bien|ok)/i;
 function validar(a) {
   const e = [];
   for (const k of OBLIG) if (a[k] === undefined || a[k] === null || a[k] === '') e.push(a.id + ': falta ' + k);
@@ -34,6 +35,8 @@ function validar(a) {
   if (a.complejidad && !COMPLEJ[a.complejidad]) e.push(a.id + ': complejidad debe ser baja|media|alta');
   if (a.nivel && !['A', 'B', 'C'].includes(a.nivel)) e.push(a.id + ': nivel debe ser A|B|C');
   if (['activa', 'implementada', 'en_optimizacion'].includes(a.estado) && !(a.evidencia || []).length) e.push(a.id + ': ' + a.estado + ' exige evidencia');
+  // 'activa' exige evidencia de una ejecución real exitosa, no solo de que se creó o programó (error del 16-12: AU-010).
+  if (a.estado === 'activa' && !(a.evidencia || []).some((x) => EJECUTO.test(x))) e.push(a.id + ': activa exige evidencia de una ejecución real ("ejecución exitosa ...")');
   if (a.horas_mes != null && (typeof a.horas_mes !== 'number' || !a.supuesto_horas)) e.push(a.id + ': horas_mes debe ser número y llevar supuesto_horas');
   return e;
 }

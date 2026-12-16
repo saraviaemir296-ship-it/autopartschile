@@ -41,3 +41,4 @@ Solo entra lo comprobado y reutilizable. Formato: `- AAAA-MM-DD [tarea] aprendiz
 - 2026-12-15 [SV-0221] En Netlify, cuando dos reglas [[headers]] calzan con una ruta, la más específica reemplaza la cabecera repetida (CSP) y las demás cabeceras se suman desde '/*' (verificado con curl en /admin/recortador.html). Sirve para endurecer la CSP solo en algunas rutas.
 - 2026-12-15 [SV-0216] Para probar /checkout en local usar el servidor que resuelve rutas sin .html (gzserver 8768); python http.server da 404 y la prueba de eventos falla en falso.
 - 2026-12-15 [SV-0194] Antes de poner caché immutable a un directorio, un chequeo de 'cambió vs main sin subir ?v=' encontró 2 JS ya desfasados (apc-vivo, apc-tarjeta): con immutable habrían quedado viejos un año en los navegadores.
+- 2026-12-16 [SV-0313] Una automatización programada no está 'activa' hasta ver una ejecución exitosa; el validador de automatizaciones ahora lo exige (AU-010 estaba mal marcada).

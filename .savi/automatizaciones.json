@@ -248,7 +248,7 @@
       ]
     },
     {
-      "estado": "activa",
+      "estado": "en_pruebas",
       "titulo": "Revisión programada del motor SAVI (vigía de solo lectura)",
       "area": "savi",
       "problema": "La detección de oportunidades depende de que haya una sesión abierta.",
@@ -261,7 +261,7 @@
       "tarea": null,
       "riesgos": "Consumo del plan por cada ejecución; una sesión desatendida podría equivocarse: por eso solo lee y registra.",
       "intervencion_humana": "Emir lee el informe.",
-      "siguiente": "Emir agrega el conector Supabase en la configuración de la tarea; revisar el primer informe.",
+      "siguiente": "Revisar la primera ejecución (list_sessions / push). Solo con una ejecución exitosa pasa a activa.",
       "id": "AU-010",
       "evidencia": [
         "2026-12-16 tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5 creada 16-12: lun-sáb 20:47 hora de Chile, sesión nueva por ejecución, solo lectura, push solo a la rama de trabajo, aviso al celular. Sin conector de Supabase: hasta que Emir lo agregue, las cifras de base salen 'no medido'."
@@ -277,6 +277,11 @@
           "fecha": "2026-12-16T11:21:27.347Z",
           "estado": "activa",
           "nota": ""
+        },
+        {
+          "fecha": "2026-12-16T11:47:56.845Z",
+          "estado": "en_pruebas",
+          "nota": "Corrección: estaba 'activa' sin ninguna ejecución observada. Primera ejecución programada 16-12 20:47 (Santiago); sin conector Supabase dará 'no medido'."
         }
       ]
     },
@@ -307,5 +312,5 @@
       ]
     }
   ],
-  "actualizado": "2026-12-16T11:21:27.347Z"
+  "actualizado": "2026-12-16T11:47:56.846Z"
 }

@@ -213,7 +213,8 @@ prueba('21. Registro de automatizaciones: alta, duplicado, estados con evidencia
   r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa'); assert.notStrictEqual(r.status, 0, 'activa sin evidencia');
   assert.strictEqual(x.leer('automatizaciones.json').items[0].estado, 'oportunidad_detectada', 'no debe cambiar si se rechaza');
   r = x.cli('auto', 'estado', 'AU-001', '--a', 'descartada'); assert.notStrictEqual(r.status, 0, 'descartada sin motivo');
-  r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa', '--evidencia', 'commit abc prueba 3/3'); assert.strictEqual(r.status, 0, r.stderr);
+  r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa', '--evidencia', 'tarea programada creada, commit abc'); assert.notStrictEqual(r.status, 0, 'activa sin ejecución real debía rechazarse');
+  r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa', '--evidencia', 'ejecución exitosa 16-12 20:47, commit abc'); assert.strictEqual(r.status, 0, r.stderr);
   const a = x.leer('automatizaciones.json').items[0]; assert.strictEqual(a.historial.length, 2);
   r = x.cli('auto', 'render'); assert.strictEqual(r.status, 0, r.stderr);
   assert.ok(/AU-001/.test(fs.readFileSync(path.join(x.repo, 'docs', 'AUTOMATIZACIONES.md'), 'utf8')));
