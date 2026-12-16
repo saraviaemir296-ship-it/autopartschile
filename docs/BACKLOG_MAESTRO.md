@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 11:05 UTC · activas 224 · archivadas 89
+> Actualizado: 2026-12-16 11:24 UTC · activas 224 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -97,14 +97,14 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0294 | finanzas | Conciliación de ingresos y carpeta de arriendo (cartolas Santander y Mercado Pago sep-dic) | bloqueada | B | Emir descarga cartolas MP/Santander sep-dic y carpeta tributaria SII a la carpeta; Claude concilia |  |
 | SV-0296 | inventario | Cola física: fotografiar y leer N° de parte de piezas caras sin foto u OEM | requiere_aprobacion | B | Equipo en terreno saca fotos en el orden de la cola; Claude sube y lee etiquetas |  |
-| SV-0304 | inventario | Listado de precios — Kia Morning (lote 12) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0305 | inventario | Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0306 | inventario | Listado de precios — Peugeot 208 (vehículo 42) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0307 | inventario | Listado de precios — Mitsubishi ASX (sin ficha en la base) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0308 | inventario | Listado de precios — Chevrolet Tracker blanca (vehículo 36) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0310 | inventario | Listado de precios — Jeep Grand Cherokee N.º 2 (sin datos: identificar) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
-| SV-0311 | operacion | Investigar y cotizar equipamiento de etiquetado y fotografía (impresora térmica, etiquetas, ribbon, foco LED, fondo, trípode, soporte) | pendiente | A | Investigación en curso. |  |
+| SV-0304 | inventario | Listado de precios — Kia Morning (lote 12) | requiere_aprobacion | A | VIN para confirmar TA/JA; Emir aprueba precios. |  |
+| SV-0305 | inventario | Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio) | requiere_aprobacion | A | Emir aprueba precios pieza por pieza y fotos; sin fotos no se publica. |  |
+| SV-0306 | inventario | Listado de precios — Peugeot 208 (vehículo 42) | requiere_aprobacion | A | Emir decide si Astara cuenta como fuente; confirmar lado del foco trasero 9825601280. |  |
+| SV-0307 | inventario | Listado de precios — Mitsubishi ASX (sin ficha en la base) | requiere_aprobacion | A | Crear vehículo en la base (B), tipo de caja, costo; Emir fija precios. |  |
+| SV-0308 | inventario | Listado de precios — Chevrolet Tracker blanca (vehículo 36) | requiere_aprobacion | A | Emir fija precios o habilita hosts de tiendas GM para investigar. |  |
+| SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | requiere_aprobacion | A | Recorrer el auto (marcado desarmado) y que Emir fije precios. |  |
+| SV-0310 | inventario | Listado de precios — Jeep Grand Cherokee N.º 2 (sin datos: identificar) | bloqueada | A | Emir entrega VIN o padrón y fotos. |  |
+| SV-0311 | operacion | Investigar y cotizar equipamiento de etiquetado y fotografía (impresora térmica, etiquetas, ribbon, foco LED, fondo, trípode, soporte) | requiere_aprobacion | A | Emir elige kit y paga (SV-0312). |  |
 | SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Presentar presupuesto recomendado. |  |
 | SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
 | SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | pendiente | A | Redactar procedimiento según el equipo recomendado. |  |
