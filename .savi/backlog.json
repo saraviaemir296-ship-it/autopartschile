@@ -6125,9 +6125,11 @@
         "SV-0321"
       ],
       "criterio_aceptacion": "Tras aplicar: dashboard_equipo_ia ventas_mes = caja vigente del mes; dossier_al_dia responde a Emir y rechaza a no admin.",
-      "siguiente_accion": "Con 'Aprobado' de Emir: apply_migration y repetir las consultas de verificación de SV-0321.",
-      "actualizado": "2026-12-16T15:06:25.174Z",
-      "evidencia": [],
+      "siguiente_accion": "Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia.",
+      "actualizado": "2026-12-16T16:59:34.819Z",
+      "evidencia": [
+        "2026-12-16 16-12: las definiciones de las funciones siguen intactas (md5 sin cambios). Aplicar la migración quedó bloqueado por el control de permisos: la frase 'haz todo lo que sea un beneficio' no cuenta como aprobación explícita."
+      ],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
@@ -6166,13 +6168,15 @@
       "origen": "Emir 16-12 (pedido de tiempo real)",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "pendiente",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "criterio_aceptacion": "Cada regla nueva que Emir da a Claude queda en conocimiento_agentes el mismo día; los agentes la leen en su siguiente ejecución; panel con números en vivo.",
-      "siguiente_accion": "Preparar la lista de reglas dadas entre el 1 y el 16-dic para cargar en conocimiento_agentes y mostrársela a Emir antes de cargarla (cambia lo que los agentes dicen).",
+      "siguiente_accion": "Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado.",
       "id": "SV-0324",
-      "actualizado": "2026-12-16T15:25:49.678Z",
-      "evidencia": [],
+      "actualizado": "2026-12-16T16:59:34.769Z",
+      "evidencia": [
+        "2026-12-16 Revisadas en producción las fichas de conocimiento_agentes (13 activas; la última es del 1-dic). Propuesta privada fuera del repo: 5 reglas que faltan (usted, precio pendiente con mínimo 20% bajo el nuevo, reserva solo con abono, fundada en 2021, nada de vendidas, $1 ni descuentos falsos) y 2 contradicciones (palabra garantía en eléctricas; dominio)."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6227,5 +6231,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T16:39:42.198Z"
+  "actualizado": "2026-12-16T16:59:34.819Z"
 }

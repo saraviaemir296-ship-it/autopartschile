@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 16:39 UTC · activas 234 · archivadas 91
+> Actualizado: 2026-12-16 16:59 UTC · activas 234 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -112,8 +112,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | bloqueada | A | Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html. | Prueba con pieza real requiere el equipo (SV-0312, pago de Emir) y los botones de existencia requieren aplicar SV-0316. |
 | SV-0318 | operacion | Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir | requiere_aprobacion | A | Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo. |  |
 | SV-0321 | desarmaduria | Panel equipo IA: ventas desde la caja real y dossier de la Mente Maestra al día | probada | A | Emir aprueba aplicar la migración 20261216c en producción (SV-0322) y desplegar el panel con el PR #4. |  |
-| SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Con 'Aprobado' de Emir: apply_migration y repetir las consultas de verificación de SV-0321. |  |
-| SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | pendiente | A | Preparar la lista de reglas dadas entre el 1 y el 16-dic para cargar en conocimiento_agentes y mostrársela a Emir antes de cargarla (cambia lo que los agentes dicen). |  |
+| SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia. |  |
+| SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
