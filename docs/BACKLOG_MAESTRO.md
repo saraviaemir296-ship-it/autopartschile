@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 15:06 UTC · activas 231 · archivadas 90
+> Actualizado: 2026-12-16 15:21 UTC · activas 231 · archivadas 90
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -14,7 +14,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte). | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
-| SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_seguimiento | B | Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
+| SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_aprobacion | B | Emir paga Pro con el tope de gasto activado. Luego verificar que los 2 proyectos sigan ACTIVE_HEALTHY y, con el monto real cobrado en pesos, anotar mitad en cada caja. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
 | SV-0145 | inventario | Publicar la limpieza P0 de páginas fijas que sigue solo en la rama | pendiente_despliegue | B | Pedir a Emir aprobación para unir la rama a main y verificar después con curl y el guardián. | Aprobación de Emir para desplegar. |
 | SV-0147 | pagos | Desplegar mp-webhook con baja de stock atómica | pendiente_despliegue | B | Desplegar mp-webhook desde la rama con aprobación de Emir y probar con el test local mp_webhook_test.mjs. | Aprobación de Emir para desplegar. |
 | SV-0001 | pagos | Desactivar Mercado Pago en el checkout hasta desplegar el motor de reservas (D1) | requiere_aprobacion | B | Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose. |  |

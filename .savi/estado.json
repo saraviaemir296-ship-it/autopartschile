@@ -292,10 +292,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0317",
-    "texto": "Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito.",
-    "cuando": "2026-12-16T13:51:47.190Z",
+    "tarea": "SV-0128",
+    "texto": "Emir paga Pro con el tope de gasto activado. Luego verificar que los 2 proyectos sigan ACTIVE_HEALTHY y, con el monto real cobrado en pesos, anotar mitad en cada caja.",
+    "cuando": "2026-12-16T15:21:44.124Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T15:07:38.187Z"
+  "actualizado": "2026-12-16T15:21:44.124Z"
 }

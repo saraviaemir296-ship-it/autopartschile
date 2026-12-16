@@ -1590,16 +1590,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P0",
       "impacto": "alto",
-      "estado": "requiere_seguimiento",
+      "estado": "requiere_aprobacion",
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite.",
-        "2026-12-10 2026-12-10 En la rama: caché en memoria de 5 min en netlify/functions/lib/fetch-all.js (comparte la descarga entre páginas y pedidos simultáneos) + arreglo de un bug latente (con limit&offset en la URL quedaba offset=0 pegado). Prueba netlify/functions/lib/fetch-all.test.js 9/9; la versión anterior falla 9/9. Guardian OK. Falta desplegar (B, con el PR #4)."
+        "2026-12-10 2026-12-10 En la rama: caché en memoria de 5 min en netlify/functions/lib/fetch-all.js (comparte la descarga entre páginas y pedidos simultáneos) + arreglo de un bug latente (con limit&offset en la URL quedaba offset=0 pegado). Prueba netlify/functions/lib/fetch-all.test.js 9/9; la versión anterior falla 9/9. Guardian OK. Falta desplegar (B, con el PR #4).",
+        "2026-12-16 2026-12-16 Medido: base 89 MB/500, storage 175 MB/1 GB; la métrica excedida no se vio (probable egress). Grúas está en la misma organización. Emir eligió Pro con los 2 proyectos (US$35/mes: 25 plan + 10 servidor de Grúas) y repartir el gasto mitad en cada caja."
       ],
       "criterio_aceptacion": "El panel de uso muestra el ciclo actual bajo el límite del plan, o Emir decide pasar a Pro antes del 28-dic.",
-      "actualizado": "2026-12-10T01:24:07.522Z",
-      "siguiente_accion": "Emir revisa la página Usage de Supabase (qué métrica se pasó: egress u otra) y decide: bajar consumo (desplegar la caché con el PR #4) o pasar a Pro antes del 28-dic.",
+      "actualizado": "2026-12-16T15:21:44.114Z",
+      "siguiente_accion": "Emir paga Pro con el tope de gasto activado. Luego verificar que los 2 proyectos sigan ACTIVE_HEALTHY y, con el monto real cobrado en pesos, anotar mitad en cada caja.",
       "bloqueos": "Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B).",
       "resultado": "",
       "verificado": false,
@@ -6159,5 +6160,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T15:06:25.174Z"
+  "actualizado": "2026-12-16T15:21:44.115Z"
 }
