@@ -110,6 +110,10 @@ export function createClient(..._a: any[]) {
         return { data: { ok: true }, error: null };
       }
       if (motor && name === "liberar_reserva_pedido") { db.rpcCalls.push({ name, args }); return { data: 1, error: null }; }
+      // LIMITE=<motivo>: simula aplicada la migración del tope de pedidos (20261216b) y que rechaza con ese motivo.
+      // LIMITE=ok: aplicada y deja pasar. Sin LIMITE: función ausente (PGRST202), igual que antes de aplicarla.
+      const limite = (globalThis as any).Deno?.env?.get?.("LIMITE");
+      if (limite && name === "limite_pedido") { db.rpcCalls.push({ name, args }); if (limite === "error") return { data: null, error: { code: "57014", message: "canceling statement due to statement timeout" } }; return { data: limite === "ok" ? null : limite, error: null }; }
       if (name !== "try_decrement_product_stock") return { data: null, error: { code: "PGRST202", message: `Could not find the function public.${name} in the schema cache` } };
       db.rpcCalls.push({ name, args });
       const p = db.tables.products.find((x) => x.id === args.p_product_id);

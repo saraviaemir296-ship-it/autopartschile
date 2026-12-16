@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const SRC = process.argv[2] || "supabase/functions/mp-create-preference/index.ts";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mpsw-"));
-const code = "const { createClient, cotizarDespacho, preciosOferta, liberarPedido, reservarPedido } = globalThis.__mock;\n" +
+const code = "const { createClient, cotizarDespacho, preciosOferta, liberarPedido, reservarPedido, revisarLimitePedido, MSG_LIMITE } = globalThis.__mock;\n" +
   fs.readFileSync(SRC, "utf8").replace(/^import .*$/gm, "");
 const tmp = path.join(dir, "mp.mts");
 fs.writeFileSync(tmp, code);
@@ -25,6 +25,8 @@ globalThis.__mock = {
   preciosOferta: async () => new Map(),
   liberarPedido: async () => { llamadas.reserva++; },
   reservarPedido: async () => { llamadas.reserva++; return { ok: true }; },
+  revisarLimitePedido: async () => ({ ok: true }),   // tope SV-0220: probado en montadas_test y webpay_test
+  MSG_LIMITE: "limite",
 };
 let handler;
 globalThis.Deno = { env: { get: (k) => env[k] }, serve: (h) => { handler = h; } };

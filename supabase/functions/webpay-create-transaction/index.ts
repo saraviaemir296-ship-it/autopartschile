@@ -3,6 +3,7 @@ import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
+import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
 
 // Minutos que la pieza queda reservada para este pago. Verificado el 10-12-2026 en
 // transbankdevelopers.cl/documentacion/webpay-plus: el token vive 5 minutos desde "Crear una
@@ -162,6 +163,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       delivery.shipping_address.comuna = q.comuna;
       delivery.shipping_address.modalidad = q.modalidad;
     }
+
+    // Tope contra pedidos en serie (SV-0220): antes de crear cliente, pedido y reserva.
+    const limite = await revisarLimitePedido(supabase, email);
+    if (!limite.ok) return jsonRes({ error: MSG_LIMITE, code: "limite_pedidos" }, 429);
 
     // Cliente: reutilizar si existe (sin modificarlo); crear si es nuevo.
     let customerId: unknown = null;

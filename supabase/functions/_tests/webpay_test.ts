@@ -284,6 +284,39 @@ await t("create en producción rechaza productos QA-", async () => {
   assert(res.status === 400, "400: " + res.status);
 });
 
+await t("create: con el tope de pedidos activo responde 429 sin crear cliente, pedido ni reserva (SV-0220)", async () => {
+  reset();
+  const antesClientes = db.tables.customers.length, antesPedidos = db.tables.orders.length;
+  Deno.env.set("LIMITE", "correo");
+  const res = await handlers.create(new Request("https://x/", { method: "POST", body: JSON.stringify({ items: [{ sku: "AIR-1" }], customer: { email: "nuevo@b.cl" } }) }));
+  Deno.env.delete("LIMITE");
+  const body = await res.json();
+  assert(res.status === 429 && body.code === "limite_pedidos", "429: " + res.status + " " + JSON.stringify(body));
+  assert(/Espere unos minutos/.test(body.error), "mensaje en usted: " + body.error);
+  assert(db.tables.customers.length === antesClientes && db.tables.orders.length === antesPedidos, "no crea cliente ni pedido");
+  assert(!db.rpcCalls.some((c) => c.name === "reservar_stock_pedido"), "no reserva");
+  assert(db.rpcCalls.some((c) => c.name === "limite_pedido" && c.args.p_email === "nuevo@b.cl"), "consulta el tope con el correo");
+});
+
+await t("create: con el tope aplicado y sin exceso, el pago sigue normal (SV-0220)", async () => {
+  reset();
+  script = [{ match: /transactions$/, method: "POST", respond: J(200, { token: "newtok", url: "https://webpay3gint.transbank.cl/webpayserver/initTransaction" }) }];
+  Deno.env.set("LIMITE", "ok");
+  const res = await handlers.create(new Request("https://x/", { method: "POST", body: JSON.stringify({ items: [{ sku: "AIR-1" }], customer: { email: "nuevo@b.cl" } }) }));
+  Deno.env.delete("LIMITE");
+  const body = await res.json();
+  assert(res.status === 200 && body.token, "200: " + res.status + " " + JSON.stringify(body));
+});
+
+await t("create: si el tope falla por un error de la base, el pago sigue (falla abierta, SV-0220)", async () => {
+  reset();
+  script = [{ match: /transactions$/, method: "POST", respond: J(200, { token: "newtok", url: "https://webpay3gint.transbank.cl/webpayserver/initTransaction" }) }];
+  Deno.env.set("LIMITE", "error");
+  const res = await handlers.create(new Request("https://x/", { method: "POST", body: JSON.stringify({ items: [{ sku: "AIR-1" }], customer: { email: "nuevo@b.cl" } }) }));
+  Deno.env.delete("LIMITE");
+  assert(res.status === 200, "200: " + res.status);
+});
+
 console.log(results.join("\n"));
 const fails = results.filter((r) => r.startsWith("FAIL")).length;
 console.log(`\n${results.length - fails}/${results.length} OK`);

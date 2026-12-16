@@ -9,6 +9,7 @@ import { pathToFileURL } from "node:url";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "montadas-"));
 let env = {};
 let productos = [];
+let limiteRechaza = false;
 let reg = { tablas: [], reserva: 0, tbk: 0, fetch: 0 };
 
 // Cliente de base simulado: cada consulta es encadenable y al final devuelve según tabla y operación.
@@ -48,6 +49,9 @@ globalThis.__mock = {
   // La reserva responde "no disponible" a propósito: así el camino normal termina sin Transbank ni MP,
   // pero queda registrado que la validación dejó pasar la pieza hasta la reserva.
   reservarPedido: async () => { reg.reserva++; return { ok: false, noDisponibles: ["X"] }; },
+  // Tope de pedidos (SV-0220): deja pasar salvo que una prueba encienda limiteRechaza.
+  revisarLimitePedido: async () => { reg.limite = (reg.limite || 0) + 1; return limiteRechaza ? { ok: false, motivo: "correo" } : { ok: true }; },
+  MSG_LIMITE: "Recibimos varios intentos de compra seguidos. Espere unos minutos e intente de nuevo, o escríbanos por WhatsApp y lo atendemos.",
 };
 globalThis.fetch = async () => { reg.fetch++; return new Response("{}", { status: 500 }); };
 
@@ -64,8 +68,8 @@ async function cargar(src, nombre, deps) {
 }
 
 const FUNCIONES = [
-  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
-  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido"])],
+  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
+  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
 ];
 const BASE_ENV = { SUPABASE_URL: "http://sb", SUPABASE_SERVICE_ROLE_KEY: "k", MP_ACCESS_TOKEN: "x" };
 const pieza = (estado) => [{ id: 1, sku: "TEST-1", name: "Pieza de prueba", price_sale: 50000, stock: 1, is_active: true, part_status: estado }];
@@ -124,6 +128,23 @@ await caso("Carrito mixto (desmontada + montada) con VENDER_MONTADAS=false: bloq
   const { r, j } = await pedir({ ...cuerpo, items: [{ sku: "OK-1", quantity: 1 }, { sku: "TEST-1", quantity: 1 }] });
   exigir(r.status === 409 && j.code === "pieza_montada" && j.sku === "TEST-1", "respuesta " + r.status + " " + JSON.stringify(j));
   exigir(reg.reserva === 0 && !reg.tablas.some((t) => t.startsWith("orders")), "creó pedido o reserva");
+});
+
+await caso("Tope de pedidos (SV-0220): pasa el tope antes de crear cliente y pedido", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("desmontada");
+  await pedir(cuerpo);
+  exigir(reg.limite === 1 && reg.reserva === 1, "no consultó el tope o no siguió: " + JSON.stringify(reg));
+});
+await caso("Tope de pedidos (SV-0220) excedido: 429 limite_pedidos sin crear cliente, pedido, reserva ni cobro", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("desmontada"); limiteRechaza = true;
+  try {
+    const { r, j } = await pedir(cuerpo);
+    exigir(r.status === 429 && j.code === "limite_pedidos", "respuesta " + r.status + " " + JSON.stringify(j));
+    exigir(/Espere unos minutos/.test(j.error) && /WhatsApp/.test(j.error), "mensaje: " + j.error);
+    exigir(!reg.tablas.some((t) => t.startsWith("orders") || t.startsWith("customers")), "tocó pedidos/clientes: " + reg.tablas.join(","));
+    exigir(reg.reserva === 0 && reg.tbk === 0 && reg.fetch === 0, "hubo reserva/cobro: " + JSON.stringify(reg));
+    exigir(r.headers.get("access-control-allow-origin") === "https://desarmaduriasaravia.cl", "falta CORS en el 429");
+  } finally { limiteRechaza = false; }
 });
 
 console.log(`\n${ok} pruebas OK, ${fallos} fallidas`);
