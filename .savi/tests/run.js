@@ -17,7 +17,7 @@ function nuevoEntorno() {
   sh('git init -q && git config user.email t@t && git config user.name t && echo a > a.txt && git add . && git commit -qm init');
   const savi = path.join(repo, '.savi');
   fs.mkdirSync(path.join(savi, 'bin'), { recursive: true }); fs.mkdirSync(path.join(savi, 'hooks'));
-  for (const f of ['lib.js', 'bin/savi.js', 'hooks/hook.js']) fs.copyFileSync(path.join(SRC, f), path.join(savi, f));
+  for (const f of ['lib.js', 'bin/savi.js', 'hooks/hook.js', 'automatizaciones.js']) fs.copyFileSync(path.join(SRC, f), path.join(savi, f));
   fs.writeFileSync(path.join(savi, 'config.json'), JSON.stringify({ rama_estado: 'no-existe', max_continuaciones_por_turno: 3, max_continuaciones_por_sesion: 5, ttl_reclamo_horas: 3, max_intentos_tarea: 2 }));
   fs.writeFileSync(path.join(savi, 'estado.json'), JSON.stringify({ modo: 'activo', reclamos: {}, checkpoints: [] }));
   fs.writeFileSync(path.join(savi, 'archivo.json'), JSON.stringify({ version: 1, tareas: [] }));
@@ -200,6 +200,24 @@ prueba('20. Un mensaje largo que solo menciona "Stop hooks" o "pausar" no detien
   // Y "SAVI pausa" como primera línea de un mensaje largo sí pausa.
   x.hook('UserPromptSubmit', { session_id: 's1', prompt: 'SAVI pausa\n' + 'Motivo: voy a revisar todo con calma mañana en la bodega. '.repeat(6) });
   assert.strictEqual(x.leer('estado.json').modo, 'pausado');
+});
+
+prueba('21. Registro de automatizaciones: alta, duplicado, estados con evidencia/motivo y vista generada', (x) => {
+  fs.mkdirSync(path.join(x.repo, 'docs'), { recursive: true });
+  const base = { titulo: 'Detectar piezas vendidas que siguen publicadas', area: 'inventario', problema: 'p', propuesta: 'q', impacto: 'alto', complejidad: 'baja', nivel: 'A' };
+  let r = x.cli('auto', 'nueva', '--json', JSON.stringify(base)); assert.strictEqual(r.status, 0, r.stderr); assert.ok(/AU-001/.test(r.stdout));
+  r = x.cli('auto', 'nueva', '--json', JSON.stringify(Object.assign({}, base, { titulo: 'Detectar piezas vendidas que siguen publicadas en la web' })));
+  assert.notStrictEqual(r.status, 0, 'debía rechazar duplicado'); assert.ok(/duplicada/.test(r.stderr));
+  r = x.cli('auto', 'nueva', '--json', JSON.stringify(Object.assign({}, base, { titulo: 'Otra cosa distinta', horas_mes: 5 })));
+  assert.notStrictEqual(r.status, 0, 'horas sin supuesto debía rechazarse');
+  r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa'); assert.notStrictEqual(r.status, 0, 'activa sin evidencia');
+  assert.strictEqual(x.leer('automatizaciones.json').items[0].estado, 'oportunidad_detectada', 'no debe cambiar si se rechaza');
+  r = x.cli('auto', 'estado', 'AU-001', '--a', 'descartada'); assert.notStrictEqual(r.status, 0, 'descartada sin motivo');
+  r = x.cli('auto', 'estado', 'AU-001', '--a', 'activa', '--evidencia', 'commit abc prueba 3/3'); assert.strictEqual(r.status, 0, r.stderr);
+  const a = x.leer('automatizaciones.json').items[0]; assert.strictEqual(a.historial.length, 2);
+  r = x.cli('auto', 'render'); assert.strictEqual(r.status, 0, r.stderr);
+  assert.ok(/AU-001/.test(fs.readFileSync(path.join(x.repo, 'docs', 'AUTOMATIZACIONES.md'), 'utf8')));
+  assert.strictEqual(x.cli('auto', 'validar').status, 0);
 });
 
 console.log('\n' + ok + ' pruebas OK, ' + fallas + ' fallidas');

@@ -14,7 +14,8 @@
      aprendizaje "texto" [--tarea ID]
      esperar "motivo"            permite terminar este turno sin continuar (p. ej. espera respuesta de Emir)
      pausar | reanudar | apagar  modo del motor (persistente)
-     validar | duplicados | render */
+     validar | duplicados | render
+     auto <listar|nueva|estado|render|validar>   registro de automatizaciones (ver .savi/automatizaciones.js) */
 const fs = require('fs');
 const path = require('path');
 const L = require('../lib');
@@ -167,6 +168,7 @@ function main() {
     case 'validar': { const err = L.validarTodo(); if (err.length) { console.log(err.join('\n')); process.exitCode = 1; } else console.log('OK: backlog, archivo y estado válidos'); break; }
     case 'duplicados': for (const d of L.posiblesDuplicados()) console.log(d.join('  ')); break;
     case 'render': render(); console.log('docs/BACKLOG_MAESTRO.md regenerado'); break;
+    case 'auto': require('../automatizaciones').cli(pos.slice(1), fl); break;
     default: throw new Error('Comando desconocido: ' + cmd);
   }
 }
