@@ -3837,15 +3837,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 js/apc-store.js:18,27,50 categoría 'Vehículo completo'"
+        "2026-12-10 js/apc-store.js:18,27,50 categoría 'Vehículo completo'",
+        "2026-12-16 commit dc4ad2d · ficha D-Max real 8/8 (sin 'gratis desde $40.000', con aviso de retiro, sin shippingDetails; repuesto normal sin cambios) · catálogo real en navegador: tarjeta 'Vehículo completo · retiro en La Pintana' · buscador OK · guardián OK · SAVI 20/20"
       ],
       "criterio_aceptacion": "Los vehículos completos salen del catálogo de repuestos o sin etiqueta de envío gratis.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Ajustar en la rama.",
+      "actualizado": "2026-12-16T10:46:35.116Z",
+      "siguiente_accion": "Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp?",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5754,5 +5755,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-15T23:01:32.259Z"
+  "actualizado": "2026-12-16T10:46:35.118Z"
 }

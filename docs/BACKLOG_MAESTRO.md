@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-15 23:01 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-16 10:46 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -227,7 +227,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0194 | web | Caché y archivos estáticos: cart.js sin versión, favicon pesado, CSS bloqueante | parcial | A | Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir. |  |
 | SV-0211 | savi | Manual de marca, sistema SAVI y roadmap del ecosistema | pendiente | B | Esperar a que avancen los puntos 1 a 9 del plan. | Autorización de Emir; la competencia requiere red permitida. |
 | SV-0216 | web | Analítica: begin_checkout duplicado y sin add_to_cart en 'Comprar ahora' | probada | A | Tras el merge (B): en GA4 Tiempo real, comprar ahora → ver 1 add_to_cart y 1 begin_checkout. |  |
-| SV-0217 | web | Vehículo completo listado entre los repuestos | pendiente | A | Ajustar en la rama. |  |
+| SV-0217 | web | Vehículo completo listado entre los repuestos | probada | A | Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp? |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
 | SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | pendiente | A | Agregar en la rama. |  |
 | SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Revisar el alcance de la migración y completar en la rama. |  |
