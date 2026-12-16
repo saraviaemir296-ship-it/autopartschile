@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 17:01 UTC · activas 234 · archivadas 91
+> Actualizado: 2026-12-16 18:53 UTC · activas 234 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -251,7 +251,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0217 | web | Vehículo completo listado entre los repuestos | probada | A | Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp? |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
 | SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | parcial | A | Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada. |  |
-| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Limitar ítems/unidades por pedido (también MP) y hacer atómico el conteo (advisory lock + tabla de intentos). Turnstile (SV-0320) es la defensa real. |  |
+| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4. |  |
 | SV-0222 | web | Revisar la política de privacidad cuando se acerque la nueva ley | requiere_seguimiento | A | Agendar la revisión. |  |
 | SV-0239 | web | Página de pago exitoso habla de 'tú' en vez de 'usted' | pendiente | B | Preparar el cambio de texto y pedir aprobación. |  |
 | SV-0242 | marketing | Montar SAVI y sonido nuevo en videos 5, 6 y 7 largo | requiere_aprobacion | B | Descartar salvo que el dueño lo pida (el plan posterior reduce SAVI). |  |

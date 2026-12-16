@@ -147,5 +147,38 @@ await caso("Tope de pedidos (SV-0220) excedido: 429 limite_pedidos sin crear cli
   } finally { limiteRechaza = false; }
 });
 
+// SV-0220: validación del carrito. Ambas funciones deben sumar líneas repetidas del mismo SKU antes de
+// comparar con el stock (si no, dos líneas de 1 venden dos veces una pieza única) y poner topes.
+const sinPedido = () => exigir(reg.reserva === 0 && !reg.tablas.some((t) => t.startsWith("orders") || t.startsWith("customers")), "creó pedido o reserva: " + JSON.stringify(reg));
+await caso("Carrito con el mismo SKU repetido en dos líneas y stock 1: 400 sin stock, sin pedido", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("desmontada");
+  const { r, j } = await pedir({ ...cuerpo, items: [{ sku: "TEST-1", quantity: 1 }, { sku: "TEST-1", quantity: 1 }] });
+  exigir(r.status === 400 && /stock/i.test(j.error), "respuesta " + r.status + " " + JSON.stringify(j));
+  sinPedido();
+});
+await caso("Más de 50 líneas en el carrito: 400 sin pedido", async (pedir) => {
+  env = { ...BASE_ENV }; productos = [{ ...pieza("desmontada")[0], stock: 500 }];  // stock alto: el 400 debe venir del tope de líneas
+  const { r } = await pedir({ ...cuerpo, items: Array.from({ length: 51 }, () => ({ sku: "TEST-1", quantity: 1 })) });
+  exigir(r.status === 400, "status " + r.status);
+  sinPedido();
+});
+await caso("Cantidad sobre 99 de un SKU: 400 sin pedido", async (pedir) => {
+  env = { ...BASE_ENV }; productos = [{ ...pieza("desmontada")[0], stock: 500 }];
+  const { r } = await pedir({ ...cuerpo, items: [{ sku: "TEST-1", quantity: 100 }] });
+  exigir(r.status === 400, "status " + r.status);
+  sinPedido();
+});
+await caso("Item sin SKU: 400 sin pedido", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("desmontada");
+  const { r, j } = await pedir({ ...cuerpo, items: [{ quantity: 1 }] });
+  exigir(r.status === 400 && /sku/i.test(j.error) && !reg.tablas.includes("products"), "respuesta " + r.status + " " + JSON.stringify(j));
+  sinPedido();
+});
+await caso("SKU de más de 64 caracteres: 400 sin consultar productos", async (pedir) => {
+  env = { ...BASE_ENV }; productos = pieza("desmontada");
+  const { r, j } = await pedir({ ...cuerpo, items: [{ sku: "X".repeat(65), quantity: 1 }] });
+  exigir(r.status === 400 && /sku/i.test(j.error) && !reg.tablas.includes("products"), "respuesta " + r.status + " " + JSON.stringify(j));
+});
+
 console.log(`\n${ok} pruebas OK, ${fallos} fallidas`);
 process.exit(fallos ? 1 : 0);

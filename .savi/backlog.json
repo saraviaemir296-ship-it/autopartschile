@@ -3905,11 +3905,12 @@
       "evidencia": [
         "2026-12-10 list_migrations: limite_inserciones_publicas aplicada 2026-12-04 (alcance no revisado)",
         "2026-12-16 Alcance verificado en producción 16-12: el público solo escribe en 5 tablas (cotizaciones, clics, suscripción, tarjeta, búsquedas), todas con tope desde el 4-12; las demás políticas exigen service_role. Hueco real: crear pedido web reserva piezas sin tope. Commit df2b72e: limite_pedido() + 429 en Webpay y MP, falla abierta. Pruebas SQL 10/10, Webpay 27/27 (MOTOR 0 y 1), montadas 16/16, MP 6/6. Revisión independiente en curso.",
-        "2026-12-16 Revisión independiente de df2b72e: correcto, pero el techo global de 40 permitía botar el checkout con correos inventados. Quitado y SECURITY INVOKER; SQL 10/10. Quedan de la revisión: (1) revisar y crear no es atómico (una ráfaga paralela pasa); (2) el tope por pedidos no limita ítems ni unidades (MP no limita ítems); (3) 'no autorizado' falla abierto en silencio; (4) deploy por MCP debe incluir _shared/limite_pedidos.ts; (5) mp-create-preference arrastra SV-0170 sin desplegar."
+        "2026-12-16 Revisión independiente de df2b72e: correcto, pero el techo global de 40 permitía botar el checkout con correos inventados. Quitado y SECURITY INVOKER; SQL 10/10. Quedan de la revisión: (1) revisar y crear no es atómico (una ráfaga paralela pasa); (2) el tope por pedidos no limita ítems ni unidades (MP no limita ítems); (3) 'no autorizado' falla abierto en silencio; (4) deploy por MCP debe incluir _shared/limite_pedidos.ts; (5) mp-create-preference arrastra SV-0170 sin desplegar.",
+        "2026-12-16 16-12 mp-create-preference: el carrito no sumaba líneas repetidas del mismo SKU (dos líneas de 1 pasaban el control de stock 1 cada una), no tenía tope de líneas ni de unidades y aceptaba cantidades decimales. Ahora suma por SKU, entero, máx 99 por SKU, máx 50 líneas, SKU ≤64 (también en Webpay). Pruebas: montadas 26/26 (5 casos nuevos, 2 reforzados tras revisión), MP interruptor 6/6, MP webhook OK, legado Netlify 5/5 (prueba vieja esperaba /producto.html; la función redirige a /producto desde el cambio de SEO), Webpay 27/27 MOTOR 0 y 1, guardián OK. Revisión independiente: aprobado, sin bugs introducidos."
       ],
       "criterio_aceptacion": "Pedidos y formularios con límite por IP/correo o desafío, probado.",
-      "actualizado": "2026-12-16T13:16:15.866Z",
-      "siguiente_accion": "Limitar ítems/unidades por pedido (también MP) y hacer atómico el conteo (advisory lock + tabla de intentos). Turnstile (SV-0320) es la defensa real.",
+      "actualizado": "2026-12-16T18:53:34.294Z",
+      "siguiente_accion": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -6232,5 +6233,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T17:01:29.968Z"
+  "actualizado": "2026-12-16T18:53:34.294Z"
 }

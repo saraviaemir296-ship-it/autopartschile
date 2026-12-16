@@ -120,7 +120,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const qtyBySku = new Map<string, number>();
     for (const it of rawItems) {
       const sku = String(it?.sku ?? "").trim();
-      if (!sku) return jsonRes({ error: "item sin sku" }, 400);
+      if (!sku || sku.length > 64) return jsonRes({ error: "item sin sku" }, 400);
       const q = Math.max(1, Math.floor(Number(it.quantity) || 1));
       qtyBySku.set(sku, (qtyBySku.get(sku) ?? 0) + q);
     }

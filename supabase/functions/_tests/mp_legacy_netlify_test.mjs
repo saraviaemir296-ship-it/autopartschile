@@ -15,7 +15,7 @@ async function caso(n, ev, esperado) {
   bien ? ok++ : fallos++;
   console.log((bien ? "  ✓ " : "  ✗ ") + n + (bien ? "" : " → " + r.statusCode + " " + loc + " llamadas=" + llamadas));
 }
-await caso("SKU válido: redirige a la ficha, sin cobrar", { httpMethod: "GET", queryStringParameters: { sku: "CEL0813-011" } }, { status: 302, loc: /^https:\/\/desarmaduriasaravia\.cl\/producto\.html\?sku=CEL0813-011$/ });
+await caso("SKU válido: redirige a la ficha, sin cobrar", { httpMethod: "GET", queryStringParameters: { sku: "CEL0813-011" } }, { status: 302, loc: /^https:\/\/desarmaduriasaravia\.cl\/producto\?sku=CEL0813-011$/ });
 await caso("Sin SKU: redirige a WhatsApp", { httpMethod: "GET", queryStringParameters: {} }, { status: 302, loc: /^https:\/\/wa\.me\/56953817335/ });
 await caso("SKU con caracteres raros: WhatsApp, no se refleja en la URL", { httpMethod: "GET", queryStringParameters: { sku: "x\"><script>" } }, { status: 302, loc: /^https:\/\/wa\.me\// });
 await caso("SKU que intenta otra ruta: WhatsApp", { httpMethod: "GET", queryStringParameters: { sku: "../admin" } }, { status: 302, loc: /^https:\/\/wa\.me\// });

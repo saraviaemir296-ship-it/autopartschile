@@ -133,6 +133,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const email = String(customerInput.email ?? "").trim().toLowerCase().slice(0, 254);
 
     if (!Array.isArray(items) || items.length === 0) return json({ error: "items vacío" }, 400);
+    if (items.length > 50) return json({ error: "Demasiados ítems en el carrito" }, 400);
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "email requerido" }, 400);
     if (delivery.method === "home_delivery" && (!delivery.shipping_address.region || !delivery.shipping_address.comuna || !delivery.shipping_address.direccion)) {
       return json({ error: "Faltan datos de despacho (región/comuna/dirección)" }, 400);
@@ -140,7 +141,17 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const supabase = createClient(SUPABASE_URL, getServiceRoleKey(), { auth: { persistSession: false } });
 
-    const skus = items.map((i) => i.sku);
+    // Sumar cantidades por SKU (SV-0220): dos líneas de la misma pieza no pueden pasar cada una el
+    // control de stock por separado. Mismo criterio que webpay-create-transaction.
+    const qtyBySku = new Map<string, number>();
+    for (const it of items) {
+      const sku = String(it?.sku ?? "").trim();
+      if (!sku || sku.length > 64) return json({ error: "item sin sku" }, 400);
+      const q = Math.max(1, Math.floor(Number(it.quantity) || 1));
+      qtyBySku.set(sku, (qtyBySku.get(sku) ?? 0) + q);
+    }
+
+    const skus = [...qtyBySku.keys()];
     const { data: products, error: prodErr } = await supabase
       .from("products")
       .select("id, sku, name, price_sale, stock, is_active, part_status")
@@ -156,15 +167,15 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const orderItems: Array<{ product_id: number; sku: string; name: string; quantity: number; unit_price: number; total_price: number }> = [];
     let subtotal = 0;
 
-    for (const it of items) {
-      const p = productBySku.get(it.sku);
-      if (!p || p.is_active === false) return json({ error: `Producto no disponible: ${it.sku}` }, 400);
-      if (p.part_status === "en_vehiculo" && montadasSoloConsulta()) return json({ error: MSG_MONTADA, code: "pieza_montada", sku: it.sku }, 409);
-      const qty = Math.max(1, Number(it.quantity) || 1);
-      if (typeof p.stock === "number" && p.stock < qty) return json({ error: `Sin stock suficiente: ${it.sku}` }, 400);
-      if (ofertas.has(p.sku) && qty > 1) return json({ error: `La oferta aceptada vale para 1 unidad: ${it.sku}` }, 400);
+    for (const [sku, qty] of qtyBySku) {
+      const p = productBySku.get(sku);
+      if (!p || p.is_active === false) return json({ error: `Producto no disponible: ${sku}` }, 400);
+      if (p.part_status === "en_vehiculo" && montadasSoloConsulta()) return json({ error: MSG_MONTADA, code: "pieza_montada", sku }, 409);
+      if (qty > 99) return json({ error: `Cantidad inválida: ${sku}` }, 400);
+      if (typeof p.stock === "number" && p.stock < qty) return json({ error: `Sin stock suficiente: ${sku}` }, 400);
+      if (ofertas.has(p.sku) && qty > 1) return json({ error: `La oferta aceptada vale para 1 unidad: ${sku}` }, 400);
       const unitPrice = ofertas.get(p.sku) ?? Number(p.price_sale);
-      if (!unitPrice || unitPrice <= 0) return json({ error: `Producto sin precio válido: ${it.sku}` }, 400);
+      if (!unitPrice || unitPrice <= 0) return json({ error: `Producto sin precio válido: ${sku}` }, 400);
       const totalPrice = unitPrice * qty;
       subtotal += totalPrice;
       orderItems.push({ product_id: p.id, sku: p.sku, name: p.name, quantity: qty, unit_price: unitPrice, total_price: totalPrice });
