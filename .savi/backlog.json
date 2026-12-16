@@ -2654,11 +2654,12 @@
       "nivel": "C",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 SELECT agente_tareas resultado='error': catalogador 12 'clave de IA no configurada' (último 2026-12-09); precio_mercado 4 'ML respondió 403' (último 2026-12-07)"
+        "2026-12-10 SELECT agente_tareas resultado='error': catalogador 12 'clave de IA no configurada' (último 2026-12-09); precio_mercado 4 'ML respondió 403' (último 2026-12-07)",
+        "2026-12-16 2026-12-16 Medido: META_APP_SECRET falta (evento de prueba rechazado con 'META_APP_SECRET no configurado'); Messenger nunca recibió un mensaje real; WhatsApp sin credenciales en private_config y webhook rechazando desde el 4-dic (última entrada ok 26-nov); ANTHROPIC_API_KEY falta (catalogador 9-dic, seguimiento); TELEGRAM faltan (descartado por Emir); ML token sin permiso de búsqueda. Además de claves: verificación del negocio en Meta, app en modo Live con pages_messaging aprobado y webhooks suscritos."
       ],
       "criterio_aceptacion": "Una corrida del catalogador sin error y una búsqueda de ML con respuesta 200.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Recordar a Emir la lista de secretos y el permiso de ML; no pedir valores por chat.",
+      "actualizado": "2026-12-16T15:29:20.838Z",
+      "siguiente_accion": "Emir carga en Supabase: ANTHROPIC_API_KEY, META_APP_SECRET, META_VERIFY_TOKEN, META_PAGE_ACCESS_TOKEN, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_VERIFY_TOKEN; luego Claude prueba cada canal.",
       "bloqueos": "Solo Emir carga secretos.",
       "resultado": "",
       "verificado": true,
@@ -6178,5 +6179,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T15:25:49.678Z"
+  "actualizado": "2026-12-16T15:29:20.838Z"
 }

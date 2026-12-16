@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 15:25 UTC · activas 232 · archivadas 91
+> Actualizado: 2026-12-16 15:29 UTC · activas 232 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -59,7 +59,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0156 | savi | Revisar 181 aprobaciones pendientes (la más antigua del 26-nov) | requiere_aprobacion | B | Preparar para Emir un resumen por lotes, empezando por las 4 de finanzas 'marcar vendida' (riesgo de vender algo ya vendido) y los 61 borradores del cerrador antes de que venzan. | Las decisiones son de Emir. |
 | SV-0158 | savi | Ejecutar 145 decisiones aprobadas que nunca se ejecutaron y revisar 36 errores de agentes | pendiente | B | Emir abre Claude in Chrome en su PC y pide publicar la cola aprobada (Marketplace, grupos, Google) | Clave de IA y permiso de búsqueda de ML (ver candidato de claves). |
 | SV-0165 | inventario | Plan de fotos y N° OEM: 744 piezas sin foto y 593 sin número de parte | pendiente | B | Proponer una meta semanal en /admin/hoy y el filtro 'solo con foto real' en el catálogo. | Trabajo físico del equipo. |
-| SV-0174 | infra | Cargar las claves pendientes: IA, Meta, WhatsApp y permiso de búsqueda de ML | bloqueada | C | Recordar a Emir la lista de secretos y el permiso de ML; no pedir valores por chat. | Solo Emir carga secretos. |
+| SV-0174 | infra | Cargar las claves pendientes: IA, Meta, WhatsApp y permiso de búsqueda de ML | bloqueada | C | Emir carga en Supabase: ANTHROPIC_API_KEY, META_APP_SECRET, META_VERIFY_TOKEN, META_PAGE_ACCESS_TOKEN, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_VERIFY_TOKEN; luego Claude prueba cada canal. | Solo Emir carga secretos. |
 | SV-0175 | whatsapp | Decidir el canal de WhatsApp por API y la fuente de la Red Desarmadurías | requiere_aprobacion | B | Presentar a Emir las opciones con costo y riesgo en una página corta. | Decisión de Emir y verificación de coexistencia en Chile. |
 | SV-0177 | seguridad | Endurecer funciones SECURITY DEFINER expuestas y demás avisos de seguridad de Supabase | probada | A | Desplegar empleado-invitar (B) en el próximo despliegue de funciones. | Aplicar requiere aprobación de Emir. |
 | SV-0176 | marketing | Cola de grupos de Facebook: 357 publicaciones aprobadas sin publicar y 3 por despublicar | pendiente | B | Bajar primero las 3 en 'despublicar'; luego coordinar con Emir una sesión del agente de Chrome. | Publicar en grupos lo hace Emir (o el agente con su sesión). |
