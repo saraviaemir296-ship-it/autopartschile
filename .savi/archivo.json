@@ -2531,7 +2531,37 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16",
       "archivada": "2026-12-16T12:56:30.874Z"
+    },
+    {
+      "id": "SV-0128",
+      "proyecto": "infra",
+      "departamento": "tecnologia",
+      "titulo": "Cuota de Supabase excedida: el proyecto se restringe el 28-dic",
+      "descripcion": "Supabase avisó que la organización pasó la cuota del plan gratis. Si sigue pasada, el proyecto que sostiene la web, los pedidos, Webpay y los agentes queda restringido desde el 28-dic.",
+      "origen": "transcript sesión actual: sesion:actual",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite.",
+        "2026-12-10 2026-12-10 En la rama: caché en memoria de 5 min en netlify/functions/lib/fetch-all.js (comparte la descarga entre páginas y pedidos simultáneos) + arreglo de un bug latente (con limit&offset en la URL quedaba offset=0 pegado). Prueba netlify/functions/lib/fetch-all.test.js 9/9; la versión anterior falla 9/9. Guardian OK. Falta desplegar (B, con el PR #4).",
+        "2026-12-16 2026-12-16 Medido: base 89 MB/500, storage 175 MB/1 GB; la métrica excedida no se vio (probable egress). Grúas está en la misma organización. Emir eligió Pro con los 2 proyectos (US$35/mes: 25 plan + 10 servidor de Grúas) y repartir el gasto mitad en cada caja.",
+        "2026-12-16 2026-12-16 get_organization: plan pro (tier_pro). Los 2 proyectos ACTIVE_HEALTHY. Riesgo de restricción del 28-dic eliminado."
+      ],
+      "criterio_aceptacion": "El panel de uso muestra el ciclo actual bajo el límite del plan, o Emir decide pasar a Pro antes del 28-dic.",
+      "actualizado": "2026-12-16T15:22:12.236Z",
+      "siguiente_accion": "Cerrada.",
+      "bloqueos": "Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B).",
+      "resultado": "",
+      "verificado": false,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-16T15:22:12.244Z"
     }
   ],
-  "actualizado": "2026-12-16T12:56:30.878Z"
+  "actualizado": "2026-12-16T15:22:12.248Z"
 }

@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 15:21 UTC · activas 231 · archivadas 90
+> Actualizado: 2026-12-16 15:22 UTC · activas 231 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -14,7 +14,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte). | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
 | SV-0126 | web | Transformación integral del sitio: auditoría verificada, arreglos P0/P1 en rama, informe y backlog | pendiente_despliegue | B | Validar y hacer merge a main de lo autorizado; para lo demás, presentar las decisiones a Emir. |  |
-| SV-0128 | infra | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | requiere_aprobacion | B | Emir paga Pro con el tope de gasto activado. Luego verificar que los 2 proyectos sigan ACTIVE_HEALTHY y, con el monto real cobrado en pesos, anotar mitad en cada caja. | Acceso al panel de facturación (solo Emir). Pasar a Pro es un gasto (nivel B). |
 | SV-0145 | inventario | Publicar la limpieza P0 de páginas fijas que sigue solo en la rama | pendiente_despliegue | B | Pedir a Emir aprobación para unir la rama a main y verificar después con curl y el guardián. | Aprobación de Emir para desplegar. |
 | SV-0147 | pagos | Desplegar mp-webhook con baja de stock atómica | pendiente_despliegue | B | Desplegar mp-webhook desde la rama con aprobación de Emir y probar con el test local mp_webhook_test.mjs. | Aprobación de Emir para desplegar. |
 | SV-0001 | pagos | Desactivar Mercado Pago en el checkout hasta desplegar el motor de reservas (D1) | requiere_aprobacion | B | Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose. |  |
@@ -202,6 +201,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
+| SV-0323 | desarmaduria | Anotar el gasto de Supabase Pro repartido entre las dos cajas | bloqueada | A | Cuando Emir dé el monto en pesos, registrar la mitad como gasto en finance (desarmaduría) y la otra mitad en el sistema de Grúas. | Falta el monto real en pesos cobrado en la tarjeta (no se inventa). |
 
 ## P3
 
@@ -260,6 +260,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0128 | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | validada_produccion | 2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite. |
 | SV-0319 | Endurecer permisos de generar_despiece en producción | validada_produccion | 2026-12-16 Aprobado por Emir 16-12. Aplicada en producción (apply_migration 20261216a_endurecer_permisos_despiece). Antes de aplicar: cuerpo en producción = arreglo salvo la línea de acceso (md5 2b648ff7 idéntico al probado en local). Después: cuerpo md5 2b648ff7, security definer, anon sin execute, admin 158 filas (Expert #21… vehículo 21). Ruta cliente (session authenticator) verificada solo en local: en producción no se puede simular sin crear una cuenta real. |
 | SV-0038 | Lista de lo que solo Emir puede hacer + compras | completada | 2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel. |
 | SV-0120 | Auditar agente por agente si los agentes de IA funcionan | completada | 2026-12-10 Revisión del seguimiento del 9-dic (403f827) y modelos actualizados (b53542c). agente_tareas tiene 36 errores y 1.898 omitidas. No hay informe agente por agente. |
@@ -289,4 +290,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0117 | Checkout: sugerencias del mismo auto + textos en usted | validada_produccion | 2026-12-10 Commit ef463a8 en main. El checkout en vivo muestra "Del mismo auto". |
 | SV-0114 | Política de devoluciones anti-abuso para repuestos usados | completada | 2026-12-10 Commits 6f19b1d y e47add3 en main. /garantias responde 200. El commit 6f19b1d dice "borrador": falta confirmar que Emir aprobó la política (nivel B). |
 | SV-0113 | Logos Webpay y Mercado Pago en los botones de pago | validada_produccion | 2026-12-10 Commit 557c048 en main. El checkout en vivo muestra los logos de Webpay y Mercado Pago. |
-| SV-0112 | Checkout y ficha guiados estilo copilotopeludo.cl | completada | 2026-12-10 Commit f361b72 en main. /checkout responde 200. |
