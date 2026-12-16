@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 12:56 UTC · activas 228 · archivadas 90
+> Actualizado: 2026-12-16 13:07 UTC · activas 229 · archivadas 90
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -124,6 +124,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0292 | inventario | Ingreso Mitsubishi ASX 2012 4B11 2.0 automático: fotos y alta del vehículo | requiere_aprobacion | B | Emir confirma estado de motor y caja, tipo de caja automática, rango de años y si se publica; luego alta en vehiculos y fotos a img/autos |  |
 | SV-0297 | marketing | Anuncio Meta para la culata sin VVT #442 | requiere_aprobacion | B | Esperar que Emir apruebe el presupuesto; luego crear la campaña en pausa y mostrarle la vista previa | Gasto de dinero: requiere aprobación de presupuesto |
 | SV-0298 | finanzas | Estimar el valor en repuestos del Kia Morning 2017 1.2 (lote 12) | requiere_aprobacion | A | Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12 | Falta el estado del auto: motor, caja, zona del choque y airbags |
+| SV-0320 | seguridad | Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios | requiere_aprobacion | B | Emir decide si crea la cuenta gratuita de Cloudflare Turnstile. |  |
 
 ## P2
 
@@ -245,7 +246,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0217 | web | Vehículo completo listado entre los repuestos | probada | A | Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp? |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
 | SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | parcial | A | Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada. |  |
-| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Revisar el alcance de la migración y completar en la rama. |  |
+| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva). |  |
 | SV-0222 | web | Revisar la política de privacidad cuando se acerque la nueva ley | requiere_seguimiento | A | Agendar la revisión. |  |
 | SV-0239 | web | Página de pago exitoso habla de 'tú' en vez de 'usted' | pendiente | B | Preparar el cambio de texto y pedir aprobación. |  |
 | SV-0242 | marketing | Montar SAVI y sonido nuevo en videos 5, 6 y 7 largo | requiere_aprobacion | B | Descartar salvo que el dueño lo pida (el plan posterior reduce SAVI). |  |

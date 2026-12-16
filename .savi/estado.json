@@ -314,10 +314,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0319",
-    "texto": "Verificar con una cuenta de cliente de prueba (requiere crear usuario en producción: preguntar a Emir) o revisar logs de la API la próxima vez que el panel use el despiece.",
-    "cuando": "2026-12-16T12:56:30.864Z",
+    "tarea": "SV-0220",
+    "texto": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva).",
+    "cuando": "2026-12-16T13:07:16.350Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T12:58:53.568Z"
+  "actualizado": "2026-12-16T13:07:16.350Z"
 }

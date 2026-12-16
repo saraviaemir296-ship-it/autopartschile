@@ -3928,11 +3928,12 @@
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 list_migrations: limite_inserciones_publicas aplicada 2026-12-04 (alcance no revisado)"
+        "2026-12-10 list_migrations: limite_inserciones_publicas aplicada 2026-12-04 (alcance no revisado)",
+        "2026-12-16 Alcance verificado en producción 16-12: el público solo escribe en 5 tablas (cotizaciones, clics, suscripción, tarjeta, búsquedas), todas con tope desde el 4-12; las demás políticas exigen service_role. Hueco real: crear pedido web reserva piezas sin tope. Commit df2b72e: limite_pedido() + 429 en Webpay y MP, falla abierta. Pruebas SQL 10/10, Webpay 27/27 (MOTOR 0 y 1), montadas 16/16, MP 6/6. Revisión independiente en curso."
       ],
       "criterio_aceptacion": "Pedidos y formularios con límite por IP/correo o desafío, probado.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Revisar el alcance de la migración y completar en la rama.",
+      "actualizado": "2026-12-16T13:07:16.343Z",
+      "siguiente_accion": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva).",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -6087,7 +6088,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "origen": "SV-0220",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "titulo": "Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios",
+      "descripcion": "Los topes por correo y globales frenan robots simples, pero un atacante con correos al azar puede seguir reservando hasta el techo global. La protección de fondo es un desafío invisible: Supabase recomienda Cloudflare Turnstile (gratis). Requiere que Emir cree la cuenta de Cloudflare y entregue las claves por el formulario seguro (nunca por chat).",
+      "estado": "requiere_aprobacion",
+      "nivel": "B",
+      "criterio_aceptacion": "Emir crea la cuenta y aprueba; checkout y formularios validan el token en el servidor; prueba de que sin token se rechaza y con token pasa.",
+      "siguiente_accion": "Emir decide si crea la cuenta gratuita de Cloudflare Turnstile.",
+      "id": "SV-0320",
+      "actualizado": "2026-12-16T13:07:16.405Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T12:56:30.874Z"
+  "actualizado": "2026-12-16T13:07:16.406Z"
 }
