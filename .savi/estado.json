@@ -310,8 +310,8 @@
   "siguiente_accion": {
     "tarea": "SV-0319",
     "texto": "Verificar con una cuenta de cliente de prueba (requiere crear usuario en producción: preguntar a Emir) o revisar logs de la API la próxima vez que el panel use el despiece.",
-    "cuando": "2026-12-16T12:50:12.071Z",
+    "cuando": "2026-12-16T12:50:24.919Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T12:50:12.071Z"
+  "actualizado": "2026-12-16T12:50:24.919Z"
 }
