@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 16:00 UTC · activas 233 · archivadas 91
+> Actualizado: 2026-12-16 16:09 UTC · activas 234 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -133,6 +133,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Proyecto | Tarea | Estado | Nivel | Siguiente acción | Bloqueo |
 |---|---|---|---|---|---|---|
+| SV-0326 | desarmaduria | Robot de chats de Marketplace y Messenger personal con Unipile (modo borrador) | bloqueada | A | Emir corre paso0_unipile.ps1 y pega el resultado (solo conteos). Si no hay Marketplace: detener el proyecto. | Paso 0 requiere la API key y el account_id de Unipile de Emir: corre paso0_unipile.ps1 en su PC (solo lectura). |
 | SV-0182 | seo | Acceso a GA4 y Search Console y medir conversiones reales | bloqueada | B | Pedir a Emir acceso de lectura (conector o usuario) a GA4 y Search Console. | Acceso de Emir. |
 | SV-0255 | gruas | Confirmar que lo que muestran los videos del software de Grúas es real antes de publicar | requiere_aprobacion | B | Preguntar al dueño si el seguimiento en tiempo real funciona para clientes hoy. | Respuesta del dueño. |
 | SV-0267 | gruas | Mostrar la calificación real de Google cuando haya reseñas | bloqueada | A | Revisar la ficha de Google de Grúas y, si hay reseñas, preparar el cambio. | Espera que existan reseñas reales en Google. |

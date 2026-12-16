@@ -6200,7 +6200,30 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "atencion",
+      "titulo": "Robot de chats de Marketplace y Messenger personal con Unipile (modo borrador)",
+      "descripcion": "Pedido de Emir 16-12: leer chats de Marketplace del Messenger personal vía Unipile, guardar en tablas bot_*, redactar borradores con Claude y enviar solo lo aprobado desde /admin/bot.html. Documentación leída: Unipile v2 (api.unipile.com, header X-API-KEY); Messenger se conecta con usuario y contraseña del perfil; para leer historial cifrado Unipile guarda el código de recuperación; límite recomendado Facebook 15-50 DM/día; la documentación no menciona Marketplace; cobro mensual por cuenta conectada.",
+      "origen": "Emir 16-12 (prompt 'Robot de chats 24/7')",
+      "prioridad": "P2",
+      "impacto": "alto",
+      "estado": "bloqueada",
+      "nivel": "A",
+      "criterio_aceptacion": "Paso 0 confirma chats de Marketplace con título del artículo; luego pasos 1-5 en rama claude/unipile-bot con 5 webhooks simulados y nada enviado.",
+      "bloqueos": [
+        "Paso 0 requiere la API key y el account_id de Unipile de Emir: corre paso0_unipile.ps1 en su PC (solo lectura)."
+      ],
+      "siguiente_accion": "Emir corre paso0_unipile.ps1 y pega el resultado (solo conteos). Si no hay Marketplace: detener el proyecto.",
+      "id": "SV-0326",
+      "actualizado": "2026-12-16T16:09:19.348Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T16:00:03.040Z"
+  "actualizado": "2026-12-16T16:09:19.349Z"
 }
