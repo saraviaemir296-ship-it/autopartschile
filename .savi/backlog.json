@@ -3894,15 +3894,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "parcial",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 grep og:title = 0 en catalogo.html, vehiculos-en-desarme.html, como-comprar.html, garantias.html"
+        "2026-12-10 grep og:title = 0 en catalogo.html, vehiculos-en-desarme.html, como-comprar.html, garantias.html",
+        "2026-12-16 commit 63fd50c · 5 páginas con og:* y og:url = canonical (verificado en dist/) · dimensiones reales 900x675 · guardián OK"
       ],
       "criterio_aceptacion": "Las páginas clave tienen og:* y el H1 de portada es una frase.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Agregar en la rama.",
+      "actualizado": "2026-12-16T10:48:09.243Z",
+      "siguiente_accion": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -5755,5 +5756,5 @@
       "fecha_origen": "2026-12-15"
     }
   ],
-  "actualizado": "2026-12-16T10:46:35.118Z"
+  "actualizado": "2026-12-16T10:48:09.245Z"
 }

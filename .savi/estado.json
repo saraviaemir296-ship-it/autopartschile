@@ -111,6 +111,12 @@
       "desde": "2026-12-16T10:39:19.501Z",
       "latido": "2026-12-16T10:39:19.501Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0219": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:46:43.526Z",
+      "latido": "2026-12-16T10:46:43.526Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
@@ -264,10 +270,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0217",
-    "texto": "Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp?",
-    "cuando": "2026-12-16T10:46:35.125Z",
+    "tarea": "SV-0219",
+    "texto": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada.",
+    "cuando": "2026-12-16T10:48:09.249Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T10:46:35.125Z"
+  "actualizado": "2026-12-16T10:48:09.249Z"
 }

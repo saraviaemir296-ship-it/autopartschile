@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 10:46 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-16 10:48 UTC · activas 213 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -229,7 +229,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0216 | web | Analítica: begin_checkout duplicado y sin add_to_cart en 'Comprar ahora' | probada | A | Tras el merge (B): en GA4 Tiempo real, comprar ahora → ver 1 add_to_cart y 1 begin_checkout. |  |
 | SV-0217 | web | Vehículo completo listado entre los repuestos | probada | A | Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp? |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
-| SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | pendiente | A | Agregar en la rama. |  |
+| SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | parcial | A | Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada. |  |
 | SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Revisar el alcance de la migración y completar en la rama. |  |
 | SV-0222 | web | Revisar la política de privacidad cuando se acerque la nueva ley | requiere_seguimiento | A | Agendar la revisión. |  |
 | SV-0239 | web | Página de pago exitoso habla de 'tú' en vez de 'usted' | pendiente | B | Preparar el cambio de texto y pedir aprobación. |  |
