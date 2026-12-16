@@ -323,9 +323,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0220",
-    "texto": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva).",
-    "cuando": "2026-12-16T13:07:16.350Z",
+    "texto": "Limitar ítems/unidades por pedido (también MP) y hacer atómico el conteo (advisory lock + tabla de intentos). Turnstile (SV-0320) es la defensa real.",
+    "cuando": "2026-12-16T13:16:15.870Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T13:09:35.810Z"
+  "actualizado": "2026-12-16T13:16:15.870Z"
 }

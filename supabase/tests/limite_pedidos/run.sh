@@ -55,16 +55,17 @@ begin
   r := limite_pedido('cliente@correo.cl');
   if r is distinct from 'correo_hora' then raise exception 'FALLA: 20 en la hora devolvió %', r; end if;
   raise notice 'OK: 20 pedidos del mismo correo en una hora se rechazan';
-  -- 7) Techo global: 40 pedidos web en 10 min de correos distintos.
+  -- 7) Sin techo global: 40 pedidos web de otros correos no bloquean a un cliente nuevo.
   delete from orders;
   insert into customers(email) select 'bot' || g || '@x.cl' from generate_series(1,40) g;
   insert into orders(customer_id, payment_method) select id, 'webpay' from customers where email like 'bot%';
   r := limite_pedido('nuevo@correo.cl');
-  if r is distinct from 'global' then raise exception 'FALLA: 40 pedidos globales devolvió %', r; end if;
-  raise notice 'OK: con 40 pedidos web en 10 min se rechaza a todos (techo global)';
-  -- 8) Pedidos que no son web (caja, CRM) no cuentan para el techo.
-  update orders set payment_method = 'transferencia';
-  r := limite_pedido('nuevo@correo.cl');
+  if r is not null then raise exception 'FALLA: pedidos de otros correos bloquean a un cliente nuevo (%)', r; end if;
+  raise notice 'OK: muchos pedidos de otros correos no bloquean a un cliente nuevo (sin techo global)';
+  -- 8) Pedidos que no son web (caja, CRM) no cuentan.
+  delete from orders;
+  insert into orders(customer_id, payment_method) select 1, 'transferencia' from generate_series(1,8);
+  r := limite_pedido('cliente@correo.cl');
   if r is not null then raise exception 'FALLA: pedidos no web cuentan (%)', r; end if;
   raise notice 'OK: pedidos que no son Webpay ni Mercado Pago no cuentan';
 end $$;

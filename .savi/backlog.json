@@ -3929,11 +3929,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 list_migrations: limite_inserciones_publicas aplicada 2026-12-04 (alcance no revisado)",
-        "2026-12-16 Alcance verificado en producción 16-12: el público solo escribe en 5 tablas (cotizaciones, clics, suscripción, tarjeta, búsquedas), todas con tope desde el 4-12; las demás políticas exigen service_role. Hueco real: crear pedido web reserva piezas sin tope. Commit df2b72e: limite_pedido() + 429 en Webpay y MP, falla abierta. Pruebas SQL 10/10, Webpay 27/27 (MOTOR 0 y 1), montadas 16/16, MP 6/6. Revisión independiente en curso."
+        "2026-12-16 Alcance verificado en producción 16-12: el público solo escribe en 5 tablas (cotizaciones, clics, suscripción, tarjeta, búsquedas), todas con tope desde el 4-12; las demás políticas exigen service_role. Hueco real: crear pedido web reserva piezas sin tope. Commit df2b72e: limite_pedido() + 429 en Webpay y MP, falla abierta. Pruebas SQL 10/10, Webpay 27/27 (MOTOR 0 y 1), montadas 16/16, MP 6/6. Revisión independiente en curso.",
+        "2026-12-16 Revisión independiente de df2b72e: correcto, pero el techo global de 40 permitía botar el checkout con correos inventados. Quitado y SECURITY INVOKER; SQL 10/10. Quedan de la revisión: (1) revisar y crear no es atómico (una ráfaga paralela pasa); (2) el tope por pedidos no limita ítems ni unidades (MP no limita ítems); (3) 'no autorizado' falla abierto en silencio; (4) deploy por MCP debe incluir _shared/limite_pedidos.ts; (5) mp-create-preference arrastra SV-0170 sin desplegar."
       ],
       "criterio_aceptacion": "Pedidos y formularios con límite por IP/correo o desafío, probado.",
-      "actualizado": "2026-12-16T13:07:16.343Z",
-      "siguiente_accion": "Incorporar la revisión independiente; luego aplicar migración 20261216b y desplegar las 2 funciones (B, SV nueva).",
+      "actualizado": "2026-12-16T13:16:15.866Z",
+      "siguiente_accion": "Limitar ítems/unidades por pedido (también MP) y hacer atómico el conteo (advisory lock + tabla de intentos). Turnstile (SV-0320) es la defensa real.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -6110,5 +6111,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T13:07:16.406Z"
+  "actualizado": "2026-12-16T13:16:15.866Z"
 }

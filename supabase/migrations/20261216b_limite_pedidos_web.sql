@@ -5,6 +5,7 @@
 -- Uso real medido (19-06 a 16-12-2026, 46 pedidos web): máximo 5 en 10 minutos en total y 5 del mismo
 -- cliente (reintentos). Los topes quedan bastante por encima. Solo lee; no borra ni cambia datos.
 -- Si esta migración no está aplicada, las funciones siguen como antes (fallan abiertas).
+-- Este tope solo frena repeticiones con el mismo correo; no reemplaza un captcha (SV-0320).
 
 create index if not exists orders_created_at_idx on public.orders (created_at desc);
 
@@ -12,7 +13,7 @@ create or replace function public.limite_pedido(p_email text)
 returns text
 language plpgsql
 stable
-security definer
+security invoker
 set search_path = public
 as $$
 declare
@@ -23,10 +24,8 @@ begin
     raise exception 'no autorizado';
   end if;
 
-  -- Techo global: acota cuántas reservas web pueden abrirse a la vez.
-  select count(*) into n from public.orders
-   where created_at > now() - interval '10 minutes' and payment_method in ('webpay', 'mercadopago');
-  if n >= 40 then return 'global'; end if;
+  -- Sin techo global a propósito: un total para toda la tienda permitiría que cualquiera, con
+  -- correos inventados, dejara a todos los clientes sin poder pagar.
 
   -- Mismo correo (sin distinguir mayúsculas).
   select count(*) into n from public.orders o join public.customers c on c.id = o.customer_id
