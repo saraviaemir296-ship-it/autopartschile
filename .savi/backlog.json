@@ -6156,7 +6156,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "tecnologia",
+      "titulo": "Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase",
+      "descripcion": "Emir quiere que los agentes sepan las instrucciones y actualizaciones reales al momento, sin pasar por el sitio web. Medido 16-12: el conocimiento de los agentes (13 bloques) no se actualiza desde el 1-dic; catalogador, cerrador y seguimiento sin correr desde el 8-9 dic (962 seguimientos omitidos); los agentes con IA no tienen ANTHROPIC_API_KEY; las programaciones están congeladas por orden de Emir.",
+      "origen": "Emir 16-12 (pedido de tiempo real)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "pendiente",
+      "nivel": "A",
+      "criterio_aceptacion": "Cada regla nueva que Emir da a Claude queda en conocimiento_agentes el mismo día; los agentes la leen en su siguiente ejecución; panel con números en vivo.",
+      "siguiente_accion": "Preparar la lista de reglas dadas entre el 1 y el 16-dic para cargar en conocimiento_agentes y mostrársela a Emir antes de cargarla (cambia lo que los agentes dicen).",
+      "id": "SV-0324",
+      "actualizado": "2026-12-16T15:25:49.678Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T15:22:12.297Z"
+  "actualizado": "2026-12-16T15:25:49.678Z"
 }
