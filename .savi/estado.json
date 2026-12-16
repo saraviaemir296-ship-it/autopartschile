@@ -117,43 +117,51 @@
       "desde": "2026-12-16T10:46:43.526Z",
       "latido": "2026-12-16T10:46:43.526Z",
       "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0304": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:40.819Z",
+      "latido": "2026-12-16T10:51:40.819Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0305": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:40.880Z",
+      "latido": "2026-12-16T10:51:40.880Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0306": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:40.975Z",
+      "latido": "2026-12-16T10:51:40.975Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0307": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:41.033Z",
+      "latido": "2026-12-16T10:51:41.034Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0308": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:41.095Z",
+      "latido": "2026-12-16T10:51:41.095Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0309": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:41.151Z",
+      "latido": "2026-12-16T10:51:41.151Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
+    },
+    "SV-0310": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:51:41.214Z",
+      "latido": "2026-12-16T10:51:41.214Z",
+      "rama": "claude/autopartschile-ai-team-64yelo"
     }
   },
   "checkpoints": [
-    {
-      "cuando": "2026-12-15T22:27:43.408Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "eb1eee1",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json",
-        "checkout.html",
-        "js/checkout-pagina.js",
-        "netlify/functions/repuesto.js",
-        "scripts/pruebas/eventos-embudo.js"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Que Emir o un empleado anote el primer taller real en Hoy y se verifica que aparece."
-    },
-    {
-      "cuando": "2026-12-15T22:57:54.994Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "eb1eee1",
-      "modificados": [
-        ".savi/backlog.json",
-        ".savi/estado.json",
-        "checkout.html",
-        "js/checkout-pagina.js",
-        "netlify/functions/repuesto.js",
-        "scripts/pruebas/eventos-embudo.js"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Que Emir o un empleado anote el primer taller real en Hoy y se verifica que aparece."
-    },
     {
       "cuando": "2026-12-15T23:07:54.270Z",
       "evento": "fin:other",
@@ -267,6 +275,28 @@
       ],
       "tarea": "SV-0019",
       "nota": "Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir."
+    },
+    {
+      "cuando": "2026-12-16T10:49:30.374Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "3dbc463",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada."
+    },
+    {
+      "cuando": "2026-12-16T10:51:02.749Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "3dbc463",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada."
     }
   ],
   "siguiente_accion": {
@@ -275,5 +305,5 @@
     "cuando": "2026-12-16T10:48:09.249Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-16T10:48:09.249Z"
+  "actualizado": "2026-12-16T10:51:41.232Z"
 }

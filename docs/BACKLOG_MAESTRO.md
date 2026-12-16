@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 10:48 UTC · activas 213 · archivadas 89
+> Actualizado: 2026-12-16 10:51 UTC · activas 220 · archivadas 89
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -97,6 +97,13 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0294 | finanzas | Conciliación de ingresos y carpeta de arriendo (cartolas Santander y Mercado Pago sep-dic) | bloqueada | B | Emir descarga cartolas MP/Santander sep-dic y carpeta tributaria SII a la carpeta; Claude concilia |  |
 | SV-0296 | inventario | Cola física: fotografiar y leer N° de parte de piezas caras sin foto u OEM | requiere_aprobacion | B | Equipo en terreno saca fotos en el orden de la cola; Claude sube y lee etiquetas |  |
+| SV-0304 | inventario | Listado de precios — Kia Morning (lote 12) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0305 | inventario | Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0306 | inventario | Listado de precios — Peugeot 208 (vehículo 42) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0307 | inventario | Listado de precios — Mitsubishi ASX (sin ficha en la base) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0308 | inventario | Listado de precios — Chevrolet Tracker blanca (vehículo 36) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
+| SV-0310 | inventario | Listado de precios — Jeep Grand Cherokee N.º 2 (sin datos: identificar) | pendiente | A | Armar lista de piezas filtrada por mecánica y cruzar con productos existentes. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
