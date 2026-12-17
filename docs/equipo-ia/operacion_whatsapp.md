@@ -30,7 +30,7 @@
 4. **Cerrar la auditoría**: botón "Cerrar auditoría" (o `wa_auditoria_cerrar(id, notas, limites_acceso)`). Genera el informe de 10 puntos desde la base y avisa al celular.
 
 ## Reglas que se mantienen (vienen del encargo de Emir)
-- Nunca enviar mensajes, eliminar chats, borrar archivos, bloquear contactos ni confirmar pagos sin comprobante.
+- Nunca enviar mensajes, eliminar chats, borrar archivos, bloquear contactos ni confirmar pagos (un pago vale solo cuando Emir ve el abono en la cuenta del banco; la foto, el PDF o el correo del comprobante no bastan (se falsifican)).
 - Una cotización no es una venta. Un pago sin evidencia no es pago.
 - Dudoso → `dudoso: true`, sin archivar.
 - Si hay límites de acceso (PIN, chats que no abren), anotarlos en `limites_acceso` al cerrar. No afirmar que se revisó lo que no se abrió.

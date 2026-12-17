@@ -80,3 +80,9 @@ begin
     from (select * from ventas_equipo where created_at > now() - make_interval(days => greatest(p_dias, 1)) order by created_at desc limit 60) v
     left join agente_tareas t on t.id = v.tarea_id), '[]'::jsonb);
 end $function$;
+
+update public.conocimiento_agentes
+   set contenido = replace(contenido,
+         '3. Nunca confirmar un pago: vale solo cuando Emir ve el abono en la cuenta del banco (la foto, el PDF o el correo del comprobante no bastan, se falsifican). La pieza no se entrega ni se despacha antes.',
+         '3. Nunca confirmar un pago sin comprobante revisado por Emir.')
+ where clave = 'reglas_de_oro';

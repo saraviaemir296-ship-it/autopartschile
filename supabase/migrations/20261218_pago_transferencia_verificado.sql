@@ -95,3 +95,17 @@ begin
     from (select * from ventas_equipo where created_at > now() - make_interval(days => greatest(p_dias, 1)) order by created_at desc limit 60) v
     left join agente_tareas t on t.id = v.tarea_id), '[]'::jsonb);
 end $function$;
+
+-- Permisos iguales a los de producción: solo usuarios con sesión (y el servicio).
+revoke execute on function public.venta_equipo_anotar(bigint, text, integer, text, text, text, text) from public, anon;
+revoke execute on function public.ventas_equipo_lista(integer) from public, anon;
+grant execute on function public.venta_equipo_anotar(bigint, text, integer, text, text, text, text) to authenticated, service_role;
+grant execute on function public.ventas_equipo_lista(integer) to authenticated, service_role;
+
+-- 3) Conocimiento de los bots: la regla de oro 3 ya no acepta el comprobante como prueba de pago.
+update public.conocimiento_agentes
+   set contenido = replace(contenido,
+         '3. Nunca confirmar un pago sin comprobante revisado por Emir.',
+         '3. Nunca confirmar un pago: vale solo cuando Emir ve el abono en la cuenta del banco (la foto, el PDF o el correo del comprobante no bastan, se falsifican). La pieza no se entrega ni se despacha antes.')
+ where clave = 'reglas_de_oro'
+   and contenido like '%3. Nunca confirmar un pago sin comprobante revisado por Emir.%';
