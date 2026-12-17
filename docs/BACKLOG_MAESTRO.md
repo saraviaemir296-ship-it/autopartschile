@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-16 18:53 UTC · activas 234 · archivadas 91
+> Actualizado: 2026-12-17 09:36 UTC · activas 235 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -210,6 +210,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Proyecto | Tarea | Estado | Nivel | Siguiente acción | Bloqueo |
 |---|---|---|---|---|---|---|
+| SV-0327 | web | Idea: catálogo por VIN (EPC) para número de parte y compatibilidad | requiere_aprobacion | B | Pedir a Emir el VIN de un auto en desarme y probar si los catálogos lo reconocen. | Decisión de Emir (idea no autorizada) |
 | SV-0221 | seguridad | Quitar 'unsafe-inline' de la CSP al menos en las páginas de pago | probada | A | Tras el merge (B): curl -sI a /checkout y /pago-exitoso para confirmar la cabecera; compra de prueba hasta la pantalla de Webpay y de Mercado Pago sin pagar, mirando la consola. |  |
 | SV-0280 | otro | Servidor local de VectCutAPI sin levantar | requiere_aprobacion | B | Preguntar a Emir si quiere usar VectCutAPI; si no, marcar obsoleta. | Decisión del dueño; código de terceros sin verificar. |
 | SV-0278 | otro | Verificar los MCP de Blender y Playwright en una conversación nueva | requiere_aprobacion | A | Preguntar a Emir si todavía los usa; si no, marcar obsoleta. | Acceso al PC del dueño. |
@@ -243,7 +244,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0095 | web | ESTACIONADO (vuelve con 1.000 visitas/mes): Mi Garaje y prompt maestro fase 3 | bloqueada | A | Retomar cuando el tráfico llegue a 1.000 visitas al mes. |  |
 | SV-0115 | web | Asistente IA en el sitio web | requiere_aprobacion | A | Emir decide; se reevalúa cuando la web pase de 1.000 visitas/mes (mismo criterio que Mi Garaje). |  |
 | SV-0116 | logistica | MCP / integración con Starken, Blue Express, Chilexpress | parcial | B | Pedir credenciales de las APIs de envío o descartar la tarea. |  |
-| SV-0125 | web | Búsqueda por patente en el panel y en el sitio | pendiente | A | Definir de dónde se obtienen los datos de la patente y diseñar la búsqueda. |  |
+| SV-0125 | web | Búsqueda por patente en el panel y en el sitio | requiere_aprobacion | A | Decisión de Emir: (1) cargar patente al ingresar cada auto (sin eso la búsqueda del panel no sirve); (2) búsqueda pública patente→modelo necesita una fuente de datos externa (API pagada), es B. |  |
 | SV-0180 | seguridad | Retirar la función heredada create-mp-preference y páginas huérfanas | parcial | A | Solo falta (B) quitar MP_ACCESS_TOKEN de Netlify si ya no se usa, y desplegar junto con el PR #4. | Desplegar requiere aprobación. |
 | SV-0194 | web | Caché y archivos estáticos: cart.js sin versión, favicon pesado, CSS bloqueante | parcial | A | Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir. |  |
 | SV-0211 | savi | Manual de marca, sistema SAVI y roadmap del ecosistema | pendiente | B | Esperar a que avancen los puntos 1 a 9 del plan. | Autorización de Emir; la competencia requiere red permitida. |
@@ -251,7 +252,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0217 | web | Vehículo completo listado entre los repuestos | probada | A | Decisión de Emir (B): en el checkout un vehículo completo todavía puede comprarse con despacho gratis RM; ¿solo retiro o solo por WhatsApp? |  |
 | SV-0218 | inventario | Nombres y títulos SEO repetidos sin diferenciador | pendiente | B | Listar los duplicados y proponer diferenciadores a bodega. | Decisión de bodega. |
 | SV-0219 | seo | Open Graph en páginas clave y H1 de portada más corto | parcial | A | Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada. |  |
-| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | parcial | A | Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4. |  |
+| SV-0220 | seguridad | Anti-spam en pedidos y formularios públicos | probada | A | B con el PR #4: aplicar 20261216b y desplegar mp-create-preference y webpay-create-transaction; luego probar RPC real con la clave de servicio (debe devolver null, no error). Pendiente de diseño: tope por IP y normalizar +etiqueta (hoy se elude cambiando el correo; lo de fondo es el captcha SV-0320) y HMAC con secreto en vez de md5. |  |
 | SV-0222 | web | Revisar la política de privacidad cuando se acerque la nueva ley | requiere_seguimiento | A | Agendar la revisión. |  |
 | SV-0239 | web | Página de pago exitoso habla de 'tú' en vez de 'usted' | pendiente | B | Preparar el cambio de texto y pedir aprobación. |  |
 | SV-0242 | marketing | Montar SAVI y sonido nuevo en videos 5, 6 y 7 largo | requiere_aprobacion | B | Descartar salvo que el dueño lo pida (el plan posterior reduce SAVI). |  |

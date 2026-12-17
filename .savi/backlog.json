@@ -6233,7 +6233,28 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "ventas",
+      "titulo": "Idea: catálogo por VIN (EPC) para número de parte y compatibilidad",
+      "descripcion": "Idea de Emir (17-dic, idea_no_autorizada). Usar un catálogo electrónico por VIN (Partsouq, 7zap, Amayama, Megazip; TecDoc es pagado) para: 1) sacar el N° de parte original de las piezas de cada auto en desarme sin inventarlo; 2) confirmar compatibilidad pidiendo el VIN al cliente; 3) cotizar más rápido. Riesgos: los Suzuki indios (VIN MA3) pueden no decodificar bien; extraer datos en forma automática suele violar las condiciones de uso, así que la integración requiere una API pagada (decisión de Emir). Primer paso sin costo: probar a mano con el VIN de un auto en desarme.",
+      "origen": "idea de Emir en chat 2026-12-17",
+      "prioridad": "P3",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "criterio_aceptacion": "Emir decide si se usa a mano en el local, en la web para clientes, o con API pagada; prueba con al menos un VIN real de un auto en desarme",
+      "siguiente_accion": "Pedir a Emir el VIN de un auto en desarme y probar si los catálogos lo reconocen.",
+      "bloqueos": "Decisión de Emir (idea no autorizada)",
+      "id": "SV-0327",
+      "actualizado": "2026-12-17T09:36:31.165Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T09:19:38.734Z"
+  "actualizado": "2026-12-17T09:36:31.166Z"
 }
