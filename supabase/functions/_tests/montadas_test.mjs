@@ -180,5 +180,50 @@ await caso("SKU de más de 64 caracteres: 400 sin consultar productos", async (p
   exigir(r.status === 400 && /sku/i.test(j.error) && !reg.tablas.includes("products"), "respuesta " + r.status + " " + JSON.stringify(j));
 });
 
+// SV-0220: productos internos "QA-" bloqueados en Mercado Pago salvo MP_PERMITIR_QA=1 (solo MP:
+// Webpay ya los bloquea en producción por entorno, y aquí corre como "integration").
+async function casoMP(nombre, fn) {
+  const [fname, handler] = FUNCIONES.find(([n]) => n === "mp-create-preference");
+  reg = { tablas: [], reserva: 0, tbk: 0, fetch: 0 };
+  try {
+    await fn(async (body) => {
+      const r = await handler(new Request("http://x/" + fname, { method: "POST", headers: { "content-type": "application/json", origin: "https://desarmaduriasaravia.cl" }, body: JSON.stringify(body) }));
+      return { r, j: await r.json() };
+    });
+    ok++; console.log("  ✓ [" + fname + "] " + nombre);
+  } catch (e) { fallos++; console.log("  ✗ [" + fname + "] " + nombre + " → " + e.message); }
+}
+const piezaQA = [{ id: 2, sku: "QA-WEBPAY-001", name: "Producto QA", price_sale: 1000, stock: 9, is_active: true, part_status: "desmontada" }];
+for (const skuQA of ["QA-WEBPAY-001", "qa-webpay-001", " QA-WEBPAY-001 ", "TBK-PRUEBA-01", "tbk-prueba-01"]) {
+  await casoMP(`SKU de prueba ${JSON.stringify(skuQA)} sin MP_PERMITIR_QA: 400 sin consultar productos ni reservar`, async (pedir) => {
+    env = { ...BASE_ENV }; productos = piezaQA;
+    const { r, j } = await pedir({ ...cuerpo, items: [{ sku: skuQA, quantity: 1 }] });
+    exigir(r.status === 400 && /no disponible/i.test(j.error), "respuesta " + r.status + " " + JSON.stringify(j));
+    exigir(!reg.tablas.includes("products") && reg.reserva === 0 && reg.fetch === 0, "avanzó: " + JSON.stringify(reg));
+  });
+}
+await casoMP("SKU de prueba mezclado con una pieza real: se rechaza todo el carrito", async (pedir) => {
+  env = { ...BASE_ENV }; productos = [...pieza("desmontada"), ...piezaQA];
+  const { r } = await pedir({ ...cuerpo, items: [{ sku: "TEST-1", quantity: 1 }, { sku: "QA-WEBPAY-001", quantity: 1 }] });
+  exigir(r.status === 400 && reg.reserva === 0, "status " + r.status + " " + JSON.stringify(reg));
+});
+for (const valor of ["true", "si", "0", ""]) {
+  await casoMP(`MP_PERMITIR_QA=${JSON.stringify(valor)} no abre el bloqueo`, async (pedir) => {
+    env = { ...BASE_ENV, MP_PERMITIR_QA: valor }; productos = piezaQA;
+    const { r } = await pedir({ ...cuerpo, items: [{ sku: "QA-WEBPAY-001", quantity: 1 }] });
+    exigir(r.status === 400 && !reg.tablas.includes("products"), "status " + r.status);
+  });
+}
+await casoMP("MP_PERMITIR_QA=1 (proyecto de pruebas): el SKU QA llega hasta la reserva", async (pedir) => {
+  env = { ...BASE_ENV, MP_PERMITIR_QA: "1" }; productos = piezaQA;
+  await pedir({ ...cuerpo, items: [{ sku: "QA-WEBPAY-001", quantity: 1 }] });
+  exigir(reg.tablas.includes("products") && reg.reserva === 1, "no llegó a la reserva: " + JSON.stringify(reg));
+});
+await casoMP("Un SKU normal que contiene QA pero no empieza así (AQUA-1) no se bloquea", async (pedir) => {
+  env = { ...BASE_ENV }; productos = [{ ...pieza("desmontada")[0], sku: "AQUA-1" }];
+  await pedir({ ...cuerpo, items: [{ sku: "AQUA-1", quantity: 1 }] });
+  exigir(reg.tablas.includes("products") && reg.reserva === 1, "se bloqueó: " + JSON.stringify(reg));
+});
+
 console.log(`\n${ok} pruebas OK, ${fallos} fallidas`);
 process.exit(fallos ? 1 : 0);

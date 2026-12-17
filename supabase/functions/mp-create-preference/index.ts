@@ -114,6 +114,20 @@ function mpDeshabilitado(valor: string | undefined = Deno.env.get("MP_ENABLED"))
   return String(valor ?? "").trim().toLowerCase() === "false";
 }
 
+// SV-0220: los productos internos de prueba (SKU "QA-..." o "TBK-PRUEBA...", los mismos que
+// excluye v_ventas_sin_pruebas) no se pueden comprar por Mercado Pago.
+// Webpay los bloquea en producción mirando el entorno; esta función no sabe en qué entorno corre,
+// así que el bloqueo es siempre, salvo que el secreto MP_PERMITIR_QA=1 lo abra a propósito
+// (solo en un proyecto de pruebas). Se revisa antes de consultar la base.
+const PREFIJOS_PRUEBA = ["QA-", "TBK-PRUEBA"];
+function esSkuDePrueba(sku: string): boolean {
+  const s = sku.toUpperCase();
+  return PREFIJOS_PRUEBA.some((p) => s.startsWith(p));
+}
+function qaPermitido(valor: string | undefined = Deno.env.get("MP_PERMITIR_QA")): boolean {
+  return String(valor ?? "").trim() === "1";
+}
+
 Deno.serve(withAllowedOrigin(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -147,6 +161,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     for (const it of items) {
       const sku = String(it?.sku ?? "").trim();
       if (!sku || sku.length > 64) return json({ error: "item sin sku" }, 400);
+      if (esSkuDePrueba(sku) && !qaPermitido()) return json({ error: `Producto no disponible: ${sku}` }, 400);
       const q = Math.max(1, Math.floor(Number(it.quantity) || 1));
       qtyBySku.set(sku, (qtyBySku.get(sku) ?? 0) + q);
     }

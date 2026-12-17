@@ -11,7 +11,8 @@ export const MSG_LIMITE =
 
 export async function revisarLimitePedido(supabase: SupabaseClient, email: string): Promise<{ ok: boolean; motivo?: string }> {
   try {
-    const { data, error } = await supabase.rpc("limite_pedido", { p_email: email });
+    // Mismo correo, mismo contador en Webpay y Mercado Pago: se normaliza aquí y no en cada función.
+    const { data, error } = await supabase.rpc("limite_pedido", { p_email: String(email ?? "").trim().toLowerCase() });
     if (error) {
       const ausente = error.code === "42883" || error.code === "PGRST202" || /could not find the function/i.test(error.message ?? "");
       if (ausente) console.warn("limite_pedido: función ausente (migración no aplicada); se sigue sin tope");
