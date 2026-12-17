@@ -6014,13 +6014,15 @@
       "estado": "requiere_aprobacion",
       "nivel": "B",
       "criterio_aceptacion": "Emir aprueba; despiece_tareas devuelve conteos por auto; 0 productos teóricos activos.",
-      "siguiente_accion": "Emir aprueba primero SV-0319 (permisos) y después migración + fichas.",
+      "siguiente_accion": "Reintentar apply_migration cuando Emir esté en la app para aceptar el aviso; luego fichas (commit), listado de productos sin precio, aplicar_despiece por auto, precios aprobados solo donde price_sale está vacío.",
       "dependencias": [
         "SV-0315",
         "SV-0319"
       ],
-      "actualizado": "2026-12-16T12:47:31.717Z",
-      "evidencia": [],
+      "actualizado": "2026-12-17T13:55:53.105Z",
+      "evidencia": [
+        "2026-12-17 2026-12-17 Emir aprobó ('aprobado aplique el despiece y los precios de los autos'). Antes de aplicar: producción tiene 429 piezas PUBLICADAS con origen=despiece (octubre) sin clave existencia; el candado original habría rechazado cualquier update de su metadata. Corregido: la 3.ª regla solo aplica a INSERT o a filas que ya tenían la clave. Prueba R13 (4 casos) falla sin la corrección; despiece local 53 OK + 3 rollback. Prerrequisitos de producción verificados (catálogo 183, funciones y columnas). apply_migration: el servidor pidió confirmación en la app y nadie respondió (timeout 230 s): NO aplicada (catálogo sigue 183, sin candado)."
+      ],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
@@ -6278,5 +6280,5 @@
       "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T13:13:15.109Z"
+  "actualizado": "2026-12-17T13:55:53.105Z"
 }

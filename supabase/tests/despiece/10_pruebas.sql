@@ -162,6 +162,32 @@ do $$ declare pid bigint := (select id from products where vehiculo_id = 49 and 
   perform pg_temp.ok((select stock from products where id = pid) = 0, 'no comercializable: vuelve a stock 0');
 end $$;
 
+-- R13 (17-12): en producción hay ~429 piezas PUBLICADAS que vienen del despiece antiguo (origen=despiece, sin clave
+-- "existencia"). El candado no puede romperlas: hay que poder actualizar su metadata y publicar/ocultar las antiguas.
+-- Lo nuevo sigue bloqueado: insertar una pieza del despiece activa sin existencia verificada.
+alter table products disable trigger products_candado_existencia;   -- la pieza antigua existía antes del candado
+insert into products (sku, name, vehiculo_id, is_active, stock, metadata)
+  values ('LEG-001', 'Pieza antigua del despiece publicada', 49, true, 1, '{"origen":"despiece"}');
+alter table products enable trigger products_candado_existencia;
+do $$ declare pid bigint := (select id from products where sku = 'LEG-001'); begin
+  update products set metadata = metadata || '{"ml_status":"active"}' where id = pid;
+  perform pg_temp.ok((select metadata->>'ml_status' from products where id = pid) = 'active', 'pieza antigua del despiece publicada: se puede actualizar su metadata');
+  update products set is_active = false where id = pid;
+  update products set is_active = true where id = pid;
+  perform pg_temp.ok((select is_active from products where id = pid), 'pieza antigua del despiece: se puede ocultar y volver a publicar');
+  begin
+    insert into products (sku, name, vehiculo_id, is_active, stock, metadata) values ('NEW-001', 'Nueva sin verificar', 49, true, 1, '{"origen":"despiece"}');
+    raise exception 'FALLA: se insertó publicada una pieza nueva del despiece sin existencia verificada';
+  exception when raise_exception then if sqlerrm like 'FALLA%' then raise; end if; end;
+  perform pg_temp.ok(true, 'pieza nueva del despiece sin existencia verificada no nace publicada');
+  begin
+    update products set metadata = metadata || '{"existencia":"confirmada"}' where id = pid;
+    update products set metadata = metadata - 'existencia' where id = pid;
+    raise exception 'FALLA: una pieza ya en el sistema de existencia quedó publicada sin estado al borrar la clave';
+  exception when raise_exception then if sqlerrm like 'FALLA%' then raise; end if; end;
+  perform pg_temp.ok(true, 'pieza con existencia confirmada no queda publicada si le borran la clave');
+end $$;
+
 -- R10: una pieza reservada (con abono) no cambia de estado comercial al marcarla dañada.
 update products set part_status = 'reservada', is_active = true where sku = 'P208PT-007';
 select pieza_existencia((select id from products where sku = 'P208PT-007'), 'danada', 'prueba');

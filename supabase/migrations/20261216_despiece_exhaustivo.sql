@@ -529,7 +529,10 @@ begin
       raise exception 'La pieza % (%) estaba "%": primero confirme su existencia en el auto', new.sku, new.name, ex_old;
     end if;
     -- Una pieza creada por el despiece nunca se publica sin estado de existencia verificado.
-    if coalesce(new.metadata->>'origen', '') = 'despiece' and not (ex_new = any(ok)) then
+    -- Solo para las que entran al sistema de existencia (nuevas, o que ya tenían la clave): las ~429 piezas antiguas
+    -- del despiece de octubre, publicadas y sin la clave, siguen funcionando como antes (17-12, prueba R13).
+    if coalesce(new.metadata->>'origen', '') = 'despiece' and not (ex_new = any(ok))
+       and (tg_op = 'INSERT' or coalesce(old.metadata, '{}'::jsonb) ? 'existencia') then
       raise exception 'La pieza % (%) viene del despiece y no tiene existencia verificada', new.sku, new.name;
     end if;
   end if;

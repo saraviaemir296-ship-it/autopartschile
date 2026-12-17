@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-17 13:13 UTC · activas 236 · archivadas 91
+> Actualizado: 2026-12-17 13:55 UTC · activas 236 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -36,7 +36,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0300 | inventario | Emparejador caja→inventario: no proponer piezas que contradicen con/sin (VVT, turbo) | probada | A | Aplicar en producción con aprobación de Emir (SV-0301) |  |
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
-| SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Emir aprueba primero SV-0319 (permisos) y después migración + fichas. |  |
+| SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Reintentar apply_migration cuando Emir esté en la app para aceptar el aviso; luego fichas (commit), listado de productos sin precio, aplicar_despiece por auto, precios aprobados solo donde price_sale está vacío. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
 
 ## P1
