@@ -44,7 +44,7 @@ img.thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;vertical-ali
 <a href="/vehiculos-en-desarme.html" target="_blank">Ver página pública ↗</a>
 </div>
 <div class="toolbar">
-<input type="text" id="q" placeholder="Buscar por marca, modelo o código...">
+<input type="text" id="q" placeholder="Buscar por marca, modelo, código, patente o VIN...">
 </div>
 <table>
 <thead><tr><th></th><th>Marca / Modelo</th><th>Motor</th><th>Años</th><th>Color</th><th>Código</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -130,10 +130,14 @@ async function load() {
 document.getElementById('q').addEventListener('input', function(){
   var q = this.value.trim().toLowerCase();
   if (!q) { render(all); return; }
+  // Patente y VIN se comparan sin guiones, puntos ni espacios: "AB-CD-12" encuentra "abcd12".
+  var qn = q.replace(/[^a-z0-9]/g, '');
+  var norm = function(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9]/g, ''); };
   render(all.filter(function(v){
     return (v.marca||'').toLowerCase().indexOf(q) !== -1 ||
            (v.modelo||'').toLowerCase().indexOf(q) !== -1 ||
-           (v.codigo||'').toLowerCase().indexOf(q) !== -1;
+           (v.codigo||'').toLowerCase().indexOf(q) !== -1 ||
+           (qn.length >= 4 && (norm(v.patente).indexOf(qn) !== -1 || norm(v.vin).indexOf(qn) !== -1));
   }));
 });
 
