@@ -251,7 +251,7 @@ ${tablaVersiones}
 ${lista.length ? `<h2>Repuestos Suzuki ${esc(nombreCorto)} disponibles</h2>\n<div class="md-grid">${lista.slice(0, 120).map(card).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se consultan por WhatsApp: envíenos foto del padrón y del número de parte de su pieza y la pieza.</p>`}
 ${listaFichas}
 ${(() => { const ts = PIEZAS.map((t) => ({ t, n: ps.filter((p) => esPieza(t, p)).length })).filter((x) => x.n); return ts.length ? `<h2>Suzuki ${esc(nombreCorto)} por tipo de pieza</h2><div class="md-models">${ts.map(({ t, n }) => `<a href="/suzuki/${t.slug}/${m.slug}">${esc(t.plural)} Suzuki ${esc(nombreCorto)}<span>${n} publicado${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''; })()}
-${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntanos por WhatsApp.</p>` : ''}
+${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntenos por WhatsApp.</p>` : ''}
 <div class="md-faq" style="margin-top:2rem"><h2>Preguntas frecuentes sobre repuestos Suzuki ${esc(nombreCorto)}</h2>
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <p style="margin-top:1.5rem"><a class="btn-primary" href="/suzuki">Ver otros modelos Suzuki</a></p>

@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-17 09:36 UTC · activas 235 · archivadas 91
+> Actualizado: 2026-12-17 13:13 UTC · activas 236 · archivadas 91
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -128,6 +128,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0297 | marketing | Anuncio Meta para la culata sin VVT #442 | requiere_aprobacion | B | Esperar que Emir apruebe el presupuesto; luego crear la campaña en pausa y mostrarle la vista previa | Gasto de dinero: requiere aprobación de presupuesto |
 | SV-0298 | finanzas | Estimar el valor en repuestos del Kia Morning 2017 1.2 (lote 12) | requiere_aprobacion | A | Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12 | Falta el estado del auto: motor, caja, zona del choque y airbags |
 | SV-0320 | seguridad | Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios | requiere_aprobacion | B | Emir decide si crea la cuenta gratuita de Cloudflare Turnstile. |  |
+| SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 
 ## P2
 
@@ -180,7 +181,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0181 | meta_ads | Píxel de Meta apagado | bloqueada | B | Pedir a Emir el ID del píxel y pegarlo en la rama. | Emir crea el píxel. |
 | SV-0183 | web | Buscador y catálogo: coincidencias parciales, cilindrada y orden | probada | A | Sale a producción con el merge del PR #4. | Desplegar requiere aprobación. |
 | SV-0184 | web | La portada nombra marcas sin piezas y los enlaces de marca no filtran | probada | A | Sale a producción con el merge del PR #4. |  |
-| SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | probada | A | Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación. | Escribir en la base requiere aprobación. |
+| SV-0185 | web | Quitar el 'tú' que queda en buscador, portada, carrito, pagos y descripciones | probada | A | Sale con el merge del PR #4 (B) + redeploy de meli-publish (B). Las publicaciones de ML ya activas conservan el texto antiguo hasta re-sincronizar descripciones (B). | Escribir en la base requiere aprobación. |
 | SV-0186 | seo | URLs .html duplicadas: la redirección /*.html no funciona | pendiente_despliegue | B | Desplegar con aprobación de Emir y repetir los curl en producción. | Desplegar a producción requiere aprobación de Emir. |
 | SV-0187 | seo | Páginas indexables sin contenido: /vehiculo sin slug y producto.html | pendiente_despliegue | B | Desplegar con aprobación y verificar en producción. | Desplegar requiere aprobación de Emir. |
 | SV-0188 | seo | JSON-LD de fichas: tarifa de envío y política de devolución mecánica | pendiente | B | Preguntar a Emir la política y preparar el cambio. | Decisión de Emir sobre devolución. |

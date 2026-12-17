@@ -191,7 +191,7 @@ ${tablaVeh}
 ${tablaVers}
 ${tipos.length ? `<h2>${esc(sujeto)} por tipo de pieza</h2><div class="md-models">${tipos.map(({ t, n }) => `<a href="/repuestos/${marcaSlug}/${modSlug}/${t.slug}">${esc(t.plural)} ${esc(sujeto)}<span>${n} ${t.fem ? 'publicada' : 'publicado'}${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''}
 ${lista.length ? `<h2>Repuestos ${esc(sujeto)} disponibles</h2><div class="md-grid">${lista.slice(0, 120).map(tarjeta).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se consultan por WhatsApp: envíenos foto del padrón y del número de parte de su pieza y la pieza.</p>`}
-${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntanos por WhatsApp.</p>` : ''}
+${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntenos por WhatsApp.</p>` : ''}
 ${faqHtml(faq)}
 <p style="margin-top:1.5rem">${otros.length ? `<a class="btn-primary" href="/repuestos/${marcaSlug}">Otros modelos ${esc(marca)}</a> ` : ''}<a class="btn-primary" href="/repuestos">Todas las marcas</a></p>
 <p class="md-upd">Página actualizada automáticamente desde nuestro inventario: ${hoy()}.</p>`;

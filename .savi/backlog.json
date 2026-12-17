@@ -2968,11 +2968,12 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 grep: js/apc-store.js:237,564,635,637,653; index.html:212; cart.js:192,210; catalogo.html:99; SELECT aprox. 653 descripciones con tuteo",
-        "2026-12-15 commit 0a28774: 71 páginas + JS público + ficha del servidor en usted; guardián regla 6 (0 'tú' inequívoco, 347 archivos OK); JSON-LD válido; build OK; Playwright 9 páginas sin errores JS, carrito 'Su carrito'. Base (997 descripciones activas) separada en tarea B."
+        "2026-12-15 commit 0a28774: 71 páginas + JS público + ficha del servidor en usted; guardián regla 6 (0 'tú' inequívoco, 347 archivos OK); JSON-LD válido; build OK; Playwright 9 páginas sin errores JS, carrito 'Su carrito'. Base (997 descripciones activas) separada en tarea B.",
+        "2026-12-17 2026-12-17 Quedaba 'tú' en la descripción que meli-publish manda a ML ('compara… tu pieza… pregúntanos… no publiques tu patente') y en marca.js/modelo.js ('pregúntanos por WhatsApp'). Corregido a usted. Guardián regla 6 ahora revisa netlify/functions y meli-publish (excepción por línea 'guardian: tuteo-ok'); mutación revirtiendo el texto la hace fallar. Guardián OK 384 archivos; meli_publish_compat 23/23; montadas 38/38; fetch-all 9/9."
       ],
       "criterio_aceptacion": "0 textos en tú en el embudo y la base normalizada con script revisado.",
-      "actualizado": "2026-12-15T19:46:18.465Z",
-      "siguiente_accion": "Sale a producción con el merge del PR #4; la parte de la base queda en la tarea de aprobación.",
+      "actualizado": "2026-12-17T13:13:15.108Z",
+      "siguiente_accion": "Sale con el merge del PR #4 (B) + redeploy de meli-publish (B). Las publicaciones de ML ya activas conservan el texto antiguo hasta re-sincronizar descripciones (B).",
       "bloqueos": "Escribir en la base requiere aprobación.",
       "resultado": "",
       "verificado": true,
@@ -6277,5 +6278,5 @@
       "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T09:42:37.735Z"
+  "actualizado": "2026-12-17T13:13:15.109Z"
 }

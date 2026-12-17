@@ -47,11 +47,16 @@ for (const f of files) {
 
 // 6) Trato de usted (SV-0185): el texto que ve el cliente no tutea. Se revisan las páginas de la raíz y el JS público
 //    (sin comentarios, URLs ni href/src). Solo marcas inequívocas de "tú"; los imperativos se revisan a mano.
+//    También las páginas que arma el servidor (netlify/functions) y la descripción que va a Mercado Libre (17-dic:
+//    "pregúntanos" se había colado ahí). Una línea con el comentario "guardian: tuteo-ok" queda fuera (p. ej. el
+//    mensaje de WhatsApp que escribe el propio cliente).
 {
   const TU = /(?<![\wáéíóúñ/-])(tu|tus|tú|te|ti|contigo|tienes|puedes|quieres|necesitas|buscas|escríbenos|envíanos|mándanos|llámanos|déjanos|contáctanos|cuéntanos|pídenos|pregúntanos|tuyo|tuya|tuyos|tuyas)(?![\wáéíóúñ/-])/i;
-  const publicos = files.filter((f) => /^[^\/]+\.html$/.test(f) || /^js\/apc-[\w-]+\.js$/.test(f) || f === 'cart.js' || f === 'checkout.js');
+  const publicos = files.filter((f) => /^[^\/]+\.html$/.test(f) || /^js\/apc-[\w-]+\.js$/.test(f) || f === 'cart.js' || f === 'checkout.js'
+    || (/^netlify\/functions\/.+\.js$/.test(f) && !/\.test\.js$/.test(f)) || f === 'supabase/functions/meli-publish/index.ts');
   for (const f of publicos) {
     let t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    t = t.split('\n').map((l) => (/guardian:\s*tuteo-ok/.test(l) ? '' : l)).join('\n');
     t = t.replace(/<meta\s+name="keywords"[^>]*>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
       .replace(/\b(href|src|srcset|action|data-[\w-]+)\s*=\s*("[^"]*"|'[^']*')/gi, ' ')
       .replace(/https?:\/\/[^\s"'<>)]+/g, ' ')

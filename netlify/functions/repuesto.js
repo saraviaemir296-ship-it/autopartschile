@@ -27,11 +27,11 @@ const jsStr = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
 
 // Las descripciones de la base se escribieron en "tú" y algunas eléctricas dicen "sin garantía posventa".
 // Se normalizan al mostrarlas (no se toca la base): trato de "usted" y, en piezas eléctricas, sin esa frase.
-const USTED = [[/\bConfirma con\b/g, 'Confirme con'], [/\bconfirma con\b/g, 'confirme con'], [/\bVerifica con\b/g, 'Verifique con'], [/\bverifica con\b/g, 'verifique con'],
+const USTED = [[/\bConfirma con\b/g, 'Confirme con'], [/\bconfirma con\b/g, 'confirme con'], [/\bVerifica con\b/g, 'Verifique con'], [/\bverifica con\b/g, 'verifique con'], // guardian: tuteo-ok (tabla que convierte "tú" a "usted")
   [/\bEscríbenos\b/g, 'Escríbanos'], [/\bescríbenos\b/g, 'escríbanos'], [/\bMándanos\b/g, 'Mándenos'], [/\bmándanos\b/g, 'mándenos'], [/\bEnvíanos\b/g, 'Envíenos'], [/\benvíanos\b/g, 'envíenos'],
   [/\bPregúntanos\b/g, 'Pregúntenos'], [/\bpregúntanos\b/g, 'pregúntenos'], [/\bTe (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'Le $1'], [/\bte (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'le $1'],
   [/\bantes de que compres\b/g, 'antes de que compre'], [/\bsi compras\b/g, 'si compra'], [/\bTu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'Su $1'], [/\btu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'su $1'],
-  [/\bConfirma tu\b/g, 'Confirme su'], [/\bconfirma tu\b/g, 'confirme su'], [/\bTu (año|tablero|motor|modelo|versión|número)\b/g, 'Su $1'], [/\btu (año|tablero|motor|modelo|versión|número)\b/g, 'su $1']];
+  [/\bConfirma tu\b/g, 'Confirme su'], [/\bconfirma tu\b/g, 'confirme su'], [/\bTu (año|tablero|motor|modelo|versión|número)\b/g, 'Su $1'], [/\btu (año|tablero|motor|modelo|versión|número)\b/g, 'su $1']]; // guardian: tuteo-ok
 function textoCliente(t, elec) {
   let s = String(t || '');
   for (const [re, rep] of USTED) s = s.replace(re, rep);
@@ -239,7 +239,7 @@ exports.handler = async (event) => {
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   }];
 
-  const waText = encodeURIComponent('Hola, quiero este repuesto: ' + h1 + ' (' + p.sku + ') a ' + clp(price) + '. Te mando foto del padrón y de mi pieza con el número de parte. ¿Me sirve y cuánto sale el envío a mi comuna?');
+  const waText = encodeURIComponent('Hola, quiero este repuesto: ' + h1 + ' (' + p.sku + ') a ' + clp(price) + '. Te mando foto del padrón y de mi pieza con el número de parte. ¿Me sirve y cuánto sale el envío a mi comuna?'); // guardian: tuteo-ok (mensaje que escribe el cliente)
   const facts = [
     ['Precio', clp(price)],
     ['Estado', sold ? 'Vendido / no disponible' : enVeh ? 'En el vehículo (se desmonta al confirmar su compra)' : 'Desmontado y listo para despacho'],
