@@ -6254,7 +6254,28 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "marketing",
+      "titulo": "Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas",
+      "descripcion": "17-dic: 13 productos con publicaciones aprobadas (Marketplace, grupos, perfil de Google) dicen 'Garantía de funcionamiento de 7 días' siendo eléctricos o dudosos (airbag, tablero, compresores A/C, espejos eléctricos, actuadores, asientos con airbag o eléctricos, depósito con bomba, parachoques con sensores, tapa maleta con focos). La regla dice que una pieza eléctrica nunca lleva 'garantía'. Estas publicaciones aparecen en /admin/hoy para copiar y publicar. Precios de los textos: los 352 coinciden con products.price_sale.",
+      "origen": "revisión de la cola de publicaciones 2026-12-17",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "criterio_aceptacion": "Ninguna publicación aprobada de pieza eléctrica contiene 'garant'; consulta de verificación en 0",
+      "siguiente_accion": "Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas.",
+      "bloqueos": "Texto comercial: decisión de Emir",
+      "id": "SV-0328",
+      "actualizado": "2026-12-17T09:42:37.735Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T09:36:31.166Z"
+  "actualizado": "2026-12-17T09:42:37.735Z"
 }
