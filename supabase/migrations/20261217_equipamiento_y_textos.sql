@@ -52,6 +52,9 @@ begin
   returning id into tid;
   return jsonb_build_object('tarea', tid);
 end $$;
+-- Solo la llama el trigger trg_redes_vehiculo (security definer): nadie de afuera la ejecuta.
+revoke execute on function public.redes_post_desarme(bigint) from public, anon, authenticated;
+grant execute on function public.redes_post_desarme(bigint) to service_role;
 
 create or replace function public._warranty_default()
 returns trigger language plpgsql set search_path = public as $$
