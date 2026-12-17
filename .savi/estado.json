@@ -144,30 +144,6 @@
   },
   "checkpoints": [
     {
-      "cuando": "2026-12-16T19:45:49.699Z",
-      "evento": "precompact:auto",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "c593ca1",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4."
-    },
-    {
-      "cuando": "2026-12-16T19:47:16.163Z",
-      "evento": "inicio:compact",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "c593ca1",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4."
-    },
-    {
       "cuando": "2026-12-16T20:06:00.509Z",
       "evento": "fin:other",
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -318,13 +294,40 @@
       ],
       "tarea": "SV-0019",
       "nota": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4."
+    },
+    {
+      "cuando": "2026-12-17T01:42:08.773Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "4e61765",
+      "modificados": [
+        "supabase/migrations/20261216b_limite_pedidos_web.sql",
+        "supabase/tests/limite_pedidos/run.sh"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4."
+    },
+    {
+      "cuando": "2026-12-17T01:43:34.828Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "4e61765",
+      "modificados": [
+        ".savi/estado.json",
+        "supabase/migrations/20261216b_limite_pedidos_web.sql",
+        "supabase/tests/limite_pedidos/run.sh"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4."
     }
   ],
   "siguiente_accion": {
     "tarea": "SV-0220",
-    "texto": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4.",
-    "cuando": "2026-12-16T18:53:34.303Z",
+    "texto": "B con el PR #4: aplicar 20261216b y desplegar mp-create-preference y webpay-create-transaction; luego probar RPC real con la clave de servicio (debe devolver null, no error). Pendiente de diseño: tope por IP y normalizar +etiqueta (hoy se elude cambiando el correo; lo de fondo es el captcha SV-0320) y HMAC con secreto en vez de md5.",
+    "cuando": "2026-12-17T09:19:39.118Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-17T01:39:48.850Z"
+  "actualizado": "2026-12-17T09:19:39.118Z"
 }

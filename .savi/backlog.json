@@ -1503,15 +1503,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 No hay búsqueda por patente en el panel ni en el sitio. Existen el buscador por auto (c3fe551, solo en una rama) y las casillas de patente en el ingreso (bdc6a90)."
+        "2026-12-10 No hay búsqueda por patente en el panel ni en el sitio. Existen el buscador por auto (c3fe551, solo en una rama) y las casillas de patente en el ingreso (bdc6a90).",
+        "2026-12-17 599586c panel /admin/vehiculos.html busca por patente/VIN (prueba Chromium 8/8). Solo 1 de 38 vehículos tiene patente cargada (consulta 17-12)."
       ],
       "criterio_aceptacion": "Tarea #102 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Definir de dónde se obtienen los datos de la patente y diseñar la búsqueda.",
+      "actualizado": "2026-12-17T03:02:22.925Z",
+      "siguiente_accion": "Decisión de Emir: (1) cargar patente al ingresar cada auto (sin eso la búsqueda del panel no sirve); (2) búsqueda pública patente→modelo necesita una fuente de datos externa (API pagada), es B.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -3899,18 +3900,19 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "parcial",
+      "estado": "probada",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 list_migrations: limite_inserciones_publicas aplicada 2026-12-04 (alcance no revisado)",
         "2026-12-16 Alcance verificado en producción 16-12: el público solo escribe en 5 tablas (cotizaciones, clics, suscripción, tarjeta, búsquedas), todas con tope desde el 4-12; las demás políticas exigen service_role. Hueco real: crear pedido web reserva piezas sin tope. Commit df2b72e: limite_pedido() + 429 en Webpay y MP, falla abierta. Pruebas SQL 10/10, Webpay 27/27 (MOTOR 0 y 1), montadas 16/16, MP 6/6. Revisión independiente en curso.",
         "2026-12-16 Revisión independiente de df2b72e: correcto, pero el techo global de 40 permitía botar el checkout con correos inventados. Quitado y SECURITY INVOKER; SQL 10/10. Quedan de la revisión: (1) revisar y crear no es atómico (una ráfaga paralela pasa); (2) el tope por pedidos no limita ítems ni unidades (MP no limita ítems); (3) 'no autorizado' falla abierto en silencio; (4) deploy por MCP debe incluir _shared/limite_pedidos.ts; (5) mp-create-preference arrastra SV-0170 sin desplegar.",
-        "2026-12-16 16-12 mp-create-preference: el carrito no sumaba líneas repetidas del mismo SKU (dos líneas de 1 pasaban el control de stock 1 cada una), no tenía tope de líneas ni de unidades y aceptaba cantidades decimales. Ahora suma por SKU, entero, máx 99 por SKU, máx 50 líneas, SKU ≤64 (también en Webpay). Pruebas: montadas 26/26 (5 casos nuevos, 2 reforzados tras revisión), MP interruptor 6/6, MP webhook OK, legado Netlify 5/5 (prueba vieja esperaba /producto.html; la función redirige a /producto desde el cambio de SEO), Webpay 27/27 MOTOR 0 y 1, guardián OK. Revisión independiente: aprobado, sin bugs introducidos."
+        "2026-12-16 16-12 mp-create-preference: el carrito no sumaba líneas repetidas del mismo SKU (dos líneas de 1 pasaban el control de stock 1 cada una), no tenía tope de líneas ni de unidades y aceptaba cantidades decimales. Ahora suma por SKU, entero, máx 99 por SKU, máx 50 líneas, SKU ≤64 (también en Webpay). Pruebas: montadas 26/26 (5 casos nuevos, 2 reforzados tras revisión), MP interruptor 6/6, MP webhook OK, legado Netlify 5/5 (prueba vieja esperaba /producto.html; la función redirige a /producto desde el cambio de SEO), Webpay 27/27 MOTOR 0 y 1, guardián OK. Revisión independiente: aprobado, sin bugs introducidos.",
+        "2026-12-17 3704f2b · limite_pedidos/run.sh 12/12 (candado determinista, permisos reales) · montadas 38/38 · mp_interruptor 6/6 · mp_webhook OK · webpay 27/27 MOTOR=1/0 · guardian OK · mutaciones detectadas · revisión independiente aplicada (hallazgos 1,3,4,5,6,8,9)"
       ],
       "criterio_aceptacion": "Pedidos y formularios con límite por IP/correo o desafío, probado.",
-      "actualizado": "2026-12-16T18:53:34.294Z",
-      "siguiente_accion": "Pendiente: hacer atómico el conteo (advisory lock); bloquear SKU QA- en MP en producción como en Webpay (MP no detecta entorno). Desplegar MP y Webpay es B, junto con el PR #4.",
+      "actualizado": "2026-12-17T09:19:38.734Z",
+      "siguiente_accion": "B con el PR #4: aplicar 20261216b y desplegar mp-create-preference y webpay-create-transaction; luego probar RPC real con la clave de servicio (debe devolver null, no error). Pendiente de diseño: tope por IP y normalizar +etiqueta (hoy se elude cambiando el correo; lo de fondo es el captcha SV-0320) y HMAC con secreto en vez de md5.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -6233,5 +6235,5 @@
       "fecha_origen": "2026-12-16"
     }
   ],
-  "actualizado": "2026-12-16T18:53:34.294Z"
+  "actualizado": "2026-12-17T09:19:38.734Z"
 }
