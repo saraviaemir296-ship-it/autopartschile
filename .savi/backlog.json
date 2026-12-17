@@ -6271,9 +6271,31 @@
       "nivel": "B",
       "estado": "requiere_aprobacion",
       "criterio_aceptacion": "Migración preparada y probada en Postgres local; tras aprobación, ningún texto nuevo de post o de warranty de pieza eléctrica contiene \"garant\" ni tuteo",
-      "siguiente_accion": "Preparar migración (A) con textos en usted y warranty eléctrica \"Pieza eléctrica: se prueba antes de la entrega y le enviamos video\"; Emir aprueba el texto exacto (es condición comercial).",
+      "siguiente_accion": "Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión).",
       "id": "SV-0329",
-      "actualizado": "2026-12-17T14:19:45.161Z",
+      "actualizado": "2026-12-17T14:57:00.320Z",
+      "evidencia": [
+        "2026-12-17 2026-12-17: migración supabase/migrations/20261217_equipamiento_y_textos.sql + rollback; pruebas locales despiece/run.sh 62 OK (E1-E8 nuevas + rollback verificado). Corrige 799 textos de warranty eléctrica en producción y 2 borradores de post."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "operaciones",
+      "titulo": "Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular",
+      "descripcion": "Cuello de botella tras el despiece del 17-dic: 1.501 piezas teóricas ocultas y solo el administrador podía abrir admin/despiece.html. En la rama: despiece.html acepta empleados (precio y publicar solo admin; la base lo bloquea igual con zz_empleado_guard_products), filtro y contador Por confirmar, recuadro de equipamiento Sí/No que regenera el despiece; hoy.html suma la sección Recorrer autos. Función vehiculo_equipamiento en la migración 20261217 (pendiente de aprobación); mientras tanto el admin guarda directo.",
+      "origen": "pedido de Emir 17-12: resolver cuellos de botella",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "pendiente_despliegue",
+      "criterio_aceptacion": "Un empleado abre /admin/hoy.html → Recorrer → confirma una pieza y marca un equipamiento; contador baja/sube; no puede cambiar precio ni publicar",
+      "siguiente_accion": "Emir aprueba merge del PR #4 y la migración 20261217_equipamiento_y_textos.sql",
+      "id": "SV-0330",
+      "actualizado": "2026-12-17T14:57:00.258Z",
       "evidencia": [],
       "dependencias": [],
       "intentos": 0,
@@ -6281,5 +6303,5 @@
       "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T14:19:45.162Z"
+  "actualizado": "2026-12-17T14:57:00.321Z"
 }

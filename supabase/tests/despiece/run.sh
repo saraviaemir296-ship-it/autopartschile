@@ -20,6 +20,17 @@ n2=$($P -d despiece_test -c "select count(*)||'/'||sum(orden) from part_catalog"
 $P -d despiece_test -c "update part_catalog set activo = true where id = 7" >/dev/null
 $P -d despiece_test -f 10_pruebas.sql 2>&1 | grep -E "OK:|FALLA|ERROR" | sed 's/^.*NOTICE:  //'
 
+# Equipamiento y textos (20261217): se prueba sobre la base con el despiece ya aplicado, antes del rollback.
+MIG2=../../migrations/20261217_equipamiento_y_textos.sql
+$S -d despiece_test -f 20_equipamiento_textos.sql >/dev/null
+$S -d despiece_test -f "$MIG2" >/dev/null
+$S -d despiece_test -f "$MIG2" >/dev/null   # idempotente
+$P -d despiece_test -f 21_equipamiento_pruebas.sql 2>&1 | grep -E "OK:|FALLA|ERROR" | sed 's/^.*NOTICE:  //'
+RB2=../../rollback/20261217_equipamiento_y_textos_rollback.sql
+$S -d despiece_test -f "$RB2" >/dev/null || { echo "FALLA: el rollback de equipamiento no corre"; exit 1; }
+[ "$($P -d despiece_test -c "select count(*) from pg_proc where proname = 'vehiculo_equipamiento'")" = "0" ] && [ "$($P -d despiece_test -c "select warranty from products where sku = 'W-1'")" = "Sin garantía posventa (pieza eléctrica/electrónica). Venía funcionando en el vehículo y se prueba antes de la entrega." ] && echo "OK: el rollback de equipamiento y textos deja todo como estaba" || { echo "FALLA: el rollback de equipamiento dejó restos"; exit 1; }
+$S -d despiece_test -f "$MIG2" >/dev/null
+
 # Rollback: debe dejar funcionando las funciones de antes (antes rompía generar/aplicar).
 RB=../../rollback/20261216_despiece_exhaustivo_rollback.sql
 $S -d despiece_test -f "$RB" >/dev/null || { echo "FALLA: el rollback no corre"; exit 1; }

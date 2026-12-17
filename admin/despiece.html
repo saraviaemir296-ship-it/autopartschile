@@ -50,6 +50,11 @@ button:disabled{opacity:.55;cursor:default;}
 .row .ex button{margin:.3rem .3rem 0 0;padding:.3rem .6rem;border-radius:6px;border:1px solid #bbb;background:#fff;font-size:.75rem;cursor:pointer;}
 .row .ex .exSi{border-color:#1a7f37;color:#1a7f37;font-weight:700;}
 .row .pub input{width:18px;height:18px;}
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.45rem;}
+.eq div{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:#fafafa;border:1px solid #e3e3e3;border-radius:8px;padding:.4rem .55rem;font-size:.85rem;}
+.eq div>span:last-child{white-space:nowrap;flex-shrink:0;}
+.eq button{padding:.35rem .6rem;border-radius:6px;border:1px solid #bbb;background:#fff;font-size:.8rem;cursor:pointer;min-width:38px;}
+.eq button.on{background:#111;color:#fff;border-color:#111;}
 .row.saving{opacity:.6;}
 .row.saved{background:#f0fbf3;}
 .row.err{background:#fdeaea;}
@@ -88,6 +93,7 @@ button:disabled{opacity:.55;cursor:default;}
 <div class="stat"><b id="sPrecio">–</b><span>con precio</span></div>
 <div class="stat"><b id="sFoto">–</b><span>con foto real</span></div>
 <div class="stat"><b id="sPub">–</b><span>publicadas</span></div>
+<div class="stat"><b id="sTeo">–</b><span>por confirmar en el auto</span></div>
 </div>
 </div>
 
@@ -102,6 +108,12 @@ button:disabled{opacity:.55;cursor:default;}
 <div class="preview-list" id="previewList"></div>
 </div>
 
+<div class="card" id="eqCard">
+<h2>Equipamiento del auto</h2>
+<p class="hint" style="margin-top:0">Míralo en el auto y marca Sí o No. Con "Sí" el sistema agrega esas piezas a la lista (ocultas, por confirmar). Si marcaste "Sí" por error, las piezas ya creadas se marcan una por una con "No está / no sirve".</p>
+<div class="eq" id="eqList"></div>
+</div>
+
 <div class="card">
 <h2>2 · Precios, estado y fotos</h2>
 <p class="hint" style="margin-top:0">Toca el cuadro de la foto para sacar una con el celular. El precio con borde punteado es el <b>sugerido</b> (mediana de tus precios anteriores): confírmalo o cámbialo. Se guarda solo al salir del campo.</p>
@@ -109,6 +121,7 @@ button:disabled{opacity:.55;cursor:default;}
 <input type="search" id="q" placeholder="Buscar pieza…">
 <select id="fShow">
 <option value="">Todas</option>
+<option value="teo">Por confirmar en el auto</option>
 <option value="noprice">Sin precio</option>
 <option value="nophoto">Sin foto</option>
 <option value="ready">Listas para publicar (precio, no publicadas)</option>
@@ -128,10 +141,17 @@ button:disabled{opacity:.55;cursor:default;}
 
 <script src="/admin/apc-marca-agua.js?v=20261021"></script>
 <script type="module">
-import { supabase, requireAdmin, money, toast } from '/admin/admin-common.js';
+import { supabase, requireStaff, money, toast } from '/admin/admin-common.js';
 
-const session = await requireAdmin();
-if (!session) throw new Error('no admin');
+// Empleados también entran: recorren el auto, confirman piezas, sacan fotos y anotan el N° de parte.
+// Precio y publicar quedan solo para el administrador (además lo bloquea la base: zz_empleado_guard_products).
+const session = await requireStaff();
+if (!session) throw new Error('no staff');
+const esAdmin = !!session.esAdmin;
+if (!esAdmin) {
+  ['btnPublish', 'btnSug'].forEach(id => document.getElementById(id).hidden = true);
+  document.getElementById('editLink').hidden = true;
+}
 document.getElementById('logoutBtn').onclick = async () => { await supabase.auth.signOut(); location.href = '/admin/login'; };
 
 const vehId = Number(new URLSearchParams(location.search).get('id'));
@@ -170,6 +190,41 @@ async function loadVehicle() {
   document.getElementById('btnApply').disabled = missing;
   document.getElementById('btnPreview').disabled = missing;
   if (missing) document.getElementById('genMsg').textContent = 'Completa código y mecánica en "Datos del auto" antes de generar.';
+  renderEq();
+}
+
+// Equipamiento: claves que usa el catálogo (deben coincidir con la lista de vehiculo_equipamiento en la base).
+const EQUIPOS = { airbags_cortina: 'Airbags de cortina', airbags_laterales: 'Airbags laterales (asiento)', aleron: 'Alerón', alzavidrios_traseros_electricos: 'Alzavidrios traseros eléctricos',
+  barras_techo: 'Barras de techo', camara_retroceso: 'Cámara de retroceso', cierre_centralizado: 'Cierre centralizado', drl: 'Luz diurna (DRL)', espejos_electricos: 'Espejos eléctricos',
+  foco_portalon: 'Focos en el portalón', inyeccion_directa: 'Inyección directa (bencina)', mandos_volante: 'Mandos en el volante', pantalla: 'Pantalla multimedia',
+  sensores_estacionamiento: 'Sensores de estacionamiento', tpms: 'Sensor de presión de neumáticos', adblue: 'AdBlue (diésel)' };
+function renderEq() {
+  const eq = veh.equipamiento || {};
+  const box = document.getElementById('eqList');
+  box.innerHTML = '';
+  Object.entries(EQUIPOS).forEach(([k, t]) => {
+    if (k === 'adblue' && veh.combustible !== 'diesel') return;
+    if (k === 'inyeccion_directa' && veh.combustible === 'diesel') return;
+    const v = eq[k] === true ? 'si' : eq[k] === false ? 'no' : '';
+    const d = document.createElement('div');
+    d.innerHTML = `<span>${esc(t)}</span><span><button data-v="si" class="${v === 'si' ? 'on' : ''}">Sí</button> <button data-v="no" class="${v === 'no' ? 'on' : ''}">No</button></span>`;
+    d.querySelectorAll('button').forEach(b => b.onclick = () => setEq(k, b.dataset.v === v ? null : b.dataset.v === 'si'));
+    box.appendChild(d);
+  });
+}
+async function setEq(k, val) {
+  document.querySelectorAll('#eqList button').forEach(b => b.disabled = true);
+  let { data, error } = await supabase.rpc('vehiculo_equipamiento', { p_vehiculo: vehId, p_clave: k, p_valor: val });
+  if (error && /vehiculo_equipamiento|PGRST202|function/i.test(error.message + (error.code || ''))) {
+    // La función de la base aún no está (migración 20261217 pendiente): el administrador guarda directo y regenera.
+    const eq = Object.assign({}, veh.equipamiento || {});
+    if (val === null) delete eq[k]; else eq[k] = val;
+    ({ error } = await supabase.from('vehiculos').update({ equipamiento: eq }).eq('id', vehId));
+    if (!error) { const r = await supabase.rpc('aplicar_despiece', { p_vehiculo_id: vehId }); error = r.error; data = { creadas: (Array.isArray(r.data) ? r.data[0] : r.data)?.creadas ?? 0 }; }
+  }
+  if (error) { toast('No se guardó: ' + error.message, 'err'); renderEq(); return; }
+  toast(val ? `Guardado. ${data?.creadas ?? 0} pieza(s) nueva(s) por confirmar.` : 'Guardado.', 'ok');
+  await loadVehicle(); await loadParts();
 }
 
 async function loadSuggested() {
@@ -192,6 +247,7 @@ function stats() {
   document.getElementById('sPrecio').textContent = parts.filter(p => Number(p.price_sale) > 0).length;
   document.getElementById('sFoto').textContent = parts.filter(p => realImages(p).length).length;
   document.getElementById('sPub').textContent = parts.filter(p => p.is_active).length;
+  document.getElementById('sTeo').textContent = parts.filter(sinVerificar).length;
 }
 
 function render() {
@@ -206,6 +262,7 @@ function render() {
     if (f === 'nophoto' && hasPhoto) return;
     if (f === 'ready' && (!hasPrice || p.is_active || sinVerificar(p))) return;
     if (f === 'pub' && !p.is_active) return;
+    if (f === 'teo' && !sinVerificar(p)) return;
     const s = p.part_catalog?.sistema || 'Otras piezas (ya existían)';
     (groups[s] = groups[s] || []).push(p);
   });
@@ -246,6 +303,7 @@ function rowEl(p) {
   el.querySelector('.exSi')?.addEventListener('click', () => marcar('confirmada'));
   el.querySelector('.exNo')?.addEventListener('click', () => marcar('no_comercializable'));
   const price = el.querySelector('input.price');
+  if (!esAdmin) { price.readOnly = true; price.title = 'El precio lo fija el administrador'; el.querySelector('.pub input').disabled = true; }
   if (sug) price.addEventListener('focus', () => { if (!price.value) { price.value = sug; price.select(); } }, { once: true });
   price.addEventListener('change', () => {
     const v = price.value === '' ? null : Math.max(0, Math.round(Number(price.value)));
@@ -369,6 +427,7 @@ document.getElementById('btnSug').onclick = async () => {
 
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('fShow').addEventListener('change', render);
+{ const f0 = new URLSearchParams(location.search).get('f'); if (f0 && document.querySelector(`#fShow option[value="${CSS.escape(f0)}"]`)) document.getElementById('fShow').value = f0; }
 
 await loadVehicle();
 await loadSuggested();

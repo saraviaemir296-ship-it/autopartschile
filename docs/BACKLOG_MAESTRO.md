@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-17 14:19 UTC · activas 236 · archivadas 92
+> Actualizado: 2026-12-17 14:57 UTC · activas 237 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -114,6 +114,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia. |  |
 | SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
+| SV-0330 | web | Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular | pendiente_despliegue | B | Emir aprueba merge del PR #4 y la migración 20261217_equipamiento_y_textos.sql |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -128,7 +129,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0298 | finanzas | Estimar el valor en repuestos del Kia Morning 2017 1.2 (lote 12) | requiere_aprobacion | A | Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12 | Falta el estado del auto: motor, caja, zona del choque y airbags |
 | SV-0320 | seguridad | Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios | requiere_aprobacion | B | Emir decide si crea la cuenta gratuita de Cloudflare Turnstile. |  |
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
-| SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Preparar migración (A) con textos en usted y warranty eléctrica "Pieza eléctrica: se prueba antes de la entrega y le enviamos video"; Emir aprueba el texto exacto (es condición comercial). |  |
+| SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 
 ## P2
 
