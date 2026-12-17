@@ -6303,7 +6303,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17"
+    },
+    {
+      "titulo": "Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta",
+      "descripcion": "Emir 17-dic: se llevaron 2 frontales SX4 rojo con una transferencia falsa. Pantalla Hoy: aviso rojo al elegir transferencia/MP y estado NO ENTREGAR hasta que Emir aprueba; aprobación pide ver el abono en la app del banco (no el comprobante); emparejamiento con caja exige mismo medio de pago.",
+      "proyecto": "desarmaduria",
+      "origen": "Emir 2026-12-17 (transferencia falsa)",
+      "criterio_aceptacion": "Venta por transferencia anotada por el equipo aparece como NO ENTREGAR hasta que Emir aprueba; la aprobación exige ver el abono en el banco; rollback probado.",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "pendiente_despliegue",
+      "area": "pagos",
+      "evidencia": "Migración 20261218_pago_transferencia_verificado probada en producción dentro de transacción revertida: transferencia→NO ENTREGAR, efectivo→esperando a Emir, texto de aprobación correcto, medio inválido rechazado; producción intacta (md5). Rollback idéntico a producción (md5 prosrc).",
+      "siguiente": "Emir aprueba aplicar la migración y el merge del frontend.",
+      "id": "SV-0331",
+      "actualizado": "2026-12-17T21:47:05.555Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T16:48:42.884Z"
+  "actualizado": "2026-12-17T21:47:05.555Z"
 }
