@@ -6295,13 +6295,15 @@
       "criterio_aceptacion": "Un empleado abre /admin/hoy.html → Recorrer → confirma una pieza y marca un equipamiento; contador baja/sube; no puede cambiar precio ni publicar",
       "siguiente_accion": "Emir aprueba merge del PR #4 y la migración 20261217_equipamiento_y_textos.sql",
       "id": "SV-0330",
-      "actualizado": "2026-12-17T14:57:00.258Z",
-      "evidencia": [],
+      "actualizado": "2026-12-17T16:48:42.883Z",
+      "evidencia": [
+        "2026-12-17 2026-12-17: commit 7e50636; Deploy Preview https://deploy-preview-4--stupendous-custard-ca782a.netlify.app responde 200 en /, /admin/despiece.html, /admin/hoy.html (con 'Recorrer autos') y /checkout.html. Suites antes del merge: SAVI 21, guardián OK, build OK, empleados 9, ML 23, montadas 38, MP 6+5+webhook 2 modos, Webpay 27/27, leads 37, reservas 30+concurrencia, despiece 62."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T14:57:00.321Z"
+  "actualizado": "2026-12-17T16:48:42.884Z"
 }
