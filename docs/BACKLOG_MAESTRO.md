@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-17 13:55 UTC · activas 236 · archivadas 91
+> Actualizado: 2026-12-17 14:19 UTC · activas 236 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -36,7 +36,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0300 | inventario | Emparejador caja→inventario: no proponer piezas que contradicen con/sin (VVT, turbo) | probada | A | Aplicar en producción con aprobación de Emir (SV-0301) |  |
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
-| SV-0316 | inventario | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | requiere_aprobacion | B | Reintentar apply_migration cuando Emir esté en la app para aceptar el aviso; luego fichas (commit), listado de productos sin precio, aplicar_despiece por auto, precios aprobados solo donde price_sale está vacío. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
 
 ## P1
@@ -99,9 +98,9 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0285 | seo | Auditoría correctiva de indexación (avisos de Search Console del 10-dic) | pendiente_despliegue | B | Con aprobación: desplegar PR #4, verificar en producción, reenviar sitemaps, pedir validación en Search Console y usar la herramienta de cambio de dirección (Emir). | Despliegue y Search Console requieren a Emir (SV-0182). |
 | SV-0294 | finanzas | Conciliación de ingresos y carpeta de arriendo (cartolas Santander y Mercado Pago sep-dic) | bloqueada | B | Emir descarga cartolas MP/Santander sep-dic y carpeta tributaria SII a la carpeta; Claude concilia |  |
 | SV-0296 | inventario | Cola física: fotografiar y leer N° de parte de piezas caras sin foto u OEM | requiere_aprobacion | B | Equipo en terreno saca fotos en el orden de la cola; Claude sube y lee etiquetas |  |
-| SV-0304 | inventario | Listado de precios — Kia Morning (lote 12) | requiere_aprobacion | A | VIN para confirmar TA/JA; Emir aprueba precios. |  |
-| SV-0305 | inventario | Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio) | requiere_aprobacion | A | Emir aprueba precios pieza por pieza y fotos; sin fotos no se publica. |  |
-| SV-0306 | inventario | Listado de precios — Peugeot 208 (vehículo 42) | requiere_aprobacion | A | Emir decide si Astara cuenta como fuente; confirmar lado del foco trasero 9825601280. |  |
+| SV-0304 | inventario | Listado de precios — Kia Morning (lote 12) | probada | A | Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte. |  |
+| SV-0305 | inventario | Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio) | probada | A | Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte. |  |
+| SV-0306 | inventario | Listado de precios — Peugeot 208 (vehículo 42) | probada | A | Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte. |  |
 | SV-0307 | inventario | Listado de precios — Mitsubishi ASX (sin ficha en la base) | requiere_aprobacion | A | Crear vehículo en la base (B), tipo de caja, costo; Emir fija precios. |  |
 | SV-0308 | inventario | Listado de precios — Chevrolet Tracker blanca (vehículo 36) | requiere_aprobacion | A | Emir fija precios o habilita hosts de tiendas GM para investigar. |  |
 | SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | requiere_aprobacion | A | Recorrer el auto (marcado desarmado) y que Emir fije precios. |  |
@@ -129,6 +128,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0298 | finanzas | Estimar el valor en repuestos del Kia Morning 2017 1.2 (lote 12) | requiere_aprobacion | A | Emir confirma $1.270.000 u otro valor; cargar en estimated_value del lote 12 | Falta el estado del auto: motor, caja, zona del choque y airbags |
 | SV-0320 | seguridad | Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios | requiere_aprobacion | B | Emir decide si crea la cuenta gratuita de Cloudflare Turnstile. |  |
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
+| SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Preparar migración (A) con textos en usted y warranty eléctrica "Pieza eléctrica: se prueba antes de la entrega y le enviamos video"; Emir aprueba el texto exacto (es condición comercial). |  |
 
 ## P2
 
@@ -265,6 +265,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0316 | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | validada_produccion | 2026-12-17 2026-12-17 Emir aprobó ('aprobado aplique el despiece y los precios de los autos'). Antes de aplicar: producción tiene 429 piezas PUBLICADAS con origen=despiece (octubre) sin clave existencia; el candado original habría rechazado cualquier update de su metadata. Corregido: la 3.ª regla solo aplica a INSERT o a filas que ya tenían la clave. Prueba R13 (4 casos) falla sin la corrección; despiece local 53 OK + 3 rollback. Prerrequisitos de producción verificados (catálogo 183, funciones y columnas). apply_migration: el servidor pidió confirmación en la app y nadie respondió (timeout 230 s): NO aplicada (catálogo sigue 183, sin candado). |
 | SV-0128 | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | validada_produccion | 2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite. |
 | SV-0319 | Endurecer permisos de generar_despiece en producción | validada_produccion | 2026-12-16 Aprobado por Emir 16-12. Aplicada en producción (apply_migration 20261216a_endurecer_permisos_despiece). Antes de aplicar: cuerpo en producción = arreglo salvo la línea de acceso (md5 2b648ff7 idéntico al probado en local). Después: cuerpo md5 2b648ff7, security definer, anon sin execute, admin 158 filas (Expert #21… vehículo 21). Ruta cliente (session authenticator) verificada solo en local: en producción no se puede simular sin crear una cuenta real. |
 | SV-0038 | Lista de lo que solo Emir puede hacer + compras | completada | 2026-12-10 La lista está en docs/equipo-ia/mejoras_y_compras.md (232edbd), pero no encontré nada que la muestre en el panel. |
@@ -294,4 +295,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0223 | Stock escondido de la auditoría del 1-dic: ya corregido | completada | 2026-12-10 js/apc-store.js:182-186 paginación de a 1.000; repuesto.js:208 availability InStock/OutOfStock; repuesto.js:97 related con stock=gt.0 y sin vendidas |
 | SV-0117 | Checkout: sugerencias del mismo auto + textos en usted | validada_produccion | 2026-12-10 Commit ef463a8 en main. El checkout en vivo muestra "Del mismo auto". |
 | SV-0114 | Política de devoluciones anti-abuso para repuestos usados | completada | 2026-12-10 Commits 6f19b1d y e47add3 en main. /garantias responde 200. El commit 6f19b1d dice "borrador": falta confirmar que Emir aprobó la política (nivel B). |
-| SV-0113 | Logos Webpay y Mercado Pago en los botones de pago | validada_produccion | 2026-12-10 Commit 557c048 en main. El checkout en vivo muestra los logos de Webpay y Mercado Pago. |

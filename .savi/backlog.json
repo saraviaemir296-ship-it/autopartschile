@@ -5743,16 +5743,17 @@
       "origen": "pedido Emir 16-12 (nuevas tareas prioritarias de inventario y precios)",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "requiere_aprobacion",
+      "estado": "probada",
       "nivel": "A",
       "titulo": "Listado de precios — Kia Morning (lote 12)",
       "descripcion": "Pedido de Emir: identificar año/versión/motor, piezas vendibles, investigar precios de mercado usados en Chile (desarmadurías y Mercado Libre), fijar precio de publicación, objetivo y mínimo sugerido, valor potencial del desarme, SKU, categorías, Excel, preparación para Supabase y web, pendientes de foto/etiqueta/verificación física y evitar duplicados. No se inventan piezas, códigos, kilometraje ni características.",
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
-      "siguiente_accion": "VIN para confirmar TA/JA; Emir aprueba precios.",
+      "siguiente_accion": "Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte.",
       "id": "SV-0304",
-      "actualizado": "2026-12-16T11:24:51.535Z",
+      "actualizado": "2026-12-17T14:09:47.143Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Morning: 17 de 26 con precio; varios solo generación JA."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Morning: 17 de 26 con precio; varios solo generación JA.",
+        "2026-12-17 2026-12-17: precios aprobados por Emir cargados en prod sobre piezas sin precio (ocultas). Ver SV-0316."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5765,16 +5766,17 @@
       "origen": "pedido Emir 16-12 (nuevas tareas prioritarias de inventario y precios)",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "requiere_aprobacion",
+      "estado": "probada",
       "nivel": "A",
       "titulo": "Listado de precios — Peugeot Expert (vehículo 49, 116 productos sin precio)",
       "descripcion": "Pedido de Emir: identificar año/versión/motor, piezas vendibles, investigar precios de mercado usados en Chile (desarmadurías y Mercado Libre), fijar precio de publicación, objetivo y mínimo sugerido, valor potencial del desarme, SKU, categorías, Excel, preparación para Supabase y web, pendientes de foto/etiqueta/verificación física y evitar duplicados. No se inventan piezas, códigos, kilometraje ni características.",
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
-      "siguiente_accion": "Emir aprueba precios pieza por pieza y fotos; sin fotos no se publica.",
+      "siguiente_accion": "Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte.",
       "id": "SV-0305",
-      "actualizado": "2026-12-16T11:24:51.456Z",
+      "actualizado": "2026-12-17T14:09:47.191Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Expert: 18 de 116 con original nuevo CL; 98 sin dato."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Expert: 18 de 116 con original nuevo CL; 98 sin dato.",
+        "2026-12-17 2026-12-17: precios aprobados por Emir cargados en prod sobre piezas sin precio (ocultas). Ver SV-0316."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5787,16 +5789,17 @@
       "origen": "pedido Emir 16-12 (nuevas tareas prioritarias de inventario y precios)",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "requiere_aprobacion",
+      "estado": "probada",
       "nivel": "A",
       "titulo": "Listado de precios — Peugeot 208 (vehículo 42)",
       "descripcion": "Pedido de Emir: identificar año/versión/motor, piezas vendibles, investigar precios de mercado usados en Chile (desarmadurías y Mercado Libre), fijar precio de publicación, objetivo y mínimo sugerido, valor potencial del desarme, SKU, categorías, Excel, preparación para Supabase y web, pendientes de foto/etiqueta/verificación física y evitar duplicados. No se inventan piezas, códigos, kilometraje ni características.",
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
-      "siguiente_accion": "Emir decide si Astara cuenta como fuente; confirmar lado del foco trasero 9825601280.",
+      "siguiente_accion": "Publicar cada pieza solo cuando tenga existencia confirmada, foto y N° de parte.",
       "id": "SV-0306",
-      "actualizado": "2026-12-16T11:24:51.495Z",
+      "actualizado": "2026-12-17T14:09:47.256Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. 208: 4 de 36 con original nuevo CL (Astara descartado por concesionario)."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. 208: 4 de 36 con original nuevo CL (Astara descartado por concesionario).",
+        "2026-12-17 2026-12-17: precios aprobados por Emir cargados en prod sobre piezas sin precio (ocultas). Ver SV-0316."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5816,9 +5819,10 @@
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
       "siguiente_accion": "Crear vehículo en la base (B), tipo de caja, costo; Emir fija precios.",
       "id": "SV-0307",
-      "actualizado": "2026-12-16T11:24:51.614Z",
+      "actualizado": "2026-12-17T14:09:47.307Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. ASX: 0 de 27 (solo precios de distribuidor/concesionario, descartados)."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. ASX: 0 de 27 (solo precios de distribuidor/concesionario, descartados).",
+        "2026-12-17 2026-12-17: despiece aplicado (piezas teóricas ocultas). Sin precio: la planilla no tenía ancla de original nuevo; precio lo decide Emir."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5838,9 +5842,10 @@
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
       "siguiente_accion": "Emir fija precios o habilita hosts de tiendas GM para investigar.",
       "id": "SV-0308",
-      "actualizado": "2026-12-16T11:24:51.577Z",
+      "actualizado": "2026-12-17T14:09:47.361Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Tracker: 0 de 27 con original nuevo CL válido."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Tracker: 0 de 27 con original nuevo CL válido.",
+        "2026-12-17 2026-12-17: despiece aplicado (piezas teóricas ocultas). Sin precio: la planilla no tenía ancla de original nuevo; precio lo decide Emir."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5860,9 +5865,10 @@
       "criterio_aceptacion": "Planilla Excel con piezas vendibles filtradas por mecánica real, SKU, categoría, precios propuestos (publicación/objetivo/mínimo) con fuentes de mercado o \"sin dato\", valor potencial del desarme, piezas de mayor demanda, pendientes (foto/OEM/verificación física) y CSV listo para Supabase sin duplicar productos existentes. Precios quedan como propuesta: no se toca price_sale ni se inserta nada sin aprobación de Emir (B).",
       "siguiente_accion": "Recorrer el auto (marcado desarmado) y que Emir fije precios.",
       "id": "SV-0309",
-      "actualizado": "2026-12-16T11:24:51.654Z",
+      "actualizado": "2026-12-17T14:09:47.410Z",
       "evidencia": [
-        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Jeep N1 ZJ: 0 de 26; Mopar original descontinuado."
+        "2026-12-16 Planilla privada listados_precios_7_vehiculos_2026-12-16.xlsx (scratchpad, fuera del repo): ancla original nuevo CL -10/-20/-30%; usados solo referencia; nada escrito en la base; SQL de fichas nuevas sin precio termina en rollback. Jeep N1 ZJ: 0 de 26; Mopar original descontinuado.",
+        "2026-12-17 2026-12-17: despiece aplicado (piezas teóricas ocultas). Sin precio: la planilla no tenía ancla de original nuevo; precio lo decide Emir."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -5998,31 +6004,6 @@
         "2026-12-16 commit 4c39ed5 · revisión independiente: 14 hallazgos, 13 corregidos en rama (etiqueta_marcar ya conectada en etiquetas.html) · pruebas despiece 46 OK + 3 rollback, SAVI 21/21, guardián OK"
       ],
       "dependencias": [],
-      "intentos": 0,
-      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "fecha_origen": "2026-12-16"
-    },
-    {
-      "id": "SV-0316",
-      "proyecto": "inventario",
-      "departamento": "operaciones",
-      "origen": "SV-0315",
-      "prioridad": "P0",
-      "impacto": "alto",
-      "titulo": "Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos",
-      "descripcion": "Aplicar supabase/migrations/20261216_despiece_exhaustivo.sql, luego supabase/propuestas/20261216_fichas_vehiculos.sql (cambiar rollback por commit) y aplicar_despiece por auto. Crea piezas teóricas ocultas y sin precio. Incluye ligar los lotes de compra 11 (Expert) y 12 (Morning) a su auto en finance.lots, para que el informe diario mida su recuperación.",
-      "estado": "requiere_aprobacion",
-      "nivel": "B",
-      "criterio_aceptacion": "Emir aprueba; despiece_tareas devuelve conteos por auto; 0 productos teóricos activos.",
-      "siguiente_accion": "Reintentar apply_migration cuando Emir esté en la app para aceptar el aviso; luego fichas (commit), listado de productos sin precio, aplicar_despiece por auto, precios aprobados solo donde price_sale está vacío.",
-      "dependencias": [
-        "SV-0315",
-        "SV-0319"
-      ],
-      "actualizado": "2026-12-17T13:55:53.105Z",
-      "evidencia": [
-        "2026-12-17 2026-12-17 Emir aprobó ('aprobado aplique el despiece y los precios de los autos'). Antes de aplicar: producción tiene 429 piezas PUBLICADAS con origen=despiece (octubre) sin clave existencia; el candado original habría rechazado cualquier update de su metadata. Corregido: la 3.ª regla solo aplica a INSERT o a filas que ya tenían la clave. Prueba R13 (4 casos) falla sin la corrección; despiece local 53 OK + 3 rollback. Prerrequisitos de producción verificados (catálogo 183, funciones y columnas). apply_migration: el servidor pidió confirmación en la app y nadie respondió (timeout 230 s): NO aplicada (catálogo sigue 183, sin candado)."
-      ],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16"
@@ -6278,7 +6259,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "operaciones",
+      "titulo": "Textos automáticos de la base: usted y sin \"garantía\" en piezas eléctricas",
+      "descripcion": "17-dic, visto al aplicar el despiece: (1) la función redes_post_desarme arma el borrador de post con tuteo (\"Pregunta por la tuya\") y promete garantía de 7 días en el texto general; (2) el trigger _warranty_default pone \"Sin garantía posventa (pieza eléctrica...)\" en las piezas eléctricas: la palabra garantía aparece igual. Ambas contradicen las reglas (clientes de usted; piezas eléctricas nunca llevan la palabra garantía). Hoy hay 2 borradores de post (Morning y ASX) pendientes de aprobación con ese texto.",
+      "origen": "aplicación del despiece 2026-12-17",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "criterio_aceptacion": "Migración preparada y probada en Postgres local; tras aprobación, ningún texto nuevo de post o de warranty de pieza eléctrica contiene \"garant\" ni tuteo",
+      "siguiente_accion": "Preparar migración (A) con textos en usted y warranty eléctrica \"Pieza eléctrica: se prueba antes de la entrega y le enviamos video\"; Emir aprueba el texto exacto (es condición comercial).",
+      "id": "SV-0329",
+      "actualizado": "2026-12-17T14:19:45.161Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17"
     }
   ],
-  "actualizado": "2026-12-17T13:55:53.105Z"
+  "actualizado": "2026-12-17T14:19:45.162Z"
 }

@@ -2561,7 +2561,34 @@
       "intentos": 0,
       "ids_relacionados": [],
       "archivada": "2026-12-16T15:22:12.244Z"
+    },
+    {
+      "id": "SV-0316",
+      "proyecto": "inventario",
+      "departamento": "operaciones",
+      "origen": "SV-0315",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "titulo": "Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos",
+      "descripcion": "Aplicar supabase/migrations/20261216_despiece_exhaustivo.sql, luego supabase/propuestas/20261216_fichas_vehiculos.sql (cambiar rollback por commit) y aplicar_despiece por auto. Crea piezas teóricas ocultas y sin precio. Incluye ligar los lotes de compra 11 (Expert) y 12 (Morning) a su auto en finance.lots, para que el informe diario mida su recuperación.",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "criterio_aceptacion": "Emir aprueba; despiece_tareas devuelve conteos por auto; 0 productos teóricos activos.",
+      "siguiente_accion": "Emir/empleado: confirmar piezas en el auto con pieza_existencia (teórica→confirmada) + foto + N° de parte; completar dirección/frenos de Morning y ASX y re-aplicar despiece (44 y 54 piezas en duda); VIN del Morning.",
+      "dependencias": [
+        "SV-0315",
+        "SV-0319"
+      ],
+      "actualizado": "2026-12-17T14:09:47.081Z",
+      "evidencia": [
+        "2026-12-17 2026-12-17 Emir aprobó ('aprobado aplique el despiece y los precios de los autos'). Antes de aplicar: producción tiene 429 piezas PUBLICADAS con origen=despiece (octubre) sin clave existencia; el candado original habría rechazado cualquier update de su metadata. Corregido: la 3.ª regla solo aplica a INSERT o a filas que ya tenían la clave. Prueba R13 (4 casos) falla sin la corrección; despiece local 53 OK + 3 rollback. Prerrequisitos de producción verificados (catálogo 183, funciones y columnas). apply_migration: el servidor pidió confirmación en la app y nadie respondió (timeout 230 s): NO aplicada (catálogo sigue 183, sin candado).",
+        "2026-12-17 2026-12-17 prod: migración 20261216_despiece_exhaustivo aplicada (317 piezas en catálogo, candado+6 funciones). Prueba en prod con rollback: editar pieza antigua OK, insertar despiece activo sin existencia BLOQUEADO; 429 piezas antiguas siguen activas. Fichas aplicadas (MOR1712=50, ASX12AT=51, lotes 11→49, 12→50). aplicar_despiece: 21:268 creadas, 36:259+1 vinc, 42:251+7, 49:204+64, 50:258, 51:247 = 1487 teóricas, 0 activas, 0 stock. 42 precios aprobados cargados solo donde price_sale era nulo (precio_estado fijado, mínimo en metadata.precio_minimo); Morning marcado revisar generación por VIN. 0 publicaciones creadas. SQL de listados con stock=1 NO se corrió (afirmaba existencia sin evidencia; el despiece lo reemplaza)."
+      ],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-16",
+      "archivada": "2026-12-17T14:09:47.093Z"
     }
   ],
-  "actualizado": "2026-12-16T15:22:12.248Z"
+  "actualizado": "2026-12-17T14:09:47.098Z"
 }

@@ -1,3 +1,4 @@
+-- APLICADA en producción el 2026-12-17 (con COMMIT) tras la aprobación de Emir (SV-0316). Morning = vehículo 50, ASX = vehículo 51; lotes 11→49 y 12→50.
 -- PROPUESTA (nivel B): fichas de los autos en desarme para el despiece exhaustivo.
 -- NO aplicar sin la aprobación explícita de Emir. Requiere aplicar antes
 -- supabase/migrations/20261216_despiece_exhaustivo.sql (crea la columna equipamiento y entiende '{auto}').
