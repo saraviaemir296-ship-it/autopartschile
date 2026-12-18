@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 22:00 UTC · activas 245 · archivadas 95
+> Actualizado: 2026-12-18 22:19 UTC · activas 245 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -39,7 +39,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
 | SV-0331 | desarmaduria | Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta | pendiente_despliegue | B | Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir) |  |
 | SV-0338 | desarmaduria | Caja: ventas y gastos solo de la desarmaduría (sin Grúas ni personal) en meta, Centro de Mando y auditor | requiere_seguimiento | B | Emir abre el panel con su sesión y confirma cifras |  |
-| SV-0341 | desarmaduria | Conciliador de Mercado Pago (mp-reconcile) en la rama, a mano y sin cron | pendiente | A | Esperar revisión independiente y corregir lo que salga |  |
+| SV-0341 | desarmaduria | Conciliador de Mercado Pago (mp-reconcile) en la rama, a mano y sin cron | probada | A | Desplegar junto con el mp-webhook nuevo (SV-0147) con una sola aprobación de Emir; al desplegar revisar verify_jwt según el formato de la clave de servicio; primera ejecución solo informe |  |
 
 ## P1
 

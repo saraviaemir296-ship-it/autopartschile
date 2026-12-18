@@ -339,10 +339,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0339",
-    "texto": "Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B)",
-    "cuando": "2026-12-18T21:58:44.173Z",
+    "tarea": "SV-0341",
+    "texto": "Desplegar junto con el mp-webhook nuevo (SV-0147) con una sola aprobación de Emir; al desplegar revisar verify_jwt según el formato de la clave de servicio; primera ejecución solo informe",
+    "cuando": "2026-12-18T22:19:10.818Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T22:18:51.979Z"
+  "actualizado": "2026-12-18T22:19:10.818Z"
 }
