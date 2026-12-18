@@ -5,7 +5,9 @@ begin
   if exists (select 1 from products where warranty ~* 'garant' and sku in ('W-1','W-2')) then raise exception 'FALLA E1: queda garantía en eléctricas'; end if;
   if (select warranty from products where sku='W-3') <> 'Sin garantía posventa (espejo, carrocería). Se revisa antes de la entrega.' then raise exception 'FALLA E1b: tocó un texto escrito a mano'; end if;
   if (select warranty from products where sku='W-4') <> 'Garantía de funcionamiento 7 días' then raise exception 'FALLA E1c: tocó la garantía mecánica'; end if;
-  raise notice 'OK: E1 textos eléctricos sin "garantía"; mecánicos y escritos a mano intactos';
+  if exists (select 1 from products where sku in ('W-1','W-2') and (warranty ~* 'video|se prueba' or coalesce(metadata->>'warranty_previa','') = '')) then raise exception 'FALLA E1d: eléctrica promete prueba/video o no guardó el texto previo'; end if;
+  if exists (select 1 from agente_tareas where agente='redes_sociales' and coalesce(salida->>'texto','') ~* 'video') then raise exception 'FALLA E1e: borrador de post promete video'; end if;
+  raise notice 'OK: E1 textos eléctricos sin "garantía" ni promesa de prueba/video; mecánicos y escritos a mano intactos';
   -- E2 trigger por defecto: pieza eléctrica nueva sin garantía en el texto
   insert into products (sku, name, is_active, stock) values ('W-5','Motor de partida Q', false, 0);
   insert into products (sku, name, is_active, stock) values ('W-6','Capot Q', false, 0);

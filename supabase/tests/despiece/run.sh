@@ -28,7 +28,7 @@ $S -d despiece_test -f "$MIG2" >/dev/null   # idempotente
 $P -d despiece_test -f 21_equipamiento_pruebas.sql 2>&1 | grep -E "OK:|FALLA|ERROR" | sed 's/^.*NOTICE:  //'
 RB2=../../rollback/20261217_equipamiento_y_textos_rollback.sql
 $S -d despiece_test -f "$RB2" >/dev/null || { echo "FALLA: el rollback de equipamiento no corre"; exit 1; }
-[ "$($P -d despiece_test -c "select count(*) from pg_proc where proname = 'vehiculo_equipamiento'")" = "0" ] && [ "$($P -d despiece_test -c "select warranty from products where sku = 'W-1'")" = "Sin garantía posventa (pieza eléctrica/electrónica). Venía funcionando en el vehículo y se prueba antes de la entrega." ] && echo "OK: el rollback de equipamiento y textos deja todo como estaba" || { echo "FALLA: el rollback de equipamiento dejó restos"; exit 1; }
+[ "$($P -d despiece_test -c "select count(*) from pg_proc where proname = 'vehiculo_equipamiento'")" = "0" ] && [ "$($P -d despiece_test -c "select warranty from products where sku = 'W-1'")" = "Sin garantía posventa (pieza eléctrica/electrónica). Venía funcionando en el vehículo y se prueba antes de la entrega." ] && [ "$($P -d despiece_test -c "select warranty from products where sku = 'W-2'")" = "Sin garantía posventa (eléctrico). Se prueba antes de la entrega." ] && [ "$($P -d despiece_test -c "select count(*) from products where metadata ? 'warranty_previa'")" = "0" ] && echo "OK: el rollback de equipamiento y textos deja todo como estaba" || { echo "FALLA: el rollback de equipamiento dejó restos"; exit 1; }
 $S -d despiece_test -f "$MIG2" >/dev/null
 
 # Rollback: debe dejar funcionando las funciones de antes (antes rompía generar/aplicar).
