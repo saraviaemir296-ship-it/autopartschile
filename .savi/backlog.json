@@ -6507,7 +6507,47 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "finanzas",
+      "titulo": "Motor de caja: compra de vehículo pagada con dos medios en un solo lote",
+      "descripcion": "compra_vehiculo siempre crea un lote nuevo; una compra pagada mitad transferencia y mitad efectivo obliga a anotar a mano. Pasó con el lote 13 (tx 305 directa, registrada en audit_log).",
+      "origen": "Compra S-Cross 18-12",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "criterio_aceptacion": "Un borrador puede anotar una compra con varios medios de pago en un mismo lote, con prueba",
+      "siguiente_accion": "Preparar migración en la rama que acepte lot_id en compra_vehiculo para sumar al costo del lote",
+      "id": "SV-0342",
+      "estado": "pendiente",
+      "actualizado": "2026-12-18T22:25:33.265Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "inventario",
+      "titulo": "Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13)",
+      "descripcion": "Comprado el 18-12 en $500.000 + $70.000 de bencina. Desarme completo. Falta confirmar motor con el VIN (1.6 M16A vs 1.4 turbo / 1.5 híbrido) antes de armar el despiece.",
+      "origen": "Emir 18-12",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
+      "siguiente_accion": "Leer la foto del VIN que manda Emir y confirmar motor, año y versión",
+      "id": "SV-0343",
+      "estado": "pendiente",
+      "actualizado": "2026-12-18T22:25:33.315Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T22:19:10.811Z"
+  "actualizado": "2026-12-18T22:25:33.315Z"
 }

@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 22:19 UTC · activas 245 · archivadas 95
+> Actualizado: 2026-12-18 22:25 UTC · activas 247 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -121,6 +121,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | requiere_seguimiento | A | Emir abre el panel con su sesión y confirma cifras |  |
 | SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | parcial | A | Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B) |  |
 | SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | pendiente | A | Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta | Textos de garantía/condiciones nuevos: decisión de Emir |
+| SV-0343 | desarmaduria | Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13) | pendiente | A | Leer la foto del VIN que manda Emir y confirmar motor, año y versión |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -213,6 +214,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
 | SV-0336 | desarmaduria | Dashboard del panel con plata, lo trabado y semáforo del sistema | pendiente_despliegue | A | Verificar en producción y que Emir lo vea en su celular |  |
+| SV-0342 | desarmaduria | Motor de caja: compra de vehículo pagada con dos medios en un solo lote | pendiente | A | Preparar migración en la rama que acepte lot_id en compra_vehiculo para sumar al costo del lote |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 | SV-0323 | desarmaduria | Anotar el gasto de Supabase Pro repartido entre las dos cajas | bloqueada | A | Cuando Emir dé el monto en pesos, registrar la mitad como gasto en finance (desarmaduría) y la otra mitad en el sistema de Grúas. | Falta el monto real en pesos cobrado en la tarjeta (no se inventa). |
 
