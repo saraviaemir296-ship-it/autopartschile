@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 21:49 UTC · activas 244 · archivadas 95
+> Actualizado: 2026-12-18 22:00 UTC · activas 245 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -39,6 +39,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
 | SV-0331 | desarmaduria | Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta | pendiente_despliegue | B | Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir) |  |
 | SV-0338 | desarmaduria | Caja: ventas y gastos solo de la desarmaduría (sin Grúas ni personal) en meta, Centro de Mando y auditor | requiere_seguimiento | B | Emir abre el panel con su sesión y confirma cifras |  |
+| SV-0341 | desarmaduria | Conciliador de Mercado Pago (mp-reconcile) en la rama, a mano y sin cron | pendiente | A | Esperar revisión independiente y corregir lo que salga |  |
 
 ## P1
 
@@ -118,7 +119,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
 | SV-0335 | desarmaduria | Herramienta de precios detenida: ML bloquea la búsqueda (403) y los 3 cron de precios están apagados | requiere_aprobacion | B |  |  |
 | SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | requiere_seguimiento | A | Emir abre el panel con su sesión y confirma cifras |  |
-| SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | pendiente | A | Inventariar los botones/links de WhatsApp del sitio y armar el mensaje con referencia + evento en la rama |  |
+| SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | parcial | A | Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B) |  |
 | SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | pendiente | A | Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta | Textos de garantía/condiciones nuevos: decisión de Emir |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
