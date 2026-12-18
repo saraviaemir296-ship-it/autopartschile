@@ -862,7 +862,10 @@ $('#pushBtn').addEventListener('click', async () => {
 (async () => {
   session = await requireAdmin(); if (!session) return;
   pushEstado().catch(console.error);
-  try { const t = localStorage.getItem('cm_tab'); if (t) document.querySelector(`#tabs button[data-t="${t}"]`)?.click(); } catch {}
+  // Un link con #pestaña (ej. /admin/equipo-ia.html#oficina) abre esa pestaña; si no, la última que se usó.
+  const h = location.hash.slice(1);
+  if (h && document.querySelector(`#tabs button[data-t="${h}"]`)) document.querySelector(`#tabs button[data-t="${h}"]`).click();
+  else { try { const t = localStorage.getItem('cm_tab'); if (t) document.querySelector(`#tabs button[data-t="${t}"]`)?.click(); } catch {} }
   await load();
   setInterval(load, 120000);
 })();

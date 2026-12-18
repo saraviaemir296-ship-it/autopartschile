@@ -73,6 +73,12 @@ async function escenario(b, ancho) {
   r.cardsFiltradas = await p.$$eval('#aprob .card.ag', (l) => l.length);
   r.chipOn = await p.$eval('#chipsAprob .chip.on', (e) => e.textContent);
   r.btnAprobar = await p.$eval('#aprob button[data-dec="aprobada"]', (e) => getComputedStyle(e).backgroundColor);
+  // El botón 🏢 Oficina del Dashboard enlaza a /admin/equipo-ia.html#oficina: debe abrir esa pestaña directo.
+  await p.goto('about:blank');
+  await p.goto(BASE + '/admin/equipo-ia.html#oficina', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(700);
+  r.oficinaPorLink = await p.$eval('#tabs button[data-t="oficina"]', (b) => b.classList.contains('on'));
+  r.desksPorLink = await p.$$eval('#office .desk', (l) => l.length);
   r.scrollX = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   if (process.env.SHOT) { await p.click('#tabs button[data-t="resumen"]'); await p.waitForTimeout(200); await p.screenshot({ path: `${process.env.SHOT}/cm-resumen-${ancho}.png`, fullPage: true }); await p.click('#tabs button[data-t="oficina"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${process.env.SHOT}/cm-oficina-${ancho}.png`, fullPage: false }); }
   await p.close();
@@ -89,6 +95,7 @@ async function escenario(b, ancho) {
     graficos: A.nGraficos >= 4 && A.graficos.includes('Meta del mes') && A.graficos.includes('$3.538.500') && A.graficos.includes('Plata disponible'),
     acciones_rapidas: A.rapidas >= 8,
     sin_gruas: !A.desks.some((n) => /gr[uú]a/i.test(n)) && A.desks.length === 4,
+    oficina_por_link: A.oficinaPorLink === true && A.desksPorLink === 4,
     color_area: A.colorDesk === 'rgb(152, 135, 239)',
     botones_escritorio: A.botonesDesk.some((c) => c.includes('ok')) && A.botonesDesk.some((c) => c.includes('blue')),
     ficha_agente: A.fichaVisible && A.ficha.includes('Catalogador') && A.ficha.includes('Regla del N° de parte') && A.ficha.includes('Revisar sus 2'),

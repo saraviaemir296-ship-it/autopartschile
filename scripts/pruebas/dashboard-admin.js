@@ -77,6 +77,7 @@ async function escenario(b, conFuncion, ancho, conPlata = true) {
     ocultos: ['#meta', '#caja', '#ventas14', '#s-historial', '#s-autos'].filter((x) => document.querySelector(x) && document.querySelector(x).hidden),
     alertas: [...document.querySelectorAll('details.sec')].filter((d) => d.querySelector('summary .alerta.on')).map((d) => d.id),
     atajos: document.querySelectorAll('#secnav a').length,
+    oficina: (document.querySelector('.acc a.morado') || {}).getAttribute?.('href'),
     atajosRojos: document.querySelectorAll('#secnav a.r').length,
   }));
   if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}${conPlata ? '' : '-sinplata'}-cerrado.png`, fullPage: true });
@@ -157,7 +158,9 @@ async function escenario(b, conFuncion, ancho, conPlata = true) {
     O_secciones_ocultas: O.inicial.ocultos.length === 5,
     O_sin_cifras_caja: ['$3.638.500', '$4.177.862', '$434.653', '$11.836.490', '$1.200.000', '$60.000', '$20.000', '$1.437.000'].every((x) => !O.inicial.visible.includes(x)),
     O_alertas_siguen: /Por resolver/.test(O.inicial.visible) && /no entregar/i.test(O.plata) && O.plata.includes('16') && O.trabado.length === 6,
-    O_aviso_explica: /cifras de plata están ocultas/.test(O.inicial.visible),
+    // Emir: "No pongas caja ahí": la sección Por resolver no habla de la caja.
+    O_sin_caja_en_por_resolver: !/caja/i.test(O.plata) && !/caja/i.test(O.inicial.visible.split('Lo trabado')[0]),
+    O_boton_oficina: O.inicial.oficina === '/admin/equipo-ia.html#oficina',
     M_datos_al_abrir: M.hist.includes('$11.836.490') && M.tools.length === 13 && M.sistema.includes('meli-questions-5min'),
   };
   const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);

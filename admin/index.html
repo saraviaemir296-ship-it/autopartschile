@@ -56,6 +56,7 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
 .acc{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
 .acc a{background:#111;color:#fff;border-radius:10px;padding:.6rem 1rem;text-decoration:none;font-weight:800;font-size:.92rem}
 .acc a.rojo{background:#d80002}
+.acc a.morado{background:#7c3aed}
 .panel{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:.9rem 1rem;margin-top:.8rem;min-width:0}
 .panel h3{font-size:.9rem;margin:0 0 .6rem}
 .hist{display:flex;gap:14px;align-items:flex-end;height:190px;padding:22px 0 .4rem;box-sizing:border-box;overflow-x:auto}
@@ -139,6 +140,7 @@ details.sec:not([open])>summary h2{background:#fff;border:1px solid #e3e3e6;bord
 <div class="wrap">
   <div class="acc">
     <a href="/admin/hoy.html">☀️ Hoy (equipo)</a>
+    <a href="/admin/equipo-ia.html#oficina" class="morado">🏢 Oficina</a>
     <a href="/admin/equipo-ia.html" class="rojo">Centro de mando · aprobaciones</a>
   </div>
 
@@ -147,7 +149,6 @@ details.sec:not([open])>summary h2{background:#fff;border:1px solid #e3e3e6;bord
   </nav>
 
   <details class="sec" id="s-plata" open><summary><h2><span id="tituloPlata">💰 Plata</span> <small id="actualizado"></small><span class="alerta"></span></h2></summary>
-  <div class="sub" id="notaPlata" hidden>Las cifras de plata están ocultas: la caja no tiene todas las ventas anotadas y mostraba menos de lo real. Vuelven cuando la caja esté cuadrada con la cartola.</div>
   <section><div id="meta"><div class="cargando">Cargando venta del mes…</div></div></section>
   <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
   <div class="grid" id="caja" style="margin-top:.8rem"></div>
@@ -312,7 +313,6 @@ async function contar(filtro) {
     document.querySelectorAll('#secnav a[href="#s-historial"], #secnav a[href="#s-autos"]').forEach((a) => { a.hidden = true; });
     $('#tituloPlata').textContent = '⚠️ Por resolver';
     $('#navPlata').textContent = '⚠️ Por resolver';
-    $('#notaPlata').hidden = false;
   }
 
   const [ventas, sinFoto, enAuto, tareas, preguntas, sis, publicados, inactivos, papelera] = await Promise.all([
@@ -337,7 +337,7 @@ async function contar(filtro) {
   $('#plata').innerHTML = [
     V ? card(porConfirmar.length, 'Ventas por transferencia sin confirmar', porConfirmar.length ? `${MOSTRAR_PLATA ? clp(sumar(porConfirmar)) + ' · ' : ''}<b>no entregar</b> hasta ver la plata en el banco` : 'Ninguna esperando abono', porConfirmar.length ? 'rojo' : 'verde')
       : noMedido('Ventas por confirmar', ventas.error.message),
-    V ? card(esperando.length, 'Ventas del equipo esperando tu visto bueno', esperando.length ? `${MOSTRAR_PLATA ? clp(sumar(esperando)) + ' · ' : ''}todavía no suman en la caja` : 'Al día', esperando.length ? 'ambar' : 'verde')
+    V ? card(esperando.length, 'Ventas del equipo esperando tu visto bueno', esperando.length ? (MOSTRAR_PLATA ? `${clp(sumar(esperando))} · todavía no suman en la caja` : 'Se aprueban en Hoy') : 'Al día', esperando.length ? 'ambar' : 'verde')
       : noMedido('Ventas del equipo', ventas.error.message),
     P ? card(num(P.pendientes), 'Pedidos web pendientes', 'Pedidos creados en la web que no se completaron', P.pendientes ? 'ambar' : '')
       : noMedido('Pedidos web pendientes', 'falta aplicar la migración 20261218e'),
