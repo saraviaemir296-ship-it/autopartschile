@@ -336,10 +336,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0330",
-    "texto": "Emir aprueba el texto nuevo de eléctricas y se aplica.",
-    "cuando": "2026-12-18T12:08:16.401Z",
+    "tarea": "SV-0331",
+    "texto": "Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir)",
+    "cuando": "2026-12-18T12:33:01.530Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T12:27:53.948Z"
+  "actualizado": "2026-12-18T12:33:01.530Z"
 }
