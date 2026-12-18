@@ -280,10 +280,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0336",
-    "texto": "Verificar deploy de main",
-    "cuando": "2026-12-18T15:01:20.002Z",
+    "tarea": "SV-0338",
+    "texto": "Emir abre el panel con su sesión y confirma cifras",
+    "cuando": "2026-12-18T15:03:49.620Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T15:01:20.002Z"
+  "actualizado": "2026-12-18T15:03:49.620Z"
 }
