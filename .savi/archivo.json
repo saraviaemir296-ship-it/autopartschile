@@ -2588,7 +2588,80 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-16",
       "archivada": "2026-12-17T14:09:47.093Z"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "operaciones",
+      "titulo": "Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular",
+      "descripcion": "Cuello de botella tras el despiece del 17-dic: 1.501 piezas teóricas ocultas y solo el administrador podía abrir admin/despiece.html. En la rama: despiece.html acepta empleados (precio y publicar solo admin; la base lo bloquea igual con zz_empleado_guard_products), filtro y contador Por confirmar, recuadro de equipamiento Sí/No que regenera el despiece; hoy.html suma la sección Recorrer autos. Función vehiculo_equipamiento en la migración 20261217 (pendiente de aprobación); mientras tanto el admin guarda directo.",
+      "origen": "pedido de Emir 17-12: resolver cuellos de botella",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "validada_produccion",
+      "criterio_aceptacion": "Un empleado abre /admin/hoy.html → Recorrer → confirma una pieza y marca un equipamiento; contador baja/sube; no puede cambiar precio ni publicar",
+      "siguiente_accion": "Emir aprueba el texto nuevo de eléctricas y se aplica.",
+      "id": "SV-0330",
+      "actualizado": "2026-12-18T13:03:08.944Z",
+      "evidencia": [
+        "2026-12-17 2026-12-17: commit 7e50636; Deploy Preview https://deploy-preview-4--stupendous-custard-ca782a.netlify.app responde 200 en /, /admin/despiece.html, /admin/hoy.html (con 'Recorrer autos') y /checkout.html. Suites antes del merge: SAVI 21, guardián OK, build OK, empleados 9, ML 23, montadas 38, MP 6+5+webhook 2 modos, Webpay 27/27, leads 37, reservas 30+concurrencia, despiece 62.",
+        "2026-12-18 2026-12-18 la 20261217 se ajustó al integrar main: texto eléctrico ahora 'su estado y las pruebas realizadas se informan antes de la compra' (antes prometía prueba y video, contradecía la corrección legal del 10-12). Prueba local despiece OK incluido rollback exacto. Auto mode bloqueó aplicarla: 799 fichas (304 activas). Requiere nueva aprobación de Emir del texto.",
+        "2026-12-18 20261217 aplicada 18-12 con aprobación de Emir: 799 garantías cambiadas con respaldo warranty_previa, vehiculo_equipamiento creada; 20261218d cubrió 32 variantes más (831 con respaldo). Quedan 2 mecánicas del Tracker con 'Se prueba antes de la entrega' (no eléctricas)."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-17",
+      "archivada": "2026-12-18T13:03:08.953Z"
+    },
+    {
+      "titulo": "Quitar la frase antigua \"se prueba antes de la entrega\" de la descripción de 446 fichas (308 activas)",
+      "descripcion": "La descripción guardada en products dice \"Pieza eléctrica: venía funcionando en el vehículo y se prueba antes de la entrega\". Contradice el texto legal del 10-12 (estado y pruebas se informan antes de la compra). No lo causó el merge: ya estaba. Preparar reemplazo en repuesto.js (render) y una migración con respaldo en metadata; aplicar solo con aprobación de Emir junto con 20261217.",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "validada_produccion",
+      "area": "legal",
+      "proyecto": "desarmaduria",
+      "origen": "verificación en producción tras el merge del PR #4 (18-12)",
+      "criterio_aceptacion": "0 fichas activas con \"se prueba antes de la entrega\" en la descripción, respaldo en metadata y rollback probado",
+      "id": "SV-0334",
+      "actualizado": "2026-12-18T13:03:09.003Z",
+      "evidencia": [
+        "2026-12-18 20261218c aplicada 18-12: 436 descripciones eléctricas corregidas con respaldo description_previa; 0 eléctricas con la frase o con 'garantía'; ficha pública del airbag Celerio verificada con curl. Quedan 10 descripciones de piezas mecánicas con la frase (fuera de alcance)."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18",
+      "archivada": "2026-12-18T13:03:09.013Z"
+    },
+    {
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Autoaprobación sin identidad de Emir (regla R1)",
+      "descripcion": "agente_autoaprobar() R1 aprobaba publicaciones escribiendo el uuid de Emir en aprobado_por para cumplir el check de decisión humana. R1 está apagada y el cron congelado, pero el código seguía. Migración preparada: R1 solo marca lista_para_aprobar y deja la tarea pendiente.",
+      "origen": "auditoría de la cola de aprobaciones 18-dic",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "validada_produccion",
+      "criterio_aceptacion": "En producción agente_autoaprobar() no contiene el uuid de Emir; con R1 activa, una tarea que cumple queda pendiente con lista_para_aprobar=true y aprobado_por null.",
+      "id": "SV-0333",
+      "actualizado": "2026-12-18T13:03:09.065Z",
+      "evidencia": [
+        "2026-12-18 2026-12-18 producción: R1 activa=false; cron agente-autoaprobar-30min active=false; prosrc md5 d3c45ef9 contiene 'aprobado_por = emir'. 80 tareas históricas aprobadas por R1 (última 2026-12-07). Migración 20261218b + rollback byte-idéntico a producción (md5 verificado). Guardian OK. Prueba en transacción revertida: NO corrida aún (Supabase pidió confirmación, sin respuesta).",
+        "2026-12-18 2026-12-18 prueba local supabase/tests/autoaprobar/run.sh 8/8: defecto reproducido en la versión de producción (aprueba con uuid de Emir); la nueva deja pendiente + lista_para_aprobar, aprobado_por null, idempotente, sin el uuid, solo service_role; R2-R6 y R1-vencer idénticos a producción con los mismos datos.",
+        "2026-12-18 2026-12-18 Emir aprobó; auto mode bloqueó apply_migration. No aplicada.",
+        "2026-12-18 20261218b aplicada 18-12: agente_autoaprobar sin aprobado_por, R1 solo marca lista_para_aprobar, EXECUTE solo service_role/postgres. Además se vencieron los 71 borradores R3 (>72 h) aprobado por Emir: cola 188 -> 117."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18",
+      "siguiente_accion": "Emir habilita apply_migration o la aplica él; reversible.",
+      "archivada": "2026-12-18T13:03:09.076Z"
     }
   ],
-  "actualizado": "2026-12-17T14:09:47.098Z"
+  "actualizado": "2026-12-18T13:03:09.080Z"
 }

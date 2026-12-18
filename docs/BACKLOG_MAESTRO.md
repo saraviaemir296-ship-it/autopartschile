@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 12:33 UTC · activas 241 · archivadas 92
+> Actualizado: 2026-12-18 13:03 UTC · activas 238 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -115,7 +115,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia. |  |
 | SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
-| SV-0330 | web | Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular | requiere_aprobacion | B | Emir aprueba el texto nuevo de eléctricas y se aplica. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -132,8 +131,6 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 | SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
-| SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Emir habilita apply_migration o la aplica él; reversible. |  |
-| SV-0334 | desarmaduria | Quitar la frase antigua "se prueba antes de la entrega" de la descripción de 446 fichas (308 activas) | requiere_aprobacion | B |  |  |
 
 ## P2
 
@@ -270,6 +267,9 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Tarea | Estado | Evidencia |
 |---|---|---|---|
+| SV-0333 | Autoaprobación sin identidad de Emir (regla R1) | validada_produccion | 2026-12-18 2026-12-18 producción: R1 activa=false; cron agente-autoaprobar-30min active=false; prosrc md5 d3c45ef9 contiene 'aprobado_por = emir'. 80 tareas históricas aprobadas por R1 (última 2026-12-07). Migración 20261218b + rollback byte-idéntico a producción (md5 verificado). Guardian OK. Prueba en transacción revertida: NO corrida aún (Supabase pidió confirmación, sin respuesta). |
+| SV-0334 | Quitar la frase antigua "se prueba antes de la entrega" de la descripción de 446 fichas (308 activas) | validada_produccion | 2026-12-18 20261218c aplicada 18-12: 436 descripciones eléctricas corregidas con respaldo description_previa; 0 eléctricas con la frase o con 'garantía'; ficha pública del airbag Celerio verificada con curl. Quedan 10 descripciones de piezas mecánicas con la frase (fuera de alcance). |
+| SV-0330 | Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular | validada_produccion | 2026-12-17 2026-12-17: commit 7e50636; Deploy Preview https://deploy-preview-4--stupendous-custard-ca782a.netlify.app responde 200 en /, /admin/despiece.html, /admin/hoy.html (con 'Recorrer autos') y /checkout.html. Suites antes del merge: SAVI 21, guardián OK, build OK, empleados 9, ML 23, montadas 38, MP 6+5+webhook 2 modos, Webpay 27/27, leads 37, reservas 30+concurrencia, despiece 62. |
 | SV-0316 | Aplicar en producción el despiece exhaustivo y las fichas de los 6 autos | validada_produccion | 2026-12-17 2026-12-17 Emir aprobó ('aprobado aplique el despiece y los precios de los autos'). Antes de aplicar: producción tiene 429 piezas PUBLICADAS con origen=despiece (octubre) sin clave existencia; el candado original habría rechazado cualquier update de su metadata. Corregido: la 3.ª regla solo aplica a INSERT o a filas que ya tenían la clave. Prueba R13 (4 casos) falla sin la corrección; despiece local 53 OK + 3 rollback. Prerrequisitos de producción verificados (catálogo 183, funciones y columnas). apply_migration: el servidor pidió confirmación en la app y nadie respondió (timeout 230 s): NO aplicada (catálogo sigue 183, sin candado). |
 | SV-0128 | Cuota de Supabase excedida: el proyecto se restringe el 28-dic | validada_produccion | 2026-12-10 El 9-dic las fotos pasaron al sitio para bajar el tráfico (be66608, 948fdb0, en main). Base 82 MB de 500 y storage 175 MB de 1 GB al 9-dic. No se ha medido si el tráfico de salida bajó del límite. |
 | SV-0319 | Endurecer permisos de generar_despiece en producción | validada_produccion | 2026-12-16 Aprobado por Emir 16-12. Aplicada en producción (apply_migration 20261216a_endurecer_permisos_despiece). Antes de aplicar: cuerpo en producción = arreglo salvo la línea de acceso (md5 2b648ff7 idéntico al probado en local). Después: cuerpo md5 2b648ff7, security definer, anon sin execute, admin 158 filas (Expert #21… vehículo 21). Ruta cliente (session authenticator) verificada solo en local: en producción no se puede simular sin crear una cuenta real. |
@@ -297,6 +297,3 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0226 | Descripciones 'sobre $50.000' cambiadas a 'desde $40.000': ya hecho | completada | 2026-12-10 SELECT products activos con description ILIKE '%sobre $50.000%': 0 |
 | SV-0225 | CORS de webpay-create-transaction: ya alineado | completada | 2026-12-10 supabase/functions/webpay-create-transaction/index.ts:59-61 ALLOWED_ORIGINS |
 | SV-0224 | RLS de la tabla oportunidades: ya activado | completada | 2026-12-10 pg_class oportunidades.relrowsecurity = true; migración enable_rls_oportunidades 2026-08-25 |
-| SV-0223 | Stock escondido de la auditoría del 1-dic: ya corregido | completada | 2026-12-10 js/apc-store.js:182-186 paginación de a 1.000; repuesto.js:208 availability InStock/OutOfStock; repuesto.js:97 related con stock=gt.0 y sin vendidas |
-| SV-0117 | Checkout: sugerencias del mismo auto + textos en usted | validada_produccion | 2026-12-10 Commit ef463a8 en main. El checkout en vivo muestra "Del mismo auto". |
-| SV-0114 | Política de devoluciones anti-abuso para repuestos usados | completada | 2026-12-10 Commits 6f19b1d y e47add3 en main. /garantias responde 200. El commit 6f19b1d dice "borrador": falta confirmar que Emir aprobó la política (nivel B). |
