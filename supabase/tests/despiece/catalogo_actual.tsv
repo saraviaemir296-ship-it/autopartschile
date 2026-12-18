@@ -1,0 +1,183 @@
+1	Motor	Motor completo	motor, motor completo	{}	{}	f	1	749990	t
+2	Motor	Motor sin accesorios / medio motor	medio motor, motor desnudo	{}	{}	f	2		t
+3	Motor	Culata	culata, tapa de cilindros	{}	{}	f	3	334990	t
+4	Motor	Block	block, bloque motor	{}	{}	f	4		t
+5	Motor	Cigüeñal	cigueñal	{}	{}	f	5		t
+6	Motor	Árbol de levas	arbol de levas, eje de levas	{}	{}	f	6		t
+7	Motor	Pistón	piston	{}	{}	f	7		f
+8	Motor	Biela	biela	{}	{}	f	8		f
+9	Motor	Cárter	carter	{}	{}	f	9		t
+10	Motor	Tapa de válvulas	tapa valvulas	{}	{}	f	10		t
+11	Motor	Múltiple de admisión	multiple admision	{}	{}	f	11		t
+12	Motor	Múltiple de escape	multiple escape	{}	{}	f	12		t
+13	Motor	Cuerpo de aceleración	cuerpo aceleracion, mariposa	{}	{}	f	13		t
+14	Motor	Soporte de motor	soporte motor, taco motor	{}	{}	f	14	38990	t
+15	Motor	Cadena / correa de distribución	cadena distribucion, kit distribucion	{}	{}	f	15		f
+16	Motor	Tensor de distribución	tensor	{}	{}	f	16		f
+17	Motor	Polea de cigüeñal	polea cigueñal	{}	{}	f	17		t
+18	Motor	Bomba de aceite	bomba aceite	{}	{}	f	18		t
+19	Motor	Varilla de aceite	varilla aceite	{}	{}	f	19		t
+20	Motor	Turbo	turbo	{"turbo": true}	{}	f	20		t
+21	Caja y transmisión	Caja de cambios mecánica	caja de cambios, caja mecanica	{"tiene": "mt"}	{}	f	21	389990	t
+22	Caja y transmisión	Caja de cambios automática	caja automatica	{"tiene": "at"}	{}	f	22		t
+23	Caja y transmisión	Caja AMT / robotizada	caja amt, caja robotizada	{"tiene": "amt"}	{}	f	23		t
+24	Caja y transmisión	Embrague / kit de embrague	embrague, kit embrague	{"tiene": "mt"}	{}	f	24		f
+25	Caja y transmisión	Volante motor	volante motor	{"tiene": "mt"}	{}	f	25		t
+26	Caja y transmisión	Disco de embrague	disco embrague	{"tiene": "mt"}	{}	f	26		f
+27	Caja y transmisión	Prensa de embrague	prensa embrague	{"tiene": "mt"}	{}	f	27		f
+28	Caja y transmisión	Collarín / rodamiento empuje	collarin	{"tiene": "mt"}	{}	f	28		f
+29	Caja y transmisión	Bomba de embrague	bomba embrague	{"tiene": "mt"}	{}	f	29		t
+30	Caja y transmisión	Piola de embrague	piola embrague	{"tiene": "mt"}	{}	f	30		t
+31	Caja y transmisión	Piola de cambios	piola cambios, cable selector	{"tiene": "mt"}	{}	f	31		t
+32	Caja y transmisión	Palanca de cambios / selector	palanca cambios, selector	{}	{}	f	32		t
+33	Caja y transmisión	Diferencial	diferencial	{}	{"traccion_in": ["fwd", "4x4"]}	f	33		t
+34	Caja y transmisión	Transfer (4x4)	transfer, caja transfer	{"traccion": "4x4"}	{}	f	34		t
+35	Caja y transmisión	Cardán	cardan	{}	{"traccion_in": ["fwd", "4x4"]}	f	35		t
+36	Caja y transmisión	Palier / semieje	palier, semieje, eje	{}	{}	t	36		t
+37	Caja y transmisión	Homocinética	homocinetica	{}	{}	t	37		t
+38	Refrigeración y A/C	Radiador	radiador	{}	{}	f	38	88990	t
+39	Refrigeración y A/C	Electroventilador	electroventilador, ventilador radiador	{}	{}	f	39		t
+40	Refrigeración y A/C	Bomba de agua	bomba agua	{}	{}	f	40		t
+41	Refrigeración y A/C	Termostato	termostato	{}	{}	f	41		f
+42	Refrigeración y A/C	Depósito de refrigerante	deposito agua, deposito refrigerante	{}	{}	f	42		t
+43	Refrigeración y A/C	Mangueras de radiador	manguera radiador	{}	{}	f	43		t
+44	Refrigeración y A/C	Compresor de aire acondicionado	compresor aire acondicionado, compresor a/c	{}	{}	f	44	129990	t
+45	Refrigeración y A/C	Condensador	condensador	{}	{}	f	45		t
+46	Refrigeración y A/C	Evaporador	evaporador	{}	{}	f	46		t
+47	Refrigeración y A/C	Caja calefactor	calefactor	{}	{}	f	47		t
+48	Refrigeración y A/C	Motor ventilador calefacción	motor calefaccion, blower	{}	{}	f	48		t
+49	Refrigeración y A/C	Radiador calefacción	radiador calefaccion	{}	{}	f	49		t
+50	Combustible y escape	Bomba de bencina	bomba de bencina, bomba combustible	{}	{"combustible": "diesel"}	f	50	84990	t
+51	Combustible y escape	Estanque de combustible	estanque bencina	{}	{"combustible": "diesel"}	f	51		t
+52	Combustible y escape	Inyectores	inyector	{}	{}	f	52		t
+53	Combustible y escape	Riel de inyectores	riel inyectores	{}	{}	f	53		t
+54	Combustible y escape	Filtro canister	canister	{}	{"combustible": "diesel"}	f	54		t
+55	Combustible y escape	Tapa de bencina	tapa bencina	{}	{"combustible": "diesel"}	f	55		t
+56	Combustible y escape	Catalizador	catalizador	{}	{"combustible": "diesel"}	f	56		t
+57	Combustible y escape	Silenciador	silenciador	{}	{}	f	57		t
+58	Combustible y escape	Tubo de escape	tubo escape, flexible escape	{}	{}	f	58		t
+59	Eléctrico y electrónica	Computador de motor (ECU)	computador, ecu, computador motor	{}	{}	f	59	168990	t
+60	Eléctrico y electrónica	Módulo BCM	bcm, modulo carroceria	{}	{}	f	60		t
+61	Eléctrico y electrónica	Módulo de caja (TCM)	tcm, computador caja	{"tiene": "at"}	{}	f	61		t
+62	Eléctrico y electrónica	Módulo ABS	modulo abs, bomba abs	{}	{}	f	62	144990	t
+63	Eléctrico y electrónica	Módulo airbag	modulo airbag	{}	{}	f	63		t
+64	Eléctrico y electrónica	Alternador	alternador	{}	{"hibrido": true}	f	64		t
+65	Eléctrico y electrónica	Motor de partida	motor de partida, arranque	{}	{"hibrido": true}	f	65	79990	t
+66	Eléctrico y electrónica	Bobina de encendido	bobina	{}	{"combustible": "diesel"}	f	66		t
+67	Eléctrico y electrónica	Caja de fusibles	caja fusibles	{}	{}	f	67		t
+68	Eléctrico y electrónica	Arnés eléctrico	arnes, cableado	{}	{}	f	68		t
+69	Eléctrico y electrónica	Chapa de contacto / switch	chapa contacto, switch encendido	{}	{}	f	69		t
+70	Eléctrico y electrónica	Llave / inmovilizador	llave, inmovilizador	{}	{}	f	70		t
+71	Eléctrico y electrónica	Sensor de oxígeno	sensor oxigeno, sonda lambda	{}	{"combustible": "diesel"}	f	71		t
+72	Eléctrico y electrónica	Sensor de cigüeñal	sensor cigueñal	{}	{}	f	72		t
+73	Eléctrico y electrónica	Sensor de árbol de levas	sensor levas	{}	{}	f	73		t
+74	Eléctrico y electrónica	Sensor MAP	sensor map	{}	{}	f	74		t
+75	Eléctrico y electrónica	Sensor TPS	sensor tps	{}	{}	f	75		t
+76	Eléctrico y electrónica	Sensor de temperatura	sensor temperatura	{}	{}	f	76		t
+77	Eléctrico y electrónica	Motor limpiaparabrisas	motor limpiaparabrisas	{}	{}	f	77		t
+78	Eléctrico y electrónica	Alzavidrios eléctrico	alzavidrios, motor alzavidrios	{}	{}	t	78		t
+79	Eléctrico y electrónica	Botonera alzavidrios	botonera	{}	{}	f	79		t
+80	Eléctrico y electrónica	Bocina	bocina	{}	{}	f	80		t
+81	Eléctrico y electrónica	Radio	radio	{}	{}	f	81		t
+82	Eléctrico y electrónica	Antena	antena	{}	{}	f	82		t
+83	Iluminación	Foco delantero / óptico	foco, optico, farol	{}	{}	t	83	289990	t
+84	Iluminación	Foco trasero	foco trasero, stop	{}	{}	t	84	39990	t
+85	Iluminación	Neblinero	neblinero	{}	{}	t	85		t
+86	Iluminación	Tercer stop	tercer stop	{}	{}	f	86		t
+87	Iluminación	Intermitente	intermitente	{}	{}	t	87		t
+88	Iluminación	Luz de patente	luz patente	{}	{}	f	88		t
+89	Carrocería exterior	Parachoques delantero	parachoques delantero	{}	{}	f	89		t
+90	Carrocería exterior	Parachoques trasero	parachoques trasero	{}	{}	f	90	53990	t
+91	Carrocería exterior	Capot	capot	{}	{}	f	91	121990	t
+92	Carrocería exterior	Tapabarro	tapabarro, guardafango	{}	{}	t	92		t
+93	Carrocería exterior	Puerta delantera	puerta delantera	{}	{}	t	93	119990	t
+94	Carrocería exterior	Puerta trasera	puerta trasera	{"puertas_min": 4}	{}	t	94	114990	t
+95	Carrocería exterior	Portalón / maleta	portalon, maleta, tapa maleta	{}	{}	f	95	129990	t
+96	Carrocería exterior	Máscara / parrilla	mascara, parrilla	{}	{}	f	96		t
+97	Carrocería exterior	Frontal / tapa radiador	frontal, panel frontal	{}	{}	f	97		t
+98	Carrocería exterior	Espejo retrovisor exterior	espejo, espejo lateral	{}	{}	t	98		t
+99	Carrocería exterior	Manilla exterior	manilla exterior	{}	{}	t	99		t
+100	Carrocería exterior	Bisagras	bisagra	{}	{}	f	100	26990	t
+101	Carrocería exterior	Molduras	moldura	{}	{}	f	101		t
+102	Carrocería exterior	Pisaderas	pisadera	{}	{}	f	102		t
+103	Carrocería exterior	Refuerzo parachoques	refuerzo parachoques, alma parachoques	{}	{}	f	103		t
+104	Carrocería exterior	Guardafango interior / cubrepolvo	cubrepolvo	{}	{}	t	104		t
+105	Carrocería exterior	Techo	techo	{}	{}	f	105		t
+106	Carrocería exterior	Punta de chasis	punta chasis	{}	{}	f	106		t
+107	Carrocería exterior	Travesaño	travesaño	{}	{}	f	107		t
+108	Vidrios	Parabrisas	parabrisas	{}	{}	f	108		t
+109	Vidrios	Luneta trasera	luneta	{}	{}	f	109		t
+110	Vidrios	Vidrio de puerta	vidrio puerta	{}	{}	t	110		t
+111	Vidrios	Vidrio aleta	vidrio aleta	{}	{}	t	111		t
+112	Interior y seguridad	Tablero / panel de instrumentos	tablero	{}	{}	f	112	64990	t
+113	Interior y seguridad	Cuadro de instrumentos / velocímetro	cuadro instrumentos, velocimetro	{}	{}	f	113		t
+114	Interior y seguridad	Kit airbag	kit airbag	{}	{}	f	114		t
+115	Interior y seguridad	Airbag de volante	airbag volante	{}	{}	f	115		t
+116	Interior y seguridad	Airbag de acompañante	airbag acompañante	{}	{}	f	116		t
+117	Interior y seguridad	Cinturón de seguridad	cinturon	{}	{}	t	117		t
+118	Interior y seguridad	Volante / manubrio	volante, manubrio	{}	{}	f	118		t
+119	Interior y seguridad	Columna de dirección	columna direccion	{}	{}	f	119		t
+120	Interior y seguridad	Asientos	asiento	{}	{}	f	120	49990	t
+121	Interior y seguridad	Tapiz de puerta	tapiz puerta	{}	{}	t	121		t
+122	Interior y seguridad	Consola central	consola	{}	{}	f	122		t
+123	Interior y seguridad	Guantera	guantera	{}	{}	f	123		t
+124	Interior y seguridad	Espejo interior	espejo interior	{}	{}	f	124		t
+125	Interior y seguridad	Manilla interior	manilla interior	{}	{}	t	125		t
+126	Interior y seguridad	Chapa de puerta	chapa puerta, cerradura	{}	{}	t	126		t
+127	Interior y seguridad	Comando luces / limpia	comando luces, switch limpia	{}	{}	f	127		t
+128	Dirección y suspensión	Cremallera de dirección	cremallera	{}	{}	f	128	99990	t
+129	Dirección y suspensión	Bomba de dirección	bomba direccion	{"direccion": "hidraulica"}	{}	f	129		t
+130	Dirección y suspensión	Dirección eléctrica (EPS)	direccion electrica, motor direccion	{"direccion": "eps"}	{}	f	130		t
+131	Dirección y suspensión	Amortiguador delantero	amortiguador delantero	{}	{}	t	131	37990	t
+132	Dirección y suspensión	Amortiguador trasero	amortiguador trasero	{}	{}	t	132		t
+133	Dirección y suspensión	Espiral / resorte	espiral, resorte	{}	{}	t	133		t
+134	Dirección y suspensión	Mazo / muñón	mazo, muñon	{}	{}	t	134		t
+135	Dirección y suspensión	Bandeja	bandeja, parrilla suspension	{}	{}	t	135		t
+136	Dirección y suspensión	Rótula	rotula	{}	{}	t	136		f
+137	Dirección y suspensión	Terminal de dirección	terminal direccion	{}	{}	t	137		f
+138	Dirección y suspensión	Barra estabilizadora	barra estabilizadora	{}	{}	f	138		t
+139	Dirección y suspensión	Eje trasero / puente	eje trasero, puente trasero	{}	{}	f	139		t
+140	Dirección y suspensión	Rodamiento de rueda	rodamiento, maza	{}	{}	t	140		f
+141	Frenos	Caliper	caliper	{}	{}	t	141		t
+142	Frenos	Disco de freno	disco freno	{}	{}	t	142		f
+143	Frenos	Tambor de freno	tambor	{}	{"frenos_traseros": "disco"}	t	143		t
+144	Frenos	Bomba de freno	bomba freno	{}	{}	f	144	70990	t
+145	Frenos	Servofreno / booster	servofreno	{}	{}	f	145		t
+146	Frenos	Pedal de freno	pedal freno	{}	{}	f	146		t
+147	Frenos	Freno de mano	freno de mano, piola freno mano	{}	{}	f	147		t
+148	Ruedas	Llanta	llanta	{}	{}	f	148		t
+149	Ruedas	Tapa de rueda	tapa rueda	{}	{}	f	149		t
+150	Ruedas	Rueda de repuesto	rueda repuesto	{}	{}	f	150		t
+151	Diésel	Intercooler	intercooler	{"combustible": "diesel"}	{}	f	151		t
+152	Diésel	Bomba de alta presión / inyectora	bomba de alta presión / inyectora	{"combustible": "diesel"}	{}	f	152		t
+153	Diésel	Riel common rail	riel common rail	{"combustible": "diesel"}	{}	f	153		t
+154	Diésel	Inyectores diésel	inyectores diésel	{"combustible": "diesel"}	{}	f	154		t
+155	Diésel	Válvula EGR	válvula egr	{"combustible": "diesel"}	{}	f	155		t
+156	Diésel	Enfriador de EGR	enfriador de egr	{"combustible": "diesel"}	{}	f	156		t
+157	Diésel	Bujías de precalentamiento	bujías de precalentamiento	{"combustible": "diesel"}	{}	f	157		f
+158	Diésel	Base y filtro de petróleo	base y filtro de petróleo	{"combustible": "diesel"}	{}	f	158		t
+159	Diésel	Estanque de petróleo	estanque de petróleo	{"combustible": "diesel"}	{}	f	159		t
+160	Diésel	Tapa de petróleo	tapa de petróleo	{"combustible": "diesel"}	{}	f	160		t
+161	Diésel	Bomba de petróleo	bomba de petróleo	{"combustible": "diesel"}	{}	f	161		t
+162	Diésel	Portafiltro de aire con flujómetro	portafiltro de aire con flujómetro	{"combustible": "diesel"}	{}	f	162		t
+163	Tracción 4x4	Cardán delantero	cardán delantero	{"traccion": "4x4"}	{}	f	163		t
+164	Tracción 4x4	Cardán trasero	cardán trasero	{"traccion": "4x4"}	{}	f	164		t
+165	Tracción 4x4	Crucetas de cardán	crucetas de cardán	{"traccion": "4x4"}	{}	f	165		f
+166	Tracción 4x4	Diferencial delantero	diferencial delantero	{"traccion": "4x4"}	{}	f	166		t
+167	Tracción 4x4	Diferencial trasero	diferencial trasero	{"traccion": "4x4"}	{}	f	167		t
+168	Tracción 4x4	Punta de eje / mangueta	punta de eje / mangueta	{"traccion": "4x4"}	{}	f	168		t
+169	Tracción 4x4	Cubo de rueda	cubo de rueda	{"traccion": "4x4"}	{}	f	169		t
+170	Tracción 4x4	Actuador 4x4	actuador 4x4	{"traccion": "4x4"}	{}	f	170		t
+171	Híbrido (alta tensión)	Batería híbrida de alta tensión	batería híbrida de alta tensión	{"hibrido": true}	{}	f	171		t
+172	Híbrido (alta tensión)	HPCU / inversor	hpcu / inversor	{"hibrido": true}	{}	f	172		t
+173	Híbrido (alta tensión)	Motor eléctrico de tracción	motor eléctrico de tracción	{"hibrido": true}	{}	f	173		t
+174	Híbrido (alta tensión)	HSG (starter-generator)	hsg (starter-generator)	{"hibrido": true}	{}	f	174		t
+175	Híbrido (alta tensión)	Cables naranjos de alta tensión	cables naranjos de alta tensión	{"hibrido": true}	{}	f	175		t
+176	Híbrido (alta tensión)	Bomba de agua eléctrica	bomba de agua eléctrica	{"hibrido": true}	{}	f	176		t
+177	Híbrido (alta tensión)	Ventilador de batería	ventilador de batería	{"hibrido": true}	{}	f	177		t
+178	Híbrido (alta tensión)	Bomba de vacío de freno eléctrica	bomba de vacío de freno eléctrica	{"hibrido": true}	{}	f	178		t
+179	Carrocería exterior	Pick-up / batea	pick-up / batea	{"carroceria": "pickup"}	{}	f	179		t
+180	Carrocería exterior	Portalón de batea	portalón de batea	{"carroceria": "pickup"}	{}	f	180		t
+181	Carrocería exterior	Estribos laterales	estribos laterales	{"carroceria": "pickup"}	{}	f	181		t
+182	Carrocería exterior	Tapabarro trasero	tapabarro trasero	{"carroceria": "pickup"}	{}	f	182		t
+183	Carrocería exterior	Gata y herramientas	gata y herramientas	{"carroceria": "pickup"}	{}	f	183		t

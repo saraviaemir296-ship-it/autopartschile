@@ -42,9 +42,12 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
 .th .t{font-weight:700;max-height:calc(var(--fs) * 2.4);overflow:hidden}
 .th .v,.th .o,.th .u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .th .p{font:900 var(--fp)/1 "Arial Black",Impact,Arial,sans-serif;margin-top:auto}
-.th.s5030{--w:50mm;--h:30mm;--q:20mm;--fs:2.2mm;--fn:4.4mm;--fp:3.4mm}
-.th.s6040{--w:60mm;--h:40mm;--q:27mm;--fs:2.7mm;--fn:5.4mm;--fp:4.2mm}
-.th.s10050{--w:100mm;--h:50mm;--q:35mm;--fs:3.6mm;--fn:7.5mm;--fp:6mm}
+.th .bc{height:var(--bh);flex:0 0 var(--bh);display:flex;flex-direction:column;align-items:center}
+.th .bc svg{width:100%;height:100%;display:block}
+.th.s5030{--bh:6mm;--w:50mm;--h:30mm;--q:20mm;--fs:2.2mm;--fn:4.4mm;--fp:3.4mm}
+.th.s6040{--bh:8mm;--w:60mm;--h:40mm;--q:27mm;--fs:2.7mm;--fn:5.4mm;--fp:4.2mm}
+.th.conbc.s5030{--q:14mm}.th.conbc.s6040{--q:20mm}.th.conbc.s10050{--q:27mm}
+.th.s10050{--bh:10mm;--w:100mm;--h:50mm;--q:35mm;--fs:3.6mm;--fn:7.5mm;--fp:6mm}
 @media print{
   body{background:#fff}.bar,.info{display:none}
   .a4 .sheet{margin:0;padding-top:.4mm}.a4 .lb{outline-color:#ddd}
@@ -72,6 +75,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
   <label class="chk"><input type="checkbox" id="nofoto"> Solo sin foto limpia</label>
   <label class="chk"><input type="checkbox" id="pend" checked> Incluir piezas aún no publicadas</label>
   <label class="chk"><input type="checkbox" id="precio"> Mostrar precio</label>
+  <label class="chk" title="Código de barras Code128 del SKU, para lector de pistola (solo impresora térmica)"><input type="checkbox" id="barra" checked> Código de barras</label>
   <label>En blanco<input type="number" id="blank" value="0" min="0" max="240" style="width:70px"></label>
   <button id="imprimir">Imprimir</button>
   <a href="/admin/index.html" style="color:#ccc;font-size:13px;align-self:center">← Panel</a>
@@ -79,7 +83,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f1f1f1;color:#1
 <div class="info" id="info">Cargando inventario…</div>
 <div class="sheet" id="sheet"></div>
 
-<script src="/js/qrcode.min.js"></script>
+<script src="/js/qrcode.min.js?v=20261215a"></script>
 <script type="module">
 import { supabase, requireStaff } from '/admin/admin-common.js';
 const $ = (id) => document.getElementById(id);
@@ -98,6 +102,18 @@ function shortName(p) {
 }
 function oem1(p) { const o = (p.oem_number || '').trim(); if (/^[0-9A-Za-z-]+$/.test(o)) return o; const m = o.match(/\b(?=[0-9A-Z-]*\d)[0-9A-Z][0-9A-Z-]{6,}\b/); return m ? m[0] + '…' : ''; }
 function qr(url) { try { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 2, margin: 0, scalable: true }); } catch { return ''; } }
+// Code128 (juego B) del SKU en SVG, para lectores de pistola. Tabla estándar de anchos (barra/espacio).
+const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function code128(txt) {
+  const t = String(txt).replace(/[^\x20-\x7e]/g, '');
+  if (!t) return '';
+  const vals = [104]; for (const ch of t) vals.push(ch.charCodeAt(0) - 32);
+  let sum = 104; for (let i = 1; i < vals.length; i++) sum += vals[i] * i;
+  vals.push(sum % 103, 106);
+  let x = 10, rects = '';   // zona en blanco de 10 módulos a cada lado
+  for (const v of vals) { const w = C128[v]; for (let i = 0; i < w.length; i++) { const n = +w[i]; if (i % 2 === 0) rects += '<rect x="' + x + '" width="' + n + '" height="1"/>'; x += n; } }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (x + 10) + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000">' + rects + '</svg>';
+}
 const money = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 // La ficha interna funciona siempre (aunque la pieza no esté publicada o ya se haya vendido); la pública solo si está en la web.
 const destino = (p) => ($('dest').value === 'web' && p.is_active && p.slug)
@@ -126,7 +142,8 @@ function labelTh(p) {
     '<div class="v">' + esc(v ? [v.modelo, v.motor, years(v)].filter(Boolean).join(' ') : '') + '</div>' +
     '<div class="o">OEM: ' + (oem1(p) ? esc(oem1(p)) : '—') + '</div>' +
     (p.ubicacion_fisica ? '<div class="u">📍 ' + esc(p.ubicacion_fisica) + '</div>' : '') +
-    ($('precio').checked ? '<div class="p">' + precioTxt(p) + '</div>' : '') + '</div></div></div>';
+    ($('precio').checked ? '<div class="p">' + precioTxt(p) + '</div>' : '') + '</div></div>' +
+    ($('barra').checked ? '<div class="bc">' + code128(p.sku) + '</div>' : '') + '</div>';
 }
 function blankA4() {
   return '<div class="lb"><div class="n" style="background:#fff;outline:.4mm solid #d6121c;outline-offset:-.4mm"></div>' +
@@ -138,20 +155,26 @@ function blankTh() {
   return '<div class="lb"><div class="tx"><div class="t" style="font-weight:400">Pieza: <span class="ln" style="width:70%"></span></div><div class="v">Auto: <span class="ln" style="width:60%"></span></div><div class="o">OEM: <span class="ln" style="width:60%"></span></div></div></div>';
 }
 
+const URLP = new URLSearchParams(location.search);
+// ?id=, ?sku= o ?ids=1,2,3 (lista elegida en la carpeta del vehículo). Vacío = todas según filtros.
+const SOLO = new Set([URLP.get('id'), URLP.get('sku'), ...(URLP.get('ids') || '').split(',')].map((x) => (x || '').trim()).filter(Boolean));
+const solo = SOLO.size > 0;
 function render() {
   const fmt = $('fmt').value, a4 = fmt === 'a4';
-  document.body.className = a4 ? 'a4' : 'th ' + fmt;
+  document.body.className = a4 ? 'a4' : 'th ' + fmt + ($('barra').checked ? ' conbc' : '');
   const dims = { s5030: '50mm 30mm', s6040: '60mm 40mm', s10050: '100mm 50mm' };
   $('pagesize').textContent = a4 ? '@page{size:A4;margin:0}' : '@page{size:' + dims[fmt] + ';margin:0}';
   const veh = $('veh').value, cat = $('cat').value, q = $('q').value.trim().toLowerCase(), nf = $('nofoto').checked, pend = $('pend').checked;
   const rows = all.filter((p) => {
-    if (!pend && !p.is_active) return false;
+    if (solo && !SOLO.has(String(p.id)) && !SOLO.has(p.sku)) return false;
+    if (!solo && !pend && !p.is_active) return false;
     if (veh && String(p.vehiculo_id || 0) !== veh) return false;
     if (cat && p.category !== cat) return false;
     if (nf && hasPhoto(p)) return false;
     if (q && (p.name + ' ' + p.sku + ' ' + (p.oem_number || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
+  impresas = rows.map((p) => p.id);
   let html = rows.map(a4 ? labelA4 : labelTh).join('');
   const b = Math.min(240, +$('blank').value || 0);
   for (let i = 0; i < b; i++) html += a4 ? blankA4() : blankTh();
@@ -187,14 +210,21 @@ async function cargar() {
     .map((k) => '<option value="' + k + '">' + esc(vs[k].name) + ' — ' + vs[k].n + ' piezas, ' + vs[k].sin + ' sin foto limpia</option>').join('');
   $('cat').innerHTML = '<option value="">Todas</option>' + Object.keys(cs).sort().map((c) => '<option>' + esc(c) + '</option>').join('');
   const pre = new URLSearchParams(location.search).get('v'); if (pre && vs[pre]) $('veh').value = pre;
-  try { const f = localStorage.getItem('etq_fmt'); if (f && [...$('fmt').options].some((o) => o.value === f)) $('fmt').value = f; } catch {}
+  try { const f = URLP.get('fmt') || localStorage.getItem('etq_fmt'); if (f && [...$('fmt').options].some((o) => o.value === f)) $('fmt').value = f; } catch {}
   render();
 }
 
-['veh', 'cat', 'nofoto', 'pend', 'precio', 'dest'].forEach((id) => $(id).addEventListener('change', render));
+['veh', 'cat', 'nofoto', 'pend', 'precio', 'dest', 'barra'].forEach((id) => $(id).addEventListener('change', render));
 $('fmt').addEventListener('change', () => { try { localStorage.setItem('etq_fmt', $('fmt').value); } catch {} render(); });
 ['q', 'blank'].forEach((id) => $(id).addEventListener('input', render));
-$('imprimir').addEventListener('click', () => window.print());
+let impresas = [];
+$('imprimir').addEventListener('click', async () => {
+  window.print();
+  // Deja constancia de qué piezas ya tienen etiqueta (lo usa la lista de tareas del despiece).
+  // Si la función aún no existe en la base, se ignora: imprimir no debe fallar por esto.
+  if (!impresas.length) return;
+  try { await supabase.rpc('etiqueta_marcar', { p_ids: impresas.slice(0, 1000) }); } catch (e) { console.warn('etiqueta_marcar', e); }
+});
 cargar().catch((e) => { $('info').textContent = 'No se pudo cargar el inventario: ' + e.message; });
 </script>
 </body>

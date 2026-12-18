@@ -11,11 +11,22 @@
 --                                     no llama a la IA y el agente sigue por plantilla.
 --   · public.v_gasto_ia               estimación en USD por día y modelo (solo administrador).
 --
--- Mientras esta migración no esté aplicada, la librería trata el error del RPC como "0 usados" y no registra:
--- los agentes funcionan igual, solo que sin medidor ni freno.
+-- El freno FALLA CERRADO (revisión 09-12): si agente_uso_hoy no responde (esta migración sin aplicar, permisos o
+-- error), la librería usa de respaldo la suma de tokens de hoy en agente_tareas y, si tampoco puede leerla, no llama
+-- a la IA. Sin esta migración tampoco queda registro por agente y modelo (v_gasto_ia no existe).
+--
+-- ORDEN OBLIGATORIO (cada paso con aprobación de Emir):
+--   1) Que el rollback esté en el repo: supabase/rollback/20261209_agente_uso_ia_rollback.sql.
+--   2) Aplicar ESTA migración (solo agrega tabla, 2 funciones y vista; nada la llama todavía) y comprobar
+--      select public.agente_uso_hoy();  → 0
+--   3) Recién entonces desplegar las funciones con la librería nueva (seguimiento-leads, catalogador-vision,
+--      estratega: agente.ts junto a cada index.ts) y radar-oportunidades, y confirmar que aparece una fila en
+--      agente_uso_ia tras la primera llamada a la IA.
+--   Es independiente de 20261209_cerrador_top5_sin_repetir.sql.
 --
 -- Seguridad: RLS activado; lectura solo is_admin(); nadie escribe por la API (las funciones son SECURITY DEFINER
 -- y solo las ejecuta service_role, igual que en 20261202_seguridad_rpc_definer_solo_equipo.sql).
+-- Vuelta atrás sin borrar filas: supabase/rollback/20261209_agente_uso_ia_rollback.sql.
 
 create table if not exists public.agente_uso_ia (
   dia                     date   not null,
@@ -146,7 +157,9 @@ select u.dia, u.modelo, u.agentes, u.llamadas,
 comment on view public.v_gasto_ia is
   'Gasto estimado de IA en USD por día y modelo. usd_estimado NULL = modelo sin precio cargado en la vista (no se inventa).';
 
-revoke all on public.v_gasto_ia from public, anon;
+-- Solo lectura: los permisos por defecto del esquema public le dan a authenticated todo (insertar, borrar...) en cada
+-- relación nueva; se quitan y se deja solo select.
+revoke all on public.v_gasto_ia from public, anon, authenticated;
 grant select on public.v_gasto_ia to authenticated, service_role;
 
 -- Comprobación sugerida después de aplicar (solo lectura):

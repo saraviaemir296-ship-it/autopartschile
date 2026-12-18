@@ -72,7 +72,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
 </header>
 <main id="app"><div class="card">Cargando…</div></main>
 
-<script src="/js/qrcode.min.js"></script>
+<script src="/js/qrcode.min.js?v=20261215a"></script>
 <script type="module">
 import { supabase, requireStaff, money } from '/admin/admin-common.js';
 const session = await requireStaff(); if (!session) throw new Error('sin sesión');
@@ -166,7 +166,7 @@ async function carpeta() {
     </div>
     <div class="acts">
       <button class="btn dark" id="imprimir">🖨️ Imprimir carpeta</button>
-      <a class="btn red" href="/admin/etiquetas.html?v=${v.id}">🏷️ Etiquetas QR de este auto</a>
+      <a class="btn red" href="#etq">🏷️ Etiquetas de este auto</a>
       <a class="btn" href="/admin/despiece.html?id=${v.id}">🧩 Despiece</a>
       <a class="btn" href="/admin/vehiculo.html?id=${v.id}">Datos / fotos</a>
       ${v.is_active && v.slug ? `<a class="btn" target="_blank" rel="noopener" href="/vehiculo?slug=${encodeURIComponent(v.slug)}">Ver en la web ↗</a>` : ''}
@@ -188,6 +188,17 @@ async function carpeta() {
     </div>
     <p class="muted" style="margin:8px 0 0">"Vendido" usa el precio de lista de cada pieza vendida (web y caja); el monto exacto de caja está en Finanzas. ${costo ? '' : 'Carga el costo de compra para ver cuánto se ha recuperado.'}</p>
   </div>
+  <div class="card no-print" id="etq">
+    <h2>🏷️ Etiquetas de este vehículo</h2>
+    <p class="muted" style="margin:0 0 8px">Cada etiqueta lleva el código (SKU), código de barras y QR que abre la ficha de la pieza. Vendidas y no disponibles no se imprimen.</p>
+    <div class="filtros">
+      <label class="muted">Formato <select id="etqFmt">
+        <option value="s6040">Térmica 60×40 mm</option><option value="s10050">Térmica 100×50 mm</option>
+        <option value="s5030">Térmica 50×30 mm</option><option value="a4">Hoja A4 70×37 mm</option></select></label>
+    </div>
+    <div class="acts" id="etqBtns"></div>
+    <p class="muted" style="margin:6px 0 0">Para elegir piezas sueltas: marque las casillas en la tabla de abajo y use "Seleccionadas".</p>
+  </div>
   <div class="card">
     <h2>Piezas y códigos</h2>
     <div class="filtros">
@@ -195,13 +206,17 @@ async function carpeta() {
       <input id="q" placeholder="Buscar pieza, código u OEM" value="${esc(Q)}">
     </div>
     <div class="solo-print muted">Piezas de ${esc(auto)} ${esc(anios)} · ${esc(v.codigo || '')} · impreso ${fecha(new Date())}</div>
-    <div style="overflow-x:auto"><table class="pz"><thead><tr><th class="c-qr">QR</th><th class="c-foto">Foto</th><th>Código</th><th>Pieza</th><th class="c-oem">OEM</th><th>Estado</th><th>Precio</th><th>📍</th><th class="c-ml">ML</th></tr></thead><tbody id="filas"></tbody></table></div>
+    <div style="overflow-x:auto"><table class="pz"><thead><tr><th class="c-sel no-print"><input type="checkbox" id="selTodo" title="Marcar las piezas visibles"></th><th class="c-qr">QR</th><th class="c-foto">Foto</th><th>Código</th><th>Pieza</th><th class="c-oem">OEM</th><th>Estado</th><th>Precio</th><th>📍</th><th class="c-ml">ML</th></tr></thead><tbody id="filas"></tbody></table></div>
   </div>
   <div class="card no-print-hist">
     <h2>Historial</h2>
     ${ev.length ? `<ul class="hist">${ev.map(([d, t]) => `<li><span>${fecha(d)}</span><div>${t}</div></li>`).join('')}</ul>` : '<p class="muted">Sin movimientos registrados todavía.</p>'}
   </div>`;
   pintarFilas();
+  try { const f = localStorage.getItem('etq_fmt'); if (f) document.getElementById('etqFmt').value = f; } catch {}
+  document.getElementById('etqFmt').onchange = (e) => { try { localStorage.setItem('etq_fmt', e.target.value); } catch {} pintarEtq(); };
+  pintarEtq();
+  if (location.hash === '#etq') document.getElementById('etq').scrollIntoView();
   document.getElementById('imprimir').onclick = () => window.print();
   app.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { FILTRO = b.dataset.f; app.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('on', x === b)); pintarFilas(); });
   document.getElementById('q').oninput = (e) => { Q = e.target.value; pintarFilas(); };
@@ -223,6 +238,7 @@ function pintarFilas() {
     const e = estadoPieza(p);
     const ficha = `/admin/producto.html?id=${p.id}`;
     return `<tr>
+      <td class="c-sel no-print">${etiquetable(p) ? `<input type="checkbox" class="sel" data-id="${p.id}"${SEL.has(p.id) ? ' checked' : ''}>` : ''}</td>
       <td class="c-qr"><div class="qr">${qr(SITE + ficha)}</div></td>
       <td class="c-foto">${tieneFoto(p) ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : '<span class="muted">—</span>'}</td>
       <td class="sku"><a href="${ficha}">${esc(p.sku)}</a></td>
@@ -232,7 +248,29 @@ function pintarFilas() {
       <td style="white-space:nowrap">${+p.price_sale > 0 ? money(p.price_sale) : '—'}</td>
       <td>${esc(p.ubicacion_fisica || '—')}</td>
       <td class="c-ml">${p.meli_item_id ? esc(p.meli_status || 'publicada') : '—'}</td></tr>`;
-  }).join('') : '<tr><td colspan="9" class="muted">Ninguna pieza con ese filtro.</td></tr>';
+  }).join('') : '<tr><td colspan="10" class="muted">Ninguna pieza con ese filtro.</td></tr>';
+  document.querySelectorAll('#filas .sel').forEach((c) => c.onchange = () => { const i = +c.dataset.id; c.checked ? SEL.add(i) : SEL.delete(i); pintarEtq(); });
+  const st = document.getElementById('selTodo');
+  if (st) st.onchange = () => { document.querySelectorAll('#filas .sel').forEach((c) => { c.checked = st.checked; const i = +c.dataset.id; st.checked ? SEL.add(i) : SEL.delete(i); }); pintarEtq(); };
+}
+
+// ---------- Etiquetas por vehículo ----------
+const SEL = new Set();
+const etiquetable = (p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0;
+function pintarEtq() {
+  const box = document.getElementById('etqBtns'); if (!box) return;
+  const disp = PZ.filter(etiquetable);
+  const grupos = [
+    ['Todas las disponibles', disp],
+    ['Desmontadas', disp.filter((p) => p.part_status === 'desmontada')],
+    ['Desmontadas sin estante', disp.filter((p) => p.part_status === 'desmontada' && !p.ubicacion_fisica)],
+    ['Siguen en el auto', disp.filter((p) => p.part_status === 'en_vehiculo')],
+    ['Seleccionadas', disp.filter((p) => SEL.has(p.id))],
+  ];
+  const fmt = (document.getElementById('etqFmt') || {}).value || 's6040';
+  box.innerHTML = grupos.map(([t, l], i) => l.length
+    ? `<a class="btn${i === 0 ? ' red' : ''}" target="_blank" rel="noopener" href="/admin/etiquetas.html?fmt=${fmt}&ids=${l.map((p) => p.id).join(',')}">${t} (${l.length})</a>`
+    : `<span class="btn" style="opacity:.45;cursor:default">${t} (0)</span>`).join('');
 }
 
 (id ? carpeta() : indice()).catch((e) => { app.innerHTML = `<div class="card">No se pudo cargar: ${esc(e.message)}</div>`; });

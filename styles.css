@@ -463,7 +463,9 @@ tr:hover td{background:var(--gray-light)}
 .apc-chip b{color:var(--red)}
 .apc-chip.on{background:#111;color:#fff;border-color:#111}
 .apc-chip.on b{color:#ff8a8a}
-.apc-results-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.5rem 0 1rem}
+.apc-results-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;margin:.5rem 0 1rem}
+.apc-orden{font-size:.85rem;color:var(--text-sec);display:flex;align-items:center;gap:.4rem}
+.apc-orden select{font:inherit;padding:.3rem .5rem;border:1px solid #ccc;border-radius:6px;background:#fff;color:#222}
 .apc-results-head h2{font-size:1.3rem;font-weight:900}
 .apc-results-head span{color:var(--text-sec);font-size:.9rem;white-space:nowrap}
 .apc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
@@ -881,3 +883,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media (min-width:761px) and (max-width:1024px){
   .hm-marcas,.hm-modelos,.hm-skel{grid-template-columns:repeat(3,1fr)}
 }
+.hero-subtext a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* SV-0191: el buscador y la barra de categorías los arma el JS; se reserva su alto para que la portada no salte (CLS). */
+[data-apc-finder]:empty{min-height:70.4px}
+[data-apc-catnav]:empty{min-height:55.7px}
+@media (max-width:900px){[data-apc-finder]:empty{min-height:126.4px}}
+/* Mientras la portada guiada espera el catálogo, reserva casi su alto final (1.151 px o más según el ancho):
+   así lo de abajo queda fuera de pantalla y no salta al llegar los datos. */
+.hm:has(.hm-skel):not(.hm-lento){min-height:1100px}
+/* SV-0192: mientras el catálogo carga, la zona de resultados ocupa una pantalla; así lo de abajo no salta al llegar las piezas. */
+[data-apc-catalog]:has(> .apc-cargando){min-height:100vh;min-height:100svh}
+/* SV-0195: objetivos táctiles de al menos 44 px en el embudo (encabezado, catálogo, ficha, carrito y checkout). */
+.brand-link,.nav-toggle,.apc-cart-btn,.btn-wa-header{min-height:44px;box-sizing:border-box}
+.btn-wa-header{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav-toggle,.apc-cart-btn{display:inline-flex;align-items:center}
+@media (min-width:769px){.nav-toggle{display:none}}
+.apc-chip,.apc-btn,.apc-more{min-height:44px;box-sizing:border-box}
+.apc-btn-wa{min-width:44px}
+.apc-seeall{display:inline-flex;align-items:center;min-height:44px}
+.apc-fav{width:44px;height:44px}
+[data-apc-catalog] select,[data-apc-catalog] input,[data-apc-finder] select,[data-apc-finder] input{min-height:44px;box-sizing:border-box}
+.apc-card-name{display:block;-webkit-line-clamp:unset;overflow:visible}
+.apc-card-name a{display:flex;align-items:flex-start;min-height:44px}
+.apc-card-name .apc-cn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apc-promo-dots{gap:0;bottom:.2rem}
+.apc-promo-dots button,.apc-promo-dots button.on{position:relative;width:32px;height:44px;background:none}
+.apc-promo-dots button::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:9px;transform:translate(-50%,-50%);background:rgba(255,255,255,.45);transition:width .2s}
+.apc-promo-dots button.on::before{width:26px;background:var(--red)}
+.rs-buy,.rp-fav,.rp-google,.rp-mas{min-height:44px;box-sizing:border-box}
+.rp-google,.rp-mas{display:inline-flex;align-items:center}
+.rp-faq summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
+.co-field input,.co-field select{min-height:44px}
+.co-pat-wa{min-height:44px}
+.co-sug-it button,.co-step button,.co-sticky button{min-height:44px}
+.co-sug-it .tx a{min-height:44px}
+.apc-acct-btn{min-width:44px;justify-content:center}
+.co-delivery-opt input[type=radio],.co-chips input[type=radio],.co-chips-2 input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none}

@@ -5,6 +5,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
  * AutopartsChile — comprobante de pago para la página de resultado.
  * GET ?order=<id>&k=<receipt_key>. Sin la clave correcta responde 404 (no revela si el pedido existe).
  * Devuelve solo lo que Transbank recomienda mostrar al tarjetahabiente; nunca datos del cliente.
+ * Sirve también para los retornos de Mercado Pago (10-dic): payment_method dice qué pasarela fue.
  */
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -96,6 +97,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
   return json({
     order_id: o.id,
     status: o.status,
+    payment_method: o.payment_method === "mercadopago" ? "mercadopago" : "webpay",
     in_review: !!o.review_reason || o.webpay_status === "NEEDS_STATUS_CHECK",
     merchant: MERCHANT_NAME,
     buy_order: o.webpay_buy_order,

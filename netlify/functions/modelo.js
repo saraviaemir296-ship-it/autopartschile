@@ -115,7 +115,7 @@ function page({ title, desc, url, ld, body, robots }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
 <meta name="robots" content="${robots || 'index,follow'}">
 <meta property="og:site_name" content="Desarmaduría Saravia"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">
-<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261208d">
+<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261215c">
 <script type="application/ld+json">${ldJson(ld)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TXKXWQCTZ1');</script>
@@ -251,7 +251,7 @@ ${tablaVersiones}
 ${lista.length ? `<h2>Repuestos Suzuki ${esc(nombreCorto)} disponibles</h2>\n<div class="md-grid">${lista.slice(0, 120).map(card).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se consultan por WhatsApp: envíenos foto del padrón y del número de parte de su pieza y la pieza.</p>`}
 ${listaFichas}
 ${(() => { const ts = PIEZAS.map((t) => ({ t, n: ps.filter((p) => esPieza(t, p)).length })).filter((x) => x.n); return ts.length ? `<h2>Suzuki ${esc(nombreCorto)} por tipo de pieza</h2><div class="md-models">${ts.map(({ t, n }) => `<a href="/suzuki/${t.slug}/${m.slug}">${esc(t.plural)} Suzuki ${esc(nombreCorto)}<span>${n} publicado${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''; })()}
-${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntanos por WhatsApp.</p>` : ''}
+${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntenos por WhatsApp.</p>` : ''}
 <div class="md-faq" style="margin-top:2rem"><h2>Preguntas frecuentes sobre repuestos Suzuki ${esc(nombreCorto)}</h2>
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <p style="margin-top:1.5rem"><a class="btn-primary" href="/suzuki">Ver otros modelos Suzuki</a></p>
@@ -287,12 +287,17 @@ async function pieza(t, m) {
   const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, busco ' + t.uno.toLowerCase() + ' para Suzuki ' + (nomM || '') + '.\nN° de parte de mi pieza (o foto del padrón): \nModelo y año: ');
   const usad = t.fem ? 'usadas originales' : 'usados originales';
   const title = `${sujeto} ${usad}${precios.length ? ' desde ' + clp(precios[0]) : ''} | Desarmaduría Saravia`;
-  const desc = `${ps.length ? ps.length + ' ' : ''}${t.plural.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${usad}${porModelo.length && !m ? ' para ' + porModelo.slice(0, 5).map((x) => x.mm.nombre.split(' /')[0]).join(', ') : ''}. ${t.electrica ? '' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana. Consulte con foto del padrón y del número de parte de su pieza.`;
+  // Una sola pieza va en singular ("1 motor ... usado original"); la sigla ECU conserva mayúsculas.
+  const uno = ps.length === 1;
+  const nombreTipo = (uno ? t.uno : t.plural).replace(/^./, (c) => c.toLowerCase());
+  const usadN = uno ? (t.fem ? 'usada original' : 'usado original') : usad;
+  const desc = `${ps.length ? ps.length + ' ' : ''}${nombreTipo} Suzuki${m ? ' ' + nomM : ''} ${usadN}${porModelo.length && !m ? ' para ' + porModelo.slice(0, 5).map((x) => x.mm.nombre.split(' /')[0]).join(', ') : ''}. ${t.electrica ? '' : 'Garantía 7 días. '}Envío a todo Chile o retiro en La Pintana. Consulte con foto del padrón y del número de parte de su pieza.`;
   const faq = [
     [`¿Dónde comprar ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'} en Chile?`, `En Desarmaduría Saravia (Av. Lo Blanco 1072, La Pintana, Santiago). ${ps.length ? 'Hay ' + ps.length + (t.fem ? ' publicadas' : ' publicados') + ' con precio en ' + url.replace('https://', '') + '.' : 'Cotízalo por WhatsApp con foto del padrón y del número de parte de su pieza.'} Retiro en el local o envío a todo Chile.`],
     [`¿Cuánto cuesta ${t.fem ? 'una' : 'un'} ${t.uno.toLowerCase()} Suzuki${m ? ' ' + nomM : ''} ${t.fem ? 'usada' : 'usado'}?`, precios.length ? `Los publicados van desde ${clp(precios[0])} hasta ${clp(precios[precios.length - 1])}, según modelo y estado.` : 'Depende del modelo: consulte por WhatsApp con foto del padrón y del número de parte de su pieza.'],
     ['¿Cómo sé si le sirve a mi auto?', `Cada ficha indica de qué vehículo salió (modelo, motor y años)${ps.some((p) => p.oem_number) ? ' y, si está verificado, el número de parte original (OEM)' : ''}. Antes de comprar envíe foto del padrón y del número de parte de su pieza por WhatsApp al +56 9 5381 7335 y confirmamos.`],
-    ['¿Tiene garantía?', garantia],
+    // Piezas eléctricas: nunca la palabra garantía (regla de Emir); mismo texto que la ficha de repuesto.
+    [t.electrica ? '¿Cómo sé que la pieza funciona?' : '¿Tiene garantía?', garantia],
   ];
   const ld = [
     { '@context': 'https://schema.org', ...STORE },

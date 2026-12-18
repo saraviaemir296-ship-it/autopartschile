@@ -13,6 +13,10 @@
     { img: "/img/pagos/mercado-pago-horizontal.svg" + V, alt: "Mercado Pago", w: 123, h: 50 },
     { img: "/img/pagos/mastercard-symbol.svg" + V, alt: "Mastercard", w: 62, h: 44 }
   ];
+  // Interruptor único (cart.js): si Mercado Pago está apagado, no se muestra su logo.
+  if (typeof window.apcMpActivo === "function" && !window.apcMpActivo()) {
+    PAGOS = PAGOS.filter(function (p) { return p.alt !== "Mercado Pago"; });
+  }
   var EXTRA = ["Transferencia bancaria", "Efectivo en local"];
   var ENVIOS = ["Starken", "Chilexpress", "Blue Express", "Pullman Cargo", "Retiro en local"];
 
@@ -55,7 +59,7 @@
       '<div class="apc-pg-row">' + PAGOS.map(tile).join("") +
       EXTRA.map(function (t) { return '<div class="apc-pg-txt">' + t + "</div>"; }).join("") +
       '</div><a class="apc-pg-link" href="/metodos-de-pago">Ver métodos de pago</a></div>' +
-      '<div class="apc-pg-in"><h4>Envíos a todo Chile</h4><p class="apc-pg-sub">Despachamos con el transportista que prefieras</p>' +
+      '<div class="apc-pg-in"><h4>Envíos a todo Chile</h4><p class="apc-pg-sub">Despachamos con el transportista que prefiera</p>' +
       '<div class="apc-pg-row">' + ENVIOS.map(function (t) { return '<span class="apc-pg-chip">' + t + "</span>"; }).join("") +
       '</div><a class="apc-pg-link" href="/envios">Ver condiciones de despacho</a></div>' +
       "</div>";

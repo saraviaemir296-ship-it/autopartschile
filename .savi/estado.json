@@ -1,0 +1,345 @@
+{
+  "modo": "activo",
+  "reclamos": {
+    "SV-0019": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T05:45:34.593Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0251": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T12:29:07.511Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0151": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T12:38:24.252Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0290": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-10T14:06:40.648Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0179": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T18:46:53.541Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0185": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:17:57.544Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0183": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:48:11.654Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0184": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:53:20.332Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0191": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T19:57:13.989Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0192": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T20:55:22.671Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0193": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T21:03:04.116Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0195": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T21:08:36.091Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0221": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T21:29:58.291Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0216": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T22:20:34.042Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0194": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-15T22:58:13.489Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0217": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:39:19.501Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0219": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T10:46:43.526Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0313": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T11:03:20.094Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0220": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T12:58:53.541Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    },
+    "SV-0180": {
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "desde": "2026-12-16T13:07:42.996Z",
+      "latido": "2026-12-18T12:14:43.876Z",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "sesion_terminada": true
+    }
+  },
+  "checkpoints": [
+    {
+      "cuando": "2026-12-18T02:19:00.920Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c103a65",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T02:58:20.811Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "c103a65",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T03:11:26.153Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0f29fb9",
+      "modificados": [
+        ".savi/backlog.json",
+        "supabase/migrations/20261218b_autoaprobar_sin_identidad.sql",
+        "supabase/rollback/20261218b_autoaprobar_sin_identidad_rollback.sql"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T04:10:24.373Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0f29fb9",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "supabase/migrations/20261218b_autoaprobar_sin_identidad.sql",
+        "supabase/rollback/20261218b_autoaprobar_sin_identidad_rollback.sql"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T04:15:17.873Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0f29fb9",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "supabase/migrations/20261218b_autoaprobar_sin_identidad.sql",
+        "supabase/rollback/20261218b_autoaprobar_sin_identidad_rollback.sql"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T10:56:30.898Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "0f29fb9",
+      "modificados": [
+        ".savi/backlog.json",
+        ".savi/estado.json",
+        "supabase/migrations/20261218b_autoaprobar_sin_identidad.sql",
+        "supabase/rollback/20261218b_autoaprobar_sin_identidad_rollback.sql"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar)."
+    },
+    {
+      "cuando": "2026-12-18T11:15:43.101Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "79990e5",
+      "modificados": [
+        "admin/disenador.html",
+        "admin/historia.js",
+        "admin/promo-auto.js",
+        "checkout.html",
+        "checkout.js",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "faq.html",
+        "garantias.html",
+        "js/checkout-pagina.js",
+        "llms.txt",
+        "netlify/functions/feed.js",
+        "netlify/functions/llms-full.js",
+        "netlify/functions/marca.js",
+        "netlify/functions/modelo.js",
+        "netlify/functions/repuesto.js",
+        "pago-exitoso.html",
+        "repuestos-chevrolet-tracker-18-2019-4x2.html",
+        "repuestos-suzuki-swift-14-k14b-plata.html",
+        "repuestos-suzuki-sx4-hatchback-rojo-16-sin-vvt.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback)."
+    },
+    {
+      "cuando": "2026-12-18T11:58:39.518Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "79990e5",
+      "modificados": [
+        ".savi/estado.json",
+        "admin/disenador.html",
+        "admin/historia.js",
+        "admin/promo-auto.js",
+        "checkout.html",
+        "checkout.js",
+        "como-comprar.html",
+        "desarmaduria-santiago.html",
+        "faq.html",
+        "garantias.html",
+        "js/checkout-pagina.js",
+        "llms.txt",
+        "netlify/functions/feed.js",
+        "netlify/functions/llms-full.js",
+        "netlify/functions/marca.js",
+        "netlify/functions/modelo.js",
+        "netlify/functions/repuesto.js",
+        "pago-exitoso.html",
+        "repuestos-chevrolet-tracker-18-2019-4x2.html",
+        "repuestos-suzuki-swift-14-k14b-plata.html"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback)."
+    },
+    {
+      "cuando": "2026-12-18T12:08:42.143Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "93adb1e",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba el texto nuevo de eléctricas y se aplica."
+    },
+    {
+      "cuando": "2026-12-18T12:09:54.599Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "93adb1e",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba el texto nuevo de eléctricas y se aplica."
+    },
+    {
+      "cuando": "2026-12-18T12:14:43.873Z",
+      "evento": "fin:other",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "93adb1e",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba el texto nuevo de eléctricas y se aplica."
+    },
+    {
+      "cuando": "2026-12-18T12:27:53.948Z",
+      "evento": "inicio:resume",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "93adb1e",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba el texto nuevo de eléctricas y se aplica."
+    }
+  ],
+  "siguiente_accion": {
+    "tarea": "SV-0330",
+    "texto": "Emir aprueba el texto nuevo de eléctricas y se aplica.",
+    "cuando": "2026-12-18T12:08:16.401Z",
+    "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
+  },
+  "actualizado": "2026-12-18T12:27:53.948Z"
+}

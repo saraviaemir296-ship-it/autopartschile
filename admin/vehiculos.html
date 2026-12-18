@@ -6,7 +6,7 @@
 <title>Vehículos | Admin Desarmaduría Saravia</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/img/favicon.png">
-<link rel="stylesheet" href="/styles.css?v=20261111lg">
+<link rel="stylesheet" href="/styles.css?v=20261215c">
 <style>
   td input.inp{width:100%;min-width:50px;padding:.3rem .4rem;font-size:.82rem;border:1px solid #ddd;border-radius:5px;box-sizing:border-box;}
 .row-actions button[data-save]{color:#16a34a;}
@@ -44,7 +44,7 @@ img.thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;vertical-ali
 <a href="/vehiculos-en-desarme.html" target="_blank">Ver página pública ↗</a>
 </div>
 <div class="toolbar">
-<input type="text" id="q" placeholder="Buscar por marca, modelo o código...">
+<input type="text" id="q" placeholder="Buscar por marca, modelo, código, patente o VIN...">
 </div>
 <table>
 <thead><tr><th></th><th>Marca / Modelo</th><th>Motor</th><th>Años</th><th>Color</th><th>Código</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -75,6 +75,7 @@ function render(list) {
       '<td class="row-actions">' +
         '<button data-save="' + v.id + '">Guardar</button>' +
         '<a href="/admin/carpeta.html?id=' + v.id + '">📁 Carpeta</a> ' +
+        '<a href="/admin/carpeta.html?id=' + v.id + '#etq">🏷️ Etiquetas</a> ' +
         '<a href="/admin/despiece.html?id=' + v.id + '">🧩 Despiece</a> ' +
         '<a href="/admin/vehiculo.html?id=' + v.id + '">Datos/Fotos/SEO</a>' +
         '<button data-toggle="' + v.id + '" data-active="' + v.is_active + '">' + (v.is_active ? 'Marcar borrador' : 'Marcar listo') + '</button>' +
@@ -129,10 +130,14 @@ async function load() {
 document.getElementById('q').addEventListener('input', function(){
   var q = this.value.trim().toLowerCase();
   if (!q) { render(all); return; }
+  // Patente y VIN se comparan sin guiones, puntos ni espacios: "AB-CD-12" encuentra "abcd12".
+  var qn = q.replace(/[^a-z0-9]/g, '');
+  var norm = function(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9]/g, ''); };
   render(all.filter(function(v){
     return (v.marca||'').toLowerCase().indexOf(q) !== -1 ||
            (v.modelo||'').toLowerCase().indexOf(q) !== -1 ||
-           (v.codigo||'').toLowerCase().indexOf(q) !== -1;
+           (v.codigo||'').toLowerCase().indexOf(q) !== -1 ||
+           (qn.length >= 4 && (norm(v.patente).indexOf(qn) !== -1 || norm(v.vin).indexOf(qn) !== -1));
   }));
 });
 

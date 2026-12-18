@@ -9,12 +9,17 @@ import { pathToFileURL } from "node:url";
 const SRC = process.argv[2];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mpwh-"));
 let code = fs.readFileSync(SRC, "utf8").replace(/^import .*$/gm, "");
-code = "const { createClient } = globalThis.__mock;\n" + code;
+// El módulo compartido de reservas se incrusta tal cual (sin import/export) para probar el código real.
+const RESERVA = path.join(path.dirname(SRC), "..", "_shared", "reserva.ts");
+const reservaSrc = fs.existsSync(RESERVA) ? fs.readFileSync(RESERVA, "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "") : "";
+code = "const { createClient } = globalThis.__mock;\n" + reservaSrc + "\n" + code;
 const tmp = path.join(dir, "wh.mts");
 fs.writeFileSync(tmp, code);
 
 // ---------- Base simulada ----------
 let db, rpcCalls, env, mpPayments, tg;
+// MOTOR=1 simula la migración de reservas aplicada (descontar_stock_pedido existe); MOTOR=0, sin aplicar.
+const MOTOR = process.env.MOTOR === "1";
 function reset() {
   db = {
     orders: [{ id: 1, status: "pending", total: 494990, currency: "CLP", mp_payment_id: null, mp_payment_status: null, review_reason: null }],
@@ -48,10 +53,27 @@ globalThis.__mock = {
   createClient: () => ({
     from: q,
     rpc: (name, args) => {
-      rpcCalls.push(args);
-      const p = db.products.find((x) => x.id === args.p_product_id);
-      if (p) p.stock = Math.max(p.stock - args.p_qty, 0);
-      return Promise.resolve({ error: null });
+      if (name === "try_decrement_product_stock") {
+        rpcCalls.push(args);
+        const p = db.products.find((x) => x.id === args.p_product_id);
+        if (!p || p.stock < args.p_qty) return Promise.resolve({ data: false, error: null });
+        p.stock -= args.p_qty;
+        return Promise.resolve({ data: true, error: null });
+      }
+      if (!MOTOR) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function" } });
+      if (name === "descontar_stock_pedido") {
+        rpcCalls.push(args);
+        db.confirmadas = db.confirmadas || new Set();
+        if (db.confirmadas.has(args.p_order_id)) return Promise.resolve({ data: { ok: true, idempotente: true }, error: null });
+        const items = db.order_items.filter((i) => Number(i.order_id) === args.p_order_id);
+        const faltan = items.filter((i) => { const p = db.products.find((x) => x.id === i.product_id); return !p || p.stock < i.quantity; }).map((i) => i.sku);
+        if (faltan.length) return Promise.resolve({ data: { ok: false, motivo: "pagado_sin_stock", no_disponibles: faltan }, error: null });
+        items.forEach((i) => { db.products.find((x) => x.id === i.product_id).stock -= i.quantity; });
+        db.confirmadas.add(args.p_order_id);
+        return Promise.resolve({ data: { ok: true }, error: null });
+      }
+      if (name === "reserva_en_revision") { db.enRevision = (db.enRevision || 0) + 1; return Promise.resolve({ data: true, error: null }); }
+      return Promise.resolve({ data: null, error: { code: "PGRST202", message: "Could not find the function " + name } });
     },
   }),
 };

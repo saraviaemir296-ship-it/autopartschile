@@ -2,6 +2,16 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
+import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
+import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
+
+// Minutos que la pieza queda reservada para este pago. Verificado el 10-12-2026 en
+// transbankdevelopers.cl/documentacion/webpay-plus: el token vive 5 minutos desde "Crear una
+// transacción" y el formulario de Webpay dura 4 minutos en producción (10 en integración).
+// Peor caso en producción: 5 + 4 = 9 minutos; 10 deja un minuto para el retorno y el commit.
+// Si el pago llega después de que vence la reserva, descontar_stock_pedido revisa el stock otra vez
+// (motivo "pagado_sin_stock"). No bajar de 10 sin revisar de nuevo esa página.
+const WEBPAY_RESERVA_MINUTOS = 10;
 
 /**
  * AutopartsChile — Webpay Plus: crea la orden y la transacción en Transbank.
@@ -50,6 +60,14 @@ function normalizeDelivery(delivery: any) {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// SV-0012: con el secreto VENDER_MONTADAS=false, las piezas que siguen montadas en el vehículo
+// (part_status = en_vehiculo) no se cobran en línea: el cliente consulta por WhatsApp y se confirma
+// el desmontaje antes de cobrar. Sin el secreto (o con otro valor) se venden como siempre.
+function montadasSoloConsulta(valor: string | undefined = Deno.env.get("VENDER_MONTADAS")): boolean {
+  return String(valor ?? "").trim().toLowerCase() === "false";
+}
+const MSG_MONTADA = "Esta pieza sigue montada en el vehículo: antes de cobrarle confirmamos el desmontaje y el plazo. Escríbanos por WhatsApp al +56 9 5381 7335 y se la dejamos lista.";
 
 // Dominios desde donde se puede pagar. desarmaduriasaravia.cl es el principal desde dic-2026;
 // autopartschile.cl sigue aceptado mientras redirige (links viejos, pestañas abiertas).
@@ -102,7 +120,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const qtyBySku = new Map<string, number>();
     for (const it of rawItems) {
       const sku = String(it?.sku ?? "").trim();
-      if (!sku) return jsonRes({ error: "item sin sku" }, 400);
+      if (!sku || sku.length > 64) return jsonRes({ error: "item sin sku" }, 400);
       const q = Math.max(1, Math.floor(Number(it.quantity) || 1));
       qtyBySku.set(sku, (qtyBySku.get(sku) ?? 0) + q);
     }
@@ -111,7 +129,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const { data: products, error: prodErr } = await supabase
       .from("products")
-      .select("id, sku, name, price_sale, stock, is_active")
+      .select("id, sku, name, price_sale, stock, is_active, part_status")
       .in("sku", [...qtyBySku.keys()]);
     if (prodErr) throw prodErr;
 
@@ -123,6 +141,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       const p: any = bySku.get(sku);
       if (!p || p.is_active === false) return jsonRes({ error: `Producto no disponible: ${sku}` }, 400);
       if (isProd && sku.startsWith("QA-")) return jsonRes({ error: `Producto no disponible: ${sku}` }, 400);
+      if (p.part_status === "en_vehiculo" && montadasSoloConsulta()) return jsonRes({ error: MSG_MONTADA, code: "pieza_montada", sku }, 409);
       if (qty > 99) return jsonRes({ error: `Cantidad inválida: ${sku}` }, 400);
       if (typeof p.stock === "number" && p.stock < qty) return jsonRes({ error: `Sin stock suficiente: ${sku}` }, 400);
       if (ofertas.has(sku) && qty > 1) return jsonRes({ error: `La oferta aceptada vale para 1 unidad: ${sku}` }, 400);
@@ -144,6 +163,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       delivery.shipping_address.comuna = q.comuna;
       delivery.shipping_address.modalidad = q.modalidad;
     }
+
+    // Tope contra pedidos en serie (SV-0220): antes de crear cliente, pedido y reserva.
+    const limite = await revisarLimitePedido(supabase, email);
+    if (!limite.ok) return jsonRes({ error: MSG_LIMITE, code: "limite_pedidos" }, 429);
 
     // Cliente: reutilizar si existe (sin modificarlo); crear si es nuevo.
     let customerId: unknown = null;
@@ -211,6 +234,15 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       throw itemsErr;
     }
 
+    // Reserva central ANTES de abrir el pago: si otra persona (web, WhatsApp o local) tiene la pieza,
+    // no se crea la transacción en Transbank.
+    const reserva = await reservarPedido(supabase, order.id, "webpay", WEBPAY_RESERVA_MINUTOS);
+    if (!reserva.ok) {
+      await supabase.from("orders").update({ status: "cancelled", webpay_status: "SIN_DISPONIBILIDAD", review_reason: null }).eq("id", order.id);
+      const cuales = reserva.noDisponibles?.length ? `: ${reserva.noDisponibles.join(", ")}` : "";
+      return jsonRes({ error: `Esta pieza ya no está disponible o la está pagando otra persona${cuales}. Escríbanos por WhatsApp y le confirmamos.` }, 409);
+    }
+
     const buyOrder = `APC${order.id}`.slice(0, 26);
     const sessionId = crypto.randomUUID().replace(/-/g, "");
     const amount = Math.round(subtotal + shipping);
@@ -218,6 +250,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     const { error: preErr } = await supabase.from("orders").update({ webpay_buy_order: buyOrder, webpay_session_id: sessionId, webpay_status: "creating" }).eq("id", order.id);
     if (preErr) {
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_DB_ERROR" }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "error al preparar el pago");
       throw preErr;
     }
 
@@ -233,6 +266,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       const detail = tbk.kind === "ok" ? tbk.data : tbk.kind === "client_error" ? tbk.data : { error: tbk.detail };
       console.error("webpay-create-transaction: Transbank no creó la transacción", JSON.stringify(detail));
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_FAILED", webpay_detail: detail }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "Transbank no creó la transacción");
       return jsonRes({ error: "No se pudo iniciar el pago con Webpay. Intenta nuevamente." }, 502);
     }
 
@@ -243,6 +277,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (tokErr) {
       console.error("webpay-create-transaction: no se pudo guardar el token", JSON.stringify(tokErr));
       await supabase.from("orders").update({ status: "cancelled", webpay_status: "CREATE_DB_ERROR" }).eq("id", order.id);
+      await liberarPedido(supabase, order.id, "cancelada", "no se guardó el token de Webpay");
       return jsonRes({ error: "No se pudo iniciar el pago. Intenta nuevamente." }, 500);
     }
 

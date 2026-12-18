@@ -58,9 +58,17 @@ export async function autorizar(req: Request, agente: Agente): Promise<boolean> 
   return !error && data === true;
 }
 
+// Piezas eléctricas/electrónicas por nombre (regla de Emir: nunca la palabra "garantía"; se prueban antes de la entrega
+// y se envía video). LISTA ÚNICA: la misma cadena está en supabase/migrations/20261209_cerrador_top5_sin_repetir.sql
+// (cerrador_mensaje). La prueba supabase/functions/_tests/seguimiento_reglas_test.mjs falla si se separan.
+// Solo sintaxis común a JS y a las expresiones de Postgres: alternativas, (?:...) y clases [oó]; sin \b ni lookarounds.
+export const ELECTRICAS_RE = "el[eé]ctric|electr[oó]nic|[oó]ptico|foco|faro|neblinero|intermitente|fusible|m[oó]dulo|bcm|ecu|computador|airbag|radio|pantalla|tablero|switch|rel[eé]|sensor|alternador|motor de partida|motor de arranque|bobina|alzavidrio|bomba de (?:bencina|combustible)|electroventilador|ventilador|inyector|cuerpo de aceleraci[oó]n|ramal|arn[eé]s|inmovilizador|telecomando|comando|bocina|parlante|antena|clockspring|cinta de volante|climatizador|blower|actuador|compresor|aire acondicionado|limpiaparabrisas|panel de instrumentos|cuadro de instrumentos|veloc[ií]metro|sin[oó]ptico|cierre centralizado|chapa de contacto|fluj[oó]metro";
+const ELECTRICA = new RegExp(`(?:${ELECTRICAS_RE})|abs\\b`, "i");
+
+/** ¿Pieza eléctrica/electrónica? Mira el nombre y la categoría juntos (p. ej. categoría "Eléctrico y electrónica" u
+ *  "Ópticos y focos"). En la duda, es eléctrica: así nunca se le escribe "garantía". */
 export function esElectrica(nombre: string, categoria?: string | null): boolean {
-  const t = `${nombre} ${categoria ?? ""}`.toLowerCase();
-  return /el[eé]ctric|electr[oó]nic|computador|ecu|sensor|m[oó]dulo|bobina|alternador|motor de partida|radio|pantalla|tablero|switch|rel[eé]|airbag|bcm|abs\b/.test(t);
+  return ELECTRICA.test(`${nombre ?? ""} ${categoria ?? ""}`);
 }
 
 export function garantiaPara(nombre: string, categoria?: string | null): string {
@@ -143,19 +151,27 @@ export async function hayPropuestaPendiente(agente: Agente, accion: string, enti
 
 // ---------------------------------------------------------------- Medidor y freno de gasto de IA
 // Tabla agente_uso_ia + funciones agente_uso_registrar / agente_uso_hoy (migración 20261209_agente_uso_ia.sql).
-// Si la migración todavía no está aplicada, el RPC falla y aquí se trata como "0 usados / no registrar":
-// la corrida sigue igual.
+// ORDEN OBLIGATORIO: aplicar esa migración ANTES de desplegar cualquier función con esta librería.
+// El freno FALLA CERRADO (revisión 09-12): si agente_uso_hoy no responde (migración sin aplicar, permisos, error
+// transitorio) se usa de respaldo la suma de tokens de hoy en las filas de corrida de agente_tareas; si tampoco se
+// puede leer, NO se llama a la IA (TopeIAError con motivo "sin_medidor") y el agente sigue por plantilla.
+// Alcance: mide las llamadas que pasan por claudeJSON de las funciones desplegadas con ESTA versión del archivo, más
+// radar-oportunidades, que consulta y registra el medidor por su cuenta. Una función desplegada con una copia anterior
+// de agente.ts (hoy: catalogador-vision y estratega, hasta que se redespliegen) no lo consulta ni lo alimenta.
 export const TOPE_TOKENS_DIA = (() => {
   const n = Number(Deno.env.get("TOPE_TOKENS_DIA"));
   return Number.isFinite(n) && n > 0 ? n : 600_000;
 })();
 
-/** Se lanza ANTES de llamar a la API cuando el día (hora de Chile) ya gastó el tope de tokens. */
+/** Se lanza ANTES de llamar a la API cuando el día (hora de Chile) ya gastó el tope de tokens, o cuando no se pudo
+ *  leer cuánto se gastó (motivo "sin_medidor": el freno falla cerrado). */
 export class TopeIAError extends Error {
-  usados: number; tope: number;
-  constructor(usados: number, tope: number) {
-    super(`Tope diario de IA alcanzado: ${usados} de ${tope} tokens`);
-    this.name = "TopeIAError"; this.usados = usados; this.tope = tope;
+  usados: number | null; tope: number; motivo: "tope" | "sin_medidor";
+  constructor(usados: number | null, tope: number, motivo: "tope" | "sin_medidor" = "tope") {
+    super(motivo === "sin_medidor"
+      ? "Freno de IA: no se pudo leer el gasto de hoy (ni el medidor ni el respaldo en agente_tareas); no se llama a la IA"
+      : `Tope diario de IA alcanzado: ${usados} de ${tope} tokens`);
+    this.name = "TopeIAError"; this.usados = usados; this.tope = tope; this.motivo = motivo;
   }
 }
 /** ¿El error es el freno de gasto diario? El llamador puede seguir por plantilla en vez de fallar. */
@@ -163,14 +179,67 @@ export function esTopeIA(e: unknown): boolean {
   return e instanceof TopeIAError || (e instanceof Error && e.name === "TopeIAError");
 }
 
-/** Tokens de IA gastados hoy por todos los agentes (entrada + salida + caché). 0 si no se puede leer. */
-export async function usoIAHoy(): Promise<number> {
+/** Inicio del día de hoy en Chile (00:00 America/Santiago), en ISO UTC. */
+export function inicioDiaChile(ahora = new Date()): string {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  }).formatToParts(ahora).map((x) => [x.type, x.value]));
+  const localComoUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  const desfase = localComoUTC - Math.floor(ahora.getTime() / 1000) * 1000; // hora de Chile − UTC
+  return new Date(Date.UTC(+p.year, +p.month - 1, +p.day) - desfase).toISOString();
+}
+
+/** Estado del medidor en este proceso. Se guarda el peor visto desde reiniciarEstadoMedidor(). */
+export type EstadoMedidor = "no_consultado" | "ok" | "respaldo_agente_tareas" | "sin_medidor";
+const GRAVEDAD: Record<EstadoMedidor, number> = { no_consultado: 0, ok: 1, respaldo_agente_tareas: 2, sin_medidor: 3 };
+let estadoMedidor: EstadoMedidor = "no_consultado";
+const anotarEstado = (e: EstadoMedidor) => { if (GRAVEDAD[e] > GRAVEDAD[estadoMedidor]) estadoMedidor = e; };
+export const estadoMedidorIA = (): EstadoMedidor => estadoMedidor;
+export const reiniciarEstadoMedidor = () => { estadoMedidor = "no_consultado"; };
+
+// Tokens gastados por este proceso hoy: los que el medidor no alcanzó a anotar y el total (para el respaldo).
+const local = { dia: "", gastados: 0, sinRegistrar: 0 };
+const localHoy = () => { const d = inicioDiaChile(); if (local.dia !== d) { local.dia = d; local.gastados = 0; local.sinRegistrar = 0; } return local; };
+
+/** Tokens de IA gastados hoy según el medidor (entrada + salida + caché). null si no se pudo leer. */
+export async function usoIAHoy(): Promise<number | null> {
   try {
     const { data, error } = await db.rpc("agente_uso_hoy");
-    if (error) return 0;
+    if (error || data == null) return null;
     const n = Number(data);
-    return Number.isFinite(n) && n > 0 ? n : 0;
-  } catch { return 0; }
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch { return null; }
+}
+
+/** Respaldo: suma de `tokens` de las filas de corrida de hoy en agente_tareas (requiere_aprobacion = false).
+ *  Cuenta de más (una corrida y sus diagnósticos pueden repetir tokens): sirve para frenar, no para facturar.
+ *  null si no se puede leer. */
+export async function usoIAHoyRespaldo(): Promise<number | null> {
+  try {
+    const desde = inicioDiaChile();
+    let total = 0;
+    for (let p = 0; p < 10; p++) {
+      const { data, error } = await db.from("agente_tareas").select("tokens")
+        .eq("requiere_aprobacion", false).gt("tokens", 0).gte("created_at", desde)
+        .order("id", { ascending: true }).range(p * 1000, p * 1000 + 999);
+      if (error || !Array.isArray(data)) return null;
+      for (const f of data) total += nTok((f as { tokens?: unknown })?.tokens);
+      if (data.length < 1000) break;
+    }
+    return total;
+  } catch { return null; }
+}
+
+/** Tokens gastados hoy para decidir el freno. null = no se pudo saber (el llamador NO debe llamar a la IA). */
+export async function tokensUsadosHoy(): Promise<number | null> {
+  const l = localHoy();
+  const medidor = await usoIAHoy();
+  if (medidor != null) { anotarEstado("ok"); return medidor + l.sinRegistrar; }
+  const respaldo = await usoIAHoyRespaldo();
+  if (respaldo != null) { anotarEstado("respaldo_agente_tareas"); return respaldo + l.gastados; }
+  anotarEstado("sin_medidor");
+  return null;
 }
 
 export interface UsoIntento { modelo: string; entrada: number; salida: number; cache_lectura: number; cache_escritura: number; }
@@ -202,8 +271,10 @@ export function usoDeRespuesta(body: any, modeloPedido: string): UsoIntento[] {
     ? { ...x, modelo: x.modelo + ":mas100k" } : x);
 }
 
-/** Suma el uso al medidor del día. Nunca bota la corrida: si falla, solo deja aviso en el log. */
-async function registrarUsoIA(agente: string, intentos: UsoIntento[]): Promise<void> {
+/** Suma el uso al medidor del día. Nunca bota la corrida: si falla, deja aviso en el log y devuelve los tokens que
+ *  no quedaron anotados (el freno de este proceso los suma igual). */
+async function registrarUsoIA(agente: string, intentos: UsoIntento[]): Promise<number> {
+  let sinRegistrar = 0;
   for (const u of intentos) {
     if (totalTokens(u) <= 0) continue;
     try {
@@ -211,9 +282,10 @@ async function registrarUsoIA(agente: string, intentos: UsoIntento[]): Promise<v
         p_agente: agente, p_modelo: u.modelo, p_entrada: u.entrada, p_salida: u.salida,
         p_cache_lectura: u.cache_lectura, p_cache_escritura: u.cache_escritura,
       });
-      if (error) console.warn("[uso_ia] no se registró el uso:", error.message);
-    } catch (e) { console.warn("[uso_ia] no se registró el uso:", e instanceof Error ? e.message : String(e)); }
+      if (error) { sinRegistrar += totalTokens(u); console.warn("[uso_ia] no se registró el uso:", error.message); }
+    } catch (e) { sinRegistrar += totalTokens(u); console.warn("[uso_ia] no se registró el uso:", e instanceof Error ? e.message : String(e)); }
   }
+  return sinRegistrar;
 }
 
 // ---------------------------------------------------------------- Claude
@@ -235,7 +307,8 @@ export async function conocimiento(agente: Agente): Promise<string> {
 }
 
 /** Pide a Claude un JSON y lo valida. Lanza error si la API falla o la respuesta no es JSON;
- *  lanza TopeIAError (ver esTopeIA) sin llamar a la API si el día ya gastó TOPE_TOKENS_DIA. */
+ *  lanza TopeIAError (ver esTopeIA) sin llamar a la API si el día ya gastó TOPE_TOKENS_DIA o si no se pudo leer
+ *  cuánto se gastó (el freno falla cerrado). */
 export async function claudeJSON<T>(opts: {
   system: string; user: string; modelo?: string; maxTokens?: number; imagenesUrl?: string[]; agente?: Agente;
   esfuerzo?: "low" | "medium" | "high";
@@ -243,7 +316,8 @@ export async function claudeJSON<T>(opts: {
   timeoutMs?: number;
 }): Promise<{ data: T; uso: ClaudeUso }> {
   if (!ANTHROPIC_KEY) throw new Error("ANTHROPIC_API_KEY no configurada");
-  const usadosHoy = await usoIAHoy();
+  const usadosHoy = await tokensUsadosHoy();
+  if (usadosHoy == null) throw new TopeIAError(null, TOPE_TOKENS_DIA, "sin_medidor");
   if (usadosHoy >= TOPE_TOKENS_DIA) throw new TopeIAError(usadosHoy, TOPE_TOKENS_DIA);
   const modelo = opts.modelo ?? MODELO_RAPIDO;
   const saber = opts.agente ? await conocimiento(opts.agente) : "";
@@ -281,11 +355,13 @@ export async function claudeJSON<T>(opts: {
   const body = await r.json();
   // El uso se anota apenas llega la respuesta: un rechazo o un JSON cortado también gastaron tokens.
   const intentos = usoDeRespuesta(body, modelo);
-  await registrarUsoIA(opts.agente ?? "sistema", intentos);
   const suma = intentos.reduce((a, x) => ({
     entrada: a.entrada + x.entrada, salida: a.salida + x.salida,
     cache_lectura: a.cache_lectura + x.cache_lectura, cache_escritura: a.cache_escritura + x.cache_escritura,
   }), { entrada: 0, salida: 0, cache_lectura: 0, cache_escritura: 0 });
+  const l = localHoy();
+  l.gastados += totalTokens(suma);
+  l.sinRegistrar += await registrarUsoIA(opts.agente ?? "sistema", intentos);
   const uso: ClaudeUso = {
     modelo, tokens: totalTokens(suma), ...suma,
     modelo_servido: typeof body?.model === "string" && body.model ? body.model : modelo,

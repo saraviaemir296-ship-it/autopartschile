@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "rama_estado": "claude/autopartschile-ai-team-64yelo",
+  "nota_rama_estado": "Rama donde viven backlog y reclamos compartidos. Cambiar a 'main' cuando Emir apruebe el merge del motor.",
+  "max_continuaciones_por_turno": 6,
+  "max_continuaciones_por_sesion": 40,
+  "ttl_reclamo_horas": 3,
+  "max_intentos_tarea": 3,
+  "max_checkpoints": 12
+}

@@ -8,7 +8,7 @@ const ORIGEN = { local: 'Llegó al local', whatsapp: 'WhatsApp del negocio', web
   marketplace_propio: 'Mi Marketplace', estado_whatsapp: 'Estado de WhatsApp', taller: 'Taller', otro: 'Otro' };
 const CANAL = { marketplace_propio: 'Mi Marketplace', estado_whatsapp: 'Estado de WhatsApp', grupos: 'Grupo de Facebook', taller_visita: 'Taller visitado', taller_telefono: 'Taller por teléfono', otro: 'Otro' };
 const METODO = { efectivo: 'Efectivo', transferencia: 'Transferencia', mercadopago: 'Mercado Pago' };
-const ESTADO = { 'esperando a Emir': '#fff4d6;color:#8a5a00', 'en caja': '#e8f9ee;color:#0a7a2f', 'ya estaba en caja': '#e8f9ee;color:#0a7a2f', rechazada: '#fde8e8;color:#a40000' };
+const ESTADO = { 'esperando a Emir': '#fff4d6;color:#8a5a00', 'pago por confirmar: NO ENTREGAR': '#fde8e8;color:#a40000', 'en caja': '#e8f9ee;color:#0a7a2f', 'ya estaba en caja': '#e8f9ee;color:#0a7a2f', rechazada: '#fde8e8;color:#a40000' };
 const CSS = `.ve{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;color:#111}
 .ve .barra{height:14px;background:#eee;border-radius:999px;overflow:hidden;margin:.5rem 0}.ve .barra i{display:block;height:100%;background:#1f8f45}
 .ve .big{font-size:1.5rem;font-weight:900}.ve .m{color:#666;font-size:.88rem;margin-top:.2rem}.ve .warn{background:#fff6e5;border:1px solid #ffd28a;border-radius:10px;padding:.5rem .7rem;font-size:.88rem;margin-top:.5rem}
@@ -52,6 +52,7 @@ export async function montarVentas(cont, supabase, { toast = () => {}, onDone = 
       <div><label>Cómo llegó el cliente</label><select data-ve="origen">${Object.entries(ORIGEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div></div>
     <label>Cómo pagó</label>
     <div class="seg">${Object.entries(METODO).map(([k, v]) => `<button type="button" data-vem="${k}" class="${k === 'efectivo' ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <div class="warn" data-ve="avisoPago" hidden style="background:#fde8e8;border-color:#f3a3a3;color:#7a0000"><b>⛔ No entregue la pieza todavía.</b> Una transferencia vale solo cuando <b>Emir ve la plata abonada en la app del banco</b>. La foto, el PDF o el correo del comprobante <b>no sirven</b>: se falsifican en segundos. Si el cliente tiene apuro, que pague en efectivo o espere el aviso de Emir.</div>
     <div class="dos"><div><label>Nombre del cliente</label><input data-ve="cn" maxlength="80" placeholder="opcional"></div>
       <div><label>Teléfono del cliente</label><input data-ve="ct" inputmode="tel" maxlength="16" placeholder="pídelo siempre"></div></div>
     <div class="m">Con el teléfono se le vuelve a escribir y, si alguien del equipo lo anotó antes como cliente traído, la venta queda a su nombre.</div>
@@ -86,7 +87,7 @@ export async function montarVentas(cont, supabase, { toast = () => {}, onDone = 
     const c = e.target.closest('[data-vep]');
     if (c) { cont.querySelectorAll('[data-vep]').forEach((x) => x.classList.toggle('on', x === c)); st.pid = Number(c.dataset.vep); if (c.dataset.precio && !$('monto').value) $('monto').value = c.dataset.precio; return; }
     const m = e.target.closest('[data-vem]');
-    if (m) { st.metodo = m.dataset.vem; cont.querySelectorAll('[data-vem]').forEach((x) => x.classList.toggle('on', x === m)); return; }
+    if (m) { st.metodo = m.dataset.vem; cont.querySelectorAll('[data-vem]').forEach((x) => x.classList.toggle('on', x === m)); $('avisoPago').hidden = st.metodo === 'efectivo'; return; }
     const b = e.target.closest('[data-ve="anotar"]'); if (!b) return;
     const monto = Math.round(Number($('monto').value));
     const desc = $('desc').value.trim();
@@ -97,8 +98,9 @@ export async function montarVentas(cont, supabase, { toast = () => {}, onDone = 
       p_origen: $('origen').value, p_cliente_nombre: $('cn').value.trim() || null, p_cliente_telefono: $('ct').value.trim() || null });
     b.disabled = false; b.textContent = 'Anotar venta';
     if (error) { toast('Error: ' + error.message); $('res').innerHTML = `<div class="warn">${esc(error.message)}</div>`; return; }
-    $('res').innerHTML = `<div class="ok">${r.estado === 'ya_estaba' ? 'Ya estaba en la caja: quedó ligada con el cliente.' : 'Anotada. Emir la pasa a la caja.'}${r.traido_por ? ' Cliente traído por ' + esc(r.traido_por) + '.' : ''}${st.metodo !== 'efectivo' ? ' Recuerda: el pago vale cuando Emir vio el comprobante.' : ''}</div>`;
+    $('res').innerHTML = `<div class="ok">${r.estado === 'ya_estaba' ? 'Ya estaba en la caja: quedó ligada con el cliente.' : 'Anotada. Emir la pasa a la caja.'}${r.traido_por ? ' Cliente traído por ' + esc(r.traido_por) + '.' : ''}</div>${st.metodo !== 'efectivo' && r.estado !== 'ya_estaba' ? '<div class="warn" style="background:#fde8e8;border-color:#f3a3a3;color:#7a0000"><b>⛔ Pago por confirmar: NO entregue la pieza</b> hasta que Emir confirme que la plata llegó a la cuenta. El comprobante del cliente no cuenta.</div>' : ''}`;
     ['q', 'desc', 'monto', 'cn', 'ct'].forEach((k) => ($(k).value = '')); $('cands').innerHTML = ''; st.pid = null;
+    st.metodo = 'efectivo'; cont.querySelectorAll('[data-vem]').forEach((x) => x.classList.toggle('on', x.dataset.vem === 'efectivo')); $('avisoPago').hidden = true;
     toast('Venta anotada'); lista(); onDone();
   });
   await lista();

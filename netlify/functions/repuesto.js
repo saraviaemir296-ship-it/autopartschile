@@ -27,11 +27,11 @@ const jsStr = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
 
 // Las descripciones de la base se escribieron en "tú" y algunas eléctricas dicen "sin garantía posventa".
 // Se normalizan al mostrarlas (no se toca la base): trato de "usted" y, en piezas eléctricas, sin esa frase.
-const USTED = [[/\bConfirma con\b/g, 'Confirme con'], [/\bconfirma con\b/g, 'confirme con'], [/\bVerifica con\b/g, 'Verifique con'], [/\bverifica con\b/g, 'verifique con'],
+const USTED = [[/\bConfirma con\b/g, 'Confirme con'], [/\bconfirma con\b/g, 'confirme con'], [/\bVerifica con\b/g, 'Verifique con'], [/\bverifica con\b/g, 'verifique con'], // guardian: tuteo-ok (tabla que convierte "tú" a "usted")
   [/\bEscríbenos\b/g, 'Escríbanos'], [/\bescríbenos\b/g, 'escríbanos'], [/\bMándanos\b/g, 'Mándenos'], [/\bmándanos\b/g, 'mándenos'], [/\bEnvíanos\b/g, 'Envíenos'], [/\benvíanos\b/g, 'envíenos'],
   [/\bPregúntanos\b/g, 'Pregúntenos'], [/\bpregúntanos\b/g, 'pregúntenos'], [/\bTe (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'Le $1'], [/\bte (mandamos|enviamos|confirmamos|respondemos|ayudamos)\b/g, 'le $1'],
   [/\bantes de que compres\b/g, 'antes de que compre'], [/\bsi compras\b/g, 'si compra'], [/\bTu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'Su $1'], [/\btu (pieza|auto|vehículo|patente|compra|repuesto)\b/g, 'su $1'],
-  [/\bConfirma tu\b/g, 'Confirme su'], [/\bconfirma tu\b/g, 'confirme su'], [/\bTu (año|tablero|motor|modelo|versión|número)\b/g, 'Su $1'], [/\btu (año|tablero|motor|modelo|versión|número)\b/g, 'su $1']];
+  [/\bConfirma tu\b/g, 'Confirme su'], [/\bconfirma tu\b/g, 'confirme su'], [/\bTu (año|tablero|motor|modelo|versión|número)\b/g, 'Su $1'], [/\btu (año|tablero|motor|modelo|versión|número)\b/g, 'su $1']]; // guardian: tuteo-ok
 function textoCliente(t, elec) {
   let s = String(t || '');
   for (const [re, rep] of USTED) s = s.replace(re, rep);
@@ -88,14 +88,19 @@ exports.handler = async (event) => {
   if (!slug || !/^[a-z0-9-]{3,200}$/.test(slug)) return notFound();
   const rows = await api('products?select=id,sku,name,slug,description,brand,category,vehicle_compatibility,price_sale,stock,images,oem_number,warranty,part_status,vehiculo_id,seo_title,meta_description,condicion,lado,updated_at&is_active=eq.true&deleted_at=is.null&slug=eq.' + encodeURIComponent(slug) + '&limit=1');
   const p = rows[0];
-  if (!p) return notFound();
-  let v = null;
-  let related = [];
-  if (p.vehiculo_id) {
-    const vs = await api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,is_active&id=eq.' + p.vehiculo_id);
-    v = vs[0] || null;
-    related = await api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&part_status=not.in.(vendida,no_disponible)&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12');
-  }
+  if (!p) return notFound(slug);
+  // SV-0192: las consultas que dependen solo de la pieza van en paralelo (antes eran 4 viajes seguidos a la base).
+  // Vehículo y relacionados fallan igual que antes (la ficha no se arma); las dos de fotos son opcionales.
+  const foto0 = Array.isArray(p.images) && typeof p.images[0] === 'string' ? p.images[0] : '';
+  const oemTok = String(p.oem_number || '').split(/[\s,;\/()+:]+/).map((t) => t.replace(/[^A-Za-z0-9-]/g, '')).find((t) => t.replace(/-/g, '').length >= 7 && /\d/.test(t));
+  const [vs, relRows, otras, rf] = await Promise.all([
+    p.vehiculo_id ? api('vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,is_active&id=eq.' + p.vehiculo_id) : [],
+    p.vehiculo_id ? api('products?select=name,slug,price_sale&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&part_status=not.in.(vendida,no_disponible)&vehiculo_id=eq.' + p.vehiculo_id + '&id=neq.' + p.id + '&order=name.asc&limit=12') : [],
+    foto0 ? api('products?select=id&is_active=eq.true&deleted_at=is.null&id=neq.' + p.id + '&images=cs.' + encodeURIComponent(JSON.stringify([foto0])) + '&limit=1').catch(() => null) : null,
+    oemTok ? api('ref_fotos?select=fuente,image_url,page_url,licencia,licencia_url,autor&estado=eq.encontrada&oem=eq.' + encodeURIComponent(oemTok) + '&limit=1').catch(() => null) : null,
+  ]);
+  const v = (vs && vs[0]) || null;
+  const related = relRows || [];
   const veh = vehText(p, v);
   const modelName = (v && v.modelo) || (p.vehicle_compatibility && !Array.isArray(p.vehicle_compatibility) && typeof p.vehicle_compatibility === 'object' && p.vehicle_compatibility.model) || '';
   const nameHasVeh = !!modelName && p.name.toLowerCase().includes(String(modelName).toLowerCase());
@@ -105,14 +110,10 @@ exports.handler = async (event) => {
   const h1 = nameHasVeh || vehYaEnNombre || !veh ? p.name : p.name + ' ' + veh;
   const imgs = realImgs(p.images);
   // ¿La primera foto la usa otra pieza activa? (fotos generales del auto: tablero, frontal...)
-  let fotoCompartida = false;
-  const foto0 = Array.isArray(p.images) && typeof p.images[0] === 'string' ? p.images[0] : '';
-  if (foto0) { try { const otras = await api('products?select=id&is_active=eq.true&deleted_at=is.null&id=neq.' + p.id + '&images=cs.' + encodeURIComponent(JSON.stringify([foto0])) + '&limit=1'); fotoCompartida = Array.isArray(otras) && otras.length > 0; } catch (e) {} }
+  const fotoCompartida = Array.isArray(otras) && otras.length > 0;
   // Imagen de referencia: foto libre por N° de parte si existe (tabla ref_fotos); si no, ilustración del tipo de pieza.
   const ref = APCRef.info(p);
-  let refFoto = null;
-  const oemTok = String(p.oem_number || '').split(/[\s,;\/()+:]+/).map((t) => t.replace(/[^A-Za-z0-9-]/g, '')).find((t) => t.replace(/-/g, '').length >= 7 && /\d/.test(t));
-  if (oemTok) { try { const rf = await api('ref_fotos?select=fuente,image_url,page_url,licencia,licencia_url,autor&estado=eq.encontrada&oem=eq.' + encodeURIComponent(oemTok) + '&limit=1'); refFoto = (rf && rf[0]) || null; } catch (e) { refFoto = null; } }
+  const refFoto = (rf && rf[0]) || null;
   const refDatos = [p.oem_number ? 'N° de parte ' + p.oem_number : '', p.brand || '', (v && v.modelo) || ''].filter(Boolean).join(' · ');
   const refHtml = refFoto
     ? `<figure class="rp-ref"><span class="rp-ref-tag">Foto de referencia</span><img src="${esc(refFoto.image_url)}" alt="${esc('Foto de referencia del N° de parte ' + oemTok + ' (no es la unidad en venta)')}" loading="lazy"><figcaption><b>Foto de referencia del mismo N° de parte.</b> No es la unidad que vendemos. ${esc(refDatos)}<br>Foto: ${esc(refFoto.autor || '')} · <a href="${esc(refFoto.licencia_url || refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.licencia || 'licencia libre')}</a> · <a href="${esc(refFoto.page_url)}" target="_blank" rel="noopener nofollow">${esc(refFoto.fuente || 'fuente')}</a></figcaption></figure>`
@@ -125,6 +126,8 @@ exports.handler = async (event) => {
   const nuevoCl = Math.round(Number(md.precio_nuevo_cl) || 0);
   const ahorro = nuevoCl > price * 1.15 && price > 0 ? nuevoCl - price : 0;
   const ahorroPct = ahorro ? Math.round((ahorro / nuevoCl) * 100) : 0;
+  // SV-0217: un vehículo completo no se despacha como repuesto (sin despacho gratis ni courier).
+  const esVehiculo = /veh[ií]culo completo/i.test(p.category || '');
   const sold = p.part_status === 'vendida' || p.part_status === 'no_disponible' || !(p.stock > 0) || !(price > 0);
   const enVeh = p.part_status === 'en_vehiculo';
   const url = SITE + '/repuesto/' + p.slug;
@@ -139,7 +142,7 @@ exports.handler = async (event) => {
   // Textos genéricos antiguos de la base ("sin garantía posventa", "se prueba antes de la entrega") se muestran con el
   // texto aprobado el 10-12-2026: sin garantía comercial voluntaria adicional, sin limitar derechos legales y sin afirmar
   // pruebas que no constan. Los textos particulares (p. ej. un defecto declarado) se muestran tal cual.
-  const GENERICO_ANTIGUO = /^(sin garantía posventa \((pieza eléctrica(\/electrónica)?|espejo, carrocería)\)\. (venía funcionando en el vehículo y )?se (prueba|revisa) antes de la entrega( y se envía video)?\.|se prueba antes de la entrega\.?)$/i;
+  const GENERICO_ANTIGUO = /^(sin garantía posventa \((pieza eléctrica(\/electrónica)?|espejo, carrocería)\)\. (venía funcionando en el vehículo y )?se (prueba|revisa) antes de la entrega( y se envía video)?\.|se prueba antes de la entrega\.?|pieza eléctrica(\/electrónica)? usada: su estado y las pruebas realizadas se informan antes de la compra\.)$/i;
   const warrantyText = !p.warranty ? 'Sin garantía comercial voluntaria adicional (repuesto usado).'
     : GENERICO_ANTIGUO.test(p.warranty.trim()) ? 'Sin garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Esto no limita los derechos que le correspondan por ley.'
     : p.warranty;
@@ -221,9 +224,11 @@ exports.handler = async (event) => {
       // Política de devolución = derecho a retracto (10 días, compras a distancia). La garantía voluntaria de 7 días
       // es otra cosa (funcionamiento) y no se declara como ventana de devolución.
       hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 10, returnMethod: 'https://schema.org/ReturnInStore', description: 'Derecho a retracto de 10 días desde la recepción en compras a distancia, cuando corresponda según la ley.' + (hasWarranty ? ' Aparte, ' + warrantyText.toLowerCase() + ' (garantía voluntaria).' : '') + ' Cambio o reembolso si la pieza recibida no es la publicada.' },
-      shippingDetails: [
-        { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
-      ],
+      ...(esVehiculo ? {} : {
+        shippingDetails: [
+          { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } }, description: 'Despacho a todo Chile por Starken, Chilexpress, Blue Express, TVP o Varmontt (costo según destino). En la Región Metropolitana, despacho económico gratis en compras desde $40.000. Retiro gratis en Av. Lo Blanco 1072, La Pintana.' },
+        ],
+      }),
       seller: {
         '@type': 'AutoPartsStore', '@id': SITE + '/#tienda', name: 'Desarmaduría Saravia', alternateName: 'AutopartsChile', url: SITE, telephone: '+56953817335',
         address: { '@type': 'PostalAddress', streetAddress: 'Av. Lo Blanco 1072', addressLocality: 'La Pintana', addressRegion: 'Región Metropolitana', addressCountry: 'CL' },
@@ -243,7 +248,7 @@ exports.handler = async (event) => {
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   }];
 
-  const waText = encodeURIComponent('Hola, quiero este repuesto: ' + h1 + ' (' + p.sku + ') a ' + clp(price) + '. Te mando foto del padrón y de mi pieza con el número de parte. ¿Me sirve y cuánto sale el envío a mi comuna?');
+  const waText = encodeURIComponent('Hola, quiero este repuesto: ' + h1 + ' (' + p.sku + ') a ' + clp(price) + '. Te mando foto del padrón y de mi pieza con el número de parte. ¿Me sirve y cuánto sale el envío a mi comuna?'); // guardian: tuteo-ok (mensaje que escribe el cliente)
   const facts = [
     ['Precio', clp(price)],
     ['Estado', sold ? 'Vendido / no disponible' : enVeh ? 'En el vehículo (se desmonta al confirmar su compra)' : 'Desmontado y listo para despacho'],
@@ -263,7 +268,7 @@ exports.handler = async (event) => {
 <meta name="robots" content="${sold ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large'}">
 <meta property="og:site_name" content="Desarmaduría Saravia"><meta property="og:type" content="product"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
 <meta property="product:price:amount" content="${price}"><meta property="product:price:currency" content="CLP">
-<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261208d">
+<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="stylesheet" href="/styles.css?v=20261215c">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXKXWQCTZ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TXKXWQCTZ1');gtag('event','view_item',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},item_name:${jsStr(p.name)},price:${price}}]});</script>
@@ -309,19 +314,19 @@ ${imgs.length > 1 ? `<div class="rp-th">${imgs.map((u) => `<img ${imgAttrs(u, 't
 <span class="rp-st ${sold ? 'no' : enVeh ? 'veh' : 'ok'}">${sold ? 'No disponible' : enVeh ? 'En el vehículo · se desmonta al confirmar' : '✓ Desmontado · listo para despacho'}</span>
 <h1>${esc(h1)}</h1>
 <div class="rp-price">${clp(price)}</div>${ahorro && !sold ? `<div class="rp-nuevo"><span>Original nuevo: <b>${clp(nuevoCl)}</b></span><span class="rp-ahorro">Usted ahorra ${clp(ahorro)} (${ahorroPct}%)</span><small>Referencia: precio del mismo repuesto original nuevo en tiendas de repuestos originales. No es un precio anterior nuestro.</small></div>` : ''}${!sold && stockN === 1 ? '<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Única unidad.</b> Es una pieza usada: cuando se vende, no vuelve. Se la queda quien pague primero.</span></div>' : !sold && stockN > 1 && stockN <= 3 ? `<div class="rp-unica"><span class="rp-unica-dot"></span><span><b>Quedan ${stockN} unidades.</b></span></div>` : ''}
-${sold || !(price > 0) ? '' : (price >= 40000 ? '<div class="rp-free won"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span><b>Despacho GRATIS en Santiago</b> · 2 a 4 días hábiles o sábado</span></div>' : `<div class="rp-free"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span>Agrega <b>${clp(40000 - price)}</b> más y el despacho en Santiago es <b>GRATIS</b></span></div>`)}
-<div class="rp-cta">${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
+${sold || !(price > 0) ? '' : (price >= 40000 ? '<div class="rp-free won"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span><b>Despacho GRATIS en Santiago</b> · 2 a 4 días hábiles o sábado</span></div>' : `<div class="rp-free"><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> <span>Agregue <b>${clp(40000 - price)}</b> más y el despacho en Santiago es <b>GRATIS</b></span></div>`)}
+<div class="rp-cta"${enVeh && !sold ? ` data-apc-montada data-sku="${esc(p.sku)}" data-name="${esc(p.name)}"` : ''}>${sold ? '' : '<button class="rp-buy" type="button" id="rpBuyMain">Comprar ahora</button><button class="rp-add" type="button" id="rpAdd"><svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito</button>'}
 <a class="rp-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}"><svg class=i aria-hidden=true><use href=/img/i.svg#wa></use></svg> Consultar por WhatsApp</a></div>
 ${sold ? '' : `<a class="rp-compat" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, ¿esta pieza le sirve a mi auto? ${p.name} (código ${p.sku}). Les mando foto del padrón y de mi pieza con el número de parte.`)}"><svg class=i aria-hidden=true><use href=/img/i.svg#car></use></svg><span><b>¿Le sirve a su vehículo?</b> Envíenos una foto del padrón y de su pieza (con el número de parte) y se lo confirmamos antes de la compra.</span></a>`}
 ${sold ? '' : `<ul class="rp-cierre">${cierre.map((x) => `<li${x[1] ? ' class="urg"' : ''}>${esc(x[0])}</li>`).join('')}</ul>`}
-${sold ? '' : `<div class="rp-pasos"><p class="rp-pasos-t">Cómo comprar en 3 pasos</p><ol><li><span><b>Confirme que le sirve.</b> ${oems.length ? 'Compare el número de parte ' + esc(oems[0]) + ' con el de su pieza, o e' : 'E'}nvíenos por WhatsApp una foto del padrón y se lo confirmamos.</span></li><li><span><b>Pague en línea.</b> Presione «Comprar ahora» y pague con Webpay o Mercado Pago. Si prefiere transferencia, tiene 5% de descuento.</span></li><li><span><b>Retire o reciba.</b> ${enVeh ? 'Desmontamos la pieza al confirmar el pago. ' : ''}Retiro en La Pintana o despacho a todo Chile; le avisamos por WhatsApp con el seguimiento. <a href="/como-comprar">Ver detalle</a></span></li></ol></div>`}
+${sold ? '' : `<div class="rp-pasos"${enVeh ? ' data-apc-montada-ocultar' : ''}><p class="rp-pasos-t">Cómo comprar en 3 pasos</p><ol><li><span><b>Confirme que le sirve.</b> ${oems.length ? 'Compare el número de parte ' + esc(oems[0]) + ' con el de su pieza, o e' : 'E'}nvíenos por WhatsApp una foto del padrón y se lo confirmamos.</span></li><li><span><b>Pague en línea.</b> Presione «Comprar ahora» y pague con Webpay o Mercado Pago. Si prefiere transferencia, tiene 5% de descuento.</span></li><li><span><b>Retire o reciba.</b> ${enVeh ? 'Desmontamos la pieza al confirmar el pago. ' : ''}Retiro en La Pintana o despacho a todo Chile; le avisamos por WhatsApp con el seguimiento. <a href="/como-comprar">Ver detalle</a></span></li></ol></div>`}
 <div class="rp-resumen-w"><p class="rp-resumen" id="rpRes">${esc(resumenIa)}</p><button type="button" class="rp-mas" onclick="var r=document.getElementById('rpRes');r.classList.toggle('open');this.textContent=r.classList.contains('open')?'Leer menos':'Leer más'">Leer más</button></div>
 <button type="button" class="apc-fav rp-fav" data-sku="${esc(p.sku)}" aria-pressed="false" aria-label="Guardar en favoritos"><svg class=i aria-hidden=true><use href=/img/i.svg#heart></use></svg> <span>Guardar en favoritos</span></button>
-${sold ? '' : `<div data-apc-oferta data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
+${sold ? '' : `<div data-apc-oferta${enVeh ? ' data-apc-montada-ocultar' : ''} data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${price}"></div>`}
 <div class="rp-trust">
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#shield></use></svg> Compra protegida</b><span>Pago con Webpay o Mercado Pago en la web, o en el local. Confirmamos stock y compatibilidad antes de despachar.</span></div>
 ${hasWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#check></use></svg> ${esc(warrantyText)}</b><span>Cubre el funcionamiento de la pieza. <a href="/garantias">Condiciones</a>.</span></div>` : elecNoWarranty ? `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#zap></use></svg> Pieza eléctrica usada</b><span>Sin garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra. Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>` : `<div><b>Sin garantía comercial voluntaria adicional</b><span>${esc(warrantyText)} Cambio o reembolso si no es la pieza publicada. <a href="/garantias">Condiciones</a>.</span></div>`}
-<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $40.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress, Blue Express, TVP o Varmontt por pagar. Retiro gratis en La Pintana.</span></div>
+${esVehiculo ? '<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Retiro</b><span>Vehículo completo: se retira en Av. Lo Blanco 1072, La Pintana. Escríbanos por WhatsApp antes de comprar para coordinar la entrega.</span></div>' : `<div><b><svg class=i aria-hidden=true><use href=/img/i.svg#truck></use></svg> Despacho o retiro</b><span>Santiago: gratis desde $40.000 en 2 a 4 días hábiles o sábado; al otro día hábil desde $5.000. Regiones: Starken, Chilexpress, Blue Express, TVP o Varmontt por pagar. Retiro gratis en La Pintana.</span></div>`}
 <div><b><svg class=i aria-hidden=true><use href=/img/i.svg#card></use></svg> Medios de pago</b><span>Webpay, Mercado Pago o transferencia (5% de descuento en los productos)</span></div>
 </div>
 <a class="rp-google" href="https://www.google.com/maps?cid=17947887919721508836" target="_blank" rel="noopener"><svg class=i-fill aria-hidden=true><use href=/img/i.svg#star></use></svg> Ver opiniones de clientes en Google</a>
@@ -333,16 +338,16 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 </div>
 ${related.length ? `<h2 style="margin-top:2rem">Más repuestos de ${esc(veh)}</h2><div class="rp-rel">${related.map((r) => `<a href="/repuesto/${esc(r.slug)}">${esc(r.name)}<b>${clp(r.price_sale)}</b></a>`).join('')}</div>${vehUrl ? `<p style="margin-top:1rem"><a href="${esc(vehUrl)}" class="btn-primary">Ver todos los repuestos de este auto →</a></p>` : ''}` : ''}
 </div></section>
-${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy">Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
+${sold ? '' : `<div class="rp-sticky" id="rpSticky" role="region" aria-label="Comprar"><b>${clp(price)}${stockN === 1 ? '<small>Única unidad</small>' : ''}</b><button type="button" class="rs-buy" id="rpBuy"${enVeh ? ' data-apc-montada-ocultar' : ''}>Comprar ahora</button><a class="rs-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${waText}" aria-label="Consultar por WhatsApp">WhatsApp</a></div>`}
 ${FOOTER}
 ${WAFLOAT}
-<script src="/js/apc-store.js?v=20261209a" defer></script>
-<script src="/cart.js" defer></script>
-<script src="/js/apc-oferta.js?v=20261208a" defer></script>
+<script src="/js/apc-store.js?v=20261216a" defer></script>
+<script src="/cart.js?v=20261215a" defer></script>
+<script src="/js/apc-oferta.js?v=20261210a" defer></script>
 <script>
 (function(){
 var st=document.getElementById('rpSticky'),cta=document.querySelector('.rp-cta');if(st&&cta&&'IntersectionObserver' in window){document.body.classList.add('rp-has-sticky');new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0||!e[0].isIntersecting&&e[0].boundingClientRect.top>innerHeight)}).observe(cta);}
-function buyNow(){if(window.apcCart){var inC=window.apcCart.get().some(function(x){return x.sku===${jsStr(p.sku)}});if(!inC)window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);}try{gtag('event','begin_checkout',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}location.href='/checkout';}
+function buyNow(){if(window.apcCart){var inC=window.apcCart.get().some(function(x){return x.sku===${jsStr(p.sku)}});if(!inC){window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);try{gtag('event','add_to_cart',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},item_name:${jsStr(p.name)},price:${price},quantity:1}],origen:'comprar_ahora'})}catch(e){}}}location.href='/checkout';}
 ['rpBuy','rpBuyMain'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',buyNow);});
 var th=document.querySelector('.rp-th');if(th)th.addEventListener('click',function(e){var i=e.target.closest('img');if(i){var m=document.getElementById('rpImg'),o=i.getAttribute('data-orig');m.onerror=function(){m.onerror=null;m.src=o;};m.src=i.getAttribute('data-full');}});
 var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(){if(!window.apcCart)return;window.apcCart.add(${jsStr(p.sku)},${jsStr(p.name)},${price},1);try{gtag('event','add_to_cart',{currency:'CLP',value:${price},items:[{item_id:${jsStr(p.sku)},price:${price},quantity:1}]})}catch(e){}b.textContent='✓ Agregado';setTimeout(function(){b.innerHTML='<svg class=i aria-hidden=true><use href=/img/i.svg#cart></use></svg> Agregar al carrito'},1400);});
@@ -354,10 +359,17 @@ var b=document.getElementById('rpAdd');if(b)b.addEventListener('click',function(
   return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=3600' }, body };
 };
 
-function notFound() {
+// Pieza que ya no está publicada (vendida, oculta o borrada). Sigue respondiendo 404 + noindex para que
+// Google la saque, pero sin redirigir de golpe al catálogo (Google lo trata como soft 404 y el cliente no
+// entiende qué pasó): explica y ofrece buscar lo mismo con las palabras de la URL, que suelen nombrar pieza y auto.
+function notFound(slug) {
+  const palabras = String(slug || "").split("-").filter((w, i, all) => (/^[a-z]{3,}$/.test(w) || /^[a-z]\d{2}[a-z]$/.test(w)) && !/^(con|del|las|los|para|sin)$/.test(w) && all.indexOf(w) === i).slice(0, 6);
+  const q = palabras.join(" ");
+  const buscar = q ? "/catalogo?q=" + encodeURIComponent(q) + "#resultados" : "/catalogo";
+  const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola, busco " + (q || "un repuesto") + ". ¿Tienen otra unidad?");
   return {
-    statusCode: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' },
-    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Repuesto no encontrado</title><meta http-equiv="refresh" content="0;url=/catalogo.html"></head><body><a href="/catalogo.html">Ver catálogo</a></body></html>',
+    statusCode: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=600" },
+    body: '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Repuesto no disponible | Desarmaduría Saravia</title><link rel="stylesheet" href="/styles.css?v=20261215c"></head><body><main style="max-width:560px;margin:3rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5"><h1 style="font-size:1.4rem">Este repuesto ya no está publicado</h1><p>Puede que se haya vendido o que lo estemos revisando. Muchas piezas son unidades únicas.</p><p><a href="' + esc(buscar) + '" style="font-weight:700">Buscar ' + esc(q ? "“" + q + "”" : "en el catálogo") + '</a></p><p><a href="' + esc(wa) + '" target="_blank" rel="noopener">Preguntar por WhatsApp si tienen otra unidad</a></p><p><a href="/catalogo">Ver todo el catálogo</a></p></main></body></html>',
   };
 }
 

@@ -27,12 +27,28 @@
 --      la entrega y se le envía video" (se suman alzavidrio y bomba de bencina, igual que admin/promo-auto.js);
 --      la objeción de precio deja de decir "consulté con el encargado", que nadie hizo.
 --
+-- 10-12 · arreglos de la revisión del 09-12 (docs/equipo-ia/revision_seguimiento_9dic.md), antes de aplicar:
+--   5) El tope de 2 mensajes es POR CLIENTE: cuenta los mensajes aprobados del cerrador Y del seguimiento, y solo los
+--      enviados después del último mensaje del cliente (si el cliente contestó, el conteo parte de nuevo). La espera
+--      de 46 h también mira las propuestas de los dos agentes.
+--   6) El tope de 5 es POR DÍA (hora de Chile), no por llamada: descuenta lo que el cerrador ya propuso hoy (también
+--      lo llama public.wa_auditoria_cerrar con p_horas = 0).
+--   7) Piezas eléctricas: además del nombre, la categoría ("Eléctrico y electrónica", "Ópticos y focos") y una lista
+--      ampliada, la MISMA de supabase/functions/_shared/agente.ts (ELECTRICAS_RE). Espejos: "se revisa antes de la
+--      entrega", sin garantía. Piezas reservadas (part_status 'reservada' o reservado_para) no se ofrecen.
+--   8) pieza_buscada sin notas internas: se quitan los paréntesis y, si trae montos, "?", "#", notas ("ver chat",
+--      "audio"...) o es muy larga, se dice "el repuesto que nos consultó".
+--   9) Segundo mensaje (toque 2) = salida fácil en todas las etapas, nunca el mismo texto del primero.
+--
 -- No cambia: firmas, SECURITY DEFINER, search_path = public, dueño ni permisos (CREATE OR REPLACE los conserva:
--- postgres y service_role con EXECUTE; anon y authenticated sin acceso). No toca datos: no vence ni borra los
+-- postgres y service_role con EXECUTE; anon y authenticated sin acceso; lo comprueba el bloque final).
+-- guardian: conserva-permisos cerrador_revisar_h cerrador_mensaje
+-- No toca datos: no vence ni borra los
 -- borradores que ya existen. Sigue escribiendo next_action / next_action_at en la conversación propuesta, como antes.
 -- Efecto esperado al aplicarla: las 61 conversaciones con borrador pendiente no se vuelven a proponer hasta 7 días
 -- después de que venzan (desde el 17-12), salvo que el cliente escriba.
--- Rollback: definiciones vigentes guardadas en pendientes/rollback_cerrador.sql del scratchpad de la sesión del 09-12.
+-- Rollback: supabase/rollback/20261209_cerrador_top5_rollback.sql (ejecutar el archivo completo: repone las dos
+-- funciones vigentes al 09-12, verificadas por md5 contra producción; no toca datos ni permisos).
 
 -- Seguro: si alguien cambió estas funciones después del 09-12, la migración se detiene y no pisa nada.
 do $guard$
@@ -60,10 +76,16 @@ AS $function$
 --  · No repite: salta la conversación con una propuesta pendiente, y la que tuvo su última propuesta de mensaje
 --    (del cerrador o del seguimiento) vencida o rechazada hace menos de 7 días sin mensaje nuevo del cliente.
 --  · Fuera: perdidas, ganadas, cerradas, archivadas, duplicadas, grúas y el número que Emir pidió no contactar.
+-- 10-12 (revisión): el tope de 5 es por día; toques y espera de 46 h cuentan cerrador + seguimiento (por cliente) y
+-- los toques solo desde el último mensaje del cliente.
 declare r record; tope constant int := 5; n_msg int := 0; n_cierre int := 0; n_esp int := 0; n_cand int := 0;
-        toques int; d jsonb; link text; dig text; tid bigint;
+        toques int; d jsonb; link text; dig text; tid bigint; hechas int;
         hoy constant date := (now() at time zone 'America/Santiago')::date;
 begin
+  -- Lo que el cerrador ya propuso hoy cuenta para el tope (cron + wa_auditoria_cerrar).
+  select count(*) into hechas from agente_tareas
+   where agente = 'cerrador' and accion in ('proponer_mensaje', 'proponer_cierre')
+     and (created_at at time zone 'America/Santiago')::date = hoy;
   for r in
     select c.*, count(*) over () as candidatas
       from crm_conversations c
@@ -91,9 +113,10 @@ begin
             or c.categoria_wa in ('lead_caliente','cotizacion_enviada','pago_pendiente','producto_reservado'))
        and (c.last_inbound_at is null or c.last_outbound_at is null or c.last_outbound_at >= c.last_inbound_at)
        and coalesce(c.last_outbound_at, c.updated_at, c.started_at) < now() - make_interval(hours => p_horas)
-       -- no repetir: nada pendiente para esta conversación (de ningún agente) y 46 h entre propuestas del cerrador
+       -- no repetir: nada pendiente para esta conversación (de ningún agente) y 46 h entre propuestas (cerrador o seguimiento)
        and not exists (select 1 from agente_tareas t where t.entidad_tipo = 'crm_conversation' and t.entidad_id = c.id::text and t.estado_aprobacion = 'pendiente')
-       and not exists (select 1 from agente_tareas t where t.agente = 'cerrador' and t.entidad_id = c.id::text and t.created_at > now() - interval '46 hours')
+       and not exists (select 1 from agente_tareas t where t.agente in ('cerrador', 'seguimiento') and t.accion in ('proponer_mensaje', 'proponer_cierre')
+                          and t.entidad_id = c.id::text and t.created_at > now() - interval '46 hours')
        -- no repetir: última propuesta (cerrador o seguimiento) vencida (72 h, regla R3) o rechazada hace menos de 7 días y el cliente no ha escrito después
        and not coalesce(
              u.estado_aprobacion in ('expirada', 'rechazada')
@@ -116,14 +139,19 @@ begin
        greatest(c.last_inbound_at, c.last_outbound_at, c.last_message_at) desc nulls last,
        c.started_at desc nulls last, c.id
   loop
-    exit when n_msg + n_cierre >= tope;
     n_cand := r.candidatas;
-    select count(*) into toques from agente_tareas where agente = 'cerrador' and accion = 'proponer_mensaje' and entidad_id = r.id::text and estado_aprobacion in ('aprobada','editada','ejecutada');
+    exit when hechas + n_msg + n_cierre >= tope;
+    -- Toques = mensajes enviados al cliente (de cerrador o seguimiento) DESPUÉS de su último mensaje.
+    select count(*) into toques from agente_tareas t
+     where t.agente in ('cerrador', 'seguimiento') and t.accion = 'proponer_mensaje' and t.entidad_id = r.id::text
+       and t.estado_aprobacion in ('aprobada','editada','ejecutada')
+       and greatest(t.created_at, t.decidido_at, t.ejecutado_at) > coalesce(greatest(r.last_inbound_at,
+             (select max(m.sent_at) from crm_messages m where m.conversation_id = r.id and m.direction = 'entrante')), '-infinity'::timestamptz);
     d := public.cerrador_mensaje(r.id, toques);
     if d->>'accion' = 'cerrar_perdido' then
       insert into agente_tareas (agente, accion, entidad_tipo, entidad_id, requiere_aprobacion, estado_aprobacion, propuesta, salida)
       values ('cerrador', 'proponer_cierre', 'crm_conversation', r.id::text, true, 'pendiente',
-              'Cerrar como PERDIDO (cliente_dejo_de_responder): ' || coalesce(r.contact_name, r.contact_phone, left(r.id::text, 8)) || ' · ' || coalesce(r.pieza_buscada, r.sales_stage) || '. Ya recibió ' || toques || ' mensajes de cierre sin responder.',
+              'Cerrar como PERDIDO (cliente_dejo_de_responder): ' || coalesce(r.contact_name, r.contact_phone, left(r.id::text, 8)) || ' · ' || coalesce(r.pieza_buscada, r.sales_stage) || '. Ya recibió ' || toques || ' mensajes de seguimiento sin responder.',
               jsonb_build_object('motivo_perdida', 'cliente_dejo_de_responder', 'toques', toques));
       n_cierre := n_cierre + 1;
     elsif d->>'accion' = 'enviar_mensaje' then
@@ -138,9 +166,9 @@ begin
       n_msg := n_msg + 1;
     else n_esp := n_esp + 1; end if;
   end loop;
-  insert into agente_tareas (agente, accion, salida) values ('cerrador', 'revisar_cierres', jsonb_build_object('mensajes', n_msg, 'cierres', n_cierre, 'esperar', n_esp, 'candidatas', n_cand, 'tope', tope));
+  insert into agente_tareas (agente, accion, salida) values ('cerrador', 'revisar_cierres', jsonb_build_object('mensajes', n_msg, 'cierres', n_cierre, 'esperar', n_esp, 'candidatas', n_cand, 'tope', tope, 'hechas_antes_hoy', hechas));
   if n_msg + n_cierre > 0 then perform notificar('🤝 Cerrador', n_msg || ' mensajes de cierre y ' || n_cierre || ' cierres propuestos. Revísalos en Aprobaciones.', '/admin/equipo-ia.html#aprobaciones', 'cerrador:' || (now() at time zone 'America/Santiago')::date); end if;
-  return jsonb_build_object('mensajes', n_msg, 'cierres', n_cierre, 'esperar', n_esp, 'candidatas', n_cand, 'tope', tope);
+  return jsonb_build_object('mensajes', n_msg, 'cierres', n_cierre, 'esperar', n_esp, 'candidatas', n_cand, 'tope', tope, 'hechas_antes_hoy', hechas);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.cerrador_mensaje(p_conv uuid, p_toque integer)
@@ -154,7 +182,9 @@ AS $function$
 -- 04-12 (Emir): se reserva solo con abono recibido en la cuenta; antes se ofrece videollamada o video.
 -- 09-12: enlaces al dominio vigente desarmaduriasaravia.cl; en eléctricas "se prueba antes de la entrega y se le envía video";
 -- en objeción de precio no se afirma una consulta que nadie hizo.
-declare c crm_conversations; p products; nombre text; hola text; pieza text; precio numeric; gar text; unica boolean := false;
+-- 10-12 (revisión): eléctrica también por categoría y con la lista de _shared/agente.ts (ELECTRICAS_RE); espejos sin
+-- garantía; piezas reservadas no se ofrecen; pieza_buscada sin notas internas; toque 2 = salida fácil.
+declare c crm_conversations; p products; nombre text; hola text; pieza text; de_pieza text; precio numeric; gar text; unica boolean := false;
         m text; motivo text; etapa text; datos_tr text; electrica boolean; ficha text; vinculada boolean;
 begin
   select * into c from crm_conversations where id = p_conv;
@@ -177,17 +207,41 @@ begin
   if p.id is not null and (p.deleted_at is not null or p.part_status in ('vendida','no_disponible') or coalesce(p.stock, 0) <= 0 or not coalesce(p.is_active, false)) then
     return jsonb_build_object('accion', 'esperar', 'motivo', 'la pieza ya no está disponible', 'texto', '');
   end if;
+  -- Reservada (con abono, para este u otro cliente; v_repuestos la muestra como 'reservado'): no se ofrece ni se afirma stock.
+  if p.id is not null and (p.part_status = 'reservada' or p.reservado_para is not null) then
+    return jsonb_build_object('accion', 'esperar', 'motivo', 'la pieza está reservada: lo revisa Emir', 'texto', '');
+  end if;
   vinculada := p.id is not null;
-  pieza := coalesce(p.name, nullif(btrim(c.pieza_buscada), ''), 'el repuesto');
+  -- Nombre para el cliente: el de la pieza vinculada o pieza_buscada sin notas internas (paréntesis, montos, "ver chat"...).
+  pieza := coalesce(nullif(btrim(p.name), ''),
+                    nullif(btrim(regexp_replace(regexp_replace(coalesce(c.pieza_buscada, ''), '\s*\([^)]*\)', ' ', 'g'), '\s+', ' ', 'g')), ''));
+  if coalesce(btrim(p.name), '') = '' and (pieza is null or pieza ~ '[$?#]|\d{5,}' or length(pieza) > 45
+       or coalesce(c.pieza_buscada, '') ~* '(ver chat|audio|seg[uú]n foto|detalle|derivar|pidi[oó])') then
+    pieza := 'el repuesto que nos consultó';
+  end if;
+  de_pieza := case when pieza ~ '^el ' then 'del ' || substr(pieza, 4) else 'de ' || pieza end;
   precio := coalesce(nullif(c.precio_cotizado, 0), case when p.precio_estado = 'fijado' and p.price_sale > 0 then p.price_sale end);
-  electrica := public.es_electrica(pieza) or pieza ~* '(foco|faro|[oó]ptico|neblinero|fusible|m[oó]dulo|bcm|ecu|computador|airbag|radio|tablero|alzavidrio|bomba de bencina)';
-  gar := case when electrica then 'se prueba antes de la entrega y se le envía video' else 'tiene 7 días de garantía' end;
+  -- Lista única de piezas eléctricas: la misma cadena que ELECTRICAS_RE en supabase/functions/_shared/agente.ts.
+  electrica := public.es_electrica(pieza)
+    or (pieza || ' ' || coalesce(p.category, '')) ~* '(?:el[eé]ctric|electr[oó]nic|[oó]ptico|foco|faro|neblinero|intermitente|fusible|m[oó]dulo|bcm|ecu|computador|airbag|radio|pantalla|tablero|switch|rel[eé]|sensor|alternador|motor de partida|motor de arranque|bobina|alzavidrio|bomba de (?:bencina|combustible)|electroventilador|ventilador|inyector|cuerpo de aceleraci[oó]n|ramal|arn[eé]s|inmovilizador|telecomando|comando|bocina|parlante|antena|clockspring|cinta de volante|climatizador|blower|actuador|compresor|aire acondicionado|limpiaparabrisas|panel de instrumentos|cuadro de instrumentos|veloc[ií]metro|sin[oó]ptico|cierre centralizado|chapa de contacto|fluj[oó]metro)';
+  -- Espejos: sin garantía posventa (se revisan antes de la entrega). Eléctricas: nunca "garantía".
+  gar := case when electrica then 'se prueba antes de la entrega y se le envía video'
+              when pieza ~* '(espejo|retrovisor)' then 'se revisa antes de la entrega'
+              else 'tiene 7 días de garantía' end;
   unica := vinculada and coalesce(p.stock, 0) = 1;
   ficha := case when vinculada and coalesce(p.slug, '') <> '' then ' Ficha con fotos: https://desarmaduriasaravia.cl/repuesto/' || p.slug else '' end;
   etapa := coalesce(case when c.categoria_wa in ('pago_pendiente','producto_reservado','lead_caliente') then c.categoria_wa end, c.sales_stage);
   select nullif(btrim(value #>> '{}'), '') into datos_tr from crm_settings where key = 'datos_transferencia';
   if p_toque >= 2 then
     return jsonb_build_object('accion', 'cerrar_perdido', 'motivo', 'cliente_dejo_de_responder', 'etapa', etapa, 'texto', '');
+  end if;
+  -- Toque 2 (08-12, Emir): salida fácil, nunca el mismo texto del primero. Solo en las etapas que tienen mensaje.
+  if p_toque = 1 and etapa in ('pago_pendiente', 'intencion_compra', 'lead_caliente', 'producto_reservado', 'objecion_precio',
+                               'objecion_compatibilidad', 'objecion_calidad', 'cotizacion_enviada', 'cotizacion_vista',
+                               'esperando_decision', 'negociacion') then
+    return jsonb_build_object('accion', 'enviar_mensaje', 'motivo', 'segundo toque: salida fácil', 'etapa', etapa,
+      'texto', hola || ' no le quiero insistir con ' || pieza || ': ¿lo sigue necesitando o lo dejamos hasta aquí? Si más adelante lo busca, me escribe.',
+      'precio', precio, 'pieza', pieza);
   end if;
   if etapa = 'pago_pendiente' then
     motivo := 'pago pendiente';
@@ -210,21 +264,17 @@ begin
     m := hola || ' para confirmar que ' || pieza || ' le sirve, ¿me manda la patente, el VIN o una foto del número de parte?';
   elsif etapa = 'objecion_calidad' then
     motivo := 'duda de estado o calidad';
-    m := hola || ' le puedo mandar fotos o un video de ' || pieza || ' antes de que decida. ¿Se lo mando hoy?';
+    m := hola || ' le puedo mandar fotos o un video ' || de_pieza || ' antes de que decida. ¿Se lo mando hoy?';
   elsif etapa in ('cotizacion_enviada', 'cotizacion_vista', 'esperando_decision', 'negociacion') then
-    if p_toque = 0 then
-      motivo := 'cotización sin respuesta';
-      if vinculada and precio is not null then
-        m := hola || ' ¿pudo ver lo de ' || pieza || '? Quedó en ' || public.fmt_clp(precio) || ', original y ' || gar || '.' || ficha ||
-             case when unica then ' Es la única que tenemos de ese auto.' else '' end || ' ¿Se lo mostramos por videollamada?';
-      elsif precio is not null then
-        m := hola || ' ¿pudo ver lo de ' || pieza || '? Se lo cotizamos en ' || public.fmt_clp(precio) || '. Si todavía lo necesita, le confirmo que siga disponible. ¿Lo sigue buscando?';
-      else
-        m := hola || ' ¿pudo ver lo de ' || pieza || '? Si todavía lo necesita, le confirmo disponibilidad y precio al tiro. ¿Lo sigue buscando?';
-      end if;
+    -- Toque 1 (el 2 ya salió arriba con la salida fácil).
+    motivo := 'cotización sin respuesta';
+    if vinculada and precio is not null then
+      m := hola || ' ¿pudo ver lo ' || de_pieza || '? Quedó en ' || public.fmt_clp(precio) || ', original y ' || gar || '.' || ficha ||
+           case when unica then ' Es la única que tenemos de ese auto.' else '' end || ' ¿Se lo mostramos por videollamada?';
+    elsif precio is not null then
+      m := hola || ' ¿pudo ver lo ' || de_pieza || '? Se lo cotizamos en ' || public.fmt_clp(precio) || '. Si todavía lo necesita, le confirmo que siga disponible. ¿Lo sigue buscando?';
     else
-      motivo := 'segundo toque: diagnosticar qué frena';
-      m := hola || ' no quiero molestarle: ¿qué le frena con ' || pieza || ', el precio, el envío o la duda de si calza?';
+      m := hola || ' ¿pudo ver lo ' || de_pieza || '? Si todavía lo necesita, le confirmo disponibilidad y precio al tiro. ¿Lo sigue buscando?';
     end if;
   else
     return jsonb_build_object('accion', 'esperar', 'motivo', 'etapa sin mensaje de cierre', 'etapa', etapa, 'texto', '');

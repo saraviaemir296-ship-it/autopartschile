@@ -1,6 +1,19 @@
 // Cliente Supabase compartido para /admin/. Usa la clave anon (pública por diseño);
 // toda escritura real la autoriza Postgres via RLS + admins/is_admin(), nunca esta clave.
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// Librería servida desde el propio sitio, versión fija (js/vendor/supabase.js = supabase-js 2.45.4, la misma de /cuenta).
+// Antes venía de esm.sh con '@2' sin versión exacta: cualquier publicación nueva de ese paquete cambiaba el panel sin aviso.
+// El archivo es UMD (webpack): se carga como <script> clásico, no con import(), porque como módulo falla
+// ('Automatic publicPath is not supported'). Deja la librería en self.supabase.
+if (!self.supabase) {
+  await new Promise((ok, mal) => {
+    const s = document.createElement('script');
+    s.src = '/js/vendor/supabase.js';
+    s.onload = ok;
+    s.onerror = () => mal(new Error('No cargó /js/vendor/supabase.js'));
+    document.head.appendChild(s);
+  });
+}
+const { createClient } = self.supabase;
 
 export const SUPABASE_URL = 'https://zlyforhywunqhitrdreo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw';

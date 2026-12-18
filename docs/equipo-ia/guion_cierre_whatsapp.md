@@ -22,7 +22,7 @@ Reglas que no se rompen:
 - Trato de **usted**.
 - **Precio, stock, compatibilidad, N° de parte y plazo de entrega**: solo lo que dice el sistema o lo que se ve en la pieza. Si no se sabe: "Lo reviso y le confirmo en 15 minutos". Nunca se inventa.
 - **Descuentos**: no se ofrecen. Si los pide: "Lo consulto con el encargado y le aviso".
-- **Pagos**: solo a las cuentas que aparecen en https://autopartschile.cl/metodos-de-pago. Un pago se da por recibido solo cuando Emir revisó el comprobante.
+- **Pagos**: solo a las cuentas que aparecen en https://autopartschile.cl/metodos-de-pago. Un pago se da por recibido solo cuando Emir ve el abono en la cuenta del banco (el comprobante del cliente no basta: se falsifica). La pieza no se entrega ni se despacha antes de eso; con el comprobante solo se aparta.
 - **Piezas eléctricas** (ECU, módulos, sensores, motores eléctricos, tableros): "Se prueba antes de la entrega y le mandamos el video". En los chats no se habla de garantía para estas piezas.
 
 ## 1. Responder en menos de 15 minutos

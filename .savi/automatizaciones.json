@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Vigía de integridad: piezas activas sin stock y vendidas aún publicadas",
+      "area": "inventario",
+      "problema": "Al 16-12 hay 5 productos activos con stock 0; se detectan a mano cuando un cliente pregunta.",
+      "proceso_actual": "Emir o Claude revisan el catálogo cuando hay reclamo.",
+      "propuesta": "Consulta SQL de solo lectura en la revisión diaria; lista los casos en el informe. La corrección (despublicar) sigue siendo decisión de Emir.",
+      "impacto": "alto",
+      "complejidad": "baja",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0171",
+      "riesgos": "Ninguno al leer; despublicar es nivel B.",
+      "intervencion_humana": "Emir confirma cada despublicación.",
+      "siguiente": "Incluir en .savi/vigia.md (hecho) y correr en cada revisión.",
+      "id": "AU-001",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.511Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Conciliación de ventas y vehículos con lotes de finanzas",
+      "area": "finanzas",
+      "problema": "Al 16-12: 8 ventas de diciembre sin lote, 17 vehículos en desarme sin lote financiero y 2 lotes sin vehículo asociado. Sin eso no se mide la rentabilidad por auto.",
+      "proceso_actual": "Se asocian a mano cuando alguien se acuerda.",
+      "propuesta": "La revisión lista los descuadres y propone el lote probable por fecha y patente; Emir confirma.",
+      "impacto": "alto",
+      "complejidad": "media",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0099",
+      "riesgos": "Una asociación equivocada distorsiona márgenes: por eso solo se propone.",
+      "intervencion_humana": "Emir confirma cada asociación.",
+      "siguiente": "Agregar la consulta de propuesta de lote.",
+      "id": "AU-002",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.546Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "en_pruebas",
+      "titulo": "Etiquetas por vehículo con código de barras y QR",
+      "area": "operacion",
+      "problema": "Etiquetar pieza por pieza era manual y sin código legible por pistola.",
+      "proceso_actual": "Etiqueta escrita a mano o impresión suelta.",
+      "propuesta": "Sección de etiquetas por vehículo (todas, desmontadas, sin estante, seleccionadas) y etiqueta individual desde la ficha, con Code128 + QR.",
+      "impacto": "alto",
+      "complejidad": "baja",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0313",
+      "riesgos": "Falta probar en papel real.",
+      "intervencion_humana": "Imprimir y pegar.",
+      "siguiente": "Probar con la impresora térmica cuando llegue.",
+      "id": "AU-003",
+      "evidencia": [
+        "2026-12-16 commits 3c08ece y 3d4a436; scripts/pruebas/etiquetas.js 5/5 y etiquetas-carpeta.js 7/7; QR y Code128 decodificados con zxing a 203 dpi simulados"
+      ],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.599Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        },
+        {
+          "fecha": "2026-12-16T11:14:00.326Z",
+          "estado": "en_pruebas",
+          "nota": "Falta prueba en papel real"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Cola de trabajo de fotos para la estación fotográfica",
+      "area": "catalogo",
+      "problema": "Al 16-12 hay 1223 piezas disponibles sin foto: no se pueden publicar ni entran a Google Shopping.",
+      "proceso_actual": "Se fotografía lo que se recuerda.",
+      "propuesta": "Lista diaria ordenada por vehículo y estante, priorizando piezas de alta demanda; alimenta la estación foto → etiqueta → publicar.",
+      "impacto": "alto",
+      "complejidad": "media",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0165",
+      "riesgos": "Ninguno: es una lista.",
+      "intervencion_humana": "Fotografiar es físico.",
+      "siguiente": "Definir la lista junto con el procedimiento de SV-0314.",
+      "id": "AU-004",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.663Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Captura de número OEM desde foto de la etiqueta de la pieza",
+      "area": "catalogo",
+      "problema": "Al 16-12 hay 893 piezas disponibles sin OEM; sin OEM la ficha compite peor y el cliente duda de la compatibilidad.",
+      "proceso_actual": "Se copia a mano si alguien lo anota.",
+      "propuesta": "Al fotografiar la etiqueta física, leer el número con visión/OCR y dejarlo como propuesta a confirmar. Nunca se deriva desde marca/modelo.",
+      "impacto": "medio",
+      "complejidad": "media",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0165",
+      "riesgos": "Un OEM mal leído despacha la pieza equivocada: siempre confirmación humana.",
+      "intervencion_humana": "Confirmar cada número.",
+      "siguiente": "Probar con 10 fotos reales de etiquetas.",
+      "id": "AU-005",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.703Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Asignar estante a piezas desmontadas",
+      "area": "bodega",
+      "problema": "Al 16-12 hay 286 piezas desmontadas sin estante: se pierde tiempo buscándolas al vender.",
+      "proceso_actual": "Memoria de quien desmontó.",
+      "propuesta": "Botón de etiquetas \"Desmontadas sin estante\" por vehículo (ya existe) + campo de estante al imprimir; la revisión diaria cuenta las pendientes.",
+      "impacto": "medio",
+      "complejidad": "baja",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": "SV-0202",
+      "riesgos": "Requiere estanterías rotuladas.",
+      "intervencion_humana": "Ubicar físicamente.",
+      "siguiente": "Agregar captura de estante al flujo de etiqueta.",
+      "id": "AU-006",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.742Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "en_desarrollo",
+      "titulo": "Propuestas de precio en planilla anclada al original nuevo en Chile",
+      "area": "precios",
+      "problema": "Cientos de piezas sin precio y precios publicados sin referencia.",
+      "proceso_actual": "Emir fija precio caso a caso.",
+      "propuesta": "Planilla por vehículo: precio propuesto = repuesto original nuevo en Chile menos un margen que fija Emir; usados solo como referencia. Nada se escribe en la base sin aprobación pieza por pieza.",
+      "impacto": "alto",
+      "complejidad": "media",
+      "nivel": "B",
+      "horas_mes": null,
+      "tarea": "SV-0304",
+      "riesgos": "Precio es decisión exclusiva de Emir.",
+      "intervencion_humana": "Emir aprueba cada precio.",
+      "siguiente": "Entregar planillas de los 7 vehículos.",
+      "id": "AU-007",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.777Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        },
+        {
+          "fecha": "2026-12-16T11:14:00.368Z",
+          "estado": "en_desarrollo",
+          "nota": "Planillas de 7 vehículos en preparación"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Seguimiento de leads sin respuesta por canal",
+      "area": "ventas",
+      "problema": "Leads de WhatsApp, Marketplace e Instagram quedan sin respuesta o sin cierre.",
+      "proceso_actual": "Revisión manual cuando hay tiempo.",
+      "propuesta": "Lista diaria de conversaciones donde el cliente escribió último, con mensaje sugerido; Emir aprueba antes de enviar.",
+      "impacto": "alto",
+      "complejidad": "alta",
+      "nivel": "B",
+      "horas_mes": null,
+      "tarea": "SV-0121",
+      "riesgos": "Mensajes a clientes son nivel B.",
+      "intervencion_humana": "Emir aprueba cada mensaje.",
+      "siguiente": "Depende de acceso a las bandejas.",
+      "id": "AU-008",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.807Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "oportunidad_detectada",
+      "titulo": "Cotización en PDF con datos de transferencia",
+      "area": "ventas",
+      "problema": "Cada cotización se arma a mano por chat.",
+      "proceso_actual": "Texto manual por WhatsApp.",
+      "propuesta": "Botón en el cotizador que genera PDF con piezas, precios vigentes y datos de pago.",
+      "impacto": "medio",
+      "complejidad": "media",
+      "nivel": "B",
+      "horas_mes": null,
+      "tarea": "SV-0199",
+      "riesgos": "Datos de pago correctos; precio solo el vigente.",
+      "intervencion_humana": "Emir revisa antes de enviar.",
+      "siguiente": "Diseñar plantilla.",
+      "id": "AU-009",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.848Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        }
+      ]
+    },
+    {
+      "estado": "bloqueada",
+      "titulo": "Revisión programada del motor SAVI (vigía de solo lectura)",
+      "area": "savi",
+      "problema": "La detección de oportunidades depende de que haya una sesión abierta.",
+      "proceso_actual": "Solo corre cuando Emir abre una sesión.",
+      "propuesta": "Tarea programada que abre una sesión nueva en la rama de trabajo, corre .savi/vigia.md (solo SELECT), actualiza este registro y el backlog, hace commit y deja informe. Nunca precios, publicaciones ni mensajes.",
+      "impacto": "medio",
+      "complejidad": "baja",
+      "nivel": "A",
+      "horas_mes": null,
+      "tarea": null,
+      "riesgos": "Consumo del plan por cada ejecución; una sesión desatendida podría equivocarse: por eso solo lee y registra.",
+      "intervencion_humana": "Emir lee el informe.",
+      "siguiente": "Revisar la primera ejecución (list_sessions / push). Solo con una ejecución exitosa pasa a activa.",
+      "id": "AU-010",
+      "evidencia": [
+        "2026-12-16 tarea programada trig_01XoXgMETzTkWXcHpVNcq5d5 creada 16-12: lun-sáb 20:47 hora de Chile, sesión nueva por ejecución, solo lectura, push solo a la rama de trabajo, aviso al celular. Sin conector de Supabase: hasta que Emir lo agregue, las cifras de base salen 'no medido'.",
+        "2026-12-16 16-12 13:10 trig de la vigía con enabled=false (update_trigger)"
+      ],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:13:53.887Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        },
+        {
+          "fecha": "2026-12-16T11:21:27.347Z",
+          "estado": "activa",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-16T11:47:56.845Z",
+          "estado": "en_pruebas",
+          "nota": "Corrección: estaba 'activa' sin ninguna ejecución observada. Primera ejecución programada 16-12 20:47 (Santiago); sin conector Supabase dará 'no medido'."
+        },
+        {
+          "fecha": "2026-12-16T13:10:58.092Z",
+          "estado": "bloqueada",
+          "nota": "Emir pidió eliminar todas las tareas programadas el 16-12 porque lo confundían; la tarea de la vigía quedó apagada sin ninguna ejecución. No reactivar sin pedido explícito."
+        }
+      ]
+    },
+    {
+      "titulo": "Precio de mercado automático por cron",
+      "area": "precios",
+      "problema": "Se propuso calcular y escribir precios solos con funciones programadas.",
+      "propuesta": "Edge function precio-mercado + cron semanal/diario.",
+      "estado": "descartada",
+      "impacto": "medio",
+      "complejidad": "media",
+      "nivel": "B",
+      "tarea": "SV-0029",
+      "id": "AU-011",
+      "evidencia": [],
+      "fecha": "2026-12-16",
+      "historial": [
+        {
+          "fecha": "2026-12-16T11:14:00.411Z",
+          "estado": "oportunidad_detectada",
+          "nota": "registrada"
+        },
+        {
+          "fecha": "2026-12-16T11:14:00.445Z",
+          "estado": "descartada",
+          "nota": "Emir 16-12: los precios no se intuyen automáticamente; son propuestas pendientes de su aprobación. Jobs pg_cron 24, 27 y 38 siguen inactivos y ninguna función activa escribe precios (verificado 16-12)."
+        }
+      ]
+    }
+  ],
+  "actualizado": "2026-12-16T13:10:58.092Z"
+}

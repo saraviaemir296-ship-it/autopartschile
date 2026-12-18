@@ -6,7 +6,7 @@
 <title>Vehículo | Admin Desarmaduría Saravia</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/img/favicon.png">
-<link rel="stylesheet" href="/styles.css?v=20261111lg">
+<link rel="stylesheet" href="/styles.css?v=20261215c">
 <style>
 body{background:#f4f6f8;}
 .admin-topbar{background:#111;color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;}
@@ -104,7 +104,7 @@ button:disabled{opacity:.6;}
 <div class="grid3">
 <div><label for="frenos_traseros">Frenos traseros *</label><select id="frenos_traseros" required><option value="">—</option><option value="tambor">Tambor</option><option value="disco">Disco</option></select></div>
 <div><label for="puertas">Puertas</label><select id="puertas"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option></select></div>
-<div><label for="carroceria">Carrocería</label><select id="carroceria"><option value="">Auto / SUV</option><option value="pickup">Camioneta pick-up</option><option value="van">Furgón</option></select></div>
+<div><label for="carroceria">Carrocería</label><select id="carroceria"><option value="">Sin dato</option><option value="sedan">Sedán</option><option value="hatchback">Hatchback</option><option value="suv">SUV / jeep</option><option value="pickup">Camioneta pick-up</option><option value="furgon">Furgón / van</option></select></div>
 </div>
 <label>Caja de cambios de ESTE auto *</label>
 <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.3rem">
@@ -118,6 +118,7 @@ button:disabled{opacity:.6;}
 </div>
 <div id="despieceBox" style="display:none;margin-top:1.2rem;padding-top:1rem;border-top:1px solid #eee">
 <a id="despieceLink" class="primary" style="display:inline-block;text-decoration:none;background:var(--red);color:#fff;padding:.8rem 1.4rem;border-radius:9px;font-weight:800">🧩 Abrir despiece (piezas, precios y fotos)</a>
+<a id="etqLink" style="display:inline-block;text-decoration:none;background:#222;color:#fff;padding:.8rem 1.4rem;border-radius:9px;font-weight:800;margin-left:.5rem">🏷️ Etiquetas de este auto</a>
 </div>
 </div>
 
@@ -237,13 +238,19 @@ async function loadExisting() {
   document.getElementById('seo_title').value = v.seo_title || '';
   document.getElementById('meta_description').value = v.meta_description || '';
   document.getElementById('is_active').checked = !!v.is_active;
-  ['traccion','combustible','direccion','frenos_traseros','carroceria'].forEach(function(k){ document.getElementById(k).value = v[k] || ''; });
+  ['traccion','combustible','direccion','frenos_traseros','carroceria'].forEach(function(k){
+    var el = document.getElementById(k), val = v[k] || '';
+    // Un valor guardado que no está en la lista (p. ej. 'van' antiguo) se conserva: si no, guardar lo borraría.
+    if (val && !Array.prototype.some.call(el.options, function(o){ return o.value === val; })) { var o = document.createElement('option'); o.value = val; o.textContent = val; el.appendChild(o); }
+    el.value = val;
+  });
   document.getElementById('puertas').value = String(v.puertas || 5);
   document.getElementById('turbo').checked = !!v.turbo;
   document.getElementById('hibrido').checked = !!v.hibrido;
   document.querySelectorAll('.tx').forEach(function(c){ c.checked = (v.transmisiones || []).indexOf(c.value) >= 0; });
   document.getElementById('despieceBox').style.display = 'block';
   document.getElementById('despieceLink').href = '/admin/despiece.html?id=' + v.id;
+  document.getElementById('etqLink').href = '/admin/carpeta.html?id=' + v.id + '#etq';
   images = Array.isArray(v.images) ? v.images.slice() : [];
   renderImages();
 }

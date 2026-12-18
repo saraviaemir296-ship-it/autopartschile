@@ -11,7 +11,7 @@ const SUPABASE_ANON_KEY =
 const { fetchAll } = require('./lib/fetch-all');
 
 const Q = 'products?select=sku,name,slug,price_sale,images,category,part_status,stock,brand,vehicle_compatibility,created_at,oem_number,tags,vehiculos(marca,modelo,anio_desde,anio_hasta,motor)' +
-  '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
+  '&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&stock=gt.0&sku=not.like.QA-*&order=created_at.desc,id.desc';
 
 exports.handler = async () => {
   try {

@@ -40,9 +40,9 @@
     ctx.font = "700 " + fs2 + "px Arial, Helvetica, sans-serif";
     ctx.textAlign = "right"; ctx.textBaseline = "bottom";
     ctx.globalAlpha = 0.55; ctx.fillStyle = "#000";
-    ctx.fillText("autopartschile.cl", w - fs2 * 0.8 + 1, h - fs2 * 0.6 + 1);
+    ctx.fillText("desarmaduriasaravia.cl", w - fs2 * 0.8 + 1, h - fs2 * 0.6 + 1);
     ctx.globalAlpha = 0.85; ctx.fillStyle = "#fff";
-    ctx.fillText("autopartschile.cl", w - fs2 * 0.8, h - fs2 * 0.6);
+    ctx.fillText("desarmaduriasaravia.cl", w - fs2 * 0.8, h - fs2 * 0.6);
     ctx.restore();
     return c;
   }

@@ -1,4 +1,20 @@
 (function(){try{var h=location.hash;if(/access_token=|error_description=|type=(signup|recovery|magiclink)/.test(h)&&location.pathname.indexOf("/cuenta")!==0&&location.pathname.indexOf("/admin")!==0){location.replace("/cuenta"+h);}}catch(e){}})();
+// INTERRUPTOR ÚNICO de medios de pago (SV-0002). mp: true = Mercado Pago visible;
+// mp: false = se oculta en el checkout, en el modal de compra y en la franja de medios de pago.
+// Esto solo cambia la vista: el bloqueo real es el secreto MP_ENABLED=false en la función
+// mp-create-preference de Supabase. Webpay no depende de este interruptor.
+//
+// INTERRUPTOR de piezas montadas (SV-0012). montadas: "pago" = como hoy (se compran en línea);
+// montadas: "consulta" = las piezas que siguen en el vehículo (part_status en_vehiculo) muestran
+// "Consultar disponibilidad" por WhatsApp en vez de Comprar/Agregar. Solo cambia la vista: el bloqueo
+// real es el secreto VENDER_MONTADAS=false en webpay-create-transaction y mp-create-preference.
+window.APC_FLAGS = window.APC_FLAGS || { mp: true, montadas: "pago" };
+window.apcMpActivo = function () { return !(window.APC_FLAGS && window.APC_FLAGS.mp === false); };
+window.apcMontadaConsulta = function (estado) { return estado === "en_vehiculo" && !!(window.APC_FLAGS && window.APC_FLAGS.montadas === "consulta"); };
+window.apcWaConsulta = function (nombre, sku) {
+  return "https://wa.me/56953817335?text=" + encodeURIComponent("Hola, me interesa " + (nombre || "esta pieza") + (sku ? " (código " + sku + ")" : "") + ". Sigue montada en el vehículo: ¿me confirman la disponibilidad y el plazo de desmontaje?");
+};
+
 (function () {
   "use strict";
 
@@ -97,7 +113,7 @@
       ".apc-panel.open{transform:translateX(0)}" +
       ".apc-panel-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.1rem;border-bottom:1px solid var(--gray-border,#E0E0E0)}" +
       ".apc-panel-head h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--black,#111)}" +
-      ".apc-panel-close{background:none;border:none;font-size:1.4rem;color:#888;cursor:pointer;line-height:1}" +
+      ".apc-panel-close{background:none;border:none;font-size:1.4rem;color:#888;cursor:pointer;line-height:1;min-width:44px;min-height:44px;margin:-.6rem -.6rem -.6rem 0}" +
       ".apc-panel-items{flex:1;overflow-y:auto;padding:.5rem 1.1rem}" +
       ".apc-panel-empty{color:#777;font-size:.9rem;padding:2rem 0;text-align:center}" +
       ".apc-item{display:flex;gap:.7rem;padding:.85rem 0;border-bottom:1px solid var(--gray-border,#E0E0E0)}" +
@@ -105,9 +121,9 @@
       ".apc-item-info h4{margin:0 0 .25rem;font-size:.88rem;font-weight:700;color:var(--black,#111);line-height:1.25}" +
       ".apc-item-price{font-size:.85rem;color:var(--red,#E31E24);font-weight:800;margin:0 0 .4rem}" +
       ".apc-item-qty{display:flex;align-items:center;gap:.4rem}" +
-      ".apc-qty-btn{width:36px;height:36px;font-size:1rem;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
+      ".apc-qty-btn{width:44px;height:44px;font-size:1rem;border:1px solid var(--gray-border,#E0E0E0);background:#fff;border-radius:6px;cursor:pointer;font-weight:800;color:var(--black,#111);line-height:1}" +
       ".apc-qty-val{min-width:20px;text-align:center;font-size:.85rem;font-weight:700}" +
-      ".apc-item-remove{background:none;border:none;color:#777;font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:.3rem;padding:.55rem .2rem;min-height:40px}" +
+      ".apc-item-remove{background:none;border:none;color:#777;font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:.3rem;padding:.55rem .2rem;min-height:44px}" +
       ".apc-panel-foot{border-top:1px solid var(--gray-border,#E0E0E0);padding:1rem 1.1rem;background:var(--gray-light,#F5F5F5)}" +
       ".apc-subtotal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}" +
       ".apc-subtotal-row span:first-child{font-size:.85rem;color:#555;font-weight:600}" +
@@ -189,7 +205,7 @@
     panelEl = document.createElement("div");
     panelEl.className = "apc-panel";
     panelEl.innerHTML =
-      '<div class="apc-panel-head"><h3>Tu carrito</h3><button type="button" class="apc-panel-close" aria-label="Cerrar">&times;</button></div>' +
+      '<div class="apc-panel-head"><h3>Su carrito</h3><button type="button" class="apc-panel-close" aria-label="Cerrar">&times;</button></div>' +
       '<div class="apc-panel-items"></div>' +
       '<div class="apc-panel-foot">' +
       '<div class="apc-subtotal-row"><span>Subtotal</span><span class="apc-subtotal-val">$0</span></div>' +
@@ -207,7 +223,7 @@
     var subtotalEl = panelEl.querySelector(".apc-subtotal-val");
     var cart = getCart();
     if (cart.length === 0) {
-      itemsEl.innerHTML = '<p class="apc-panel-empty">Tu carrito está vacío.</p>';
+      itemsEl.innerHTML = '<p class="apc-panel-empty">Su carrito está vacío.</p>';
     } else {
       itemsEl.innerHTML = "";
       cart.forEach(function (it) {
@@ -435,13 +451,27 @@
     document.head.appendChild(s);
   }
   function loadPagos() {
-    loadScript("/js/apc-pagos.js?v=20261019p");
+    loadScript("/js/apc-pagos.js?v=20261210a");
     // OFERTAS_ON: activar cuando exista la migración supabase/migrations/20261020_fidelizacion_ofertas.sql
     var OFERTAS_ON = false;
-    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261203a");
+    if (OFERTAS_ON && (document.querySelector("[data-apc-oferta]") || /^\/(producto|repuesto)/.test(location.pathname))) loadScript("/js/apc-oferta.js?v=20261210a");
+  }
+
+  // Piezas montadas en modo consulta (SV-0012). En la ficha, el bloque de compra lleva data-apc-montada
+  // (con data-sku y data-name) y lo que no aplica sin pago en línea lleva data-apc-montada-ocultar.
+  function aplicarModoMontadas() {
+    if (!window.apcMontadaConsulta("en_vehiculo")) return;
+    document.querySelectorAll("[data-apc-montada]:not([data-apc-montada-listo])").forEach(function (el) {
+      el.setAttribute("data-apc-montada-listo", "1");
+      var href = window.apcWaConsulta(el.getAttribute("data-name") || "", el.getAttribute("data-sku") || "").replace(/"/g, "&quot;");
+      el.innerHTML = '<a class="rp-buy apc-consulta" target="_blank" rel="noopener" data-lead="pieza" href="' + href + '">Consultar disponibilidad por WhatsApp</a>' +
+        '<p class="apc-consulta-nota" style="margin:.5rem 0 0;font-size:.85rem;color:#33404d">Esta pieza sigue montada en el vehículo. Le confirmamos por WhatsApp la disponibilidad y el plazo de desmontaje antes de que pague.</p>';
+    });
+    document.querySelectorAll("[data-apc-montada-ocultar]").forEach(function (el) { el.style.display = "none"; });
   }
 
   function init() {
+    aplicarModoMontadas();
     loadPagos();
     injectCartIcon();
     injectAddButtons();
@@ -462,6 +492,7 @@
   // la función ya es idempotente (chequea .apc-add-btn existente), así que no duplica.
   if (typeof MutationObserver !== "undefined" && document.body) {
     var addBtnObserver = new MutationObserver(function () {
+      aplicarModoMontadas();
       injectAddButtons();
     });
     addBtnObserver.observe(document.body, { childList: true, subtree: true });
