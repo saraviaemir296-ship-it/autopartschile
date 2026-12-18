@@ -148,9 +148,11 @@
       "estado": "requiere_aprobacion",
       "nivel": "B",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-18 2026-12-18: POST sin firma a mp-webhook → 403, o sea MP_WEBHOOK_SECRET está configurado y la firma se exige. Falta saber si coincide con la del panel de MP (16/16 órdenes MP web sin mp_payment_status)"
+      ],
       "criterio_aceptacion": "Emir confirma sí/no; si no, se configura antes de desplegar MP",
-      "actualizado": "2026-12-10T00:59:35.859Z",
+      "actualizado": "2026-12-18T15:33:08.305Z",
       "siguiente_accion": "",
       "bloqueos": "Solo Emir puede verlo en Supabase → Edge Functions → Secrets (sin pegar el valor)",
       "resultado": "",
@@ -6349,25 +6351,26 @@
       "prioridad": "P2",
       "impacto": "medio",
       "nivel": "A",
-      "estado": "requiere_seguimiento",
+      "estado": "pendiente_despliegue",
       "area": "panel",
       "proyecto": "desarmaduria",
       "origen": "Emir 18-12: qué se puede mejorar del Dashboard; aprobó armarlo en la rama",
       "criterio_aceptacion": "Prueba scripts/pruebas/dashboard-admin.js 18/18, Deploy Preview revisado por Emir; aplicar 20261218e y merge solo con su aprobación",
       "id": "SV-0336",
-      "actualizado": "2026-12-18T15:03:49.524Z",
+      "actualizado": "2026-12-18T15:33:08.259Z",
       "evidencia": [
         "2026-12-18 Dashboard con datos de negocio: caja del mes, ventas 14 días, medio de pago, recupero por auto (parcial, 15/32 ventas sin auto), antigüedad del stock, chats (no medido: CRM sin entrantes desde 09-11). SQL probado solo lectura en prod; sintaxis OK en PG local; prueba dashboard-admin 25/25; guardian OK",
         "2026-12-18 Historial completo desde 28-10 (ventas, gastos, autos por mes + totales) en dashboard_sistema y admin/index.html · consulta validada en prod (solo lectura) · dashboard-admin 26/26",
         "2026-12-18 Dashboard solo DES (sin Grúas/personal), historial corregido, sección Herramientas (13, con estado medido) · dashboard-admin 27/27 · consultas validadas en prod (lectura)",
         "2026-12-18 20261218e aplicada en prod 18-12",
-        "2026-12-18 Desplegado en main 91d0e7b 18-12; curl a /admin/index.html muestra 'Herramientas que usamos'; pruebas 27/27 y 12/12"
+        "2026-12-18 Desplegado en main 91d0e7b 18-12; curl a /admin/index.html muestra 'Herramientas que usamos'; pruebas 27/27 y 12/12",
+        "2026-12-18 2026-12-18 commit 7579a85: celular 9.224→2.528 px, secciones plegables + atajos; dashboard-admin 34/34, centro-mando 12/12, guardián OK"
       ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18",
-      "siguiente_accion": "Emir abre el panel con su sesión y confirma cifras"
+      "siguiente_accion": "Emir aprueba subir a main; luego confirma en su celular"
     },
     {
       "titulo": "Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja",
@@ -6416,5 +6419,5 @@
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T15:03:49.615Z"
+  "actualizado": "2026-12-18T15:33:08.306Z"
 }
