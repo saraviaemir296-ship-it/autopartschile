@@ -11,8 +11,11 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mpwh-"));
 let code = fs.readFileSync(SRC, "utf8").replace(/^import .*$/gm, "");
 // El módulo compartido de reservas se incrusta tal cual (sin import/export) para probar el código real.
 const RESERVA = path.join(path.dirname(SRC), "..", "_shared", "reserva.ts");
-const reservaSrc = fs.existsSync(RESERVA) ? fs.readFileSync(RESERVA, "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "") : "";
-code = "const { createClient } = globalThis.__mock;\n" + reservaSrc + "\n" + code;
+const inline = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8").replace(/^import .*$/gm, "").replace(/^export /gm, "") : "");
+const reservaSrc = inline(RESERVA);
+// Reglas de pago compartidas con el conciliador (mp-reconcile); van después de reserva.ts porque la usan.
+const pagoSrc = inline(path.join(path.dirname(SRC), "..", "_shared", "mp_pago.ts"));
+code = "const { createClient } = globalThis.__mock;\n" + reservaSrc + "\n" + pagoSrc + "\n" + code;
 const tmp = path.join(dir, "wh.mts");
 fs.writeFileSync(tmp, code);
 
