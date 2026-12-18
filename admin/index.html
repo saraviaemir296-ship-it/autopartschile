@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/styles.css?v=20261215c">
 <style>
 body{background:#f4f6f8;color:#111}
+[hidden]{display:none!important}
 .admin-topbar{background:#111;color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
 .admin-topbar a{color:#fff;text-decoration:none;font-weight:700}
 .admin-topbar button{background:transparent;border:1px solid #555;color:#ccc;padding:.4rem .9rem;border-radius:8px;cursor:pointer}
@@ -142,10 +143,11 @@ details.sec:not([open])>summary h2{background:#fff;border:1px solid #e3e3e6;bord
   </div>
 
   <nav class="secnav" id="secnav" aria-label="Secciones">
-    <a href="#s-plata">💰 Plata</a><a href="#s-trabado">🚧 Trabado</a><a href="#s-autos">🚗 Autos</a><a href="#s-historial">📅 Historial</a><a href="#s-sistema">🚦 Sistema</a><a href="#s-web">🛒 Web</a><a href="#s-inv">📦 Inventario</a><a href="#s-tools">🧰 Herramientas</a><a href="#s-menu">🧭 Menú</a>
+    <a href="#s-plata" id="navPlata">💰 Plata</a><a href="#s-trabado">🚧 Trabado</a><a href="#s-autos">🚗 Autos</a><a href="#s-historial">📅 Historial</a><a href="#s-sistema">🚦 Sistema</a><a href="#s-web">🛒 Web</a><a href="#s-inv">📦 Inventario</a><a href="#s-tools">🧰 Herramientas</a><a href="#s-menu">🧭 Menú</a>
   </nav>
 
-  <details class="sec" id="s-plata" open><summary><h2>💰 Plata <small id="actualizado"></small><span class="alerta"></span></h2></summary>
+  <details class="sec" id="s-plata" open><summary><h2><span id="tituloPlata">💰 Plata</span> <small id="actualizado"></small><span class="alerta"></span></h2></summary>
+  <div class="sub" id="notaPlata" hidden>Las cifras de plata están ocultas: la caja no tiene todas las ventas anotadas y mostraba menos de lo real. Vuelven cuando la caja esté cuadrada con la cartola.</div>
   <section><div id="meta"><div class="cargando">Cargando venta del mes…</div></div></section>
   <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
   <div class="grid" id="caja" style="margin-top:.8rem"></div>
@@ -300,7 +302,18 @@ async function contar(filtro) {
   if (!session) return;
   $('#actualizado').textContent = 'al ' + fecha(new Date());
 
-  montarMeta($('#meta'), supabase);
+  // 18-dic-2026, Emir: "No pongas plata". La caja no tiene todas las ventas anotadas (diciembre: ~$3,1 millones
+  // entraron al banco y a Mercado Pago sin anotarse), así que las cifras de plata de la caja confunden.
+  // Se ocultan hasta cuadrar la caja con la cartola; con ?plata=1 se ven igual (mismos datos de siempre).
+  const MOSTRAR_PLATA = new URLSearchParams(location.search).get('plata') === '1';
+  if (MOSTRAR_PLATA) montarMeta($('#meta'), supabase);
+  else {
+    for (const sel of ['#meta', '#caja', '#ventas14', '#s-historial', '#s-autos']) { const el = $(sel); if (el) el.hidden = true; }
+    document.querySelectorAll('#secnav a[href="#s-historial"], #secnav a[href="#s-autos"]').forEach((a) => { a.hidden = true; });
+    $('#tituloPlata').textContent = '⚠️ Por resolver';
+    $('#navPlata').textContent = '⚠️ Por resolver';
+    $('#notaPlata').hidden = false;
+  }
 
   const [ventas, sinFoto, enAuto, tareas, preguntas, sis, publicados, inactivos, papelera] = await Promise.all([
     supabase.rpc('ventas_equipo_lista', { p_dias: 30 }),
@@ -322,9 +335,9 @@ async function contar(filtro) {
   const sumar = (L) => L.reduce((a, v) => a + Number(v.monto || 0), 0);
   const P = S && S.pedidos;
   $('#plata').innerHTML = [
-    V ? card(porConfirmar.length, 'Ventas por transferencia sin confirmar', porConfirmar.length ? `${clp(sumar(porConfirmar))} · <b>no entregar</b> hasta ver la plata en el banco` : 'Ninguna esperando abono', porConfirmar.length ? 'rojo' : 'verde')
+    V ? card(porConfirmar.length, 'Ventas por transferencia sin confirmar', porConfirmar.length ? `${MOSTRAR_PLATA ? clp(sumar(porConfirmar)) + ' · ' : ''}<b>no entregar</b> hasta ver la plata en el banco` : 'Ninguna esperando abono', porConfirmar.length ? 'rojo' : 'verde')
       : noMedido('Ventas por confirmar', ventas.error.message),
-    V ? card(esperando.length, 'Ventas del equipo esperando tu visto bueno', esperando.length ? `${clp(sumar(esperando))} · todavía no suman en la caja` : 'Al día', esperando.length ? 'ambar' : 'verde')
+    V ? card(esperando.length, 'Ventas del equipo esperando tu visto bueno', esperando.length ? `${MOSTRAR_PLATA ? clp(sumar(esperando)) + ' · ' : ''}todavía no suman en la caja` : 'Al día', esperando.length ? 'ambar' : 'verde')
       : noMedido('Ventas del equipo', ventas.error.message),
     P ? card(num(P.pendientes), 'Pedidos web pendientes', 'Pedidos creados en la web que no se completaron', P.pendientes ? 'ambar' : '')
       : noMedido('Pedidos web pendientes', 'falta aplicar la migración 20261218e'),

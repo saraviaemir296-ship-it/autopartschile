@@ -38,7 +38,7 @@ const SISTEMA = {
 
 function json(r, body, extra = {}) { return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...extra }, body: JSON.stringify(body) }); }
 
-async function escenario(b, conFuncion, ancho) {
+async function escenario(b, conFuncion, ancho, conPlata = true) {
   const p = await b.newPage({ viewport: { width: ancho, height: 900 } });
   const errores = [];
   p.on('pageerror', (e) => errores.push(e.message));
@@ -67,17 +67,19 @@ async function escenario(b, conFuncion, ancho) {
     return r.continue();
   });
   await p.addInitScript((s) => localStorage.setItem('sb-zlyforhywunqhitrdreo-auth-token', JSON.stringify(s)), SESION);
-  await p.goto(BASE + '/admin/index.html', { waitUntil: 'networkidle' });
+  await p.goto(BASE + '/admin/index.html' + (conPlata ? '?plata=1' : ''), { waitUntil: 'networkidle' });
   await p.waitForTimeout(800);
   // Estado inicial de las secciones plegables y alto de la página tal como llega (antes de abrir nada).
   const inicial = await p.evaluate(() => ({
     cerradas: [...document.querySelectorAll('details.sec:not([open])')].map((d) => d.id),
     alto: document.documentElement.scrollHeight,
+    visible: document.body.innerText,
+    ocultos: ['#meta', '#caja', '#ventas14', '#s-historial', '#s-autos'].filter((x) => document.querySelector(x) && document.querySelector(x).hidden),
     alertas: [...document.querySelectorAll('details.sec')].filter((d) => d.querySelector('summary .alerta.on')).map((d) => d.id),
     atajos: document.querySelectorAll('#secnav a').length,
     atajosRojos: document.querySelectorAll('#secnav a.r').length,
   }));
-  if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}-cerrado.png`, fullPage: true });
+  if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}${conPlata ? '' : '-sinplata'}-cerrado.png`, fullPage: true });
   // Se abren todas, como lo haría quien revisa, para leer los datos.
   await p.evaluate(() => document.querySelectorAll('details.sec').forEach((d) => { d.open = true; }));
   await p.waitForTimeout(100);
@@ -112,6 +114,7 @@ async function escenario(b, conFuncion, ancho) {
   const A = await escenario(b, true, 1200);
   const B = await escenario(b, false, 390);
   const M = await escenario(b, true, 390); // celular con datos completos
+  const O = await escenario(b, true, 390, false); // como lo ve Emir: sin cifras de plata de la caja
   await b.close();
   const chequeos = {
     A_sin_errores_js: A.errores.length === 0,
@@ -149,10 +152,16 @@ async function escenario(b, conFuncion, ancho) {
     M_movil_plegadas: ['s-autos', 's-historial', 's-sistema', 's-web', 's-inv', 's-tools', 's-menu'].every((id) => M.inicial.cerradas.includes(id)) && !M.inicial.cerradas.includes('s-plata') && !M.inicial.cerradas.includes('s-trabado'),
     M_movil_alto: M.inicial.alto < 4200,
     M_alertas_rojas: M.inicial.alertas.includes('s-sistema') && M.inicial.alertas.includes('s-tools') && M.inicial.atajosRojos >= 2 && M.inicial.atajos === 9,
+    // 18-dic, Emir: "No pongas plata". Sin ?plata=1 no se ve ninguna cifra que salga de la caja.
+    O_sin_errores_js: O.errores.length === 0,
+    O_secciones_ocultas: O.inicial.ocultos.length === 5,
+    O_sin_cifras_caja: ['$3.638.500', '$4.177.862', '$434.653', '$11.836.490', '$1.200.000', '$60.000', '$20.000', '$1.437.000'].every((x) => !O.inicial.visible.includes(x)),
+    O_alertas_siguen: /Por resolver/.test(O.inicial.visible) && /no entregar/i.test(O.plata) && O.plata.includes('16') && O.trabado.length === 6,
+    O_aviso_explica: /cifras de plata están ocultas/.test(O.inicial.visible),
     M_datos_al_abrir: M.hist.includes('$11.836.490') && M.tools.length === 13 && M.sistema.includes('meli-questions-5min'),
   };
   const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);
-  console.log(JSON.stringify({ chequeos, fallas, errores: { A: A.errores, B: B.errores, M: M.errores }, altoMovil: M.inicial.alto }, null, 1));
-  if (fallas.length) { console.log('DETALLE', JSON.stringify({ A, B }, null, 1)); process.exit(1); }
+  console.log(JSON.stringify({ chequeos, fallas, errores: { A: A.errores, B: B.errores, M: M.errores, O: O.errores }, altoMovil: M.inicial.alto, altoSinPlata: O.inicial.alto }, null, 1));
+  if (fallas.length) { console.log('DETALLE', JSON.stringify({ A, B, Ovisible: O.inicial.visible }, null, 1)); process.exit(1); }
   console.log(`OK ${Object.keys(chequeos).length}/${Object.keys(chequeos).length}`);
 })();
