@@ -6358,16 +6358,17 @@
       "estado": "requiere_aprobacion",
       "criterio_aceptacion": "En producción agente_autoaprobar() no contiene el uuid de Emir; con R1 activa, una tarea que cumple queda pendiente con lista_para_aprobar=true y aprobado_por null.",
       "id": "SV-0333",
-      "actualizado": "2026-12-18T10:56:40.464Z",
+      "actualizado": "2026-12-18T11:01:02.389Z",
       "evidencia": [
-        "2026-12-18 2026-12-18 producción: R1 activa=false; cron agente-autoaprobar-30min active=false; prosrc md5 d3c45ef9 contiene 'aprobado_por = emir'. 80 tareas históricas aprobadas por R1 (última 2026-12-07). Migración 20261218b + rollback byte-idéntico a producción (md5 verificado). Guardian OK. Prueba en transacción revertida: NO corrida aún (Supabase pidió confirmación, sin respuesta)."
+        "2026-12-18 2026-12-18 producción: R1 activa=false; cron agente-autoaprobar-30min active=false; prosrc md5 d3c45ef9 contiene 'aprobado_por = emir'. 80 tareas históricas aprobadas por R1 (última 2026-12-07). Migración 20261218b + rollback byte-idéntico a producción (md5 verificado). Guardian OK. Prueba en transacción revertida: NO corrida aún (Supabase pidió confirmación, sin respuesta).",
+        "2026-12-18 2026-12-18 prueba local supabase/tests/autoaprobar/run.sh 8/8: defecto reproducido en la versión de producción (aprueba con uuid de Emir); la nueva deja pendiente + lista_para_aprobar, aprobado_por null, idempotente, sin el uuid, solo service_role; R2-R6 y R1-vencer idénticos a producción con los mismos datos."
       ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18",
-      "siguiente_accion": "Correr la prueba revertida (solo R1 activa dentro de la transacción) y pedir a Emir aprobar la aplicación."
+      "siguiente_accion": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback)."
     }
   ],
-  "actualizado": "2026-12-18T10:56:40.465Z"
+  "actualizado": "2026-12-18T11:01:02.389Z"
 }

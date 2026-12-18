@@ -297,9 +297,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0333",
-    "texto": "Correr la prueba revertida (solo R1 activa dentro de la transacción) y pedir a Emir aprobar la aplicación.",
-    "cuando": "2026-12-18T10:56:40.469Z",
+    "texto": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback).",
+    "cuando": "2026-12-18T11:01:02.395Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T10:56:40.469Z"
+  "actualizado": "2026-12-18T11:01:02.395Z"
 }

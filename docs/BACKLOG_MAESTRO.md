@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 10:56 UTC · activas 240 · archivadas 92
+> Actualizado: 2026-12-18 11:01 UTC · activas 240 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -132,7 +132,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 | SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
-| SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Correr la prueba revertida (solo R1 activa dentro de la transacción) y pedir a Emir aprobar la aplicación. |  |
+| SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Emir aprueba aplicar 20261218b en producción (reversible con el rollback). |  |
 
 ## P2
 
