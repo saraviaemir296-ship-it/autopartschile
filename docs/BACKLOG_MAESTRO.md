@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-17 22:40 UTC · activas 238 · archivadas 92
+> Actualizado: 2026-12-18 00:50 UTC · activas 239 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -131,6 +131,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0320 | seguridad | Desafío anti-robots (Cloudflare Turnstile) en el checkout y formularios | requiere_aprobacion | B | Emir decide si crea la cuenta gratuita de Cloudflare Turnstile. |  |
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
+| SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
 
 ## P2
 

@@ -6324,7 +6324,26 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17",
       "siguiente_accion": "Emir aprueba aplicar 20261218 + merge; luego re-pegar ia_meta_whatsapp.md en la IA de Meta"
+    },
+    {
+      "titulo": "Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden",
+      "descripcion": "Precio publicado $47.990; la descripción dice \"Precio por unidad, $8.990 cada uno\". Emir decide cuál vale; luego se corrige el texto. Revisión de 18-dic: las demás diferencias (puerta pelada, par de amortiguadores, caja con evaporador, despacho desde $40.000) son variantes legítimas.",
+      "proyecto": "desarmaduria",
+      "origen": "auditoría de fichas 2026-12-18",
+      "criterio_aceptacion": "Descripción y precio de #207 dicen lo mismo, con el precio que fije Emir.",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "area": "inventario",
+      "evidencia": "Consulta a products 18-dic: id 207 price_sale 47990 vs texto $8.990.",
+      "id": "SV-0332",
+      "actualizado": "2026-12-18T00:50:18.435Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-17T22:40:43.551Z"
+  "actualizado": "2026-12-18T00:50:18.435Z"
 }
