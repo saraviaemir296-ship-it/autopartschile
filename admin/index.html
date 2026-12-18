@@ -33,7 +33,7 @@ h2 small{font-weight:500;color:#666;font-size:.82rem}
 .trab .n{font-size:1.35rem;font-weight:900;text-align:right;grid-row:1/span 2;grid-column:2}
 .trab .n small{display:block;font-size:.74rem;font-weight:600;color:#888}
 .trab .cero{opacity:.55}
-@media (max-width:560px){.trab a.fila{grid-template-columns:1fr}.trab .n{grid-row:auto;grid-column:1;text-align:left;font-size:1.2rem}.trab .n small{display:inline;margin-left:.4rem}}
+@media (max-width:560px){.trab a.fila{padding:.6rem .75rem;gap:.15rem .6rem}.trab .t{font-size:.9rem;line-height:1.25}.trab .m{font-size:.74rem;line-height:1.3}.trab .n{font-size:1.15rem;max-width:7.5rem}.trab .n small{font-size:.66rem;line-height:1.2}}
 .sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
 .sem .it{background:#fff;border:1px solid #e3e3e6;border-radius:12px;padding:.7rem .9rem;font-size:.88rem;min-width:0}
 .sem .it b{display:block;margin-bottom:.15rem}
@@ -97,6 +97,37 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
 .pill.r{background:#ffe3e3;color:#a40000}.pill.v{background:#e2f5e8;color:#0a7a2f}
 .prog{display:inline-block;width:56px;height:7px;background:#eee;border-radius:4px;vertical-align:middle;margin-right:.3rem;overflow:hidden}
 .prog i{display:block;height:100%;background:#1f8f45}
+/* Secciones plegables y atajos (celular: la página medía 9.224 px, ~11 pantallas) */
+.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:.4rem;overflow-x:auto;background:#f4f6f8;padding:.55rem 0;margin:.6rem 0 0;scrollbar-width:none}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:0 0 auto;background:#fff;border:1px solid #ddd;border-radius:999px;padding:.32rem .75rem;font-size:.8rem;font-weight:700;color:#111;text-decoration:none;white-space:nowrap}
+.secnav a.r{border-color:#f3a3a3;background:#fff1f1;color:#a40000}
+details.sec{scroll-margin-top:3.4rem}
+details.sec>summary{list-style:none;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2::after{content:"▾";margin-left:auto;color:#999;font-size:.9rem;transition:transform .15s}
+details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}
+details.sec:not([open])>summary h2{background:#fff;border:1px solid #e3e3e6;border-radius:12px;padding:.7rem .9rem;margin:.5rem 0 0}
+.alerta{display:none;font-size:.72rem;font-weight:800;border-radius:999px;padding:.08rem .5rem;background:#ffe3e3;color:#a40000}
+.alerta.on{display:inline-block}
+@media (max-width:700px){
+  h2{margin:1.1rem 0 .5rem}
+  h2 small{display:none}
+  .sub{font-size:.78rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .card{padding:.65rem .7rem;border-radius:12px}
+  .card .num{font-size:1.2rem}
+  .card .lbl{font-size:.76rem;line-height:1.25}
+  .card .det{font-size:.7rem;line-height:1.3}
+  .tools{grid-template-columns:1fr;gap:.45rem}
+  .tool{padding:.5rem .65rem}
+  .tool .tp{display:none}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .menu .grp{padding:.6rem .7rem}
+  .menu .grp a{font-size:.82rem}
+  .acc{flex-wrap:nowrap;gap:.5rem}
+  .acc a{flex:1;text-align:center;padding:.55rem .5rem;font-size:.8rem;line-height:1.2}
+}
 </style>
 </head>
 <body>
@@ -110,35 +141,55 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
     <a href="/admin/equipo-ia.html" class="rojo">Centro de mando · aprobaciones</a>
   </div>
 
-  <h2>💰 Plata <small id="actualizado"></small></h2>
+  <nav class="secnav" id="secnav" aria-label="Secciones">
+    <a href="#s-plata">💰 Plata</a><a href="#s-trabado">🚧 Trabado</a><a href="#s-autos">🚗 Autos</a><a href="#s-historial">📅 Historial</a><a href="#s-sistema">🚦 Sistema</a><a href="#s-web">🛒 Web</a><a href="#s-inv">📦 Inventario</a><a href="#s-tools">🧰 Herramientas</a><a href="#s-menu">🧭 Menú</a>
+  </nav>
+
+  <details class="sec" id="s-plata" open><summary><h2>💰 Plata <small id="actualizado"></small><span class="alerta"></span></h2></summary>
   <section><div id="meta"><div class="cargando">Cargando venta del mes…</div></div></section>
   <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
   <div class="grid" id="caja" style="margin-top:.8rem"></div>
   <div class="panel" id="ventas14"><div class="cargando">Cargando ventas por día…</div></div>
-  <div class="panel" id="historial"><div class="cargando">Cargando historial completo…</div></div>
+  </details>
 
-  <h2>🚧 Lo trabado <small>ordenado por plata en juego</small></h2>
+  <details class="sec" id="s-trabado" open><summary><h2>🚧 Lo trabado <small>ordenado por plata en juego</small><span class="alerta"></span></h2></summary>
   <div class="sub">Cada fila lleva a la pantalla donde se resuelve. "Valor publicado" es la suma de los precios en la web, no una venta segura.</div>
   <div class="trab" id="trabado"><div class="cargando" style="padding:1rem">Cargando…</div></div>
 
-  <h2>🚗 Autos en desarme <small>¿cuánto ha devuelto cada auto?</small></h2>
+  </details>
+
+  <details class="sec" id="s-autos" open data-movil="cerrada"><summary><h2>🚗 Autos en desarme <small>¿cuánto ha devuelto cada auto?</small><span class="alerta"></span></h2></summary>
   <div class="sub" id="autosNota">Recuperado = ventas de caja con el auto asignado. Si una venta no tiene auto, no suma aquí.</div>
   <div class="panel" id="autos" style="margin-top:0"><div class="cargando">Cargando…</div></div>
 
-  <h2>🚦 Sistema</h2>
+  </details>
+
+  <details class="sec" id="s-historial" open data-movil="cerrada" data-sin-alerta><summary><h2>📅 Historial completo <small>desde el primer movimiento en la caja</small><span class="alerta"></span></h2></summary>
+  <div class="panel" id="historial" style="margin-top:0"><div class="cargando">Cargando historial completo…</div></div>
+  </details>
+
+  <details class="sec" id="s-sistema" open data-movil="cerrada"><summary><h2>🚦 Sistema<span class="alerta"></span></h2></summary>
   <div id="sistema"><div class="cargando">Cargando…</div></div>
 
-  <h2>🛒 Web <small>últimos 30 días</small></h2>
+  </details>
+
+  <details class="sec" id="s-web" open data-movil="cerrada"><summary><h2>🛒 Web <small>últimos 30 días</small><span class="alerta"></span></h2></summary>
   <div class="grid" id="web"><div class="cargando">Cargando…</div></div>
 
-  <h2>📦 Inventario</h2>
+  </details>
+
+  <details class="sec" id="s-inv" open data-movil="cerrada"><summary><h2>📦 Inventario<span class="alerta"></span></h2></summary>
   <div class="grid" id="inv"><div class="cargando">Cargando…</div></div>
   <div class="grid" id="antig" style="margin-top:.8rem"></div>
 
-  <h2>🧰 Herramientas que usamos <small>última actividad medida de cada una</small></h2>
+  </details>
+
+  <details class="sec" id="s-tools" open data-movil="cerrada"><summary><h2>🧰 Herramientas que usamos <small>última actividad medida de cada una</small><span class="alerta"></span></h2></summary>
   <div class="tools" id="tools"><div class="cargando">Cargando…</div></div>
 
-  <h2>🧭 Todo el panel</h2>
+  </details>
+
+  <details class="sec" id="s-menu" open data-movil="cerrada"><summary><h2>🧭 Todo el panel</h2></summary>
   <div class="menu">
     <div class="grp"><h3>Vender</h3>
       <a href="/admin/hoy.html">☀️ Hoy (equipo)</a>
@@ -170,7 +221,38 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
       <a href="/admin/tarjetas.html">💳 Tarjetas</a>
     </div>
   </div>
+  </details>
 </div>
+
+<script>
+// Secciones plegables: en el celular las de abajo parten cerradas; se recuerda lo que abra o cierre cada uno.
+(function () {
+  const movil = window.matchMedia('(max-width:700px)').matches;
+  const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
+  const secs = [...document.querySelectorAll('details.sec')];
+  for (const d of secs) {
+    const k = 'dash-sec-' + d.id;
+    const g = leer(k);
+    if (g === '1') d.open = true; else if (g === '0') d.open = false; else if (movil && d.dataset.movil === 'cerrada') d.open = false;
+    d.addEventListener('toggle', () => guardar(k, d.open ? '1' : '0'));
+  }
+  // Un atajo abre su sección si estaba cerrada.
+  document.querySelectorAll('#secnav a').forEach((a) => a.addEventListener('click', () => { const d = document.querySelector(a.getAttribute('href')); if (d) d.open = true; }));
+  // Aviso rojo en el título (y en el atajo) cuando adentro hay algo en rojo, para no tener que abrir todo.
+  const marcar = () => {
+    for (const d of secs) {
+      // En el historial el rojo es el color de los gastos, no una alerta.
+      const n = d.hasAttribute('data-sin-alerta') ? 0 : d.querySelectorAll('.card.rojo, .tool.r, .dot.r').length;
+      const al = d.querySelector('summary .alerta');
+      if (al) { al.textContent = n ? '🔴 ' + n : ''; al.classList.toggle('on', n > 0); }
+      const at = document.querySelector('#secnav a[href="#' + d.id + '"]');
+      if (at) at.classList.toggle('r', n > 0);
+    }
+  };
+  let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(marcar, 150); }).observe(document.querySelector('.wrap'), { childList: true, subtree: true });
+})();
+</script>
 
 <script type="module">
 import { supabase, requireAdmin } from '/admin/admin-common.js';
@@ -313,7 +395,7 @@ async function contar(filtro) {
     const nomMes = (ym) => { const t = new Date(ym + '-15T12:00:00').toLocaleDateString('es-CL', { month: 'long', year: 'numeric' }).replace(' de ', ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
     const col = (v, c, t) => `<i class="${c}" style="height:${Math.round(v / maxH * 100)}%" title="${t}: ${clp(v)}"><b>${v ? k2(v) : ''}</b></i>`;
     const sg = (n) => `<span class="${n >= 0 ? 'pos' : 'neg'}">${n < 0 ? '−' + clp(-n) : clp(n)}</span>`;
-    $('#historial').innerHTML = `<h3>📅 Historial completo de la desarmaduría · desde el ${new Date(H.desde + 'T12:00:00').toLocaleDateString('es-CL')} (primer movimiento anotado en la caja)</h3>
+    $('#historial').innerHTML = `<h3>Desde el ${new Date(H.desde + 'T12:00:00').toLocaleDateString('es-CL')} (primer movimiento anotado en la caja), solo desarmaduría</h3>
       <div class="grid" style="margin:.5rem 0">
         ${card(clp(T.ventas), `Vendido en total (${num(T.vn)} ventas)`, 'Por fecha de venta', 'verde')}
         ${card(clp(T.gastos), 'Gastos en total', 'Solo de la desarmaduría: sin Grúas ni gastos personales', 'rojo')}

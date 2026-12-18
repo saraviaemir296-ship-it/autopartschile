@@ -69,6 +69,18 @@ async function escenario(b, conFuncion, ancho) {
   await p.addInitScript((s) => localStorage.setItem('sb-zlyforhywunqhitrdreo-auth-token', JSON.stringify(s)), SESION);
   await p.goto(BASE + '/admin/index.html', { waitUntil: 'networkidle' });
   await p.waitForTimeout(800);
+  // Estado inicial de las secciones plegables y alto de la página tal como llega (antes de abrir nada).
+  const inicial = await p.evaluate(() => ({
+    cerradas: [...document.querySelectorAll('details.sec:not([open])')].map((d) => d.id),
+    alto: document.documentElement.scrollHeight,
+    alertas: [...document.querySelectorAll('details.sec')].filter((d) => d.querySelector('summary .alerta.on')).map((d) => d.id),
+    atajos: document.querySelectorAll('#secnav a').length,
+    atajosRojos: document.querySelectorAll('#secnav a.r').length,
+  }));
+  if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}-cerrado.png`, fullPage: true });
+  // Se abren todas, como lo haría quien revisa, para leer los datos.
+  await p.evaluate(() => document.querySelectorAll('details.sec').forEach((d) => { d.open = true; }));
+  await p.waitForTimeout(100);
   const r = await p.evaluate(() => ({
     url: location.pathname,
     plata: document.querySelector('#plata').innerText,
@@ -92,13 +104,14 @@ async function escenario(b, conFuncion, ancho) {
   }));
   if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}.png`, fullPage: true });
   await p.close();
-  return { ...r, errores };
+  return { ...r, inicial, errores };
 }
 
 (async () => {
   const b = await chromium.launch();
   const A = await escenario(b, true, 1200);
   const B = await escenario(b, false, 390);
+  const M = await escenario(b, true, 390); // celular con datos completos
   await b.close();
   const chequeos = {
     A_sin_errores_js: A.errores.length === 0,
@@ -127,10 +140,19 @@ async function escenario(b, conFuncion, ancho) {
     B_trabado_sigue: B.trabado.length === 6,
     B_movil_sin_scroll_horizontal: !B.scrollX,
     B_nuevas_no_medido: /no medido/i.test(B.caja) && /no medido/i.test(B.v14) && /no medido/i.test(B.autos) && /no medido/i.test(B.hist) && B.tools.length === 13 && B.tools.some((t) => /No medido/.test(t.x)),
-    B_movil_titulo_ancho: B.tituloAncho > 300,
+    // 18-dic: en el celular el número va a la derecha del título (fila más baja); el título queda en ~230 px y se lee en 2 líneas. Antes se aplastaba a un hilo.
+    B_movil_titulo_ancho: B.tituloAncho > 200,
+    // Celular: antes medía 9.224 px (~11 pantallas). Plata y Lo trabado abiertas; el resto plegado y con aviso rojo si adentro hay algo en rojo.
+    M_sin_errores_js: M.errores.length === 0,
+    M_movil_sin_scroll_horizontal: !M.scrollX,
+    M_escritorio_todo_abierto: A.inicial.cerradas.length === 0,
+    M_movil_plegadas: ['s-autos', 's-historial', 's-sistema', 's-web', 's-inv', 's-tools', 's-menu'].every((id) => M.inicial.cerradas.includes(id)) && !M.inicial.cerradas.includes('s-plata') && !M.inicial.cerradas.includes('s-trabado'),
+    M_movil_alto: M.inicial.alto < 4200,
+    M_alertas_rojas: M.inicial.alertas.includes('s-sistema') && M.inicial.alertas.includes('s-tools') && M.inicial.atajosRojos >= 2 && M.inicial.atajos === 9,
+    M_datos_al_abrir: M.hist.includes('$11.836.490') && M.tools.length === 13 && M.sistema.includes('meli-questions-5min'),
   };
   const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);
-  console.log(JSON.stringify({ chequeos, fallas, errores: { A: A.errores, B: B.errores } }, null, 1));
+  console.log(JSON.stringify({ chequeos, fallas, errores: { A: A.errores, B: B.errores, M: M.errores }, altoMovil: M.inicial.alto }, null, 1));
   if (fallas.length) { console.log('DETALLE', JSON.stringify({ A, B }, null, 1)); process.exit(1); }
   console.log(`OK ${Object.keys(chequeos).length}/${Object.keys(chequeos).length}`);
 })();
