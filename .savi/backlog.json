@@ -588,13 +588,15 @@
       "fecha_origen": "2026-12-10",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "pendiente",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-18 Auditoría 18-dic de las skills del negocio (plugins sincronizados desde claude.ai; no se editan desde aquí): (1) seguimiento-leads-ventas: plantilla sin_precio dice 'probada y con garantía' sin excluir eléctricas; plantilla confianza dice 'más de 5 años' (fundada 2021: no verificado); (2) publicar-en-grupos-facebook: 'con garantía y factura' (la factura electrónica aún no está conectada, tarea SII en curso); (3) plantilla-fotos-desarme: texto de pieza suelta tutea ('te mandamos fotos') y usa marca AutopartsChile; (4) varias skills usan el dominio autopartschile.cl en vez de desarmaduriasaravia.cl; (5) ninguna skill tiene la regla nueva de pago (abono visto en banco, no comprobante). Sin duplicados graves."
+      ],
       "criterio_aceptacion": "Informe con acciones por skill; cambios solo con evidencia de necesidad",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "",
+      "actualizado": "2026-12-18T02:12:56.369Z",
+      "siguiente_accion": "Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar).",
       "bloqueos": "",
       "resultado": "",
       "intentos": 0,
@@ -6345,5 +6347,5 @@
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T00:50:18.435Z"
+  "actualizado": "2026-12-18T02:12:56.369Z"
 }

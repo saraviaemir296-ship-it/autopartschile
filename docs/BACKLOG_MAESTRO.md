@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 00:50 UTC · activas 239 · archivadas 92
+> Actualizado: 2026-12-18 02:12 UTC · activas 239 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -261,7 +261,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0239 | web | Página de pago exitoso habla de 'tú' en vez de 'usted' | pendiente | B | Preparar el cambio de texto y pedir aprobación. |  |
 | SV-0242 | marketing | Montar SAVI y sonido nuevo en videos 5, 6 y 7 largo | requiere_aprobacion | B | Descartar salvo que el dueño lo pida (el plan posterior reduce SAVI). |  |
 | SV-0243 | marketing | Avisar que el ® del logo SAVI solo se usa si la marca está registrada en INAPI | requiere_seguimiento | B | Preguntar al dueño por el registro de marca. |  |
-| SV-0024 | savi | Auditar skills existentes (usuario y proyecto): duplicados, obsoletos, contradictorios y procedimientos sin skill | pendiente | A |  |  |
+| SV-0024 | savi | Auditar skills existentes (usuario y proyecto): duplicados, obsoletos, contradictorios y procedimientos sin skill | requiere_aprobacion | A | Emir edita esas skills en claude.ai (o autoriza que se las prepare como texto para pegar). |  |
 | SV-0286 | seo | Pieza eléctrica con la palabra garantía en su URL (#269) | requiere_aprobacion | B | Preguntar a Emir si se cambia el slug (con 301) o se deja. | Cambio de datos en producción. |
 
 ## Archivadas (últimas 30)
