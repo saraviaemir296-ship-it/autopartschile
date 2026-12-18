@@ -3,12 +3,11 @@
 --  1. ventas_resumen (barra de meta y Hoy) solo contaba ventas cuya plata entró el mismo día: las ventas
 --     anotadas como "venta_credito" y cobradas después (las 4 de este año ya están cobradas) no sumaban.
 --     Hoy mostraba $3.538.500 cuando la caja tiene $3.638.500. Además no filtraba por entidad (Grúas podía sumar).
---  3. venta_equipo_anotar buscaba la venta en la caja sin filtrar entidad.
 --  2. dashboard_equipo_ia (Centro de Mando) y auditor_semanal (informe por Telegram) leían v_ventas
 --     (pedidos web + registro manual antiguo), que este mes da $0.
+--  3. venta_equipo_anotar buscaba la venta en la caja sin filtrar entidad.
 -- Ahora: venta = ingreso de venta o venta_credito de DES por fecha de venta; sin ventas anuladas ni sus reversas.
--- Reversión: volver a aplicar las definiciones anteriores (están en pg_get_functiondef antes de aplicar;
--- copia en el informe privado de la sesión).
+-- Reversión: copia privada de las 4 definiciones anteriores (fuera del repo) + drop function public.ventas_des(date, date).
 
 create or replace function public.ventas_des(p_desde date, p_hasta date)
 returns table (n int, total numeric)
