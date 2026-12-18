@@ -340,9 +340,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0343",
-    "texto": "Solo falta la foto del VIN para confirmar motor (1.6 M16A vs 1.4 turbo), año y versión; después vincular vehículo al lote 13 y generar despiece",
-    "cuando": "2026-12-18T22:30:29.540Z",
+    "texto": "Emir confirma el año de los papeles y el código del motor en el block; decide si los accesorios van con el motor; después fotos y precios por pieza (B)",
+    "cuando": "2026-12-18T22:33:17.525Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T22:30:29.540Z"
+  "actualizado": "2026-12-18T22:33:17.525Z"
 }

@@ -6538,13 +6538,14 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
-      "siguiente_accion": "Solo falta la foto del VIN para confirmar motor (1.6 M16A vs 1.4 turbo), año y versión; después vincular vehículo al lote 13 y generar despiece",
+      "siguiente_accion": "Emir confirma el año de los papeles y el código del motor en el block; decide si los accesorios van con el motor; después fotos y precios por pieza (B)",
       "id": "SV-0343",
       "estado": "parcial",
-      "actualizado": "2026-12-18T22:30:29.534Z",
+      "actualizado": "2026-12-18T22:33:17.520Z",
       "evidencia": [
         "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado.",
-        "2026-12-18 Emir 18-12: bencinero, AT, 4x4, dirección eléctrica, frenos traseros de disco; motor y caja enteros. Lote 13 actualizado."
+        "2026-12-18 Emir 18-12: bencinero, AT, 4x4, dirección eléctrica, frenos traseros de disco; motor y caja enteros. Lote 13 actualizado.",
+        "2026-12-18 VIN válido (dígito verificador ok): año modelo 2017, fabricado en Hungría; Emir dijo 2023. Vehículo 52 (SCA1721) creado sin publicar, VIN guardado solo en la base, vinculado al lote 13 con costo 00.000. Despiece privado listo en el scratchpad, basado en SCR1721 y ajustado a AT 4x4."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6552,5 +6553,5 @@
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T22:30:29.534Z"
+  "actualizado": "2026-12-18T22:33:17.520Z"
 }
