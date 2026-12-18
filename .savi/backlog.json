@@ -6323,7 +6323,26 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
+    },
+    {
+      "titulo": "Herramienta de precios detenida: ML bloquea la búsqueda (403) y los 3 cron de precios están apagados",
+      "descripcion": "precio-mercado falla desde el 30-11: Mercado Libre responde 403 a /sites/MLC/search aun con token de la cuenta. Los cron precio-mercado-semanal, precio-regla-nuevo-diario y precio-antiguedad-semanal están activo=false desde el 9-12 (se apagaron al pedir Emir eliminar las tareas programadas). 10 lotes de ajuste esperan aprobación desde el 26-11. Decidir: fuente alternativa (regla nuevo original + búsqueda web de desarmaderías a pedido) y si se reactivan los 2 cron que no dependen de ML.",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "area": "precios",
+      "proyecto": "desarmaduria",
+      "origen": "Emir 18-12: la herramienta de precios con IA no funciona ni está automatizada",
+      "criterio_aceptacion": "Fuente de precios que responde sin 403, propuestas nuevas en la cola y decisión de Emir sobre reactivar cron registrada",
+      "id": "SV-0335",
+      "actualizado": "2026-12-18T13:16:00.038Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T13:03:09.076Z"
+  "actualizado": "2026-12-18T13:16:00.038Z"
 }
