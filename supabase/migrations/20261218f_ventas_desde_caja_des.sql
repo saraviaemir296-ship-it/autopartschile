@@ -51,6 +51,8 @@ begin
     'por_dia', case when dias > 0 then ceil(greatest(meta - mes_t, 0) / dias) else 0 end,
     'pendientes_n', pend_n, 'pendientes_total', pend_t, 'traidas_n', trai_n, 'traidas_total', trai_t);
 end $function$;
+revoke execute on function public.ventas_resumen() from public, anon;
+grant execute on function public.ventas_resumen() to authenticated, service_role;
 
 -- 2. Centro de Mando y auditor: se reemplaza solo la línea de ventas; si el texto esperado no está, falla y no cambia nada.
 do $do$
@@ -58,22 +60,22 @@ declare d text; n int;
 begin
   d := pg_get_functiondef('public.dashboard_equipo_ia()'::regprocedure);
   n := length(d);
-  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_hoy)$a$,
+  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_hoy)$a$,  -- guardian: caja-ok (texto a reemplazar)
                   $a$(select jsonb_build_object('n', v.n, 'total', v.total) from public.ventas_des(hoy, hoy) v)$a$);
-  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_sem)$a$,
+  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_sem)$a$,  -- guardian: caja-ok (texto a reemplazar)
                   $a$(select jsonb_build_object('n', v.n, 'total', v.total) from public.ventas_des((d_sem at time zone 'America/Santiago')::date, hoy) v)$a$);
-  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_mes)$a$,
+  d := replace(d, $a$(select jsonb_build_object('n', count(*), 'total', coalesce(sum(total),0)) from v_ventas where fecha >= d_mes)$a$,  -- guardian: caja-ok (texto a reemplazar)
                   $a$(select jsonb_build_object('n', v.n, 'total', v.total) from public.ventas_des(date_trunc('month', hoy)::date, hoy) v)$a$);
-  if position('from v_ventas' in d) > 0 or length(d) = n then
+  if position('from v_ventas' in d) > 0 or length(d) = n then  -- guardian: caja-ok (texto a reemplazar)
     raise exception 'dashboard_equipo_ia no tiene el texto esperado; no se cambia';
   end if;
   execute d;
 
   d := pg_get_functiondef('public.auditor_semanal()'::regprocedure);
   n := length(d);
-  d := replace(d, $a$select count(*), coalesce(sum(total),0) into v_ventas, v_ventas_total from v_ventas where fecha >= d0;$a$,
-                  $a$select x.n, x.total into v_ventas, v_ventas_total from public.ventas_des((d0 at time zone 'America/Santiago')::date, (now() at time zone 'America/Santiago')::date) x;$a$);
-  if position('from v_ventas' in d) > 0 or length(d) = n then
+  d := replace(d, $a$select count(*), coalesce(sum(total),0) into v_ventas, v_ventas_total from v_ventas where fecha >= d0;$a$,  -- guardian: caja-ok (texto a reemplazar)
+                  $a$select x.n, x.total into v_ventas, v_ventas_total from public.ventas_des((d0 at time zone 'America/Santiago')::date, (now() at time zone 'America/Santiago')::date) x;$a$);  -- guardian: caja-ok (texto a reemplazar)
+  if position('from v_ventas' in d) > 0 or length(d) = n then  -- guardian: caja-ok (texto a reemplazar)
     raise exception 'auditor_semanal no tiene el texto esperado; no se cambia';
   end if;
   execute d;
