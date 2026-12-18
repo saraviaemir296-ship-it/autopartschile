@@ -55,6 +55,26 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
 .acc{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
 .acc a{background:#111;color:#fff;border-radius:10px;padding:.6rem 1rem;text-decoration:none;font-weight:800;font-size:.92rem}
 .acc a.rojo{background:#d80002}
+.panel{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:.9rem 1rem;margin-top:.8rem;min-width:0}
+.panel h3{font-size:.9rem;margin:0 0 .6rem}
+.barras{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px}
+.barras .b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.barras .b i{display:block;width:100%;background:#d80002;border-radius:4px 4px 0 0;min-height:2px}
+.barras .b.cero i{background:#ddd}
+.barras .b span{font-size:.62rem;color:#777;margin-top:3px;white-space:nowrap}
+.barras .b em{font-style:normal;font-size:.6rem;color:#333;margin-bottom:2px;white-space:nowrap}
+.medios{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.84rem;margin-top:.7rem;color:#444}
+.tauto{width:100%;border-collapse:collapse;font-size:.85rem}
+.tauto th{text-align:left;font-size:.74rem;color:#777;font-weight:700;padding:.35rem .4rem;border-bottom:1px solid #eee;white-space:nowrap}
+.tauto td{padding:.45rem .4rem;border-top:1px solid #f0f0f0;white-space:nowrap}
+.tauto td:first-child{white-space:normal;min-width:9rem}
+.tauto td.r,.tauto th.r{text-align:right}
+.tauto a{color:#111;font-weight:700;text-decoration:none}
+.tauto a:hover{color:#d80002}
+.pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.05rem .45rem;margin-left:.3rem}
+.pill.r{background:#ffe3e3;color:#a40000}.pill.v{background:#e2f5e8;color:#0a7a2f}
+.prog{display:inline-block;width:56px;height:7px;background:#eee;border-radius:4px;vertical-align:middle;margin-right:.3rem;overflow:hidden}
+.prog i{display:block;height:100%;background:#1f8f45}
 </style>
 </head>
 <body>
@@ -71,10 +91,16 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
   <h2>💰 Plata <small id="actualizado"></small></h2>
   <section><div id="meta"><div class="cargando">Cargando venta del mes…</div></div></section>
   <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
+  <div class="grid" id="caja" style="margin-top:.8rem"></div>
+  <div class="panel" id="ventas14"><div class="cargando">Cargando ventas por día…</div></div>
 
   <h2>🚧 Lo trabado <small>ordenado por plata en juego</small></h2>
   <div class="sub">Cada fila lleva a la pantalla donde se resuelve. "Valor publicado" es la suma de los precios en la web, no una venta segura.</div>
   <div class="trab" id="trabado"><div class="cargando" style="padding:1rem">Cargando…</div></div>
+
+  <h2>🚗 Autos en desarme <small>¿cuánto ha devuelto cada auto?</small></h2>
+  <div class="sub" id="autosNota">Recuperado = ventas de caja con el auto asignado. Si una venta no tiene auto, no suma aquí.</div>
+  <div class="panel" id="autos" style="margin-top:0"><div class="cargando">Cargando…</div></div>
 
   <h2>🚦 Sistema</h2>
   <div id="sistema"><div class="cargando">Cargando…</div></div>
@@ -84,6 +110,7 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
 
   <h2>📦 Inventario</h2>
   <div class="grid" id="inv"><div class="cargando">Cargando…</div></div>
+  <div class="grid" id="antig" style="margin-top:.8rem"></div>
 
   <h2>🧭 Todo el panel</h2>
   <div class="menu">
@@ -133,6 +160,18 @@ const card = (n, lbl, det = '', cls = '') => `<div class="card ${cls}"><div clas
 const noMedido = (lbl, motivo) => card('—', lbl, 'No medido: ' + esc(motivo));
 
 $('#logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); location.href = '/admin/login.html'; });
+
+const mes = (t) => new Date(t + 'T12:00:00').toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' });
+
+// Chats donde el cliente escribió último. Si el CRM dejó de recibir mensajes, el conteo no sirve: se dice.
+function chatsFila(S) {
+  const f = { t: 'Clientes esperando respuesta en chats', m: 'El cliente escribió último (14 días). Se responden en WhatsApp Business.', href: '/admin/wa-auditoria.html' };
+  const C = S && S.chats;
+  if (!C) return { ...f, n: null };
+  const d = diasDesde(C.ultimo_entrante);
+  if (d == null || d > 2) return { ...f, n: null, m: `No medido: el CRM no recibe mensajes de clientes desde ${C.ultimo_entrante ? fecha(C.ultimo_entrante) : 'nunca'}; hay que reconectar la entrada de WhatsApp al CRM.` };
+  return { ...f, n: C.esperando, m: f.m + (C.esperando_2h ? ` ${C.esperando_2h} llevan más de 2 horas.` : '') };
+}
 
 // Conteo y suma de precios de piezas publicadas con un filtro extra.
 async function piezas(filtro) {
@@ -192,6 +231,7 @@ async function contar(filtro) {
     { t: 'Piezas publicadas que siguen en el auto', m: 'Si alguien la compra, hay que desmontarla antes de entregar. Empezar por las más caras.', href: '/admin/hoy.html#desm', r: enAuto },
     { t: 'Números de parte por leer en la pieza', m: 'Con el número la ficha aparece en Google y en Mercado Libre por número de parte.', href: '/admin/hoy.html#oem', n: cuenta['catalogador/revisar_numero_parte'] || 0 },
     { t: 'Preguntas de Mercado Libre sin responder', m: 'Una pregunta sin respuesta es una venta que se va a otro vendedor.', href: '/admin/mercadolibre.html', n: preguntas.error ? null : preguntas.count },
+    chatsFila(S),
     { t: 'Aprobaciones pendientes (todas)', m: 'Propuestas de los agentes que esperan tu decisión: precios, posts, ventas, datos.', href: '/admin/equipo-ia.html', n: tareas.error ? null : totalAprob },
   ];
   filas.sort((a, b) => ((b.r && b.r.valor) || 0) - ((a.r && a.r.valor) || 0));
@@ -201,6 +241,73 @@ async function contar(filtro) {
     const nTxt = n == null ? '—<small>no medido</small>' : num(n) + val;
     return `<a class="fila ${n === 0 ? 'cero' : ''}" href="${f.href}"><div class="t">${esc(f.t)} →</div><div class="n">${nTxt}</div><div class="m">${esc(f.m)}</div></a>`;
   }).join('');
+
+  // ---- Caja del mes y ventas por día
+  const F = S && S.finanzas;
+  const falta = 'falta aplicar la migración 20261218e';
+  if (F) {
+    const D = F.disponible_detalle || {};
+    const vencidas = (F.obligaciones || []).filter((o) => o.estado === 'pendiente' && o.vence && o.vence < F.hasta);
+    $('#caja').innerHTML = [
+      card(clp(F.ventas_mes), `Vendido en caja este mes (${num(F.ventas_n)} ventas)`, `Desde el ${mes(F.desde)}`, 'verde'),
+      card(clp(F.gastos_mes), 'Gastos del mes', `${num(F.gastos_n)} gastos` + (F.compras_autos_mes ? ` · aparte, ${clp(F.compras_autos_mes)} en ${F.compras_autos_n} auto(s) comprados` : '')),
+      card(clp(F.disponible), 'Plata disponible', `Banco ${clp(D.bank)} · efectivo ${clp(D.cash)} · billetera ${clp(D.wallet)}`),
+      card(clp(F.por_cobrar), 'Por cobrar', 'Ventas a crédito o fiadas', F.por_cobrar ? 'ambar' : ''),
+      vencidas.length ? card(vencidas.length, vencidas.length === 1 ? 'Cuenta vencida sin pagar' : 'Cuentas vencidas sin pagar', vencidas.map((o) => `${esc(o.nombre)}: ${clp(o.monto)} (venció ${mes(o.vence)})`).join('<br>'), 'rojo') : '',
+      F.dias_sin_registrar > 1 ? card(F.dias_sin_registrar, 'Días sin anotar nada en la caja', 'Si hubo ventas, faltan en los números', 'ambar') : '',
+    ].join('');
+  } else {
+    $('#caja').innerHTML = noMedido('Caja del mes', falta);
+  }
+  const V14 = S && S.ventas_14d;
+  if (V14 && V14.length) {
+    const max = Math.max(1, ...V14.map((d) => Number(d.monto) || 0));
+    const total = V14.reduce((a, d) => a + Number(d.monto || 0), 0);
+    const sinVenta = V14.filter((d) => !(Number(d.monto) > 0)).length;
+    const k = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+    const M = (S.ventas_mes_medio || []);
+    const SA = S.ventas_mes_sin_auto;
+    $('#ventas14').innerHTML = `<h3>Ventas de caja por día · últimos 14 días: ${clp(total)} <small style="color:#777;font-weight:500">· ${sinVenta} días sin ventas anotadas</small></h3>
+      <div class="barras">${V14.map((d) => { const m = Math.max(0, Number(d.monto) || 0); return `<div class="b ${m ? '' : 'cero'}" title="${mes(d.dia)}: ${clp(d.monto)} (${d.n} mov.)"><em>${m ? k(m) : ''}</em><i style="height:${Math.round(m / max * 100)}%"></i><span>${Number(d.dia.slice(8, 10))}</span></div>`; }).join('')}</div>
+      ${M.length ? `<div class="medios"><b>Este mes por medio de pago:</b>${M.map((x) => `<span>${esc(x.medio)} ${clp(x.monto)}</span>`).join('')}</div>` : ''}
+      <div class="sub" style="margin:.5rem 0 0">Montos netos: una venta anulada resta el día que se anuló.${SA && SA.total ? ` ${SA.sin_auto} de ${SA.total} ventas del mes no tienen auto asignado.` : ''}</div>`;
+  } else {
+    $('#ventas14').innerHTML = `<div class="aviso">Ventas por día: no medido (${falta}).</div>`;
+  }
+
+  // ---- Autos en desarme: costo vs recuperado
+  const AU = S && S.autos;
+  if (AU) {
+    const SA = S.ventas_mes_sin_auto;
+    if (SA && SA.total) $('#autosNota').textContent = `Recuperado = ventas de caja con el auto asignado. Es parcial: ${SA.sin_auto} de ${SA.total} ventas de este mes no tienen auto y no suman aquí.`;
+    const L = AU.map((a) => ({ ...a, costo: a.costo == null ? null : Number(a.costo), recuperado: Number(a.recuperado || 0), valor_web: Number(a.valor_web || 0) }))
+      .sort((a, b) => b.valor_web - a.valor_web || b.recuperado - a.recuperado);
+    const fila = (a) => {
+      const pct = a.costo ? Math.round(a.recuperado / a.costo * 100) : null;
+      const sinWeb = a.estado === 'en_desarme' && !a.en_web;
+      return `<tr><td><a href="/admin/vehiculo.html?id=${encodeURIComponent(a.id)}">${esc(a.auto)}</a>${sinWeb ? '<span class="pill r">0 en la web</span>' : ''}${pct != null && pct >= 100 ? '<span class="pill v">pagado</span>' : ''}</td>
+        <td class="r">${a.costo == null ? '<span style="color:#999">sin dato</span>' : clp(a.costo)}</td>
+        <td class="r">${clp(a.recuperado)}</td>
+        <td>${pct == null ? '—' : `<span class="prog"><i style="width:${Math.min(100, pct)}%"></i></span>${pct}%`}</td>
+        <td class="r">${num(a.en_web)}</td><td class="r">${clp(a.valor_web)}</td></tr>`;
+    };
+    const cab = '<tr><th>Auto</th><th class="r">Costo</th><th class="r">Recuperado</th><th>%</th><th class="r">Piezas en web</th><th class="r">Valor en web</th></tr>';
+    const sinCosto = L.filter((a) => a.costo == null).length, sinWeb = L.filter((a) => a.estado === 'en_desarme' && !a.en_web).length;
+    $('#autos').innerHTML = L.length ? `<div class="tblw"><table class="tauto">${cab}${L.slice(0, 10).map(fila).join('')}</table></div>
+      ${L.length > 10 ? `<details class="auto" style="border:none;padding:.4rem 0 0"><summary>Ver los otros ${L.length - 10} autos</summary><div class="tblw"><table class="tauto">${cab}${L.slice(10).map(fila).join('')}</table></div></details>` : ''}
+      <div class="sub" style="margin:.6rem 0 0">${sinWeb ? `<b>${sinWeb === 1 ? '1 auto en desarme' : sinWeb + ' autos en desarme'} sin ninguna pieza en la web.</b> ` : ''}${sinCosto ? `${sinCosto === 1 ? '1 auto' : sinCosto + ' autos'} sin costo de compra anotado: su % no se puede calcular.` : ''}</div>`
+      : '<div class="cargando">No hay autos en desarme.</div>';
+  } else {
+    $('#autos').innerHTML = `<div class="aviso">Recupero por auto: no medido (${falta}).</div>`;
+  }
+
+  // ---- Antigüedad del stock publicado
+  const AG = S && S.antiguedad;
+  $('#antig').innerHTML = AG ? [
+    card(num((AG.d90 || {}).n || 0), 'Fichas creadas hace más de 90 días', `${clp((AG.d90 || {}).valor || 0)} valor publicado · revisar precio o foto`, (AG.d90 || {}).n ? 'rojo' : ''),
+    card(num((AG.d60 || {}).n || 0), 'Entre 60 y 89 días', `${clp((AG.d60 || {}).valor || 0)} valor publicado`, (AG.d60 || {}).n ? 'ambar' : ''),
+    card(num((AG.d0 || {}).n || 0), 'Menos de 60 días', `${clp((AG.d0 || {}).valor || 0)} valor publicado`),
+  ].join('') : noMedido('Antigüedad del stock', falta);
 
   // ---- Sistema
   if (!S) {

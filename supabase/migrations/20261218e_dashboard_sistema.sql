@@ -1,5 +1,6 @@
--- 20261218e: semáforo del sistema para el Dashboard del panel (/admin/index.html). SV-0336.
--- Solo lectura y solo para administradores. Devuelve conteos y estados; ningún dato de clientes ni credenciales.
+-- 20261218e: semáforo del sistema y números del negocio para el Dashboard del panel (/admin/index.html). SV-0336.
+-- Solo lectura y solo para administradores. Devuelve conteos, sumas y estados; ningún dato de clientes
+-- (nombres, teléfonos, RUT) ni credenciales. Los chats se cuentan, no se listan.
 -- El Dashboard funciona sin esta función (muestra "falta aplicar 20261218e"); con ella agrega el semáforo.
 -- Reversión: drop function public.dashboard_sistema();
 
@@ -39,6 +40,80 @@ begin
       select jsonb_agg(jsonb_build_object('agente', agente, 'accion', accion, 'n', n) order by n desc)
         from (select agente, accion, count(*) n from agente_tareas
                where requiere_aprobacion and estado_aprobacion = 'pendiente' group by 1, 2) x), '[]'::jsonb)
+    ,
+    -- Caja del mes (misma función que usa /admin/finanzas.html).
+    'finanzas', public.finanzas_resumen(null),
+    -- Ventas de caja por día, últimos 14 días (incluye reversas, por eso puede haber días negativos).
+    'ventas_14d', (
+      with hoy as (select (now() at time zone 'America/Santiago')::date d),
+      dias as (select generate_series(hoy.d - 13, hoy.d, interval '1 day')::date dia from hoy),
+      v as (select t.occurred_on dia, -sum(p.amount) monto, count(distinct t.id) n
+              from finance.postings p join finance.accounts a on a.id = p.account_id
+              join finance.transactions t on t.id = p.transaction_id, hoy
+             where a.type = 'income' and t.op_type in ('venta', 'venta_credito') and t.occurred_on >= hoy.d - 13
+             group by 1)
+      select jsonb_agg(jsonb_build_object('dia', dias.dia, 'monto', coalesce(v.monto, 0), 'n', coalesce(v.n, 0)) order by dias.dia)
+        from dias left join v using (dia)),
+    -- Ventas del mes por medio de pago.
+    'ventas_mes_medio', coalesce((
+      select jsonb_agg(jsonb_build_object('medio', medio, 'monto', monto, 'n', n) order by monto desc)
+        from (select coalesce(t.payment_method, 'sin dato') medio, -sum(p.amount) monto, count(distinct t.id) n
+                from finance.postings p join finance.accounts a on a.id = p.account_id
+                join finance.transactions t on t.id = p.transaction_id
+               where a.type = 'income' and t.op_type in ('venta', 'venta_credito')
+                 and t.occurred_on >= date_trunc('month', (now() at time zone 'America/Santiago'))::date
+               group by 1) x), '[]'::jsonb),
+    -- Cuántas ventas del mes no tienen auto asignado: mide qué tan parcial es el recupero por auto.
+    'ventas_mes_sin_auto', (
+      select jsonb_build_object('sin_auto', count(*) filter (where t.lot_id is null
+                                   and not exists (select 1 from venta_atribucion va where va.tx_id = t.id)),
+                                'total', count(*))
+        from finance.transactions t
+       where t.op_type in ('venta', 'venta_credito') and t.reverses_id is null
+         and t.occurred_on >= date_trunc('month', (now() at time zone 'America/Santiago'))::date),
+    -- Recupero por auto en desarme: costo de compra vs ventas atribuidas (por lote o atribución manual).
+    -- Parcial: solo cuenta ventas con auto asignado. Sin patente ni código interno.
+    'autos', coalesce((
+      with vt as (
+        select t.id tx, -sum(p.amount) monto
+          from finance.transactions t join finance.postings p on p.transaction_id = t.id
+          join finance.accounts a on a.id = p.account_id
+         where a.type = 'income' and t.op_type in ('venta', 'venta_credito') group by t.id),
+      tv as (
+        select t.id tx, l.vehiculo_id from finance.transactions t join finance.lots l on l.id = t.lot_id
+         where l.vehiculo_id is not null
+        union select va.tx_id, va.vehiculo_id from venta_atribucion va),
+      atr as (select tv.vehiculo_id, sum(vt.monto) monto, count(*) n from tv join vt on vt.tx = tv.tx group by 1),
+      pw as (select vehiculo_id, count(*) n, sum(price_sale) valor from products
+              where is_active and deleted_at is null and coalesce(stock, 0) > 0 and vehiculo_id is not null group by 1)
+      select jsonb_agg(jsonb_build_object(
+               'id', v.id, 'auto', concat_ws(' ', v.marca, v.modelo, v.anio_desde, nullif(lower(v.color), '')),
+               'estado', v.estado,
+               'costo', coalesce((select sum(purchase_cost) from finance.lots l where l.vehiculo_id = v.id), v.costo_compra),
+               'recuperado', coalesce(atr.monto, 0), 'ventas_n', coalesce(atr.n, 0),
+               'en_web', coalesce(pw.n, 0), 'valor_web', coalesce(pw.valor, 0),
+               'ingreso', coalesce(v.fecha_ingreso, v.fecha_compra, v.created_at::date)))
+        from vehiculos v left join atr on atr.vehiculo_id = v.id left join pw on pw.vehiculo_id = v.id
+       where v.estado in ('en_desarme', 'desarmado')), '[]'::jsonb),
+    -- Antigüedad del stock publicado (desde que se creó la ficha).
+    'antiguedad', coalesce((
+      select jsonb_object_agg(b, jsonb_build_object('n', n, 'valor', valor))
+        from (select case when created_at < now() - interval '90 days' then 'd90'
+                          when created_at < now() - interval '60 days' then 'd60' else 'd0' end b,
+                     count(*) n, coalesce(sum(price_sale), 0) valor
+                from products where is_active and deleted_at is null and coalesce(stock, 0) > 0 group by 1) x), '{}'::jsonb),
+    -- Chats de la desarmaduría donde el cliente escribió último (14 días). Solo conteos, sin datos del cliente.
+    -- 'ultimo_entrante' dice si el CRM sigue recibiendo mensajes: si es viejo, el conteo no sirve.
+    'chats', (
+      select jsonb_build_object(
+               'ultimo_entrante', max(last_inbound_at),
+               'esperando', count(*) filter (where e),
+               'esperando_2h', count(*) filter (where e and last_inbound_at < now() - interval '2 hours'))
+        from (select last_inbound_at,
+                     (closed_at is null and last_inbound_at > coalesce(last_outbound_at, 'epoch')
+                      and last_inbound_at > now() - interval '14 days') e
+                from crm_conversations
+               where deleted_at is null and coalesce(negocio, 'desarmaduria') = 'desarmaduria') c)
   ) into res;
   return res;
 end $$;

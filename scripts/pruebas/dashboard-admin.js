@@ -17,6 +17,18 @@ const SISTEMA = {
   pedidos: { ultimo: '2026-11-21T16:01:08Z', d30_creados: 1, d30_completados: 0, d30_cancelados: 0, pendientes: 16 },
   mercadolibre: { conectada: true, preguntas_sin_responder: 2, ultimo_error_precios: { cuando: '2026-12-07T11:40:02Z', error: 'Error: Mercado Libre respondió 403' } },
   aprobaciones: [],
+  finanzas: { desde: '2026-12-01', hasta: '2026-12-18', ventas_mes: 3638500, ventas_n: 32, gastos_mes: 1124653, gastos_n: 15, compras_autos_mes: 1325000, compras_autos_n: 2, disponible: 2434975, disponible_detalle: { bank: 888365, cash: 835610, wallet: 711000 }, por_cobrar: 430000, dias_sin_registrar: 1, obligaciones: [{ nombre: 'Arriendo patio', monto: 150000, vence: '2026-12-05', estado: 'pendiente' }] },
+  ventas_14d: [...Array(14)].map((_, i) => ({ dia: `2026-12-${String(5 + i).padStart(2, '0')}`, monto: i === 12 ? 880000 : i === 2 ? -15000 : 0, n: i === 12 ? 4 : 0 })),
+  ventas_mes_medio: [{ medio: 'transferencia', monto: 2794500, n: 24 }, { medio: 'efectivo', monto: 725000, n: 10 }],
+  ventas_mes_sin_auto: { sin_auto: 15, total: 32 },
+  autos: [
+    { id: 41, auto: 'Audi A4 2006 gris', estado: 'en_desarme', costo: 600000, recuperado: 0, ventas_n: 0, en_web: 181, valor_web: 16030190 },
+    { id: 35, auto: 'Suzuki SX4 2010 rojo', estado: 'en_desarme', costo: 600000, recuperado: 1437000, ventas_n: 7, en_web: 16, valor_web: 2450940 },
+    { id: 46, auto: 'Suzuki Celerio 2015 mostaza', estado: 'en_desarme', costo: 1000000, recuperado: 140000, ventas_n: 4, en_web: 0, valor_web: 0 },
+    { id: 11, auto: 'Suzuki Swift 2005', estado: 'desarmado', costo: null, recuperado: 0, ventas_n: 0, en_web: 4, valor_web: 1494960 },
+  ],
+  antiguedad: { d0: { n: 696, valor: 62812878 }, d60: { n: 118, valor: 7477660 }, d90: { n: 200, valor: 23729989 } },
+  chats: { ultimo_entrante: '2026-11-09T14:30:47Z', esperando: 0, esperando_2h: 0 },
 };
 
 function json(r, body, extra = {}) { return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...extra }, body: JSON.stringify(body) }); }
@@ -61,6 +73,12 @@ async function escenario(b, conFuncion, ancho) {
     sistema: document.querySelector('#sistema').innerText,
     web: document.querySelector('#web').innerText,
     inv: document.querySelector('#inv').innerText,
+    caja: document.querySelector('#caja').innerText,
+    v14: document.querySelector('#ventas14').innerText,
+    barras: document.querySelectorAll('#ventas14 .barras .b').length,
+    autos: document.querySelector('#autos').innerText,
+    autoPrimero: (document.querySelector('#autos tr:nth-child(2) td') || {}).innerText || '',
+    antig: document.querySelector('#antig').innerText,
     scrollX: document.documentElement.scrollWidth > window.innerWidth + 1,
     tituloAncho: document.querySelector('#trabado .fila .t') ? document.querySelector('#trabado .fila .t').getBoundingClientRect().width : 0,
   }));
@@ -87,11 +105,18 @@ async function escenario(b, conFuncion, ancho) {
     A_ultimo_pedido: /Último pedido web/.test(A.sistema),
     A_web_no_medido: /No medido/.test(A.web) && A.web.includes('Pedidos completados'),
     A_inventario: A.inv.includes('1.014') && A.inv.includes('2.052') && A.inv.includes('258'),
+    A_caja: A.caja.includes('$3.638.500') && A.caja.includes('$2.434.975') && /Cuenta vencida/.test(A.caja) && A.caja.includes('Arriendo patio'),
+    A_ventas14: A.barras === 14 && A.v14.includes('$865.000') && A.v14.includes('transferencia') && A.v14.includes('15 de 32'),
+    A_autos_orden_valor_web: A.autoPrimero.startsWith('Audi A4'),
+    A_autos_marcas: A.autos.includes('0 en la web') && A.autos.includes('pagado') && A.autos.includes('240%') && /sin dato/.test(A.autos),
+    A_antiguedad: A.antig.includes('200') && A.antig.includes('$23.729.989'),
+    A_chats_no_medido: A.trabadoN.some((n) => /no medido/.test(n)) && A.trabado.some((t) => t.startsWith('Clientes esperando')),
     B_sin_errores_js: B.errores.length === 0,
     B_aviso_migracion: B.sistema.includes('20261218e'),
     B_plata_sigue: B.plata.includes('$60.000') && /falta aplicar la migración/.test(B.plata),
-    B_trabado_sigue: B.trabado.length === 5,
+    B_trabado_sigue: B.trabado.length === 6,
     B_movil_sin_scroll_horizontal: !B.scrollX,
+    B_nuevas_no_medido: /no medido/i.test(B.caja) && /no medido/i.test(B.v14) && /no medido/i.test(B.autos),
     B_movil_titulo_ancho: B.tituloAncho > 300,
   };
   const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);
