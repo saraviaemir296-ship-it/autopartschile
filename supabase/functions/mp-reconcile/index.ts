@@ -10,12 +10,14 @@
 // Reglas de seguridad:
 //  - El estado del pago se lee de la API de Mercado Pago con nuestra clave, nunca de quien llama.
 //  - Una orden se cancela solo si: status 'pending', sin mp_payment_id, más de 48 h, y la búsqueda
-//    en Mercado Pago respondió bien y vino vacía. Si la API falla, la orden no se toca.
+//    en Mercado Pago respondió bien y vino VACÍA. Si la API falla, trae pagos de otra orden o trae
+//    más resultados de los que entregó (paginación), la orden no se toca.
+//  - Dos pagos aprobados para la misma orden (cobro doble) se informan y se avisan; no se elige en silencio.
 //  - Las órdenes 'completed' no se miran (el reembolso de una completada lo sigue manejando el aviso).
 //  - Es idempotente: ejecutarla dos veces seguidas no cambia nada la segunda vez.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { mapMpStatusToOrderStatus, PagoMp, procesarPagoMp } from "../_shared/mp_pago.ts";
+import { mapMpStatusToOrderStatus, montoCalza, notify, PagoMp, procesarPagoMp } from "../_shared/mp_pago.ts";
 import { liberarPedido } from "../_shared/reserva.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -23,6 +25,8 @@ const ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const MP_ACCESS_TOKEN = Deno.env.get("MP_ACCESS_TOKEN") ?? "";
 const DIAS_VENTANA = 30;
 const HORAS_SIN_PAGO = 48;
+const LIMITE = 50;
+const PRESUPUESTO_MS = 100_000; // Supabase corta a ~150 s: se responde antes con lo hecho y lo que falta.
 
 function getServiceRoleKey(): string {
   const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -62,13 +66,16 @@ export function elegirPago(pagos: PagoMp[], orderId: string): PagoMp | null {
   return [...propios].sort((a, b) => (PESO[b.status] ?? 0) - (PESO[a.status] ?? 0))[0];
 }
 
-async function buscarPagos(orderId: string): Promise<PagoMp[] | null> {
+type Busqueda = { pagos: PagoMp[]; completa: boolean } | null;
+async function buscarPagos(orderId: string): Promise<Busqueda> {
   try {
-    const r = await fetch(`https://api.mercadopago.com/v1/payments/search?external_reference=${encodeURIComponent(orderId)}&sort=date_created&criteria=desc`,
+    const r = await fetch(`https://api.mercadopago.com/v1/payments/search?external_reference=${encodeURIComponent(orderId)}&sort=date_created&criteria=desc&limit=100`,
       { headers: { Authorization: `Bearer ${MP_ACCESS_TOKEN}` }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) { console.error("mp-reconcile: búsqueda falló", JSON.stringify({ orderId, status: r.status })); return null; }
     const body = await r.json();
-    return Array.isArray(body?.results) ? body.results as PagoMp[] : null;
+    if (!Array.isArray(body?.results)) return null;
+    const total = Number(body?.paging?.total ?? body.results.length);
+    return { pagos: body.results as PagoMp[], completa: !(total > body.results.length) };
   } catch (e) { console.error("mp-reconcile: error de red", JSON.stringify({ orderId, e: String(e) })); return null; }
 }
 
@@ -83,43 +90,63 @@ Deno.serve(async (req: Request) => {
   const ahora = Date.now();
   const desde = new Date(ahora - DIAS_VENTANA * 86400000).toISOString();
 
-  const { data: ordenes, error } = await supabase.from("orders")
-    .select("id, status, total, mp_payment_id, created_at")
+  const { data: ordenes, error, count } = await supabase.from("orders")
+    .select("id, status, total, mp_payment_id, created_at", { count: "exact" })
     .eq("payment_method", "mercadopago")
     .in("status", ["pending", "processing"])
     .gte("created_at", desde)
-    .order("created_at", { ascending: true })
-    .limit(50);
+    .order("created_at", { ascending: false })
+    .limit(LIMITE);
   if (error) { console.error("mp-reconcile: no se pudieron leer órdenes", JSON.stringify(error)); return json({ error: "no se pudieron leer las órdenes" }, 500); }
+  // Abiertas de más de 30 días: no se concilian solas, pero se informan para que no queden olvidadas.
+  const { count: antiguas } = await supabase.from("orders").select("id", { count: "exact", head: true })
+    .eq("payment_method", "mercadopago").in("status", ["pending", "processing"]).lt("created_at", desde);
 
-  const resumen = { modo: aplicar ? "aplicar" : "solo_informe", revisadas: 0, con_pago: 0, cancelar_sin_pago: 0, esperar: 0, error_api: 0 };
+  const lista = (ordenes ?? []) as any[];
+  const resumen = { modo: aplicar ? "aplicar" : "solo_informe", revisadas: 0, con_pago: 0, cancelar_sin_pago: 0, esperar: 0, error_api: 0,
+    cobro_doble: 0, fuera_del_limite: Math.max(0, (count ?? lista.length) - lista.length), abiertas_mas_de_30_dias: antiguas ?? 0, sin_revisar_por_tiempo: 0 };
   const detalle: Array<Record<string, unknown>> = [];
 
-  for (const o of (ordenes ?? []) as any[]) {
+  for (const o of lista) {
+    if (Date.now() - ahora > PRESUPUESTO_MS) { resumen.sin_revisar_por_tiempo = lista.length - resumen.revisadas; break; }
     resumen.revisadas++;
     const orderId = String(o.id);
-    const pagos = await buscarPagos(orderId);
-    if (pagos === null) { resumen.error_api++; detalle.push({ orden: o.id, accion: "sin_tocar", motivo: "Mercado Pago no respondió" }); continue; }
+    const b = await buscarPagos(orderId);
+    if (b === null) { resumen.error_api++; detalle.push({ orden: o.id, accion: "sin_tocar", motivo: "Mercado Pago no respondió" }); continue; }
 
-    const pago = elegirPago(pagos, orderId);
+    const propios = b.pagos.filter((p) => String(p.external_reference ?? "") === orderId);
+    if (b.pagos.length > propios.length) { resumen.error_api++; detalle.push({ orden: o.id, accion: "sin_tocar", motivo: "Mercado Pago devolvió pagos de otra orden" }); continue; }
+    const aprobados = propios.filter((p) => p.status === "approved");
+    if (aprobados.length > 1) {
+      resumen.cobro_doble++;
+      const ids = aprobados.map((p) => String(p.id));
+      detalle.push({ orden: o.id, alerta: "cobro_doble", pagos_aprobados: ids });
+      if (aplicar) await notify(`🚨 Mercado Pago: el pedido #${orderId} tiene ${ids.length} pagos aprobados (${ids.join(", ")}). Revisar y devolver el sobrante.`);
+    }
+
+    const pago = elegirPago(propios, orderId);
     if (pago) {
+      if (!b.completa && pago.status !== "approved") { resumen.error_api++; detalle.push({ orden: o.id, accion: "sin_tocar", motivo: "búsqueda incompleta (más pagos de los entregados)" }); continue; }
       resumen.con_pago++;
-      const fila: Record<string, unknown> = { orden: o.id, pago: String(pago.id), estado_mp: pago.status, quedaria: mapMpStatusToOrderStatus(pago.status) };
+      const estado = mapMpStatusToOrderStatus(pago.status);
+      const quedaria = estado === "completed" && !montoCalza(pago, Number(o.total)) ? "processing (monto o moneda no calzan)" : estado;
+      const fila: Record<string, unknown> = { orden: o.id, pago: String(pago.id), estado_mp: pago.status, quedaria };
       if (aplicar) fila.resultado = await procesarPagoMp(supabase, pago);
       detalle.push(fila);
       continue;
     }
 
     const horas = (ahora - new Date(o.created_at).getTime()) / 3600000;
-    if (o.status === "pending" && !o.mp_payment_id && horas >= HORAS_SIN_PAGO) {
+    if (b.completa && b.pagos.length === 0 && o.status === "pending" && !o.mp_payment_id && horas >= HORAS_SIN_PAGO) {
       resumen.cancelar_sin_pago++;
       const fila: Record<string, unknown> = { orden: o.id, accion: "cancelar", motivo: `sin pagos en Mercado Pago tras ${Math.floor(horas)} h` };
       if (aplicar) {
-        const { data: c } = await supabase.from("orders")
+        const { data: c, error: eu } = await supabase.from("orders")
           .update({ status: "cancelled", mp_payment_status: "sin_pago" })
           .eq("id", o.id).eq("status", "pending").is("mp_payment_id", null).select("id");
-        fila.resultado = c && c.length ? "cancelada" : "cambió mientras tanto";
-        if (c && c.length) await liberarPedido(supabase, o.id, "expirada", "Mercado Pago: sin pago en 48 h (conciliador)");
+        if (eu) { console.error("mp-reconcile: no se pudo cancelar", JSON.stringify({ orderId, eu })); fila.resultado = "error"; }
+        else fila.resultado = c && c.length ? "cancelada" : "cambió mientras tanto";
+        if (!eu && c && c.length) await liberarPedido(supabase, o.id, "expirada", "Mercado Pago: sin pago en 48 h (conciliador)");
       }
       detalle.push(fila);
       continue;
