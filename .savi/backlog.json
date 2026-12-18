@@ -6538,12 +6538,13 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
-      "siguiente_accion": "Confirmar motor/año/versión con la foto del VIN; falta dirección (eléctrica/hidráulica) y frenos traseros (disco/tambor)",
+      "siguiente_accion": "Solo falta la foto del VIN para confirmar motor (1.6 M16A vs 1.4 turbo), año y versión; después vincular vehículo al lote 13 y generar despiece",
       "id": "SV-0343",
       "estado": "parcial",
-      "actualizado": "2026-12-18T22:26:59.031Z",
+      "actualizado": "2026-12-18T22:30:29.534Z",
       "evidencia": [
-        "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado."
+        "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado.",
+        "2026-12-18 Emir 18-12: bencinero, AT, 4x4, dirección eléctrica, frenos traseros de disco; motor y caja enteros. Lote 13 actualizado."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6551,5 +6552,5 @@
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T22:26:59.031Z"
+  "actualizado": "2026-12-18T22:30:29.534Z"
 }
