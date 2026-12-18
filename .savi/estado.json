@@ -144,28 +144,6 @@
   },
   "checkpoints": [
     {
-      "cuando": "2026-12-18T12:55:03.766Z",
-      "evento": "fin:other",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "eb270a3",
-      "modificados": [],
-      "tarea": "SV-0019",
-      "nota": "Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir)"
-    },
-    {
-      "cuando": "2026-12-18T13:03:04.169Z",
-      "evento": "inicio:resume",
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "head": "eb270a3",
-      "modificados": [
-        ".savi/estado.json"
-      ],
-      "tarea": "SV-0019",
-      "nota": "Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir)"
-    },
-    {
       "cuando": "2026-12-18T13:07:58.357Z",
       "evento": "fin:other",
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -277,13 +255,35 @@
       ],
       "tarea": "SV-0019",
       "nota": "Emir aprueba merge a main para verlo en producción"
+    },
+    {
+      "cuando": "2026-12-18T14:42:07.562Z",
+      "evento": "precompact:auto",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "3f087b6",
+      "modificados": [],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba merge a main para verlo en producción"
+    },
+    {
+      "cuando": "2026-12-18T14:43:36.150Z",
+      "evento": "inicio:compact",
+      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "rama": "claude/autopartschile-ai-team-64yelo",
+      "head": "3f087b6",
+      "modificados": [
+        ".savi/estado.json"
+      ],
+      "tarea": "SV-0019",
+      "nota": "Emir aprueba merge a main para verlo en producción"
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0337",
-    "texto": "Emir aprueba merge a main para verlo en producción",
-    "cuando": "2026-12-18T14:10:40.703Z",
+    "tarea": "SV-0336",
+    "texto": "Emir aprueba aplicar 20261218e y merge a main",
+    "cuando": "2026-12-18T14:47:22.697Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T14:38:44.819Z"
+  "actualizado": "2026-12-18T14:47:22.697Z"
 }

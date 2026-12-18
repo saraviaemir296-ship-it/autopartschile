@@ -57,6 +57,20 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
 .acc a.rojo{background:#d80002}
 .panel{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:.9rem 1rem;margin-top:.8rem;min-width:0}
 .panel h3{font-size:.9rem;margin:0 0 .6rem}
+.hist{display:flex;gap:14px;align-items:flex-end;height:190px;padding:22px 0 .4rem;box-sizing:border-box;overflow-x:auto}
+.hist .m{display:flex;flex-direction:column;align-items:center;min-width:110px;flex:1;height:100%}
+.hist .cols{display:flex;gap:4px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.hist .cols i{display:block;width:26px;border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.hist .cols i b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:600;color:#333;white-space:nowrap}
+.hist .m span{font-size:.72rem;color:#555;margin-top:4px}
+.c-v{background:#16a34a}.c-g{background:#dc2626}.c-a{background:#2563eb}
+.leyh{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.75rem;color:#555;margin:.3rem 0}
+.leyh i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.thist{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.6rem}
+.thist th,.thist td{padding:.35rem .4rem;border-bottom:1px solid #eee;text-align:right;white-space:nowrap}
+.thist th:first-child,.thist td:first-child{text-align:left}
+.thist tr.tot td{font-weight:700;border-top:2px solid #ccc}
+.pos{color:#16a34a}.neg{color:#dc2626}
 .barras{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px}
 .barras .b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
 .barras .b i{display:block;width:100%;background:#d80002;border-radius:4px 4px 0 0;min-height:2px}
@@ -93,6 +107,7 @@ details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top
   <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
   <div class="grid" id="caja" style="margin-top:.8rem"></div>
   <div class="panel" id="ventas14"><div class="cargando">Cargando ventas por día…</div></div>
+  <div class="panel" id="historial"><div class="cargando">Cargando historial completo…</div></div>
 
   <h2>🚧 Lo trabado <small>ordenado por plata en juego</small></h2>
   <div class="sub">Cada fila lleva a la pantalla donde se resuelve. "Valor publicado" es la suma de los precios en la web, no una venta segura.</div>
@@ -273,6 +288,37 @@ async function contar(filtro) {
       <div class="sub" style="margin:.5rem 0 0">Montos netos: una venta anulada resta el día que se anuló.${SA && SA.total ? ` ${SA.sin_auto} de ${SA.total} ventas del mes no tienen auto asignado.` : ''}</div>`;
   } else {
     $('#ventas14').innerHTML = `<div class="aviso">Ventas por día: no medido (${falta}).</div>`;
+  }
+
+  // ---- Historial completo desde el primer movimiento anotado
+  const H = S && S.historial;
+  if (H && H.meses && H.meses.length) {
+    const HM = H.meses.map((m) => ({ ...m, ventas: +m.ventas || 0, otros: +m.otros || 0, gastos: +m.gastos || 0, autos: +m.autos || 0 }));
+    const sum = (key) => HM.reduce((a, m) => a + m[key], 0);
+    const T = { ventas: sum('ventas'), otros: sum('otros'), gastos: sum('gastos'), autos: sum('autos'), vn: sum('ventas_n'), an: sum('autos_n') };
+    const res = (m) => m.ventas + m.otros - m.gastos;
+    const k2 = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+    const maxH = Math.max(1, ...HM.flatMap((m) => [m.ventas, m.gastos, m.autos]));
+    const nomMes = (ym) => { const t = new Date(ym + '-15T12:00:00').toLocaleDateString('es-CL', { month: 'long', year: 'numeric' }).replace(' de ', ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const col = (v, c, t) => `<i class="${c}" style="height:${Math.round(v / maxH * 100)}%" title="${t}: ${clp(v)}"><b>${v ? k2(v) : ''}</b></i>`;
+    const sg = (n) => `<span class="${n >= 0 ? 'pos' : 'neg'}">${n < 0 ? '−' + clp(-n) : clp(n)}</span>`;
+    $('#historial').innerHTML = `<h3>📅 Historial completo · desde el ${new Date(H.desde + 'T12:00:00').toLocaleDateString('es-CL')} (primer movimiento anotado en la caja)</h3>
+      <div class="grid" style="margin:.5rem 0">
+        ${card(clp(T.ventas), `Vendido en total (${num(T.vn)} ventas)`, 'Incluye ventas fiadas, por fecha de venta', 'verde')}
+        ${card(clp(T.gastos), 'Gastos en total', 'Sueldos, almuerzos, servicios, etc.', 'rojo')}
+        ${card(clp(T.autos), `Autos comprados para desarme (${num(T.an)})`, 'Es inventario, no gasto: se recupera vendiendo piezas')}
+        ${card(clp(T.ventas + T.otros - T.gastos), 'Ventas menos gastos', T.otros ? `Incluye ${clp(T.otros)} de otros ingresos` : 'Sin contar la compra de autos', T.ventas + T.otros - T.gastos >= 0 ? 'verde' : 'rojo')}
+        ${card(clp(T.ventas + T.otros - T.gastos - T.autos), 'Después de pagar los autos', 'Lo que quedó tras gastos y compras de autos', T.ventas + T.otros - T.gastos - T.autos >= 0 ? 'verde' : 'ambar')}
+      </div>
+      <div class="leyh"><span><i class="c-v"></i>Ventas</span><span><i class="c-g"></i>Gastos</span><span><i class="c-a"></i>Autos comprados</span></div>
+      <div class="hist">${HM.map((m) => `<div class="m"><div class="cols">${col(m.ventas, 'c-v', 'Ventas')}${col(m.gastos, 'c-g', 'Gastos')}${col(m.autos, 'c-a', 'Autos')}</div><span>${nomMes(m.mes)}</span></div>`).join('')}</div>
+      <div style="overflow-x:auto"><table class="thist"><thead><tr><th>Mes</th><th>Ventas</th><th>N°</th><th>Gastos</th><th>Ventas − gastos</th><th>Autos comprados</th></tr></thead><tbody>
+        ${HM.map((m) => `<tr><td>${nomMes(m.mes)}</td><td>${clp(m.ventas)}</td><td>${num(m.ventas_n)}</td><td>${clp(m.gastos)}</td><td>${sg(res(m))}</td><td>${m.autos ? clp(m.autos) + ` (${m.autos_n})` : '—'}</td></tr>`).join('')}
+        <tr class="tot"><td>Total</td><td>${clp(T.ventas)}</td><td>${num(T.vn)}</td><td>${clp(T.gastos)}</td><td>${sg(T.ventas + T.otros - T.gastos)}</td><td>${clp(T.autos)} (${num(T.an)})</td></tr>
+      </tbody></table></div>
+      <div class="sub" style="margin:.5rem 0 0">Antes del ${new Date(H.desde + 'T12:00:00').toLocaleDateString('es-CL')} no hay datos en la caja: no medido. El mes en curso va hasta hoy. Ventas menos gastos no es la ganancia real: falta el costo de cada pieza.</div>`;
+  } else {
+    $('#historial').innerHTML = `<div class="aviso">Historial completo: no medido (${falta}).</div>`;
   }
 
   // ---- Autos en desarme: costo vs recuperado

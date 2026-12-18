@@ -95,6 +95,22 @@ begin
                'ingreso', coalesce(v.fecha_ingreso, v.fecha_compra, v.created_at::date)))
         from vehiculos v left join atr on atr.vehiculo_id = v.id left join pw on pw.vehiculo_id = v.id
        where v.estado in ('en_desarme', 'desarmado')), '[]'::jsonb),
+    -- Historial completo por mes, desde el primer movimiento anotado en la caja.
+    -- ventas = venta + venta_credito (por fecha de venta); otros = otros ingresos; gastos = cuentas de gasto;
+    -- autos = compras de autos para desarme (lo que entra al inventario, no es gasto).
+    'historial', jsonb_build_object('desde', (select min(occurred_on) from finance.transactions), 'meses', coalesce((
+      select jsonb_agg(jsonb_build_object('mes', mes, 'ventas', ventas, 'ventas_n', ventas_n, 'otros', otros,
+                                          'gastos', gastos, 'autos', autos, 'autos_n', autos_n) order by mes)
+        from (select to_char(date_trunc('month', t.occurred_on), 'YYYY-MM') mes,
+                     coalesce(-sum(p.amount) filter (where a.type = 'income' and t.op_type in ('venta', 'venta_credito')), 0) ventas,
+                     count(distinct t.id) filter (where a.type = 'income' and t.op_type in ('venta', 'venta_credito') and t.reverses_id is null) ventas_n,
+                     coalesce(-sum(p.amount) filter (where a.type = 'income' and t.op_type not in ('venta', 'venta_credito')), 0) otros,
+                     coalesce(sum(p.amount) filter (where a.type = 'expense'), 0) gastos,
+                     coalesce(sum(p.amount) filter (where t.op_type = 'compra_vehiculo' and p.amount > 0 and not a.is_money), 0) autos,
+                     count(distinct t.id) filter (where t.op_type = 'compra_vehiculo' and t.reverses_id is null) autos_n
+                from finance.transactions t join finance.postings p on p.transaction_id = t.id
+                join finance.accounts a on a.id = p.account_id
+               group by 1) h), '[]'::jsonb)),
     -- Antigüedad del stock publicado (desde que se creó la ficha).
     'antiguedad', coalesce((
       select jsonb_object_agg(b, jsonb_build_object('n', n, 'valor', valor))
