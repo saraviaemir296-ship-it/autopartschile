@@ -160,7 +160,8 @@ async function escenario(b, conFuncion, ancho, conPlata = true) {
     O_alertas_siguen: /Por resolver/.test(O.inicial.visible) && /no entregar/i.test(O.plata) && O.plata.includes('16') && O.trabado.length === 6,
     // Emir: "No pongas caja ahí": la sección Por resolver no habla de la caja.
     O_sin_caja_en_por_resolver: !/caja/i.test(O.plata) && !/caja/i.test(O.inicial.visible.split('Lo trabado')[0]),
-    O_boton_oficina: O.inicial.oficina === '/admin/equipo-ia.html#oficina',
+    // En producción Netlify reescribe el link sin .html (pretty URLs): ambas formas abren la misma página.
+    O_boton_oficina: /^\/admin\/equipo-ia(\.html)?#oficina$/.test(O.inicial.oficina || ''),
     M_datos_al_abrir: M.hist.includes('$11.836.490') && M.tools.length === 13 && M.sistema.includes('meli-questions-5min'),
   };
   const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);
