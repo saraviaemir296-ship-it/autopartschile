@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 14:03 UTC · activas 240 · archivadas 95
+> Actualizado: 2026-12-18 14:10 UTC · activas 241 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -116,6 +116,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
 | SV-0335 | desarmaduria | Herramienta de precios detenida: ML bloquea la búsqueda (403) y los 3 cron de precios están apagados | requiere_aprobacion | B |  |  |
+| SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | probada | A | Emir aprueba merge a main para verlo en producción |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
