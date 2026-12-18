@@ -336,10 +336,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0333",
-    "texto": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback).",
-    "cuando": "2026-12-18T11:01:02.395Z",
+    "tarea": "SV-0330",
+    "texto": "Emir aprueba el texto nuevo de eléctricas y se aplica.",
+    "cuando": "2026-12-18T12:08:16.401Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T11:58:39.518Z"
+  "actualizado": "2026-12-18T12:08:16.401Z"
 }

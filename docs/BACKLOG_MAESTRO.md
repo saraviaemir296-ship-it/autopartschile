@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 11:01 UTC · activas 240 · archivadas 92
+> Actualizado: 2026-12-18 12:08 UTC · activas 240 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -37,7 +37,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0301 | inventario | Aplicar en producción el emparejador con/sin (migración 20261215) | requiere_aprobacion | B | Con aprobación: apply_migration 20261215_caja_venta_emparejador_estricto y re-correr la prueba | Migración en producción (nivel B) |
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
-| SV-0331 | desarmaduria | Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta | pendiente_despliegue | B | Emir aprueba aplicar 20261218 + merge; luego re-pegar ia_meta_whatsapp.md en la IA de Meta |  |
+| SV-0331 | desarmaduria | Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta | pendiente_despliegue | B | Merge PR #4 (auto mode pidió confirmación) y re-pegar el prompt en la IA de Meta. |  |
 
 ## P1
 
@@ -115,7 +115,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0322 | desarmaduria | Aplicar en producción la migración 20261216c (ventas de caja en el panel y dossier al día) | requiere_aprobacion | B | Emir aprueba explícitamente → apply_migration 20261216c → verificar caja_ventas_desde, dashboard, finanzas_resumen y dossier_al_dia. |  |
 | SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
-| SV-0330 | web | Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular | pendiente_despliegue | B | Emir aprueba merge del PR #4 y la migración 20261217_equipamiento_y_textos.sql |  |
+| SV-0330 | web | Recorrido del auto por empleados: confirmar piezas y equipamiento desde el celular | requiere_aprobacion | B | Emir aprueba el texto nuevo de eléctricas y se aplica. |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -132,7 +132,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 | SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
-| SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Emir aprueba aplicar 20261218b en producción (reversible con el rollback). |  |
+| SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Emir habilita apply_migration o la aplica él; reversible. |  |
 
 ## P2
 

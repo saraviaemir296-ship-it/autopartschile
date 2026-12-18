@@ -6293,13 +6293,14 @@
       "prioridad": "P1",
       "impacto": "alto",
       "nivel": "B",
-      "estado": "pendiente_despliegue",
+      "estado": "requiere_aprobacion",
       "criterio_aceptacion": "Un empleado abre /admin/hoy.html → Recorrer → confirma una pieza y marca un equipamiento; contador baja/sube; no puede cambiar precio ni publicar",
-      "siguiente_accion": "Emir aprueba merge del PR #4 y la migración 20261217_equipamiento_y_textos.sql",
+      "siguiente_accion": "Emir aprueba el texto nuevo de eléctricas y se aplica.",
       "id": "SV-0330",
-      "actualizado": "2026-12-17T16:48:42.883Z",
+      "actualizado": "2026-12-18T12:08:16.396Z",
       "evidencia": [
-        "2026-12-17 2026-12-17: commit 7e50636; Deploy Preview https://deploy-preview-4--stupendous-custard-ca782a.netlify.app responde 200 en /, /admin/despiece.html, /admin/hoy.html (con 'Recorrer autos') y /checkout.html. Suites antes del merge: SAVI 21, guardián OK, build OK, empleados 9, ML 23, montadas 38, MP 6+5+webhook 2 modos, Webpay 27/27, leads 37, reservas 30+concurrencia, despiece 62."
+        "2026-12-17 2026-12-17: commit 7e50636; Deploy Preview https://deploy-preview-4--stupendous-custard-ca782a.netlify.app responde 200 en /, /admin/despiece.html, /admin/hoy.html (con 'Recorrer autos') y /checkout.html. Suites antes del merge: SAVI 21, guardián OK, build OK, empleados 9, ML 23, montadas 38, MP 6+5+webhook 2 modos, Webpay 27/27, leads 37, reservas 30+concurrencia, despiece 62.",
+        "2026-12-18 2026-12-18 la 20261217 se ajustó al integrar main: texto eléctrico ahora 'su estado y las pruebas realizadas se informan antes de la compra' (antes prometía prueba y video, contradecía la corrección legal del 10-12). Prueba local despiece OK incluido rollback exacto. Auto mode bloqueó aplicarla: 799 fichas (304 activas). Requiere nueva aprobación de Emir del texto."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6317,15 +6318,15 @@
       "nivel": "B",
       "estado": "pendiente_despliegue",
       "area": "pagos",
-      "evidencia": "Migración 20261218_pago_transferencia_verificado probada en producción dentro de transacción revertida: transferencia→NO ENTREGAR, efectivo→esperando a Emir, texto de aprobación correcto, medio inválido rechazado; producción intacta (md5). Rollback idéntico a producción (md5 prosrc).2026-12-17 2026-12-17: regla corregida también en docs internos (operacion_whatsapp, ia_meta_whatsapp, guion_cierre, prompt_garantia), admin/wa-auditoria.html y, en la migración, conocimiento_agentes.reglas_de_oro (probado: 1 fila, rollback idéntico md5). Revoke/grant explícitos; guardián OK 390.",
+      "evidencia": "Migración 20261218_pago_transferencia_verificado probada en producción dentro de transacción revertida: transferencia→NO ENTREGAR, efectivo→esperando a Emir, texto de aprobación correcto, medio inválido rechazado; producción intacta (md5). Rollback idéntico a producción (md5 prosrc).2026-12-17 2026-12-17: regla corregida también en docs internos (operacion_whatsapp, ia_meta_whatsapp, guion_cierre, prompt_garantia), admin/wa-auditoria.html y, en la migración, conocimiento_agentes.reglas_de_oro (probado: 1 fila, rollback idéntico md5). Revoke/grant explícitos; guardián OK 390.2026-12-18 2026-12-18 migración 20261218 aplicada en producción con aprobación de Emir: venta_equipo_anotar y ventas_equipo_lista con freno NO ENTREGAR (verificado en prosrc), permisos authenticated+service_role, reglas_de_oro actualizada. Pendiente: merge PR #4 (panel con aviso rojo) y re-pegar ia_meta_whatsapp.md en Meta.",
       "siguiente": "Emir aprueba aplicar la migración y el merge del frontend.",
       "id": "SV-0331",
-      "actualizado": "2026-12-17T22:40:43.550Z",
+      "actualizado": "2026-12-18T12:08:16.288Z",
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-17",
-      "siguiente_accion": "Emir aprueba aplicar 20261218 + merge; luego re-pegar ia_meta_whatsapp.md en la IA de Meta"
+      "siguiente_accion": "Merge PR #4 (auto mode pidió confirmación) y re-pegar el prompt en la IA de Meta."
     },
     {
       "titulo": "Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden",
@@ -6358,17 +6359,18 @@
       "estado": "requiere_aprobacion",
       "criterio_aceptacion": "En producción agente_autoaprobar() no contiene el uuid de Emir; con R1 activa, una tarea que cumple queda pendiente con lista_para_aprobar=true y aprobado_por null.",
       "id": "SV-0333",
-      "actualizado": "2026-12-18T11:01:02.389Z",
+      "actualizado": "2026-12-18T12:08:16.344Z",
       "evidencia": [
         "2026-12-18 2026-12-18 producción: R1 activa=false; cron agente-autoaprobar-30min active=false; prosrc md5 d3c45ef9 contiene 'aprobado_por = emir'. 80 tareas históricas aprobadas por R1 (última 2026-12-07). Migración 20261218b + rollback byte-idéntico a producción (md5 verificado). Guardian OK. Prueba en transacción revertida: NO corrida aún (Supabase pidió confirmación, sin respuesta).",
-        "2026-12-18 2026-12-18 prueba local supabase/tests/autoaprobar/run.sh 8/8: defecto reproducido en la versión de producción (aprueba con uuid de Emir); la nueva deja pendiente + lista_para_aprobar, aprobado_por null, idempotente, sin el uuid, solo service_role; R2-R6 y R1-vencer idénticos a producción con los mismos datos."
+        "2026-12-18 2026-12-18 prueba local supabase/tests/autoaprobar/run.sh 8/8: defecto reproducido en la versión de producción (aprueba con uuid de Emir); la nueva deja pendiente + lista_para_aprobar, aprobado_por null, idempotente, sin el uuid, solo service_role; R2-R6 y R1-vencer idénticos a producción con los mismos datos.",
+        "2026-12-18 2026-12-18 Emir aprobó; auto mode bloqueó apply_migration. No aplicada."
       ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18",
-      "siguiente_accion": "Emir aprueba aplicar 20261218b en producción (reversible con el rollback)."
+      "siguiente_accion": "Emir habilita apply_migration o la aplica él; reversible."
     }
   ],
-  "actualizado": "2026-12-18T11:01:02.389Z"
+  "actualizado": "2026-12-18T12:08:16.396Z"
 }
