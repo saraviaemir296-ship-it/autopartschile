@@ -676,11 +676,12 @@
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit 3b0f191 en main y whatsapp-conectar v3 desplegado. La conexión real depende del trámite de Meta que tiene que hacer Emir; el CRM no recibe chats (1 en 30 días al 8-dic)."
+        "2026-12-10 Commit 3b0f191 en main y whatsapp-conectar v3 desplegado. La conexión real depende del trámite de Meta que tiene que hacer Emir; el CRM no recibe chats (1 en 30 días al 8-dic).",
+        "2026-12-18 2026-12-18: whatsapp-webhook y meta-agent sin invocaciones; el CRM no recibe mensajes de clientes desde 2026-11-09. Emir confirma que la web vende vía WhatsApp: reconectar es prioridad (sin esto no se mide ni se sigue a los clientes)"
       ],
       "criterio_aceptacion": "Tarea #12 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Emir completa la verificación de Meta y conecta el número (ver T100).",
+      "actualizado": "2026-12-18T21:49:00.580Z",
+      "siguiente_accion": "Guía paso a paso para que Emir reconecte el webhook en Meta (detenerse si Meta pide registrar o migrar el número real)",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -1223,10 +1224,11 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 Commit 10d4a09 en main (medición de búsquedas). search_logs tiene 54 búsquedas del canal web desde el 3-dic. No verifiqué la medición de vistas de ficha ni de llegada al checkout.",
-        "2026-12-15 2026-12-15 base, últimos 30 días: 65 búsquedas web (5 sin resultado), 2 pedidos que llegaron a pagar (1 Webpay completado, 1 Mercado Pago pendiente). Las visitas y las vistas de ficha no están en la base, solo en GA4, y esta sesión no tiene acceso a GA4: no medido."
+        "2026-12-15 2026-12-15 base, últimos 30 días: 65 búsquedas web (5 sin resultado), 2 pedidos que llegaron a pagar (1 Webpay completado, 1 Mercado Pago pendiente). Las visitas y las vistas de ficha no están en la base, solo en GA4, y esta sesión no tiene acceso a GA4: no medido.",
+        "2026-12-18 2026-12-18: el embudo debe contar contactos por WhatsApp desde la web, no solo pagos Webpay (ver SV-0339)"
       ],
       "criterio_aceptacion": "Tarea #79 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-15T01:20:48.728Z",
+      "actualizado": "2026-12-18T21:49:00.621Z",
       "siguiente_accion": "Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo",
       "bloqueos": "",
       "resultado": "",
@@ -6418,7 +6420,65 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "ventas",
+      "departamento": "tecnologia",
+      "titulo": "Medir cuántas conversaciones de WhatsApp nacen de la web",
+      "descripcion": "La web funciona como vitrina: el cliente llega, ve la pieza y pregunta por WhatsApp (compatibilidad, disponibilidad, confianza) en vez de pagar en línea. Hoy no se mide cuántos chats salen de la web, así que 0 pagos Webpay no dice si la web vende o no. Cada botón de WhatsApp de la web debe llevar un mensaje prellenado con referencia de la pieza o página (ej. Ref W-<id>) y registrar un evento de analítica; el Dashboard muestra los contactos por semana y por pieza.",
+      "origen": "conversación con Emir 2026-12-18 (la web vende vía WhatsApp)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Todos los botones de WhatsApp del sitio llevan referencia y evento; el Dashboard muestra contactos desde la web de los últimos 7 y 30 días; prueba automática que lo verifica",
+      "siguiente_accion": "Inventariar los botones/links de WhatsApp del sitio y armar el mensaje con referencia + evento en la rama",
+      "bloqueos": "",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0102",
+        "SV-0121",
+        "SV-0036"
+      ],
+      "verificado": true,
+      "id": "SV-0339",
+      "estado": "pendiente",
+      "actualizado": "2026-12-18T21:48:18.663Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "ventas",
+      "departamento": "tecnologia",
+      "titulo": "Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza)",
+      "descripcion": "Comprar en una desarmaduría no es directo: el cliente necesita confirmar compatibilidad y disponibilidad, y muchos desconfían de las desarmaderías. La ficha debe resolverlo sin chat: (1) fotos reales de esa pieza; (2) disponibilidad visible y verdadera; (3) confirmar compatibilidad por patente o VIN (botón que manda la patente por WhatsApp con la referencia de la pieza); (4) condiciones de cambio y devolución ya aprobadas, visibles (nunca la palabra garantía en piezas eléctricas); (5) reseñas reales de Google cuando existan. Textos nuevos de garantía o condiciones requieren aprobación de Emir.",
+      "origen": "conversación con Emir 2026-12-18 (confianza y compatibilidad)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Ficha muestra los 5 elementos con datos reales (sin inventar compatibilidad ni reseñas); prueba en celular sin scroll horizontal; textos legales nuevos aprobados por Emir antes de publicar",
+      "siguiente_accion": "Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta",
+      "bloqueos": "Textos de garantía/condiciones nuevos: decisión de Emir",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0125",
+        "SV-0327",
+        "SV-0267",
+        "SV-0012",
+        "SV-0142"
+      ],
+      "verificado": true,
+      "id": "SV-0340",
+      "estado": "pendiente",
+      "actualizado": "2026-12-18T21:48:18.711Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T21:43:15.137Z"
+  "actualizado": "2026-12-18T21:49:00.621Z"
 }
