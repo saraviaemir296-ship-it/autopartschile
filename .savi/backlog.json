@@ -6538,16 +6538,18 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
-      "siguiente_accion": "Leer la foto del VIN que manda Emir y confirmar motor, año y versión",
+      "siguiente_accion": "Confirmar motor/año/versión con la foto del VIN; falta dirección (eléctrica/hidráulica) y frenos traseros (disco/tambor)",
       "id": "SV-0343",
-      "estado": "pendiente",
-      "actualizado": "2026-12-18T22:25:33.315Z",
-      "evidencia": [],
+      "estado": "parcial",
+      "actualizado": "2026-12-18T22:26:59.031Z",
+      "evidencia": [
+        "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T22:25:33.315Z"
+  "actualizado": "2026-12-18T22:26:59.031Z"
 }

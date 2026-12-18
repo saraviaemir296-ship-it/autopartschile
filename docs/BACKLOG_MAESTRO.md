@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 22:25 UTC · activas 247 · archivadas 95
+> Actualizado: 2026-12-18 22:26 UTC · activas 247 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -121,7 +121,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | requiere_seguimiento | A | Emir abre el panel con su sesión y confirma cifras |  |
 | SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | parcial | A | Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B) |  |
 | SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | pendiente | A | Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta | Textos de garantía/condiciones nuevos: decisión de Emir |
-| SV-0343 | desarmaduria | Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13) | pendiente | A | Leer la foto del VIN que manda Emir y confirmar motor, año y versión |  |
+| SV-0343 | desarmaduria | Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13) | parcial | A | Confirmar motor/año/versión con la foto del VIN; falta dirección (eléctrica/hidráulica) y frenos traseros (disco/tambor) |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
