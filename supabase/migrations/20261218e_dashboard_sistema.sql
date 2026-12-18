@@ -2,6 +2,7 @@
 -- Solo lectura y solo para administradores. Devuelve conteos, sumas y estados; ningún dato de clientes
 -- (nombres, teléfonos, RUT) ni credenciales. Los chats se cuentan, no se listan.
 -- El Dashboard funciona sin esta función (muestra "falta aplicar 20261218e"); con ella agrega el semáforo.
+-- Plata: SOLO la desarmaduría (cuentas con entity = 'DES'). Grúas (GRU), gastos personales (PER) y SCD no entran.
 -- Reversión: drop function public.dashboard_sistema();
 
 create or replace function public.dashboard_sistema()
@@ -41,8 +42,28 @@ begin
         from (select agente, accion, count(*) n from agente_tareas
                where requiere_aprobacion and estado_aprobacion = 'pendiente' group by 1, 2) x), '[]'::jsonb)
     ,
-    -- Caja del mes (misma función que usa /admin/finanzas.html).
-    'finanzas', public.finanzas_resumen(null),
+    -- Caja del mes.
+    -- finanzas_resumen suma todas las entidades (Grúas y personal incluidos): aquí se reemplazan las cifras por las de DES.
+    'finanzas', public.finanzas_resumen(null) || (
+      with m0 as (select date_trunc('month', (now() at time zone 'America/Santiago'))::date d),
+      mp as (select p.amount, a.type, a.role, a.is_money, t.op_type, t.occurred_on, t.id tx, t.reverses_id
+               from finance.postings p join finance.accounts a on a.id = p.account_id
+               join finance.transactions t on t.id = p.transaction_id where a.entity = 'DES')
+      select jsonb_build_object(
+        'entidad', 'DES',
+        'ventas_mes', coalesce((select -sum(amount) from mp, m0 where type = 'income' and op_type in ('venta', 'venta_credito') and occurred_on >= m0.d), 0),
+        'ventas_n', (select count(distinct tx) from mp, m0 where type = 'income' and op_type in ('venta', 'venta_credito') and occurred_on >= m0.d and reverses_id is null),
+        'gastos_mes', coalesce((select sum(amount) from mp, m0 where type = 'expense' and role <> 'cogs' and occurred_on >= m0.d), 0),
+        'gastos_n', (select count(distinct tx) from mp, m0 where type = 'expense' and occurred_on >= m0.d and reverses_id is null),
+        'compras_autos_mes', coalesce((select sum(abs(amount)) from mp, m0 where op_type = 'compra_vehiculo' and is_money and occurred_on >= m0.d), 0),
+        'compras_autos_n', (select count(distinct tx) from mp, m0 where op_type = 'compra_vehiculo' and occurred_on >= m0.d and reverses_id is null),
+        'disponible', coalesce((select sum(amount) from mp where is_money), 0),
+        'disponible_detalle', coalesce((select jsonb_object_agg(role, s) from (select role, sum(amount) s from mp where is_money group by 1) x), '{}'::jsonb),
+        'por_cobrar', coalesce((select sum(amount) from mp where role = 'receivable'), 0),
+        'otras_gastos_mes', coalesce((select sum(p.amount) from finance.postings p join finance.accounts a on a.id = p.account_id
+                                        join finance.transactions t on t.id = p.transaction_id, m0
+                                       where a.entity <> 'DES' and a.type = 'expense' and t.occurred_on >= m0.d), 0),
+        'disponible_todas', coalesce((select sum(p.amount) from finance.postings p join finance.accounts a on a.id = p.account_id where a.is_money), 0))),
     -- Ventas de caja por día, últimos 14 días (incluye reversas, por eso puede haber días negativos).
     'ventas_14d', (
       with hoy as (select (now() at time zone 'America/Santiago')::date d),
@@ -50,7 +71,7 @@ begin
       v as (select t.occurred_on dia, -sum(p.amount) monto, count(distinct t.id) n
               from finance.postings p join finance.accounts a on a.id = p.account_id
               join finance.transactions t on t.id = p.transaction_id, hoy
-             where a.type = 'income' and t.op_type in ('venta', 'venta_credito') and t.occurred_on >= hoy.d - 13
+             where a.entity = 'DES' and a.type = 'income' and t.op_type in ('venta', 'venta_credito') and t.occurred_on >= hoy.d - 13
              group by 1)
       select jsonb_agg(jsonb_build_object('dia', dias.dia, 'monto', coalesce(v.monto, 0), 'n', coalesce(v.n, 0)) order by dias.dia)
         from dias left join v using (dia)),
@@ -60,7 +81,7 @@ begin
         from (select coalesce(t.payment_method, 'sin dato') medio, -sum(p.amount) monto, count(distinct t.id) n
                 from finance.postings p join finance.accounts a on a.id = p.account_id
                 join finance.transactions t on t.id = p.transaction_id
-               where a.type = 'income' and t.op_type in ('venta', 'venta_credito')
+               where a.entity = 'DES' and a.type = 'income' and t.op_type in ('venta', 'venta_credito')
                  and t.occurred_on >= date_trunc('month', (now() at time zone 'America/Santiago'))::date
                group by 1) x), '[]'::jsonb),
     -- Cuántas ventas del mes no tienen auto asignado: mide qué tan parcial es el recupero por auto.
@@ -70,6 +91,8 @@ begin
                                 'total', count(*))
         from finance.transactions t
        where t.op_type in ('venta', 'venta_credito') and t.reverses_id is null
+         and exists (select 1 from finance.postings p join finance.accounts a on a.id = p.account_id
+                      where p.transaction_id = t.id and a.entity = 'DES')
          and t.occurred_on >= date_trunc('month', (now() at time zone 'America/Santiago'))::date),
     -- Recupero por auto en desarme: costo de compra vs ventas atribuidas (por lote o atribución manual).
     -- Parcial: solo cuenta ventas con auto asignado. Sin patente ni código interno.
@@ -78,7 +101,7 @@ begin
         select t.id tx, -sum(p.amount) monto
           from finance.transactions t join finance.postings p on p.transaction_id = t.id
           join finance.accounts a on a.id = p.account_id
-         where a.type = 'income' and t.op_type in ('venta', 'venta_credito') group by t.id),
+         where a.entity = 'DES' and a.type = 'income' and t.op_type in ('venta', 'venta_credito') group by t.id),
       tv as (
         select t.id tx, l.vehiculo_id from finance.transactions t join finance.lots l on l.id = t.lot_id
          where l.vehiculo_id is not null
@@ -110,7 +133,22 @@ begin
                      count(distinct t.id) filter (where t.op_type = 'compra_vehiculo' and t.reverses_id is null) autos_n
                 from finance.transactions t join finance.postings p on p.transaction_id = t.id
                 join finance.accounts a on a.id = p.account_id
+               where a.entity = 'DES'
                group by 1) h), '[]'::jsonb)),
+    -- Herramientas que usamos: última actividad medible de cada una. Solo fechas y conteos.
+    'herramientas', jsonb_build_object(
+      'webpay_ultimo_pago', (select max(created_at) from orders where payment_method = 'webpay' and status = 'completed'),
+      'webpay_pagos_30d', (select count(*) from orders where payment_method = 'webpay' and status = 'completed' and created_at > now() - interval '30 days'),
+      'mp_ultimo_pago', (select max(created_at) from orders where payment_method = 'mercadopago' and status = 'completed'),
+      'mp_pendientes', (select count(*) from orders where payment_method = 'mercadopago' and status = 'pending'),
+      'meli_ultima_publicacion', (select max(publicada_at) from publicaciones where canal = 'mercadolibre' and estado = 'publicada'),
+      'meli_publicadas', (select count(*) from publicaciones where canal = 'mercadolibre' and estado = 'publicada'),
+      'marketplace_ultima', (select max(publicada_at) from publicaciones where canal = 'marketplace' and estado = 'publicada'),
+      'grupos_fb_ultima', (select max(coalesce(publicada_at, aprobada_at)) from publicaciones where canal = 'grupo_facebook' and estado in ('publicada', 'aprobada')),
+      'google_perfil_ultima', (select max(coalesce(publicada_at, aprobada_at)) from publicaciones where canal = 'google_perfil' and estado in ('publicada', 'aprobada')),
+      'avisos_7d', (select count(*) from avisos where created_at > now() - interval '7 days'),
+      'avisos_7d_sin_destinatario', (select count(*) from avisos where created_at > now() - interval '7 days' and status = 'sin_destinatarios'),
+      'ads_ultima_lectura', (select max(capturado_at) from ads_metricas)),
     -- Antigüedad del stock publicado (desde que se creó la ficha).
     'antiguedad', coalesce((
       select jsonb_object_agg(b, jsonb_build_object('n', n, 'valor', valor))

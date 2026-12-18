@@ -281,9 +281,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0336",
-    "texto": "Emir aprueba aplicar 20261218e y merge a main",
-    "cuando": "2026-12-18T14:47:22.697Z",
+    "texto": "Emir aprueba aplicar 20261218e/f y merge",
+    "cuando": "2026-12-18T14:57:07.543Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T14:47:22.697Z"
+  "actualizado": "2026-12-18T14:57:07.543Z"
 }

@@ -27,6 +27,15 @@ for (const f of files) {
   //    search_path. Lo que se otorgue a authenticated debe validar el rol dentro de la función.
   const mig = /^supabase\/migrations\/(\d{8})/.exec(f);
   if (mig && mig[1] >= '20261210') for (const msg of revisarDefiner(t)) add(f, msg);
+  // 4b) Ventas y caja (18-12): la caja tiene cuentas de la desarmaduría (DES), Grúas (GRU), personales (PER) y SCD.
+  //     Toda migración nueva que sume ingresos, gastos o plata debe filtrar por entidad, o mezcla los negocios
+  //     (pasó: el historial mostró $3,4M de gastos cuando la desarmaduría tenía $1,4M). Y las ventas no se leen de
+  //     v_ventas (solo pedidos web + registro antiguo: daba $0 este mes). Excepción por línea: "guardian: caja-ok".
+  if (mig && f >= 'supabase/migrations/20261218e') {
+    const sinOk = t.split('\n').filter((l) => !/guardian:\s*caja-ok/.test(l)).join('\n');
+    if (/finance\.accounts/.test(sinOk) && /('income'|'expense'|is_money)/.test(sinOk) && !/entity/.test(sinOk)) add(f, 'suma la caja sin filtrar entity (mezcla desarmaduría, Grúas y personal)');
+    if (/from\s+v_ventas\b/i.test(sinOk)) add(f, 'lee ventas de v_ventas: use la caja (public.ventas_des o finance con entity = \'DES\')');
+  }
 }
 
 // 5) URLs limpias (SV-0186): toda página indexable de la raíz necesita su 301 /pagina.html -> /pagina en netlify.toml,
