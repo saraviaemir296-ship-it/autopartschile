@@ -2,72 +2,244 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dashboard | Admin Desarmaduría Saravia</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/styles.css?v=20261215c">
 <style>
-body{background:#f4f6f8;}
-.admin-topbar{background:#111;color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;}
-.admin-topbar a{color:#fff;text-decoration:none;font-weight:700;}
-.admin-topbar button{background:transparent;border:1px solid #555;color:#ccc;padding:.4rem .9rem;border-radius:8px;cursor:pointer;}
-.admin-wrap{max-width:960px;margin:2rem auto;padding:0 1rem;}
-.admin-nav{display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-.admin-nav a{background:#fff;border:1.5px solid #ddd;border-radius:9px;padding:.6rem 1.1rem;text-decoration:none;color:#111;font-weight:700;font-size:.9rem;}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
-.stat-card{background:#fff;border-radius:12px;padding:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.06);}
-.stat-card .num{font-size:1.8rem;font-weight:800;color:var(--red);}
-.stat-card .label{font-size:.85rem;color:#666;margin-top:.2rem;}
+body{background:#f4f6f8;color:#111}
+.admin-topbar{background:#111;color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.admin-topbar a{color:#fff;text-decoration:none;font-weight:700}
+.admin-topbar button{background:transparent;border:1px solid #555;color:#ccc;padding:.4rem .9rem;border-radius:8px;cursor:pointer}
+.wrap{max-width:1040px;margin:1.2rem auto 3rem;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+h2{font-size:1.05rem;margin:1.6rem 0 .6rem;display:flex;align-items:center;gap:.5rem}
+h2 small{font-weight:500;color:#666;font-size:.82rem}
+.sub{color:#666;font-size:.85rem;margin:-.3rem 0 .6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.card{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:1rem 1.1rem;min-width:0}
+.card .num{font-size:1.7rem;font-weight:900;line-height:1.1}
+.card .lbl{font-size:.86rem;color:#555;margin-top:.25rem}
+.card .det{font-size:.8rem;color:#777;margin-top:.35rem}
+.card.rojo{border-color:#f3a3a3;background:#fff6f6}.card.rojo .num{color:#a40000}
+.card.ambar{border-color:#ffd28a;background:#fffaf0}.card.ambar .num{color:#8a5a00}
+.card.verde .num{color:#0a7a2f}
+.trab{background:#fff;border:1px solid #e3e3e6;border-radius:14px;overflow:hidden}
+.trab a.fila{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;padding:.8rem 1rem;border-top:1px solid #eee;text-decoration:none;color:#111}
+.trab a.fila:first-child{border-top:none}
+.trab a.fila:hover{background:#fafafa}
+.trab .t{font-weight:800}
+.trab .m{color:#666;font-size:.84rem;grid-column:1}
+.trab .n{font-size:1.35rem;font-weight:900;text-align:right;grid-row:1/span 2;grid-column:2}
+.trab .n small{display:block;font-size:.74rem;font-weight:600;color:#888}
+.trab .cero{opacity:.55}
+@media (max-width:560px){.trab a.fila{grid-template-columns:1fr}.trab .n{grid-row:auto;grid-column:1;text-align:left;font-size:1.2rem}.trab .n small{display:inline;margin-left:.4rem}}
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
+.sem .it{background:#fff;border:1px solid #e3e3e6;border-radius:12px;padding:.7rem .9rem;font-size:.88rem;min-width:0}
+.sem .it b{display:block;margin-bottom:.15rem}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem}
+.dot.v{background:#1f8f45}.dot.a{background:#e0a100}.dot.r{background:#d80002}.dot.g{background:#aaa}
+details.auto{background:#fff;border:1px solid #e3e3e6;border-radius:12px;padding:.6rem .9rem;margin-top:.6rem;font-size:.86rem}
+details.auto summary{cursor:pointer;font-weight:700}
+details.auto table{width:100%;border-collapse:collapse;margin-top:.5rem}
+details.auto td{padding:.3rem .4rem;border-top:1px solid #eee;vertical-align:top}
+.tblw{overflow-x:auto}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.menu .grp{background:#fff;border:1px solid #e3e3e6;border-radius:14px;padding:.8rem 1rem}
+.menu .grp h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#888;margin:0 0 .4rem}
+.menu .grp a{display:block;padding:.38rem 0;color:#111;text-decoration:none;font-weight:600;font-size:.93rem;border-top:1px solid #f0f0f0}
+.menu .grp a:first-of-type{border-top:none}
+.menu .grp a:hover{color:#d80002}
+.aviso{background:#fff6e5;border:1px solid #ffd28a;border-radius:10px;padding:.6rem .8rem;font-size:.86rem}
+.cargando{color:#888;font-size:.9rem}
+.acc{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.acc a{background:#111;color:#fff;border-radius:10px;padding:.6rem 1rem;text-decoration:none;font-weight:800;font-size:.92rem}
+.acc a.rojo{background:#d80002}
 </style>
 </head>
 <body>
 <div class="admin-topbar">
-<a href="/admin/index.html">Panel Desarmaduría Saravia</a>
-<button id="logoutBtn">Cerrar sesión</button>
+  <a href="/admin/index.html">Panel Desarmaduría Saravia</a>
+  <button id="logoutBtn">Cerrar sesión</button>
 </div>
-<div class="admin-wrap">
-<div class="admin-nav">
-<a href="/admin/index.html">Dashboard</a>
-<a href="/admin/hoy.html" style="background:#111;color:#fff;border-color:#111">☀️ Hoy (empleados)</a>
-<a href="/admin/equipo-ia.html" style="background:#d80002;color:#fff;border-color:#d80002">Centro de Mando IA</a>
-<a href="/admin/disenador.html">🎨 Diseñador</a>
-<a href="/admin/recortador.html">✂️ Recortador PNG</a>
-<a href="/admin/whatsapp.html">📱 Conectar WhatsApp</a>
-<a href="/admin/wa-auditoria.html">💬 Clasificar chats de WhatsApp (agente)</a>
-<a href="/admin/grupos-clientes.html">🎯 Clientes en grupos de Facebook (agente)</a>
-<a href="/admin/productos.html">Productos</a>
-<a href="/admin/producto.html">+ Nuevo producto</a> <a href="/admin/vehiculos.html">Vehículos</a> <a href="/admin/vehiculo.html">+ Nuevo vehículo</a> <a href="/admin/ingreso.html">🚗 Ingreso de autos</a> <a href="/admin/mercadolibre.html">🟡 Mercado Libre</a> <a href="/admin/tarjetas.html">💳 Tarjetas</a> <a href="/admin/ofertas.html">💸 Ofertas</a> <a href="/admin/etiquetas.html">🏷️ Etiquetas</a> <a href="/admin/precio-nuevo.html">💲 Precio por original nuevo</a> <a href="/admin/carpeta.html">📁 Carpetas de vehículos</a>
-<a href="/catalogo.html" target="_blank">Ver catálogo público ↗</a>
+<div class="wrap">
+  <div class="acc">
+    <a href="/admin/hoy.html">☀️ Hoy (equipo)</a>
+    <a href="/admin/equipo-ia.html" class="rojo">Centro de mando · aprobaciones</a>
+  </div>
+
+  <h2>💰 Plata <small id="actualizado"></small></h2>
+  <section><div id="meta"><div class="cargando">Cargando venta del mes…</div></div></section>
+  <div class="grid" id="plata"><div class="cargando">Cargando…</div></div>
+
+  <h2>🚧 Lo trabado <small>ordenado por plata en juego</small></h2>
+  <div class="sub">Cada fila lleva a la pantalla donde se resuelve. "Valor publicado" es la suma de los precios en la web, no una venta segura.</div>
+  <div class="trab" id="trabado"><div class="cargando" style="padding:1rem">Cargando…</div></div>
+
+  <h2>🚦 Sistema</h2>
+  <div id="sistema"><div class="cargando">Cargando…</div></div>
+
+  <h2>🛒 Web <small>últimos 30 días</small></h2>
+  <div class="grid" id="web"><div class="cargando">Cargando…</div></div>
+
+  <h2>📦 Inventario</h2>
+  <div class="grid" id="inv"><div class="cargando">Cargando…</div></div>
+
+  <h2>🧭 Todo el panel</h2>
+  <div class="menu">
+    <div class="grp"><h3>Vender</h3>
+      <a href="/admin/hoy.html">☀️ Hoy (equipo)</a>
+      <a href="/admin/equipo-ia.html">Centro de mando IA</a>
+      <a href="/admin/ofertas.html">💸 Ofertas</a>
+      <a href="/admin/whatsapp.html">📱 Conectar WhatsApp</a>
+      <a href="/admin/wa-auditoria.html">💬 Clasificar chats de WhatsApp</a>
+      <a href="/admin/grupos-clientes.html">🎯 Clientes en grupos de Facebook</a>
+    </div>
+    <div class="grp"><h3>Inventario</h3>
+      <a href="/admin/productos.html">Productos</a>
+      <a href="/admin/producto.html">+ Nuevo producto</a>
+      <a href="/admin/vehiculos.html">Vehículos</a>
+      <a href="/admin/vehiculo.html">+ Nuevo vehículo</a>
+      <a href="/admin/ingreso.html">🚗 Ingreso de autos</a>
+      <a href="/admin/carpeta.html">📁 Carpetas de vehículos</a>
+      <a href="/admin/etiquetas.html">🏷️ Etiquetas</a>
+      <a href="/admin/papelera.html">🗑️ Papelera</a>
+    </div>
+    <div class="grp"><h3>Publicar</h3>
+      <a href="/admin/mercadolibre.html">🟡 Mercado Libre</a>
+      <a href="/admin/grupos-cola.html">📣 Cola de grupos de Facebook</a>
+      <a href="/admin/disenador.html">🎨 Diseñador</a>
+      <a href="/admin/recortador.html">✂️ Recortador PNG</a>
+      <a href="/catalogo.html" target="_blank" rel="noopener">Ver catálogo público ↗</a>
+    </div>
+    <div class="grp"><h3>Precios y pagos</h3>
+      <a href="/admin/precio-nuevo.html">💲 Precio por original nuevo</a>
+      <a href="/admin/tarjetas.html">💳 Tarjetas</a>
+    </div>
+  </div>
 </div>
-<div class="stats-grid" id="stats">
-<div class="stat-card"><div class="num">…</div><div class="label">Cargando</div></div>
-</div>
-</div>
+
 <script type="module">
 import { supabase, requireAdmin } from '/admin/admin-common.js';
+import { montarMeta } from '/admin/ventas-equipo.js';
 
-document.getElementById('logoutBtn').addEventListener('click', async function(){
-  await supabase.auth.signOut();
-  location.href = '/admin/login.html';
-});
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
+const num = (n) => Number(n || 0).toLocaleString('es-CL');
+const fecha = (t) => t ? new Date(t).toLocaleString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+const diasDesde = (t) => t ? Math.floor((Date.now() - new Date(t).getTime()) / 864e5) : null;
+const card = (n, lbl, det = '', cls = '') => `<div class="card ${cls}"><div class="num">${n}</div><div class="lbl">${lbl}</div>${det ? `<div class="det">${det}</div>` : ''}</div>`;
+const noMedido = (lbl, motivo) => card('—', lbl, 'No medido: ' + esc(motivo));
 
-(async function(){
-  var session = await requireAdmin();
+$('#logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); location.href = '/admin/login.html'; });
+
+// Conteo y suma de precios de piezas publicadas con un filtro extra.
+async function piezas(filtro) {
+  let q = supabase.from('products').select('price_sale', { count: 'exact' })
+    .eq('is_active', true).is('deleted_at', null).gt('stock', 0).range(0, 4999);
+  q = filtro(q);
+  const { data, count, error } = await q;
+  if (error) return { error: error.message };
+  return { n: count ?? (data || []).length, valor: (data || []).reduce((a, x) => a + Number(x.price_sale || 0), 0) };
+}
+async function contar(filtro) {
+  const { count, error } = await filtro(supabase.from('products').select('id', { count: 'exact', head: true }));
+  return error ? null : count;
+}
+
+(async function () {
+  const session = await requireAdmin();
   if (!session) return;
+  $('#actualizado').textContent = 'al ' + fecha(new Date());
 
-  var [{ count: total }, { count: published }, { count: draft }, { count: noStock }] = await Promise.all([
-    supabase.from('products').select('*', { count: 'exact', head: true }),
-    supabase.from('products').select('*', { count: 'exact', head: true }).eq('is_active', true),
-    supabase.from('products').select('*', { count: 'exact', head: true }).eq('is_active', false),
-    supabase.from('products').select('*', { count: 'exact', head: true }).eq('is_active', true).lte('stock', 0),
+  montarMeta($('#meta'), supabase);
+
+  const [ventas, sinFoto, enAuto, tareas, preguntas, sis, publicados, inactivos, papelera] = await Promise.all([
+    supabase.rpc('ventas_equipo_lista', { p_dias: 30 }),
+    piezas((q) => q.or('images.is.null,images.eq.[]')),
+    piezas((q) => q.eq('part_status', 'en_vehiculo')),
+    supabase.from('agente_tareas').select('agente,accion').eq('requiere_aprobacion', true).eq('estado_aprobacion', 'pendiente').limit(2000),
+    supabase.from('meli_questions').select('id', { count: 'exact', head: true }).eq('status', 'UNANSWERED'),
+    supabase.rpc('dashboard_sistema'),
+    contar((q) => q.eq('is_active', true).is('deleted_at', null)),
+    contar((q) => q.eq('is_active', false).is('deleted_at', null)),
+    contar((q) => q.not('deleted_at', 'is', null)),
   ]);
+  const S = sis.error ? null : sis.data;
 
-  document.getElementById('stats').innerHTML =
-    '<div class="stat-card"><div class="num">' + (total||0) + '</div><div class="label">Productos totales</div></div>' +
-    '<div class="stat-card"><div class="num">' + (published||0) + '</div><div class="label">Publicados</div></div>' +
-    '<div class="stat-card"><div class="num">' + (draft||0) + '</div><div class="label">Borradores</div></div>' +
-    '<div class="stat-card"><div class="num">' + (noStock||0) + '</div><div class="label">Publicados sin stock</div></div>';
+  // ---- Plata
+  const V = ventas.error ? null : (ventas.data || []);
+  const porConfirmar = V ? V.filter((v) => v.estado === 'pago por confirmar: NO ENTREGAR') : [];
+  const esperando = V ? V.filter((v) => v.estado === 'esperando a Emir') : [];
+  const sumar = (L) => L.reduce((a, v) => a + Number(v.monto || 0), 0);
+  const P = S && S.pedidos;
+  $('#plata').innerHTML = [
+    V ? card(porConfirmar.length, 'Ventas por transferencia sin confirmar', porConfirmar.length ? `${clp(sumar(porConfirmar))} · <b>no entregar</b> hasta ver la plata en el banco` : 'Ninguna esperando abono', porConfirmar.length ? 'rojo' : 'verde')
+      : noMedido('Ventas por confirmar', ventas.error.message),
+    V ? card(esperando.length, 'Ventas del equipo esperando tu visto bueno', esperando.length ? `${clp(sumar(esperando))} · todavía no suman en la caja` : 'Al día', esperando.length ? 'ambar' : 'verde')
+      : noMedido('Ventas del equipo', ventas.error.message),
+    P ? card(num(P.pendientes), 'Pedidos web pendientes', 'Pedidos creados en la web que no se completaron', P.pendientes ? 'ambar' : '')
+      : noMedido('Pedidos web pendientes', 'falta aplicar la migración 20261218e'),
+  ].join('');
+
+  // ---- Lo trabado (ordenado por plata en juego)
+  const cuenta = {};
+  for (const t of (tareas.data || [])) { const k = t.agente + '/' + t.accion; cuenta[k] = (cuenta[k] || 0) + 1; }
+  const totalAprob = (tareas.data || []).length;
+  const filas = [
+    { t: 'Piezas publicadas sin foto', m: 'Casi nadie compra una pieza usada sin verla. Primero las ya desmontadas.', href: '/admin/hoy.html#foto', r: sinFoto },
+    { t: 'Piezas publicadas que siguen en el auto', m: 'Si alguien la compra, hay que desmontarla antes de entregar. Empezar por las más caras.', href: '/admin/hoy.html#desm', r: enAuto },
+    { t: 'Números de parte por leer en la pieza', m: 'Con el número la ficha aparece en Google y en Mercado Libre por número de parte.', href: '/admin/hoy.html#oem', n: cuenta['catalogador/revisar_numero_parte'] || 0 },
+    { t: 'Preguntas de Mercado Libre sin responder', m: 'Una pregunta sin respuesta es una venta que se va a otro vendedor.', href: '/admin/mercadolibre.html', n: preguntas.error ? null : preguntas.count },
+    { t: 'Aprobaciones pendientes (todas)', m: 'Propuestas de los agentes que esperan tu decisión: precios, posts, ventas, datos.', href: '/admin/equipo-ia.html', n: tareas.error ? null : totalAprob },
+  ];
+  filas.sort((a, b) => ((b.r && b.r.valor) || 0) - ((a.r && a.r.valor) || 0));
+  $('#trabado').innerHTML = filas.map((f) => {
+    const n = f.r ? (f.r.error ? null : f.r.n) : f.n;
+    const val = f.r && !f.r.error ? `<small>${clp(f.r.valor)} valor publicado</small>` : '';
+    const nTxt = n == null ? '—<small>no medido</small>' : num(n) + val;
+    return `<a class="fila ${n === 0 ? 'cero' : ''}" href="${f.href}"><div class="t">${esc(f.t)} →</div><div class="n">${nTxt}</div><div class="m">${esc(f.m)}</div></a>`;
+  }).join('');
+
+  // ---- Sistema
+  if (!S) {
+    $('#sistema').innerHTML = `<div class="aviso">El semáforo del sistema necesita la función <b>dashboard_sistema</b> (migración 20261218e), que todavía no está aplicada en la base. El resto del Dashboard funciona igual.</div>`;
+  } else {
+    const A = S.automaticas || [];
+    const activas = A.filter((a) => a.activa), apagadas = A.filter((a) => !a.activa);
+    const fallidas = activas.filter((a) => a.estado && a.estado !== 'succeeded');
+    const ML = S.mercadolibre || {};
+    const err = ML.ultimo_error_precios;
+    const dUlt = diasDesde(P && P.ultimo);
+    const items = [
+      { c: fallidas.length ? 'r' : 'v', t: `Tareas automáticas: ${activas.length} prendidas`, d: fallidas.length ? `${fallidas.length} fallaron en su última vuelta: ${fallidas.map((a) => esc(a.nombre)).join(', ')}` : 'Todas las prendidas terminaron bien su última vuelta.' },
+      { c: apagadas.length ? 'a' : 'v', t: apagadas.length === 1 ? '1 tarea automática apagada' : `${apagadas.length} tareas automáticas apagadas`, d: apagadas.length ? 'Incluye las de precios. Ver la lista abajo.' : 'Ninguna apagada.' },
+      { c: dUlt == null ? 'g' : dUlt > 7 ? 'r' : dUlt > 2 ? 'a' : 'v', t: 'Último pedido web', d: P && P.ultimo ? `${fecha(P.ultimo)} (hace ${dUlt} días)` : 'Sin pedidos registrados.' },
+      { c: ML.conectada ? (err && diasDesde(err.cuando) < 14 ? 'a' : 'v') : 'r', t: 'Mercado Libre', d: (ML.conectada ? 'Cuenta conectada.' : 'Cuenta NO conectada.') + (err ? ` Búsqueda de precios falla desde ${fecha(err.cuando)}: ${esc(err.error)}` : '') },
+    ];
+    const filasAuto = (L) => L.map((a) => `<tr><td><span class="dot ${!a.activa ? 'g' : a.estado === 'succeeded' ? 'v' : a.estado ? 'r' : 'g'}"></span>${esc(a.nombre)}</td><td>${esc(a.horario)}</td><td>${fecha(a.ultima)}</td></tr>`).join('');
+    $('#sistema').innerHTML = `<div class="sem">${items.map((i) => `<div class="it"><b><span class="dot ${i.c}"></span>${esc(i.t)}</b>${i.d}</div>`).join('')}</div>
+      <details class="auto"><summary>Ver las ${A.length} tareas automáticas</summary><div class="tblw"><table>
+        <tr><td colspan="3"><b>Prendidas (${activas.length})</b></td></tr>${filasAuto(activas)}
+        <tr><td colspan="3"><b>Apagadas (${apagadas.length})</b>: se prenden solo con tu aprobación.</td></tr>${filasAuto(apagadas)}
+      </table></div></details>`;
+  }
+
+  // ---- Web (30 días)
+  $('#web').innerHTML = P ? [
+    card(num(P.d30_creados), 'Pedidos creados', 'En la web, últimos 30 días'),
+    card(num(P.d30_completados), 'Pedidos completados', 'Pagados y cerrados', P.d30_completados ? 'verde' : 'rojo'),
+    card(num(P.d30_cancelados), 'Pedidos cancelados', 'O con pago rechazado'),
+    noMedido('Visitas y fichas vistas', 'se ven en Google Analytics, todavía no llegan a este panel'),
+  ].join('') : [noMedido('Pedidos web', 'falta aplicar la migración 20261218e'), noMedido('Visitas y fichas vistas', 'se ven en Google Analytics, todavía no llegan a este panel')].join('');
+
+  // ---- Inventario
+  $('#inv').innerHTML = [
+    card(publicados == null ? '—' : num(publicados), 'Publicadas en la web'),
+    card(inactivos == null ? '—' : num(inactivos), 'Ocultas (no publicadas)', 'Sin foto lista, sin precio, por confirmar o vendidas'),
+    card(papelera == null ? '—' : num(papelera), 'En la papelera', 'No cuentan para nada'),
+  ].join('');
 })();
 </script>
 </body>

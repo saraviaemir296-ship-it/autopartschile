@@ -1,0 +1,101 @@
+// Prueba SV-0336: Dashboard del panel (/admin/index.html) con Supabase simulado.
+// Uso: node scripts/build-public.js && (servidor de dist/ en el puerto 8765, resuelve URLs sin .html) && node scripts/pruebas/dashboard-admin.js
+// Escenario A: con la función dashboard_sistema (migración 20261218e). Escenario B: sin ella (debe avisar y no romper).
+// Verifica: secciones con datos, orden de "Lo trabado" por plata, aviso sin migración, sin errores JS, sin scroll horizontal en celular.
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765';
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://zlyforhywunqhitrdreo.supabase.co; img-src 'self' data: https://zlyforhywunqhitrdreo.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const JWT = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: 'u-prueba', role: 'authenticated', exp: 4102444800 })}.firma`;
+const SESION = { access_token: JWT, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: 4102444800, user: { id: 'u-prueba', aud: 'authenticated', role: 'authenticated' } };
+const SISTEMA = {
+  automaticas: [
+    { nombre: 'webpay-reconcile-5min', activa: true, horario: '*/5 * * * *', ultima: '2026-12-18T13:50:00Z', estado: 'succeeded' },
+    { nombre: 'meli-questions-5min', activa: true, horario: '*/5 * * * *', ultima: '2026-12-18T13:50:00Z', estado: 'failed' },
+    { nombre: 'precio-mercado-semanal', activa: false, horario: '40 11 * * 1', ultima: '2026-12-07T11:40:00Z', estado: 'succeeded' },
+  ],
+  pedidos: { ultimo: '2026-11-21T16:01:08Z', d30_creados: 1, d30_completados: 0, d30_cancelados: 0, pendientes: 16 },
+  mercadolibre: { conectada: true, preguntas_sin_responder: 2, ultimo_error_precios: { cuando: '2026-12-07T11:40:02Z', error: 'Error: Mercado Libre respondió 403' } },
+  aprobaciones: [],
+};
+
+function json(r, body, extra = {}) { return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...extra }, body: JSON.stringify(body) }); }
+
+async function escenario(b, conFuncion, ancho) {
+  const p = await b.newPage({ viewport: { width: ancho, height: 900 } });
+  const errores = [];
+  p.on('pageerror', (e) => errores.push(e.message));
+  await p.route('**/*', async (r) => {
+    const u = new URL(r.request().url()); const m = r.request().method();
+    if (u.hostname.endsWith('supabase.co')) {
+      if (m === 'OPTIONS') return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+      const ruta = u.pathname; const q = u.search;
+      if (ruta.startsWith('/auth/')) return json(r, SESION.user);
+      if (ruta === '/rest/v1/admins') return json(r, { user_id: 'u-prueba' });
+      if (ruta === '/rest/v1/rpc/ventas_resumen') return json(r, { mes_total: 1200000, meta: 5000000, ayer_total: 60000, ayer_n: 1, hoy_total: 0, hoy_n: 0, falta: 3800000, por_dia: 380000, dias_restantes: 10, pendientes_n: 0 });
+      if (ruta === '/rest/v1/rpc/ventas_equipo_lista') return json(r, [{ estado: 'pago por confirmar: NO ENTREGAR', monto: 60000 }, { estado: 'esperando a Emir', monto: 20000 }, { estado: 'en caja', monto: 90000 }]);
+      if (ruta === '/rest/v1/rpc/dashboard_sistema') return conFuncion ? json(r, SISTEMA) : r.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.dashboard_sistema' }) });
+      if (ruta === '/rest/v1/agente_tareas') return json(r, [...Array(52)].map(() => ({ agente: 'catalogador', accion: 'revisar_numero_parte' })).concat([{ agente: 'redes_sociales', accion: 'proponer_post_desarme' }]));
+      if (ruta === '/rest/v1/meli_questions') return json(r, [], { 'content-range': '*/2' });
+      if (ruta === '/rest/v1/products') {
+        if (q.includes('images')) return json(r, [{ price_sale: 1000000 }, { price_sale: 2000000 }], { 'content-range': '0-1/741' });
+        if (q.includes('en_vehiculo')) return json(r, [{ price_sale: 5000000 }], { 'content-range': '0-0/738' });
+        if (q.includes('is_active=eq.false')) return json(r, [], { 'content-range': '*/2052' });
+        if (q.includes('deleted_at=not.is.null')) return json(r, [], { 'content-range': '*/258' });
+        return json(r, [], { 'content-range': '*/1014' });
+      }
+      return json(r, []);
+    }
+    if (u.href.startsWith(BASE + '/admin/') && u.pathname.endsWith('.html')) { const resp = await r.fetch(); return r.fulfill({ response: resp, headers: { ...resp.headers(), 'content-security-policy': CSP } }); }
+    return r.continue();
+  });
+  await p.addInitScript((s) => localStorage.setItem('sb-zlyforhywunqhitrdreo-auth-token', JSON.stringify(s)), SESION);
+  await p.goto(BASE + '/admin/index.html', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(800);
+  const r = await p.evaluate(() => ({
+    url: location.pathname,
+    plata: document.querySelector('#plata').innerText,
+    meta: document.querySelector('#meta') ? document.querySelector('#meta').innerText : '(sin sección)',
+    trabado: [...document.querySelectorAll('#trabado .fila .t')].map((e) => e.textContent),
+    trabadoN: [...document.querySelectorAll('#trabado .fila .n')].map((e) => e.innerText.replace(/\s+/g, ' ')),
+    sistema: document.querySelector('#sistema').innerText,
+    web: document.querySelector('#web').innerText,
+    inv: document.querySelector('#inv').innerText,
+    scrollX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    tituloAncho: document.querySelector('#trabado .fila .t') ? document.querySelector('#trabado .fila .t').getBoundingClientRect().width : 0,
+  }));
+  if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/dashboard-${conFuncion ? 'A' : 'B'}-${ancho}.png`, fullPage: true });
+  await p.close();
+  return { ...r, errores };
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const A = await escenario(b, true, 1200);
+  const B = await escenario(b, false, 390);
+  await b.close();
+  const chequeos = {
+    A_sin_errores_js: A.errores.length === 0,
+    A_no_redirige: A.url === '/admin/index.html' || A.url === '/admin/index' || A.url === '/admin/',
+    A_meta: A.meta.includes('$1.200.000'),
+    A_por_confirmar: A.plata.includes('$60.000') && /no entregar/i.test(A.plata),
+    A_pedidos_pendientes: A.plata.includes('16'),
+    A_orden_por_plata: A.trabado[0].startsWith('Piezas publicadas que siguen en el auto') && A.trabado[1].startsWith('Piezas publicadas sin foto'),
+    A_valor_publicado: A.trabadoN[0].includes('738') && A.trabadoN[0].includes('$5.000.000') && A.trabadoN[1].includes('$3.000.000'),
+    A_numeros_parte: A.trabadoN.some((n) => n.startsWith('52')),
+    A_semaforo_falla: A.sistema.includes('meli-questions-5min') && A.sistema.includes('1 tarea automática apagada'),
+    A_ultimo_pedido: /Último pedido web/.test(A.sistema),
+    A_web_no_medido: /No medido/.test(A.web) && A.web.includes('Pedidos completados'),
+    A_inventario: A.inv.includes('1.014') && A.inv.includes('2.052') && A.inv.includes('258'),
+    B_sin_errores_js: B.errores.length === 0,
+    B_aviso_migracion: B.sistema.includes('20261218e'),
+    B_plata_sigue: B.plata.includes('$60.000') && /falta aplicar la migración/.test(B.plata),
+    B_trabado_sigue: B.trabado.length === 5,
+    B_movil_sin_scroll_horizontal: !B.scrollX,
+    B_movil_titulo_ancho: B.tituloAncho > 300,
+  };
+  const fallas = Object.entries(chequeos).filter(([, v]) => !v).map(([k]) => k);
+  console.log(JSON.stringify({ chequeos, fallas, errores: { A: A.errores, B: B.errores } }, null, 1));
+  if (fallas.length) { console.log('DETALLE', JSON.stringify({ A, B }, null, 1)); process.exit(1); }
+  console.log(`OK ${Object.keys(chequeos).length}/${Object.keys(chequeos).length}`);
+})();

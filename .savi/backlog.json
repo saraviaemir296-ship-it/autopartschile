@@ -6342,7 +6342,26 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
+    },
+    {
+      "titulo": "Dashboard del panel con plata, lo trabado y semáforo del sistema",
+      "descripcion": "Rehacer /admin/index.html: venta del mes contra la meta, ventas por confirmar (NO ENTREGAR), lo trabado ordenado por valor publicado (sin foto, en el auto, N° de parte, preguntas ML, aprobaciones), semáforo de tareas automáticas y pedidos web, menú agrupado. Función de solo lectura dashboard_sistema (migración 20261218e) para el semáforo; sin ella la página funciona y avisa.",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "estado": "probada",
+      "area": "panel",
+      "proyecto": "desarmaduria",
+      "origen": "Emir 18-12: qué se puede mejorar del Dashboard; aprobó armarlo en la rama",
+      "criterio_aceptacion": "Prueba scripts/pruebas/dashboard-admin.js 18/18, Deploy Preview revisado por Emir; aplicar 20261218e y merge solo con su aprobación",
+      "id": "SV-0336",
+      "actualizado": "2026-12-18T13:54:07.862Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T13:16:00.038Z"
+  "actualizado": "2026-12-18T13:54:07.863Z"
 }

@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 13:16 UTC · activas 239 · archivadas 95
+> Actualizado: 2026-12-18 13:54 UTC · activas 240 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -207,6 +207,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | requiere_aprobacion | A | Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto. |  |
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
+| SV-0336 | desarmaduria | Dashboard del panel con plata, lo trabado y semáforo del sistema | probada | A |  |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 | SV-0323 | desarmaduria | Anotar el gasto de Supabase Pro repartido entre las dos cajas | bloqueada | A | Cuando Emir dé el monto en pesos, registrar la mitad como gasto en finance (desarmaduría) y la otra mitad en el sistema de Grúas. | Falta el monto real en pesos cobrado en la tarjeta (no se inventa). |
 
