@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 12:33 UTC · activas 240 · archivadas 92
+> Actualizado: 2026-12-18 12:33 UTC · activas 241 · archivadas 92
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -133,6 +133,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 | SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
 | SV-0333 | seguridad | Autoaprobación sin identidad de Emir (regla R1) | requiere_aprobacion | B | Emir habilita apply_migration o la aplica él; reversible. |  |
+| SV-0334 | desarmaduria | Quitar la frase antigua "se prueba antes de la entrega" de la descripción de 446 fichas (308 activas) | requiere_aprobacion | B |  |  |
 
 ## P2
 

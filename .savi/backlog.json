@@ -6370,7 +6370,26 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18",
       "siguiente_accion": "Emir habilita apply_migration o la aplica él; reversible."
+    },
+    {
+      "titulo": "Quitar la frase antigua \"se prueba antes de la entrega\" de la descripción de 446 fichas (308 activas)",
+      "descripcion": "La descripción guardada en products dice \"Pieza eléctrica: venía funcionando en el vehículo y se prueba antes de la entrega\". Contradice el texto legal del 10-12 (estado y pruebas se informan antes de la compra). No lo causó el merge: ya estaba. Preparar reemplazo en repuesto.js (render) y una migración con respaldo en metadata; aplicar solo con aprobación de Emir junto con 20261217.",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "area": "legal",
+      "proyecto": "desarmaduria",
+      "origen": "verificación en producción tras el merge del PR #4 (18-12)",
+      "criterio_aceptacion": "0 fichas activas con \"se prueba antes de la entrega\" en la descripción, respaldo en metadata y rollback probado",
+      "id": "SV-0334",
+      "actualizado": "2026-12-18T12:33:35.371Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T12:33:01.522Z"
+  "actualizado": "2026-12-18T12:33:35.372Z"
 }
