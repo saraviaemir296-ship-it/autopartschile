@@ -378,6 +378,8 @@
       customer: customer,
       delivery: delivery,
       vehiculo: { vin: String(fd.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17) || null },
+      // Corrección legal 10-12 (main fa4b28c): versión de condiciones aceptadas queda registrada en el pedido.
+      condiciones: { version: "2026-12-09-provisional", aceptadas: !!fd.get("acepta_usado") },
     };
 
     var btns = formEl.querySelectorAll(".co-pay-btn");

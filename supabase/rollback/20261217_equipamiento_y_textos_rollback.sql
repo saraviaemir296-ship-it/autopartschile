@@ -11,13 +11,12 @@ begin
   return new;
 end $$;
 
+update public.products
+   set warranty = metadata->>'warranty_previa', metadata = metadata - 'warranty_previa'
+ where warranty = 'Pieza eléctrica/electrónica usada: su estado y las pruebas realizadas se informan antes de la compra.' and metadata ? 'warranty_previa';
+-- Piezas creadas después de aplicar (texto puesto por el trigger, sin texto previo): vuelven al texto por defecto anterior.
 update public.products set warranty = 'Sin garantía posventa (pieza eléctrica/electrónica). Venía funcionando en el vehículo y se prueba antes de la entrega.'
- where warranty = 'Pieza eléctrica/electrónica: venía funcionando en el vehículo, se prueba antes de la entrega y le enviamos video.';
-update public.products set warranty = 'Sin garantía posventa (pieza eléctrica/electrónica). Se prueba antes de la entrega y se envía video.'
- where warranty = 'Pieza eléctrica/electrónica: se prueba antes de la entrega y le enviamos video.';
--- (las dos frases que se unificaron en 'Pieza eléctrica: se prueba antes de la entrega y le enviamos video.' vuelven a la más común)
-update public.products set warranty = 'Sin garantía posventa (eléctrico). Se prueba antes de la entrega.'
- where warranty = 'Pieza eléctrica: se prueba antes de la entrega y le enviamos video.';
+ where warranty = 'Pieza eléctrica/electrónica usada: su estado y las pruebas realizadas se informan antes de la compra.';
 
 create or replace function public.redes_post_desarme(p_vehiculo bigint)
 returns jsonb language plpgsql security definer set search_path = public as $$

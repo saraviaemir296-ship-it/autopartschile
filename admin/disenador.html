@@ -224,7 +224,7 @@ async function dibujar(opts = {}) {
   const vl = vehT ? wrap(ctx, vehT, colW, 2) : [];
   vl.forEach((l, i) => ctx.fillText(l, 400, by + 48 + i * 31));
   const yv = vl.length ? by + 48 + (vl.length - 1) * 31 : by + 10;
-  const gar = esElectrica(p.name) ? 'Pieza eléctrica: se prueba con video antes de entregar' : 'Garantía de funcionamiento 7 días';
+  const gar = esElectrica(p.name) ? 'Pieza eléctrica: estado y pruebas informados antes de comprar' : 'Garantía de funcionamiento 7 días';
   const small = [gar, 'Retiro en La Pintana o despacho por Starken', 'Pago con Webpay, transferencia o Mercado Pago'];
   let yp = yv;
   if (showPrice) {
