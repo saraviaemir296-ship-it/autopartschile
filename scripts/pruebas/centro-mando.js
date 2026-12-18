@@ -74,8 +74,7 @@ async function escenario(b, ancho) {
   r.chipOn = await p.$eval('#chipsAprob .chip.on', (e) => e.textContent);
   r.btnAprobar = await p.$eval('#aprob button[data-dec="aprobada"]', (e) => getComputedStyle(e).backgroundColor);
   // El botón 🏢 Oficina del Dashboard enlaza a /admin/equipo-ia.html#oficina: debe abrir esa pestaña directo.
-  await p.goto('about:blank');
-  await p.goto(BASE + '/admin/equipo-ia.html#oficina', { waitUntil: 'networkidle' });
+  await p.goto(BASE + '/admin/equipo-ia.html?desde=dashboard#oficina', { waitUntil: 'networkidle' }); // otra URL: obliga a recargar
   await p.waitForTimeout(700);
   r.oficinaPorLink = await p.$eval('#tabs button[data-t="oficina"]', (b) => b.classList.contains('on'));
   r.desksPorLink = await p.$$eval('#office .desk', (l) => l.length);
