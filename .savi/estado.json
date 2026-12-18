@@ -283,10 +283,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0006",
-    "texto": "estado requiere_aprobacion",
-    "cuando": "2026-12-18T15:33:08.312Z",
+    "tarea": "SV-0336",
+    "texto": "Verificar en producción y que Emir lo vea en su celular",
+    "cuando": "2026-12-18T21:43:15.144Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-18T15:33:08.312Z"
+  "actualizado": "2026-12-18T21:43:15.144Z"
 }
