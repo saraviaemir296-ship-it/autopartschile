@@ -135,7 +135,7 @@ async function escenario(b, conFuncion, ancho, conPlata = true) {
     A_autos_orden_valor_web: A.autoPrimero.startsWith('Audi A4'),
     A_autos_marcas: A.autos.includes('0 en la web') && A.autos.includes('pagado') && A.autos.includes('240%') && /sin dato/.test(A.autos),
     A_historial: A.histCols === 9 && A.hist.includes('$11.836.490') && A.hist.includes('$1.409.628') && A.hist.includes('$6.025.000') && A.hist.includes('28-10-2026') && /noviembre/i.test(A.hist) && A.hist.includes('$10.461.862') && A.hist.includes('$4.436.862'),
-    A_herramientas: A.tools.length === 13 && A.tools[0].c.includes(' r') && A.tools.some((t) => /Telegram/.test(t.x) && t.c.includes(' r') && /no le llegaron a nadie/.test(t.x)) && A.tools.some((t) => /Mercado Pago/.test(t.x) && /Nunca se completó/.test(t.x)) && A.tools.some((t) => /WhatsApp/.test(t.x) && t.c.includes(' r')),
+    A_herramientas: A.tools.length === 13 && A.tools[0].c.includes(' r') && A.tools.some((t) => /Avisos/.test(t.x) && !/Telegram/.test(t.x) && t.c.includes(' r') && /no llegaron al celular/.test(t.x) && /bandeja/.test(t.x)) && A.tools.some((t) => /Mercado Pago/.test(t.x) && /Nunca se completó/.test(t.x)) && A.tools.some((t) => /WhatsApp/.test(t.x) && t.c.includes(' r')),
     A_antiguedad: A.antig.includes('200') && A.antig.includes('$23.729.989'),
     A_chats_no_medido: A.trabadoN.some((n) => /no medido/.test(n)) && A.trabado.some((t) => t.startsWith('Clientes esperando')),
     B_sin_errores_js: B.errores.length === 0,

@@ -102,7 +102,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .btn.c{background:var(--c,#444);border-color:var(--c,#444);color:#0b0b0c}
 .btn.sm{padding:.35rem .55rem;font-size:.74rem;border-radius:8px}
 nav.tabs button.on{background:var(--tc,var(--red));border-color:var(--tc,var(--red));color:#fff}
-nav.tabs button[data-t=oficina]{--tc:#7c3aed}nav.tabs button[data-t=resumen]{--tc:#d80002}nav.tabs button[data-t=aprob]{--tc:#16a34a}nav.tabs button[data-t=pipeline]{--tc:#0891b2}nav.tabs button[data-t=equipo]{--tc:#db2777}nav.tabs button[data-t=inv]{--tc:#ea580c}nav.tabs button[data-t=radar]{--tc:#0d9488}nav.tabs button[data-t=wa]{--tc:#15803d}
+nav.tabs button[data-t=oficina]{--tc:#7c3aed}nav.tabs button[data-t=resumen]{--tc:#d80002}nav.tabs button[data-t=aprob]{--tc:#16a34a}nav.tabs button[data-t=avisos]{--tc:#ca8a04}nav.tabs button[data-t=pipeline]{--tc:#0891b2}nav.tabs button[data-t=equipo]{--tc:#db2777}nav.tabs button[data-t=inv]{--tc:#ea580c}nav.tabs button[data-t=radar]{--tc:#0d9488}nav.tabs button[data-t=wa]{--tc:#15803d}
 .rapidas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.55rem;margin-bottom:.4rem}
 .rapidas a,.rapidas button{display:flex;align-items:center;gap:.55rem;text-align:left;background:linear-gradient(135deg,var(--c) 0%,color-mix(in srgb,var(--c) 70%,#000) 100%);border:0;color:#fff;border-radius:14px;padding:.8rem .85rem;font-weight:800;font-size:.86rem;text-decoration:none;cursor:pointer;min-height:58px;font-family:inherit}
 .rapidas i{font-style:normal;font-size:1.4rem;line-height:1}
@@ -167,6 +167,16 @@ nav.tabs button[data-t=oficina]{--tc:#7c3aed}nav.tabs button[data-t=resumen]{--t
 [data-tip]{cursor:default}
 #tip{position:fixed;z-index:60;pointer-events:none;background:#fff;color:#111;border-radius:8px;padding:.35rem .55rem;font-size:.76rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:260px;opacity:0;transition:opacity .1s}
 #tip.on{opacity:1}
+
+/* Bandeja de avisos */
+.aviso{border:1px solid var(--line);border-radius:12px;padding:.6rem .75rem;margin:.45rem 0;background:var(--card,transparent)}
+.aviso.nuevo{border-left:4px solid #ca8a04}
+.aviso .ah{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.aviso .ah b{font-size:.92rem}
+.aviso .ah small{color:var(--muted);font-size:.74rem;white-space:nowrap}
+.aviso .at{white-space:pre-wrap;font-size:.84rem;margin:.3rem 0 0;color:var(--fg,inherit);overflow-wrap:anywhere}
+.aviso .rep{background:#ca8a04;color:#fff;border-radius:999px;padding:0 .45rem;font-size:.7rem;margin-left:.35rem}
+.aviso a.ir{display:inline-block;margin-top:.35rem;font-size:.8rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -179,6 +189,7 @@ nav.tabs button[data-t=oficina]{--tc:#7c3aed}nav.tabs button[data-t=resumen]{--t
     <button data-t="oficina">🏢 Oficina</button>
     <button data-t="resumen" class="on">📊 Resumen</button>
     <button data-t="aprob">✅ Aprobaciones<b id="nAprob">0</b></button>
+    <button data-t="avisos">🔔 Avisos<b id="nAvisos" hidden>0</b></button>
     <button data-t="pipeline">🎯 Clientes</button>
     <button data-t="equipo">🤖 Equipo IA</button>
     <button data-t="inv">🚗 Autos</button>
@@ -198,6 +209,7 @@ nav.tabs button[data-t=oficina]{--tc:#7c3aed}nav.tabs button[data-t=resumen]{--t
   </section>
   <section id="s-resumen" class="on"><div id="pushNote" class="note" hidden></div><h2 style="margin-top:.2rem">⚡ Acciones rápidas</h2><div id="rapidas" class="rapidas"></div><h2>📈 Gráficos</h2><div id="graficos" class="charts"></div><h2>Números</h2><div id="kpis" class="grid"></div><h2>🧭 Mente maestra (Estratega)</h2><div id="mente" class="tbl"></div><h2>Caja real (lo que registras en finance-bot)</h2><div id="finanzas" class="grid"></div><h2>Anuncios Meta · última lectura real</h2><div id="ads" class="tbl"></div><h2>Programación</h2><div id="cron" class="tbl"></div></section>
   <section id="s-aprob"><p class="note">Nada sale a un cliente ni se publica sin tu sí. Las respuestas a clientes se arman con botones (Tenemos / No tenemos / Faltan datos); el resto se aprueba, edita o rechaza.</p><h3 style="margin:.6rem 0 .3rem">💬 Responder a clientes <span class="tag" id="nResp">0</span></h3><div id="resp"></div><h3 style="margin:1rem 0 .3rem">Otras aprobaciones</h3><div id="chipsAprob" class="chips"></div><div id="aprob"></div></section>
+  <section id="s-avisos"><p class="note">Todo lo que el sistema quiso avisarte (semáforo, ventas en caja, cierre del día, auditoría, vencimientos) queda aquí, aunque no hayas activado las notificaciones del celular. Los avisos repetidos del mismo día se agrupan.</p><div class="chips" style="margin:.4rem 0"><button class="btn ghost" id="avTodos">Todos</button> <button class="btn ghost" id="avNuevos">Solo sin leer</button> <button class="btn ghost" id="avLeer">✓ Marcar todo leído</button></div><div id="avisos"></div></section>
   <section id="s-pipeline"><div id="kanban" class="kanban"></div></section>
   <section id="s-equipo"><p class="note">Toca un agente para ver su ficha completa.</p><div id="equipo" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div><h2>📚 Lo que saben los agentes</h2><p class="note">Reglas de tus skills (atención, cotizar, seguimiento, garantía, despacho, precios, catálogo, grupos, estrategia). Los agentes con IA las leen antes de cada respuesta; las de plantilla ya las siguen.</p><div id="saber"></div><h2>Errores recientes</h2><div id="errores"></div></section>
   <section id="s-inv"><p class="note">Toca el costo de compra para cargarlo: sin costo no hay "recuperado vs costo".</p><div id="inv" class="tbl"></div></section>
@@ -342,7 +354,7 @@ $('#tabs').addEventListener('click', e => {
   document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === 's-' + b.dataset.t));
   try { localStorage.setItem('cm_tab', b.dataset.t); } catch {}
 });
-$('#reload').addEventListener('click', load);
+$('#reload').addEventListener('click', () => { load(); loadAvisos().catch(console.error); });
 
 async function load() {
   $('#stamp').textContent = 'actualizando…';
@@ -830,6 +842,39 @@ $('#waCerrar').addEventListener('click', async () => {
   toast('Auditoría #' + a.id + ' cerrada; informe generado'); loadWa();
 });
 
+
+// ---- Bandeja de avisos (reemplaza a Telegram: se ven aquí aunque el celular no tenga notificaciones) ----
+let AV = [], avSoloNuevos = false;
+const avVisto = () => { try { return Number(localStorage.getItem('cm_avisos_visto') || 0); } catch { return 0; } };
+const avMarcar = (id) => { try { localStorage.setItem('cm_avisos_visto', String(id)); } catch {} };
+function avAgrupar(rows) {
+  // Mismo título el mismo día = un solo aviso con contador (el más reciente manda).
+  const out = [], idx = new Map();
+  for (const a of rows) {
+    const k = a.titulo + '|' + new Date(a.created_at).toLocaleDateString('es-CL');
+    if (idx.has(k)) { const g = out[idx.get(k)]; g.n++; g.nuevo = g.nuevo || a.id > avVisto(); continue; }
+    idx.set(k, out.length); out.push({ ...a, n: 1, nuevo: a.id > avVisto() });
+  }
+  return out;
+}
+function renderAvisos() {
+  const visto = avVisto();
+  const nuevos = AV.filter(a => a.id > visto).length;
+  const badge = $('#nAvisos'); badge.textContent = nuevos > 99 ? '99+' : nuevos; badge.hidden = nuevos === 0;
+  const g = avAgrupar(AV).filter(a => !avSoloNuevos || a.nuevo);
+  $('#avisos').innerHTML = g.length ? g.map(a => `<div class="aviso${a.nuevo ? ' nuevo' : ''}"><div class="ah"><b>${esc(a.titulo)}${a.n > 1 ? `<span class="rep">×${a.n}</span>` : ''}</b><small>hace ${ago(a.created_at)} · ${new Date(a.created_at).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></div>${a.texto ? `<p class="at">${esc(a.texto.length > 600 ? a.texto.slice(0, 600) + '…' : a.texto)}</p>` : ''}${a.url && a.url.startsWith('/') ? `<a class="ir" href="${esc(a.url)}">Abrir →</a>` : ''}</div>`).join('')
+    : `<p class="note">${avSoloNuevos ? 'No hay avisos sin leer.' : 'Sin avisos en los últimos 14 días.'}</p>`;
+}
+async function loadAvisos() {
+  const desde = new Date(Date.now() - 14 * 86400000).toISOString();
+  const { data, error } = await supabase.from('avisos').select('id, titulo, texto, url, created_at').gte('created_at', desde).order('id', { ascending: false }).limit(300);
+  if (error) { $('#avisos').innerHTML = `<p class="note">No se pudieron leer los avisos: ${esc(error.message)}</p>`; return; }
+  AV = data || []; renderAvisos();
+}
+$('#avTodos').addEventListener('click', () => { avSoloNuevos = false; renderAvisos(); });
+$('#avNuevos').addEventListener('click', () => { avSoloNuevos = true; renderAvisos(); });
+$('#avLeer').addEventListener('click', () => { if (AV.length) avMarcar(Math.max(...AV.map(a => a.id))); avSoloNuevos = false; renderAvisos(); toast('Avisos marcados como leídos'); });
+
 // ---- Notificaciones push al celular (sin Telegram) ----
 const b64ToU8 = b => { const p = '='.repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
 async function pushEstado() {
@@ -867,7 +912,8 @@ $('#pushBtn').addEventListener('click', async () => {
   if (h && document.querySelector(`#tabs button[data-t="${h}"]`)) document.querySelector(`#tabs button[data-t="${h}"]`).click();
   else { try { const t = localStorage.getItem('cm_tab'); if (t) document.querySelector(`#tabs button[data-t="${t}"]`)?.click(); } catch {} }
   await load();
-  setInterval(load, 120000);
+  loadAvisos().catch(console.error);
+  setInterval(() => { load(); loadAvisos().catch(console.error); }, 120000);
 })();
 </script>
 </body>

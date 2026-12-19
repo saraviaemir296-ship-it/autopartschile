@@ -25,6 +25,12 @@ const D = {
     { tipo: 'tarea', id: 3, agente: 'finanzas', accion: 'marcar_vendida', propuesta: 'Marcar vendida la pieza 3', desde: '2026-12-18T10:00:00Z' },
   ],
 };
+const AVISOS = [
+  { id: 104, titulo: '🚦 2 en rojo', texto: 'WhatsApp sin mensajes hace 9 días', url: '/admin/index.html', created_at: '2026-12-18T13:30:00Z' },
+  { id: 103, titulo: '🚦 2 en rojo', texto: 'WhatsApp sin mensajes hace 9 días', url: '/admin/index.html', created_at: '2026-12-18T12:30:00Z' },
+  { id: 102, titulo: '🚦 2 en rojo', texto: 'WhatsApp sin mensajes hace 9 días', url: '/admin/index.html', created_at: '2026-12-18T11:30:00Z' },
+  { id: 101, titulo: '<img src=x onerror="window.__xss=1">Cierre del día', texto: 'Ventas registradas', url: 'https://malo.example/x', created_at: '2026-12-18T02:00:00Z' },
+];
 const VR = { mes_total: 3538500, meta: 13000000, hoy_total: 0, hoy_n: 0, ayer_total: 820000, ayer_n: 3, falta: 9461500, por_dia: 860000, dias_restantes: 11, pendientes_n: 0 };
 function json(r, body, extra = {}) { return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...extra }, body: JSON.stringify(body) }); }
 async function escenario(b, ancho) {
@@ -44,6 +50,7 @@ async function escenario(b, ancho) {
       if (ruta === '/rest/v1/rpc/dashboard_wa') return json(r, { auditoria: null, oportunidades: [], dudosos: [], ultimos: [] });
       if (ruta === '/rest/v1/rpc/dossier_al_dia') return json(r, '# DOSSIER prueba');
       if (ruta === '/rest/v1/agentes') return json(r, AGENTES);
+      if (ruta === '/rest/v1/avisos') return json(r, AVISOS);
       if (ruta === '/rest/v1/conocimiento_agentes') return json(r, [{ clave: 'k', titulo: 'Regla del N° de parte', contenido: 'No inventar números OEM.', agentes: ['catalogador'], fuente: 'skill' }]);
       if (ruta === '/rest/v1/agente_tareas') return json(r, [{ id: 9, agente: 'catalogador', accion: 'revisar_numero_parte', resultado: 'ok', estado_aprobacion: 'pendiente', propuesta: 'Leer N°', created_at: '2026-12-18T10:00:00Z' }]);
       return json(r, []);
@@ -78,6 +85,28 @@ async function escenario(b, ancho) {
   await p.waitForTimeout(700);
   r.oficinaPorLink = await p.$eval('#tabs button[data-t="oficina"]', (b) => b.classList.contains('on'));
   r.desksPorLink = await p.$$eval('#office .desk', (l) => l.length);
+  // Bandeja de avisos: contador de no leídos, repetidos agrupados, marcar leído persiste, sin HTML inyectado ni links externos.
+  r.badgeAvisos = await p.$eval('#nAvisos', (e) => (e.hidden ? '' : e.textContent));
+  await p.click('#tabs button[data-t="avisos"]');
+  await p.waitForTimeout(300);
+  r.tabAvisos = await p.$eval('#s-avisos', (e) => e.classList.contains('on'));
+  r.avisosCards = await p.$$eval('#avisos .aviso', (l) => l.length);
+  r.avisosNuevos = await p.$$eval('#avisos .aviso.nuevo', (l) => l.length);
+  r.avisosTexto = await p.$eval('#avisos', (e) => e.innerText);
+  r.avisosRep = await p.$$eval('#avisos .rep', (l) => l.map((x) => x.textContent));
+  r.avisosLinks = await p.$$eval('#avisos a.ir', (l) => l.map((a) => a.getAttribute('href')));
+  r.xss = await p.evaluate(() => window.__xss === 1 || !!document.querySelector('#avisos img'));
+  await p.click('#avLeer');
+  await p.waitForTimeout(200);
+  r.badgeTrasLeer = await p.$eval('#nAvisos', (e) => e.hidden);
+  r.nuevosTrasLeer = await p.$$eval('#avisos .aviso.nuevo', (l) => l.length);
+  await p.goto(BASE + '/admin/equipo-ia.html?r=2#avisos', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(700);
+  r.avisosPorLink = await p.$eval('#tabs button[data-t="avisos"]', (b) => b.classList.contains('on'));
+  r.badgeTrasRecargar = await p.$eval('#nAvisos', (e) => e.hidden);
+  await p.click('#avNuevos');
+  await p.waitForTimeout(150);
+  r.soloNuevosVacio = await p.$eval('#avisos', (e) => e.innerText.includes('No hay avisos sin leer'));
   r.scrollX = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   if (process.env.SHOT) { await p.click('#tabs button[data-t="resumen"]'); await p.waitForTimeout(200); await p.screenshot({ path: `${process.env.SHOT}/cm-resumen-${ancho}.png`, fullPage: true }); await p.click('#tabs button[data-t="oficina"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${process.env.SHOT}/cm-oficina-${ancho}.png`, fullPage: false }); }
   await p.close();
@@ -101,6 +130,10 @@ async function escenario(b, ancho) {
     filtro_aprob: A.tabAprob && A.cardsFiltradas === 2 && A.chipOn.includes('Catalogador'),
     aprobar_verde: A.btnAprobar === 'rgb(22, 163, 74)',
     movil_sin_scroll: !B.scrollX,
+    avisos_contador: A.badgeAvisos === '4',
+    avisos_agrupados: A.tabAvisos && A.avisosCards === 2 && A.avisosNuevos === 2 && A.avisosRep.length === 1 && A.avisosRep[0] === '×3',
+    avisos_sin_html: !A.xss && A.avisosTexto.includes('<img src=x') && A.avisosLinks.length === 1 && A.avisosLinks[0] === '/admin/index.html',
+    avisos_marcar_leido: A.badgeTrasLeer && A.nuevosTrasLeer === 0 && A.avisosPorLink && A.badgeTrasRecargar && A.soloNuevosVacio,
   };
   const f = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
   console.log(JSON.stringify({ c, f, errores: [A.errores, B.errores] }, null, 1));
