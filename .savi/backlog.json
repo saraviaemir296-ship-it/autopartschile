@@ -6608,7 +6608,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-21"
+    },
+    {
+      "titulo": "Quitar la palabra garantía de piezas eléctricas publicadas",
+      "descripcion": "Auditoría 21-12: fichas activas con componente eléctrico (riel de inyectores, tablero de instrumentos, volante con mandos, asiento con airbag, conjuntos con electroventilador, flujómetro o sensor ABS) muestran Garantía de funcionamiento 7 días. Otras 3 dicen sin garantía (la palabra igual aparece). Cambiar texto de condiciones es decisión de Emir.",
+      "prioridad": "P1",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "area": "inventario",
+      "proyecto": "desarmaduria",
+      "origen": "auditoria",
+      "criterio_aceptacion": "Emir decide: (a) piezas puramente eléctricas sin la palabra; (b) conjuntos mixtos (radiador+electroventilador, masas con sensor) mantienen o no; luego UPDATE de warranty y description y verificación en la ficha",
+      "siguiente_accion": "Emir decide el criterio para piezas mixtas y si sin garantía también se cambia",
+      "id": "SV-0346",
+      "actualizado": "2026-12-21T23:09:08.608Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-21"
     }
   ],
-  "actualizado": "2026-12-21T16:43:59.370Z"
+  "actualizado": "2026-12-21T23:09:08.609Z"
 }
