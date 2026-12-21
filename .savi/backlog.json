@@ -6431,7 +6431,7 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Todos los botones de WhatsApp del sitio llevan referencia y evento; el Dashboard muestra contactos desde la web de los últimos 7 y 30 días; prueba automática que lo verifica",
-      "siguiente_accion": "Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B)",
+      "siguiente_accion": "Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'.",
       "bloqueos": "",
       "resultado": "",
       "ids_relacionados": [
@@ -6441,10 +6441,11 @@
       ],
       "verificado": true,
       "id": "SV-0339",
-      "estado": "parcial",
-      "actualizado": "2026-12-18T21:58:44.168Z",
+      "estado": "requiere_seguimiento",
+      "actualizado": "2026-12-21T01:52:44.783Z",
       "evidencia": [
-        "2026-12-18 commit c0cf593: (Ref W)/(Ref W-<sku>) en cart.js, v=20261218a en 71 archivos · whatsapp-ref 5/5, buscador-catalogo TODO OK, checkout-validacion OK, csp-pago OK, guardián OK · no desplegado"
+        "2026-12-18 commit c0cf593: (Ref W)/(Ref W-<sku>) en cart.js, v=20261218a en 71 archivos · whatsapp-ref 5/5, buscador-catalogo TODO OK, checkout-validacion OK, csp-pago OK, guardián OK · no desplegado",
+        "2026-12-21 Desplegado a producción con aprobación de Emir (21-12, 'ok sube a produccion'): merge 32b4a06 en main. Verificado en desarmaduriasaravia.cl: ficha real con cuadro patente → wa.me con pieza, código, patente y Ref W-<código>; sin scroll horizontal a 390px; cart.js con Ref W en vivo. Pruebas previas: guardian OK, SAVI 21/21, ficha-patente 10/10, whatsapp-ref 5/5, centro-mando 17/17, dashboard 40/40, mp-reconcile y mp-webhook OK. mp-reconcile NO desplegado (Supabase no se despliega con el merge)."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6461,7 +6462,7 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Ficha muestra los 5 elementos con datos reales (sin inventar compatibilidad ni reseñas); prueba en celular sin scroll horizontal; textos legales nuevos aprobados por Emir antes de publicar",
-      "siguiente_accion": "B: desplegar f12e3b7 con el paquete de la rama. A: preparar migración que exponga solo reservado_hasta (sin reservado_para) y mostrar 'Reservada' en la ficha. Emir: revisar clave Google Places en Netlify para mostrar nota y reseñas reales.",
+      "siguiente_accion": "Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'.",
       "bloqueos": "Textos de garantía/condiciones nuevos: decisión de Emir",
       "resultado": "",
       "ids_relacionados": [
@@ -6473,10 +6474,11 @@
       ],
       "verificado": true,
       "id": "SV-0340",
-      "estado": "parcial",
-      "actualizado": "2026-12-21T01:38:25.777Z",
+      "estado": "requiere_seguimiento",
+      "actualizado": "2026-12-21T01:52:44.751Z",
       "evidencia": [
-        "2026-12-21 commit f12e3b7: cuadro patente/VIN en la ficha → WhatsApp con pieza, código y Ref W-<código>; prueba scripts/pruebas/ficha-patente.js 10/10 (mutación la hace fallar); guardian OK; build OK. Auditoría 5 puntos (21-12): 1) fotos: 741 de 1014 piezas vendibles sin foto real (la ficha lo dice honestamente; falta es operativa). 2) disponibilidad: 0 reservas activas; reservado_hasta no es legible por anon → una pieza reservada se vería disponible (el checkout sí la bloquea). 4) condiciones: OK, sin 'garantía' en eléctricas. 5) reseñas: /api/google-reviews responde REQUEST_DENIED (clave de Google Places inválida o sin permiso) → solo queda el link a Google."
+        "2026-12-21 commit f12e3b7: cuadro patente/VIN en la ficha → WhatsApp con pieza, código y Ref W-<código>; prueba scripts/pruebas/ficha-patente.js 10/10 (mutación la hace fallar); guardian OK; build OK. Auditoría 5 puntos (21-12): 1) fotos: 741 de 1014 piezas vendibles sin foto real (la ficha lo dice honestamente; falta es operativa). 2) disponibilidad: 0 reservas activas; reservado_hasta no es legible por anon → una pieza reservada se vería disponible (el checkout sí la bloquea). 4) condiciones: OK, sin 'garantía' en eléctricas. 5) reseñas: /api/google-reviews responde REQUEST_DENIED (clave de Google Places inválida o sin permiso) → solo queda el link a Google.",
+        "2026-12-21 Desplegado a producción con aprobación de Emir (21-12, 'ok sube a produccion'): merge 32b4a06 en main. Verificado en desarmaduriasaravia.cl: ficha real con cuadro patente → wa.me con pieza, código, patente y Ref W-<código>; sin scroll horizontal a 390px; cart.js con Ref W en vivo. Pruebas previas: guardian OK, SAVI 21/21, ficha-patente 10/10, whatsapp-ref 5/5, centro-mando 17/17, dashboard 40/40, mp-reconcile y mp-webhook OK. mp-reconcile NO desplegado (Supabase no se despliega con el merge)."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6565,16 +6567,17 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "centro-mando con pruebas de contador, agrupación, sin HTML inyectado, marcar leído persistente; dashboard 40/40; sin tocar la Oficina",
-      "siguiente_accion": "Desplegar con aprobación de Emir junto con Ref W y conciliador",
+      "siguiente_accion": "Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'.",
       "ids_relacionados": [
         "SV-0036",
         "SV-0337"
       ],
       "id": "SV-0344",
-      "estado": "probada",
-      "actualizado": "2026-12-19T00:27:11.930Z",
+      "estado": "requiere_seguimiento",
+      "actualizado": "2026-12-21T01:52:44.814Z",
       "evidencia": [
-        "2026-12-19 centro-mando 17/17 (4 nuevas de avisos: contador, agrupados x3, título con HTML mostrado como texto y link externo descartado, marcar leído persiste al recargar), dashboard-admin 40/40, guardián OK; Oficina sin cambios; no desplegado"
+        "2026-12-19 centro-mando 17/17 (4 nuevas de avisos: contador, agrupados x3, título con HTML mostrado como texto y link externo descartado, marcar leído persiste al recargar), dashboard-admin 40/40, guardián OK; Oficina sin cambios; no desplegado",
+        "2026-12-21 Desplegado a producción con aprobación de Emir (21-12, 'ok sube a produccion'): merge 32b4a06 en main. Verificado en desarmaduriasaravia.cl: ficha real con cuadro patente → wa.me con pieza, código, patente y Ref W-<código>; sin scroll horizontal a 390px; cart.js con Ref W en vivo. Pruebas previas: guardian OK, SAVI 21/21, ficha-patente 10/10, whatsapp-ref 5/5, centro-mando 17/17, dashboard 40/40, mp-reconcile y mp-webhook OK. mp-reconcile NO desplegado (Supabase no se despliega con el merge)."
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6582,5 +6585,5 @@
       "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-21T01:38:25.777Z"
+  "actualizado": "2026-12-21T01:52:44.815Z"
 }
