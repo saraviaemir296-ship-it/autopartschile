@@ -9,7 +9,7 @@
 //  5. Si al confirmar el pago la pieza ya no tenía stock, la orden queda marcada para avisar al cliente.
 // `payment` siempre debe venir de la API de Mercado Pago leída con nuestra clave, nunca del cuerpo de un aviso.
 import type { SupabaseClient } from "jsr:@supabase/supabase-js@2";
-import { descontarPedido, reservaEnRevision } from "./reserva.ts";
+import { descontarPedido, liberarPedido, reservaEnRevision } from "./reserva.ts";
 
 export type PagoMp = { id: number | string; status: string; transaction_amount: number; currency_id: string; external_reference?: string | null };
 export type ResultadoPago = "completada" | "revision_monto" | "reembolsada" | "ignorada" | "actualizada" | "sin_orden" | "error";
@@ -38,6 +38,12 @@ export function mapMpStatusToOrderStatus(mpStatus: string): string {
     case "refunded": case "charged_back": return "refunded";
     default: return "pending";
   }
+}
+
+// Regla 3 como función pura (la usa también el informe en seco del conciliador).
+export function montoCalza(payment: PagoMp, total: number): boolean {
+  const moneda = String(payment.currency_id || "").toUpperCase();
+  return moneda === "CLP" && Number(payment.transaction_amount) >= Number(total) - 1;
 }
 
 // El stock no se reserva al crear el link de pago: dos personas pueden pagar la misma pieza única.
@@ -95,7 +101,9 @@ export async function procesarPagoMp(supabase: SupabaseClient, payment: PagoMp):
   if (nuevo === "completed") {
     const monto = Number(payment.transaction_amount), total = Number(order.total);
     const moneda = String(payment.currency_id || "").toUpperCase();
-    if (moneda !== "CLP" || !(monto >= total - 1)) {
+    if (!montoCalza(payment, total)) {
+      // Ya marcada en revisión por este mismo pago: no se pisa la nota de Emir ni se repite la alerta.
+      if (order.status === "processing" && order.mp_payment_id === pid) return "revision_monto";
       const motivo = `Mercado Pago aprobó ${moneda} ${monto} y la orden es por ${total}: revisar`;
       await supabase.from("orders").update({ status: "processing", mp_payment_id: pid, mp_payment_status: payment.status, review_reason: motivo }).eq("id", orderId).neq("status", "completed");
       if (order.review_reason !== motivo) await notify(`🚨 Mercado Pago: pedido #${orderId} aprobado por ${moneda} ${monto} pero la orden es por ${clp(total)}. No despachar sin revisar.`);
@@ -120,5 +128,8 @@ export async function procesarPagoMp(supabase: SupabaseClient, payment: PagoMp):
   await supabase.from("orders").update({ mp_payment_id: pid, mp_payment_status: payment.status, status: nuevo }).eq("id", orderId).neq("status", "completed");
   // Pago en revisión en Mercado Pago: la pieza no se libera por vencimiento hasta saber si se cobró.
   if (nuevo === "processing") await reservaEnRevision(supabase, orderId, `Mercado Pago ${payment.status}`);
+  // Rechazado, cancelado o reembolsado sin haberse completado: la pieza vuelve a la venta.
+  // Sin esto, una reserva que quedó "en revisión" por un pago in_process no vencería nunca.
+  if (nuevo === "cancelled" || nuevo === "refunded") await liberarPedido(supabase, orderId, "cancelada", `Mercado Pago ${payment.status}`);
   return "actualizada";
 }

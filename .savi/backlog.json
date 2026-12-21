@@ -676,11 +676,12 @@
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Commit 3b0f191 en main y whatsapp-conectar v3 desplegado. La conexión real depende del trámite de Meta que tiene que hacer Emir; el CRM no recibe chats (1 en 30 días al 8-dic)."
+        "2026-12-10 Commit 3b0f191 en main y whatsapp-conectar v3 desplegado. La conexión real depende del trámite de Meta que tiene que hacer Emir; el CRM no recibe chats (1 en 30 días al 8-dic).",
+        "2026-12-18 2026-12-18: whatsapp-webhook y meta-agent sin invocaciones; el CRM no recibe mensajes de clientes desde 2026-11-09. Emir confirma que la web vende vía WhatsApp: reconectar es prioridad (sin esto no se mide ni se sigue a los clientes)"
       ],
       "criterio_aceptacion": "Tarea #12 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Emir completa la verificación de Meta y conecta el número (ver T100).",
+      "actualizado": "2026-12-18T21:49:00.580Z",
+      "siguiente_accion": "Guía paso a paso para que Emir reconecte el webhook en Meta (detenerse si Meta pide registrar o migrar el número real)",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -1223,10 +1224,11 @@
       "dependencias": [],
       "evidencia": [
         "2026-12-10 Commit 10d4a09 en main (medición de búsquedas). search_logs tiene 54 búsquedas del canal web desde el 3-dic. No verifiqué la medición de vistas de ficha ni de llegada al checkout.",
-        "2026-12-15 2026-12-15 base, últimos 30 días: 65 búsquedas web (5 sin resultado), 2 pedidos que llegaron a pagar (1 Webpay completado, 1 Mercado Pago pendiente). Las visitas y las vistas de ficha no están en la base, solo en GA4, y esta sesión no tiene acceso a GA4: no medido."
+        "2026-12-15 2026-12-15 base, últimos 30 días: 65 búsquedas web (5 sin resultado), 2 pedidos que llegaron a pagar (1 Webpay completado, 1 Mercado Pago pendiente). Las visitas y las vistas de ficha no están en la base, solo en GA4, y esta sesión no tiene acceso a GA4: no medido.",
+        "2026-12-18 2026-12-18: el embudo debe contar contactos por WhatsApp desde la web, no solo pagos Webpay (ver SV-0339)"
       ],
       "criterio_aceptacion": "Tarea #79 cumplida con evidencia (commit, consulta o prueba)",
-      "actualizado": "2026-12-15T01:20:48.728Z",
+      "actualizado": "2026-12-18T21:49:00.621Z",
       "siguiente_accion": "Emir conecta GA4 (o exporta visitas y vistas de ficha de 30 días) para completar los dos primeros pasos del embudo",
       "bloqueos": "",
       "resultado": "",
@@ -6418,7 +6420,167 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "ventas",
+      "departamento": "tecnologia",
+      "titulo": "Medir cuántas conversaciones de WhatsApp nacen de la web",
+      "descripcion": "La web funciona como vitrina: el cliente llega, ve la pieza y pregunta por WhatsApp (compatibilidad, disponibilidad, confianza) en vez de pagar en línea. Hoy no se mide cuántos chats salen de la web, así que 0 pagos Webpay no dice si la web vende o no. Cada botón de WhatsApp de la web debe llevar un mensaje prellenado con referencia de la pieza o página (ej. Ref W-<id>) y registrar un evento de analítica; el Dashboard muestra los contactos por semana y por pieza.",
+      "origen": "conversación con Emir 2026-12-18 (la web vende vía WhatsApp)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Todos los botones de WhatsApp del sitio llevan referencia y evento; el Dashboard muestra contactos desde la web de los últimos 7 y 30 días; prueba automática que lo verifica",
+      "siguiente_accion": "Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B)",
+      "bloqueos": "",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0102",
+        "SV-0121",
+        "SV-0036"
+      ],
+      "verificado": true,
+      "id": "SV-0339",
+      "estado": "parcial",
+      "actualizado": "2026-12-18T21:58:44.168Z",
+      "evidencia": [
+        "2026-12-18 commit c0cf593: (Ref W)/(Ref W-<sku>) en cart.js, v=20261218a en 71 archivos · whatsapp-ref 5/5, buscador-catalogo TODO OK, checkout-validacion OK, csp-pago OK, guardián OK · no desplegado"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "ventas",
+      "departamento": "tecnologia",
+      "titulo": "Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza)",
+      "descripcion": "Comprar en una desarmaduría no es directo: el cliente necesita confirmar compatibilidad y disponibilidad, y muchos desconfían de las desarmaderías. La ficha debe resolverlo sin chat: (1) fotos reales de esa pieza; (2) disponibilidad visible y verdadera; (3) confirmar compatibilidad por patente o VIN (botón que manda la patente por WhatsApp con la referencia de la pieza); (4) condiciones de cambio y devolución ya aprobadas, visibles (nunca la palabra garantía en piezas eléctricas); (5) reseñas reales de Google cuando existan. Textos nuevos de garantía o condiciones requieren aprobación de Emir.",
+      "origen": "conversación con Emir 2026-12-18 (confianza y compatibilidad)",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Ficha muestra los 5 elementos con datos reales (sin inventar compatibilidad ni reseñas); prueba en celular sin scroll horizontal; textos legales nuevos aprobados por Emir antes de publicar",
+      "siguiente_accion": "B: desplegar f12e3b7 con el paquete de la rama. A: preparar migración que exponga solo reservado_hasta (sin reservado_para) y mostrar 'Reservada' en la ficha. Emir: revisar clave Google Places en Netlify para mostrar nota y reseñas reales.",
+      "bloqueos": "Textos de garantía/condiciones nuevos: decisión de Emir",
+      "resultado": "",
+      "ids_relacionados": [
+        "SV-0125",
+        "SV-0327",
+        "SV-0267",
+        "SV-0012",
+        "SV-0142"
+      ],
+      "verificado": true,
+      "id": "SV-0340",
+      "estado": "parcial",
+      "actualizado": "2026-12-21T01:38:25.777Z",
+      "evidencia": [
+        "2026-12-21 commit f12e3b7: cuadro patente/VIN en la ficha → WhatsApp con pieza, código y Ref W-<código>; prueba scripts/pruebas/ficha-patente.js 10/10 (mutación la hace fallar); guardian OK; build OK. Auditoría 5 puntos (21-12): 1) fotos: 741 de 1014 piezas vendibles sin foto real (la ficha lo dice honestamente; falta es operativa). 2) disponibilidad: 0 reservas activas; reservado_hasta no es legible por anon → una pieza reservada se vería disponible (el checkout sí la bloquea). 4) condiciones: OK, sin 'garantía' en eléctricas. 5) reseñas: /api/google-reviews responde REQUEST_DENIED (clave de Google Places inválida o sin permiso) → solo queda el link a Google."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "pagos",
+      "titulo": "Conciliador de Mercado Pago (mp-reconcile) en la rama, a mano y sin cron",
+      "descripcion": "Función que consulta a Mercado Pago el estado real de cada orden web pendiente y aplica las mismas reglas del aviso (_shared/mp_pago.ts). Por defecto solo informa; con ?aplicar=1 aplica pagos y cancela órdenes sin ningún pago tras 48 h. Solo admin o service_role.",
+      "origen": "Emir: Repara todo (frente Mercado Pago); 16 órdenes MP pending sin estado de pago",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Prueba con MP simulado pasa con y sin motor de reservas; revisión independiente sin hallazgos altos abiertos; no despliega nada",
+      "siguiente_accion": "Desplegar junto con el mp-webhook nuevo (SV-0147) con una sola aprobación de Emir; al desplegar revisar verify_jwt según el formato de la clave de servicio; primera ejecución solo informe",
+      "ids_relacionados": [
+        "SV-0169",
+        "SV-0147",
+        "SV-0099"
+      ],
+      "id": "SV-0341",
+      "estado": "probada",
+      "actualizado": "2026-12-18T22:19:10.810Z",
+      "evidencia": [
+        "2026-12-18 commits 211f287 y 8c1ddef · revisión independiente: 0 altos, 5 medios y 5 bajos, todos corregidos · mp_reconcile 42/42 con MOTOR=0 y 1 · prueba de carrera validada con mutante (sin filtros: 2 FALLAS) · mp_webhook OK 0/1 · interruptor 6/6 · legacy 5/5 · guardián OK · no desplegado"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "finanzas",
+      "titulo": "Motor de caja: compra de vehículo pagada con dos medios en un solo lote",
+      "descripcion": "compra_vehiculo siempre crea un lote nuevo; una compra pagada mitad transferencia y mitad efectivo obliga a anotar a mano. Pasó con el lote 13 (tx 305 directa, registrada en audit_log).",
+      "origen": "Compra S-Cross 18-12",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "criterio_aceptacion": "Un borrador puede anotar una compra con varios medios de pago en un mismo lote, con prueba",
+      "siguiente_accion": "Preparar migración en la rama que acepte lot_id en compra_vehiculo para sumar al costo del lote",
+      "id": "SV-0342",
+      "estado": "pendiente",
+      "actualizado": "2026-12-18T22:25:33.265Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "inventario",
+      "titulo": "Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13)",
+      "descripcion": "Comprado el 18-12 en $500.000 + $70.000 de bencina. Desarme completo. Falta confirmar motor con el VIN (1.6 M16A vs 1.4 turbo / 1.5 híbrido) antes de armar el despiece.",
+      "origen": "Emir 18-12",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
+      "siguiente_accion": "Foto del código del motor grabado en el block; después fotos y precios por pieza (precio = Emir, publicar = B)",
+      "id": "SV-0343",
+      "estado": "parcial",
+      "actualizado": "2026-12-18T23:04:14.266Z",
+      "evidencia": [
+        "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado.",
+        "2026-12-18 Emir 18-12: bencinero, AT, 4x4, dirección eléctrica, frenos traseros de disco; motor y caja enteros. Lote 13 actualizado.",
+        "2026-12-18 VIN válido (dígito verificador ok): año modelo 2017, fabricado en Hungría; Emir dijo 2023. Vehículo 52 (SCA1721) creado sin publicar, VIN guardado solo en la base, vinculado al lote 13 con costo 00.000. Despiece privado listo en el scratchpad, basado en SCR1721 y ajustado a AT 4x4.",
+        "2026-12-18 Emir 18-12: año 2017 por VIN, AT 4x4 confirmada mirando el auto; accesorios del motor se venden aparte. Despiece privado actualizado."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "sistema",
+      "titulo": "Bandeja de avisos en el Centro de Mando (los avisos no se pierden sin notificaciones push)",
+      "descripcion": "739 avisos quedaron sin destinatario porque nadie activó las notificaciones push. Pestaña 🔔 Avisos que lee la tabla avisos (RLS admin, sin migración), agrupa repetidos del día y lleva contador de no leídos guardado en el navegador. El Dashboard ya no dice Telegram.",
+      "origen": "Emir: no uso Telegram, solo Claude y Centro de Mando",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "centro-mando con pruebas de contador, agrupación, sin HTML inyectado, marcar leído persistente; dashboard 40/40; sin tocar la Oficina",
+      "siguiente_accion": "Desplegar con aprobación de Emir junto con Ref W y conciliador",
+      "ids_relacionados": [
+        "SV-0036",
+        "SV-0337"
+      ],
+      "id": "SV-0344",
+      "estado": "probada",
+      "actualizado": "2026-12-19T00:27:11.930Z",
+      "evidencia": [
+        "2026-12-19 centro-mando 17/17 (4 nuevas de avisos: contador, agrupados x3, título con HTML mostrado como texto y link externo descartado, marcar leído persiste al recargar), dashboard-admin 40/40, guardián OK; Oficina sin cambios; no desplegado"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-18"
     }
   ],
-  "actualizado": "2026-12-18T21:43:15.137Z"
+  "actualizado": "2026-12-21T01:38:25.777Z"
 }

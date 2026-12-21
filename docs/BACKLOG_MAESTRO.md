@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-18 14:10 UTC · activas 241 · archivadas 95
+> Actualizado: 2026-12-19 00:27 UTC · activas 248 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -38,6 +38,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0315 | inventario | Despiece exhaustivo por auto: catálogo de ~317 piezas filtrado por mecánica, estados de existencia y candado de publicación | probada | A | Aplicar en producción vía SV-0319 (primero) y SV-0316. |  |
 | SV-0317 | finanzas | Informe ejecutivo diario único: ventas, utilidad real por lote, dónde se perdió plata y decisiones pendientes | requiere_aprobacion | A | Emir decide si quiere de vuelta el informe diario automático (una sola tarea, con conector Supabase) o pedirlo a mano. No recrear sin pedido explícito. |  |
 | SV-0331 | desarmaduria | Freno contra transferencias falsas: la pieza no se entrega hasta ver la plata en la cuenta | pendiente_despliegue | B | Volver a pegar ia_meta_whatsapp.md en Meta AI (Emir) |  |
+| SV-0338 | desarmaduria | Caja: ventas y gastos solo de la desarmaduría (sin Grúas ni personal) en meta, Centro de Mando y auditor | requiere_seguimiento | B | Emir abre el panel con su sesión y confirma cifras |  |
+| SV-0341 | desarmaduria | Conciliador de Mercado Pago (mp-reconcile) en la rama, a mano y sin cron | probada | A | Desplegar junto con el mp-webhook nuevo (SV-0147) con una sola aprobación de Emir; al desplegar revisar verify_jwt según el formato de la clave de servicio; primera ejecución solo informe |  |
 
 ## P1
 
@@ -71,7 +73,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0135 | pagos | Compra real de prueba barata en la web | pendiente | B | Hacerla después de desplegar la reserva de stock (SV-0005). Emir ejecuta el pago. | Pagar es nivel C para Claude: lo hace Emir. Depende de SV-0005. |
 | SV-0144 | gruas | Grúas: 5 solicitudes del formulario sin seguimiento | requiere_aprobacion | B | Preguntarle a Emir en el contexto de grúas, sin mezclarlo con la desarmaduría. | Respuesta de Emir. |
 | SV-0034 | marketing | Publicar en todos los grupos de Facebook (agente + panel) | parcial | B | Medir por qué casi nada se publica (16 de ~2.300) y si el agente de Chrome está corriendo; decidir si se sigue con los grupos. |  |
-| SV-0036 | whatsapp | WhatsApp propio y gratis: conexión con app propia de Meta | parcial | B | Emir completa la verificación de Meta y conecta el número (ver T100). |  |
+| SV-0036 | whatsapp | WhatsApp propio y gratis: conexión con app propia de Meta | parcial | B | Guía paso a paso para que Emir reconecte el webhook en Meta (detenerse si Meta pide registrar o migrar el número real) |  |
 | SV-0044 | mercadolibre | Publicar en Mercado Libre los repuestos listos (foto limpia + N° de parte + precio) | parcial | B | Publicar o descartar esas 15 piezas y destrabar las 67 que están en revisión. |  |
 | SV-0057 | mercadolibre | Publicar todas las piezas con foto en ML y en la cola de Facebook | parcial | B | Unificar con T20 y T84. |  |
 | SV-0088 | inventario | Compresor A/C Ciaz $280.000: ficha, foto e imagen con diseño | requiere_aprobacion | B | Emir aprueba asociar las 2 fotos a #2013 (dispara publicador_preparar, que solo deja tareas pendientes). | Escritura en products de producción: requiere aprobación explícita. |
@@ -116,7 +118,11 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0324 | desarmaduria | Agentes de IA con instrucciones y datos al día: un solo cerebro en Supabase | requiere_aprobacion | A | Emir aprueba la lista y decide las 2 contradicciones → respaldar los textos actuales y actualizar las fichas negocio, reglas_de_oro, garantia y precio_mercado. |  |
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
 | SV-0335 | desarmaduria | Herramienta de precios detenida: ML bloquea la búsqueda (403) y los 3 cron de precios están apagados | requiere_aprobacion | B |  |  |
-| SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | probada | A | Emir aprueba merge a main para verlo en producción |  |
+| SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | requiere_seguimiento | A | Emir abre el panel con su sesión y confirma cifras |  |
+| SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | parcial | A | Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B) |  |
+| SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | pendiente | A | Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta | Textos de garantía/condiciones nuevos: decisión de Emir |
+| SV-0343 | desarmaduria | Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13) | parcial | A | Foto del código del motor grabado en el block; después fotos y precios por pieza (precio = Emir, publicar = B) |  |
+| SV-0344 | desarmaduria | Bandeja de avisos en el Centro de Mando (los avisos no se pierden sin notificaciones push) | probada | A | Desplegar con aprobación de Emir junto con Ref W y conciliador |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -208,7 +214,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0291 | web | Actualizar la skill plantilla-fotos-desarme a la marca Desarmaduría Saravia | requiere_aprobacion | A | Emir reemplaza la skill plantilla-fotos-desarme en su cuenta (Configuración → Skills) con el texto del borrador, o pide que la pase a skill del proyecto. |  |
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
-| SV-0336 | desarmaduria | Dashboard del panel con plata, lo trabado y semáforo del sistema | probada | A | Emir aprueba aplicar 20261218e en prod y abrir PR borrador para Deploy Preview |  |
+| SV-0336 | desarmaduria | Dashboard del panel con plata, lo trabado y semáforo del sistema | pendiente_despliegue | A | Verificar en producción y que Emir lo vea en su celular |  |
+| SV-0342 | desarmaduria | Motor de caja: compra de vehículo pagada con dos medios en un solo lote | pendiente | A | Preparar migración en la rama que acepte lot_id en compra_vehiculo para sumar al costo del lote |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 | SV-0323 | desarmaduria | Anotar el gasto de Supabase Pro repartido entre las dos cajas | bloqueada | A | Cuando Emir dé el monto en pesos, registrar la mitad como gasto en finance (desarmaduría) y la otra mitad en el sistema de Grúas. | Falta el monto real en pesos cobrado en la tarjeta (no se inventa). |
 
