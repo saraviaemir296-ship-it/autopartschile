@@ -6661,11 +6661,12 @@
       "proyecto": "desarmaduria",
       "origen": "pedido_emir",
       "criterio_aceptacion": "Listado maestro con estados verificados; compras recotizadas con enlaces; trabajo físico por persona (propuesto, sin asignar definitivo); decisiones de Emir juntas; estado guardado",
-      "siguiente_accion": "Emir confirma qué compró y aprueba la compra; Claude prueba la TE200 con /admin/etiquetas.html cuando llegue",
+      "siguiente_accion": "Emir responde el checklist por número; ejecutar lo aprobado",
       "id": "SV-0348",
-      "actualizado": "2026-12-22T04:19:49.825Z",
+      "actualizado": "2026-12-22T17:03:49.194Z",
       "evidencia": [
-        "2026-12-22 2026-12-22 recotización de diciembre en docs/equipo-ia/mejoras_y_compras.md: mínimo $852.025, recomendado $1.185.736 (precios solo del buscador, sin verificar en ficha)"
+        "2026-12-22 2026-12-22 recotización de diciembre en docs/equipo-ia/mejoras_y_compras.md: mínimo $852.025, recomendado $1.185.736 (precios solo del buscador, sin verificar en ficha)",
+        "2026-12-22 2026-12-22 checklist de Emir entregado en chat: 185 tareas que dependen de él agrupadas en 6 bloques (respuestas, paquetes de aprobación, panel/PC, patio, ventas, precios)"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6673,5 +6674,5 @@
       "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-22T04:19:49.826Z"
+  "actualizado": "2026-12-22T17:03:49.194Z"
 }
