@@ -6649,7 +6649,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-22"
+    },
+    {
+      "titulo": "Retomar lo pendiente de la sesión: listado maestro, compras y trabajo físico",
+      "descripcion": "Pedido de Emir 22-12 (Sistema empleado guía). Fuente única: .savi (227 activas + 95 archivadas). Listado maestro privado generado con scratchpad/auditoria/maestro.py. Compras: lista del 1-dic en docs/equipo-ia/mejoras_y_compras.md; en la caja no hay ningún gasto de equipamiento desde el 20-nov (no está confirmado que no se haya comprado). Recotización de diciembre encargada.",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "estado": "parcial",
+      "area": "operacion",
+      "proyecto": "desarmaduria",
+      "origen": "pedido_emir",
+      "criterio_aceptacion": "Listado maestro con estados verificados; compras recotizadas con enlaces; trabajo físico por persona (propuesto, sin asignar definitivo); decisiones de Emir juntas; estado guardado",
+      "siguiente_accion": "Actualizar mejoras_y_compras.md con la recotización de diciembre y que Emir confirme qué compró y quién toma atención y despachos",
+      "id": "SV-0348",
+      "actualizado": "2026-12-22T00:38:04.607Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-22T00:05:59.801Z"
+  "actualizado": "2026-12-22T00:38:04.607Z"
 }
