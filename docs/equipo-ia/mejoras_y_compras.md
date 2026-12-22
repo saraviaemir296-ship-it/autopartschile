@@ -134,3 +134,24 @@ Precios = referencias vistas el 1-dic en tiendas chilenas (Mercado Libre, Falabe
 - Más autos hasta recuperar el costo de los 7 cargados ($4.400.000; recuperado registrado 0).
 - Software de gestión aparte: todo ya vive en una base; comprar otro sistema desparrama de nuevo.
 - Anuncios de piezas sueltas.
+
+## Recotización del 22-dic-2026 (SV-0348)
+
+Todos los precios salen de lo que muestra el buscador. No se pudo abrir la ficha de ninguna tienda porque la red de la sesión las bloquea, así que **confirma el precio y el stock abriendo el enlace antes de pagar**. Ningún total incluye despacho. En la caja no aparece ningún gasto de equipamiento desde el 20-nov; si ya compraste algo, sácalo de la lista.
+
+| Ítem | Mínimo | Recomendado | Comentario |
+|---|---|---|---|
+| Impresora TSC TE200 | $216.300 | $216.300 | Igual que el 1-dic. Acepta ribbon de 40–110 mm × 300 m, núcleo 1", tinta afuera, y etiquetas de hasta 112 mm de ancho. |
+| 2 ribbons cera-resina 110×300 | $54.660 | $54.660 | No encontré de 64–65 mm con precio. Confirmar núcleo 1" y tinta afuera. |
+| 6 rollos de etiqueta PP 60×40 (1.000 c/u) | $49.668 | $49.668 | Mundo Etiquetas ($6.956 + IVA). Ojo: la de Valte "S2" trae 2 etiquetas a lo ancho; si cada una mide 60 mm de ancho, no cabe en la TE200. |
+| Lector Code128/QR | $27.593 | $161.738 | KC-8001 / Zebra DS2208 con soporte. |
+| 4 estantes de 5 niveles, 200 kg por nivel | $111.960 | $139.960 | Acero de 0,6 mm. Para cajas de cambio y culatas conviene un rack industrial (no cotizado). |
+| Multímetro | $6.990 | $14.569 | Truper MUT-830 / UNI-T UT33C+. |
+| iPhone 12 de 128 GB reacondicionado | $229.990 | $269.990 | Reuse, 13 meses de garantía; varios modelos agotados. |
+| Luces con softbox (×2) | $39.980 | $76.990 | El fondo blanco con soporte no tiene precio publicado. |
+| Caja de luz de 60 cm | $49.990 | $109.900 | |
+| Pesa de 150 kg | $34.990 | $44.991 | |
+| Embalaje (film, burbujas, cinta con dispensador) | $29.904 | $46.970 | |
+| **Total** | **$852.025** | **$1.185.736** | |
+
+**Antes de pagar:** pide cotización a valte.cl y a mundoetiquetas.cl por: ribbon de 64–65 mm × 300 m de núcleo 1" con tinta afuera, etiqueta PP 60×40 con 1 etiqueta a lo ancho, el diámetro del rollo (127 mm o menos) y si conviene resina por la grasa.

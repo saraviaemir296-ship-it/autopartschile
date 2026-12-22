@@ -6661,15 +6661,17 @@
       "proyecto": "desarmaduria",
       "origen": "pedido_emir",
       "criterio_aceptacion": "Listado maestro con estados verificados; compras recotizadas con enlaces; trabajo físico por persona (propuesto, sin asignar definitivo); decisiones de Emir juntas; estado guardado",
-      "siguiente_accion": "Actualizar mejoras_y_compras.md con la recotización de diciembre y que Emir confirme qué compró y quién toma atención y despachos",
+      "siguiente_accion": "Emir confirma qué compró y aprueba la compra; Claude prueba la TE200 con /admin/etiquetas.html cuando llegue",
       "id": "SV-0348",
-      "actualizado": "2026-12-22T00:38:04.607Z",
-      "evidencia": [],
+      "actualizado": "2026-12-22T04:19:49.825Z",
+      "evidencia": [
+        "2026-12-22 2026-12-22 recotización de diciembre en docs/equipo-ia/mejoras_y_compras.md: mínimo $852.025, recomendado $1.185.736 (precios solo del buscador, sin verificar en ficha)"
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-22T00:38:04.607Z"
+  "actualizado": "2026-12-22T04:19:49.826Z"
 }
