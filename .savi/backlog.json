@@ -1572,10 +1572,11 @@
       "evidencia": [
         "2026-12-10 Consulta del 10-dic: #1107, #745, #904, #1986, #546, #560, #567, #640 y #642 siguen con is_active=true y stock>=1. No hay tarea entre las 103 ni en el backlog SAVI.",
         "2026-12-10 SELECT agente_tareas: finanzas/marcar_vendida pendiente = 4, la más antigua 2026-12-01",
-        "2026-12-15 2026-12-15 caja finance tx 256 (04-12): motor SX4 sin VVT vendido en $850.000 (pago BCI/Mach 600k a Santander + 250k a MP); #1107 y #699 siguen activos con stock 1"
+        "2026-12-15 2026-12-15 caja finance tx 256 (04-12): motor SX4 sin VVT vendido en $850.000 (pago BCI/Mach 600k a Santander + 250k a MP); #1107 y #699 siguen activos con stock 1",
+        "2026-12-22 2026-12-22 auditoría comercial: caja #738 (Swift 1.2 piolas, vehículo 30) vendida el 17-dic según caja #297 y sigue publicada a $594.990 stock 1"
       ],
       "criterio_aceptacion": "Cada pieza queda como vendida u oculta, o Emir confirma que está en bodega. Ninguna venta anotada en caja sigue visible en la web.",
-      "actualizado": "2026-12-15T01:48:04.912Z",
+      "actualizado": "2026-12-22T00:05:59.801Z",
       "siguiente_accion": "Emir indica cuál motor se vendió; marcar vendido",
       "bloqueos": "Respuesta de Emir.",
       "resultado": "",
@@ -6628,7 +6629,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-21"
+    },
+    {
+      "titulo": "Auditoría comercial y recuperación de ventas (WhatsApp y demás canales)",
+      "descripcion": "Pedido de Emir 22-12. Ciclo 1 hecho con CRM guardado (150 oportunidades abiertas, foto al 1-dic), caja e inventario. Faltan canales en vivo (WhatsApp, Messenger, Marketplace, IG, ML), que requieren el PC de Emir.",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "estado": "parcial",
+      "area": "ventas",
+      "proyecto": "desarmaduria",
+      "origen": "pedido_emir",
+      "criterio_aceptacion": "Top 30 con mensajes; resueltos y perdidos cruzados con caja; deficiencias; revisión en vivo 1-22 dic por lotes; CRM actualizado con aprobación",
+      "siguiente_accion": "Emir envía mensajes del Top 30; conectar el PC (Remote Control/Cowork) para revisar WhatsApp en vivo del 1 al 22-dic",
+      "id": "SV-0347",
+      "actualizado": "2026-12-22T00:05:59.762Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-21T23:09:08.609Z"
+  "actualizado": "2026-12-22T00:05:59.801Z"
 }

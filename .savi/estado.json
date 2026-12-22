@@ -311,10 +311,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0342",
-    "texto": "Emir aprueba aplicar migración 20261221a y desplegar finance-bot (B); luego probar en Telegram con una compra de 2 medios",
-    "cuando": "2026-12-21T16:43:59.375Z",
+    "tarea": "SV-0127",
+    "texto": "Emir indica cuál motor se vendió; marcar vendido",
+    "cuando": "2026-12-22T00:05:59.805Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-21T23:57:16.531Z"
+  "actualizado": "2026-12-22T00:05:59.805Z"
 }
