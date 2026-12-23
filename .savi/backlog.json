@@ -1768,15 +1768,16 @@
       "fecha_origen": "2026-12-05",
       "prioridad": "P1",
       "impacto": "alto",
-      "estado": "requiere_aprobacion",
+      "estado": "parcial",
       "nivel": "B",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 Aparece como pendiente en varios resúmenes del chat (5-dic al 9-dic). No medí hoy cuántas siguen ocultas."
+        "2026-12-10 Aparece como pendiente en varios resúmenes del chat (5-dic al 9-dic). No medí hoy cuántas siguen ocultas.",
+        "2026-12-23 2026-12-23 Emir en chat: 'publica todas las weas'. Activadas 190 piezas con precio fijado (Celerio amarillo #46: 156; Expert #49: 18 + página del vehículo; Swift indio #30: 10; SX4 #23: 1; 208 #42: 1; sin vehículo: 4). Excluidas: duplicadas, las 9 dudosas de SV-0059 y el S-Cross #34 (148 piezas, decisión pendiente desde 4-5 dic)."
       ],
       "criterio_aceptacion": "Emir decide, y las piezas quedan activas con precio y foto, o quedan ocultas con el motivo escrito.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Contar hoy las piezas ocultas de esos dos autos y llevarle la decisión a Emir junto con las demás.",
+      "actualizado": "2026-12-23T15:35:58.080Z",
+      "siguiente_accion": "Emir confirma si el S-Cross #34 (2017-2021 mecánico, 148 piezas con precio) existe físicamente y se publica.",
       "bloqueos": "Decisión de Emir.",
       "resultado": "",
       "verificado": false,
@@ -6710,5 +6711,5 @@
       "fecha_origen": "2026-12-23"
     }
   ],
-  "actualizado": "2026-12-23T12:27:56.014Z"
+  "actualizado": "2026-12-23T15:35:58.080Z"
 }

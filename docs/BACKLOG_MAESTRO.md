@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-23 12:27 UTC · activas 253 · archivadas 95
+> Actualizado: 2026-12-23 15:35 UTC · activas 253 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -65,7 +65,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0175 | whatsapp | Decidir el canal de WhatsApp por API y la fuente de la Red Desarmadurías | requiere_aprobacion | B | Presentar a Emir las opciones con costo y riesgo en una página corta. | Decisión de Emir y verificación de coexistencia en Chile. |
 | SV-0177 | seguridad | Endurecer funciones SECURITY DEFINER expuestas y demás avisos de seguridad de Supabase | probada | A | Desplegar empleado-invitar (B) en el próximo despliegue de funciones. | Aplicar requiere aprobación de Emir. |
 | SV-0176 | marketing | Cola de grupos de Facebook: 357 publicaciones aprobadas sin publicar y 3 por despublicar | pendiente | B | Bajar primero las 3 en 'despublicar'; luego coordinar con Emir una sesión del agente de Chrome. | Publicar en grupos lo hace Emir (o el agente con su sesión). |
-| SV-0136 | inventario | Activar las piezas ocultas del Celerio amarillo y decidir el S-Cross | requiere_aprobacion | B | Contar hoy las piezas ocultas de esos dos autos y llevarle la decisión a Emir junto con las demás. | Decisión de Emir. |
+| SV-0136 | inventario | Activar las piezas ocultas del Celerio amarillo y decidir el S-Cross | parcial | B | Emir confirma si el S-Cross #34 (2017-2021 mecánico, 148 piezas con precio) existe físicamente y se publica. | Decisión de Emir. |
 | SV-0129 | web | Botón "Hacer una oferta" en producción sin backend | probada | A | Desplegar con el PR #4 (SV-0008). Decisión de Emir aparte: aplicar las migraciones de ofertas 20261020 y 20261208 (B) o dejar las ofertas apagadas. | Activar ofertas requiere la decisión de Emir. |
 | SV-0130 | crm | Avisos del sistema sin destinatario | bloqueada | A | Pasarle a Emir los pasos para suscribir el celular (agregar el panel a inicio y aceptar notificaciones) y luego mandar un aviso de prueba. | Emir tiene que suscribir su celular a los avisos (o elegir otro canal). |
 | SV-0133 | precios | Cargar los precios de Peugeot Expert y 208 que dio Emir | requiere_aprobacion | B | Presentarle a Emir la tabla pieza-precio para un sí único y cargar solo lo aprobado. | Aprobación de Emir: los precios son decisión suya. |
