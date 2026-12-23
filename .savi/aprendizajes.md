@@ -55,3 +55,4 @@ Solo entra lo comprobado y reutilizable. Formato: `- AAAA-MM-DD [tarea] aprendiz
 - 2026-12-18 [SV-0341] Una prueba de carrera que fija el estado ANTES de llamar no prueba la carrera: hay que cambiar la base en medio (desde el mock de fetch) y validarla con un mutante que quite los filtros condicionales
 - 2026-12-21 [SV-0340] En la ficha, cart.js agrega '(Ref W-<código>)' en fase de captura del clic: cualquier listener del enlace que reescriba el href en el mismo clic borra la referencia. Actualizar el href en 'input', nunca en 'click'.
 - 2026-12-21 [SV-0342] En PL/pgSQL, un CASE ... THEN dentro de la condición de un IF corta el IF en el primer THEN: hay que ponerlo entre paréntesis.
+- 2026-12-23 [SV-0348] La portada '+30.000 repuestos' la sostiene Emir (cuenta piezas de los autos completos en desarme, no solo fichas publicadas). No volver a proponer cambiarla sin dato nuevo.
