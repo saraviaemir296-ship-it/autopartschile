@@ -6664,12 +6664,13 @@
       "proyecto": "desarmaduria",
       "origen": "pedido_emir",
       "criterio_aceptacion": "Listado maestro con estados verificados; compras recotizadas con enlaces; trabajo físico por persona (propuesto, sin asignar definitivo); decisiones de Emir juntas; estado guardado",
-      "siguiente_accion": "Emir responde el checklist por número; ejecutar lo aprobado",
+      "siguiente_accion": "Revisar las tareas SV que dependen del PR #4 y corregir su estado; Emir responde lo pendiente",
       "id": "SV-0348",
-      "actualizado": "2026-12-22T17:03:49.194Z",
+      "actualizado": "2026-12-23T00:06:45.449Z",
       "evidencia": [
         "2026-12-22 2026-12-22 recotización de diciembre en docs/equipo-ia/mejoras_y_compras.md: mínimo $852.025, recomendado $1.185.736 (precios solo del buscador, sin verificar en ficha)",
-        "2026-12-22 2026-12-22 checklist de Emir entregado en chat: 185 tareas que dependen de él agrupadas en 6 bloques (respuestas, paquetes de aprobación, panel/PC, patio, ventas, precios)"
+        "2026-12-22 2026-12-22 checklist de Emir entregado en chat: 185 tareas que dependen de él agrupadas en 6 bloques (respuestas, paquetes de aprobación, panel/PC, patio, ventas, precios)",
+        "2026-12-23 2026-12-22 checklist de pedidos de Emir (157 filas: 69 hechas con evidencia, 44 esperan a Emir, 14 pendientes, 12 en curso, 4 bloqueadas) entregado como xlsx privado. Hallazgo: PR #4 ya está en main desde el 18-12 (b650bf7); hay tareas SV marcadas pendiente_despliegue por ese PR que deben revisarse"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6677,5 +6678,5 @@
       "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-22T22:58:32.254Z"
+  "actualizado": "2026-12-23T00:06:45.449Z"
 }
