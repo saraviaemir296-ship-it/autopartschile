@@ -1,7 +1,7 @@
 # Backlog maestro (vista generada)
 
 > Generado desde `.savi/backlog.json` con `node .savi/bin/savi.js render`. **No editar a mano**: la fuente única es el JSON.
-> Actualizado: 2026-12-19 00:27 UTC · activas 248 · archivadas 95
+> Actualizado: 2026-12-23 12:27 UTC · activas 253 · archivadas 95
 
 Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de Emir · **C** prohibido autónomo.
 
@@ -9,7 +9,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 
 | ID | Proyecto | Tarea | Estado | Nivel | Siguiente acción | Bloqueo |
 |---|---|---|---|---|---|---|
-| SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Emir indica cuál motor se vendió; marcar vendido | Respuesta de Emir. |
+| SV-0127 | inventario | Confirmar ventas de caja con piezas que siguen publicadas (#1107 y otras) | requiere_aprobacion | B | Emir rechaza en el panel las propuestas de 327, 328, 330 y 334; confirma auto de barras/capot, pago de compresor/parasol/goma y total del motor Vitara | Respuesta de Emir. |
 | SV-0059 | inventario | Ocultar de la web y Meta las 22 piezas dudosas hasta que Emir confirme | parcial | B | Ocultar las 9 o que Emir confirme cada una con sí o no. |  |
 | SV-0070 | mercadolibre | Reparar publicaciones de Mercado Libre en revisión (30) y compatibilidades | requiere_aprobacion | B | Emir decide: (1) desplegar meli-publish v24; (2) piloto de 5 (#283, #295, #292, #170, #282): cargar en el editor de ML solo las versiones que confirme con la foto de la etiqueta y el donante (SV inspección); (3) Audi A4, Alto 800 y Cerato Koup: usar la opción de ML para indicar que el vehículo no está en el catálogo; (4) quitar las compatibilidades que no corresponden en las activas (tarea aparte). | Cambiar publicaciones en vivo y desplegar la función es nivel B. Varias piezas siguen montadas (SV-0012) y las ventas de caja pueden no estar reflejadas (SV-0127). |
 | SV-0099 | pagos | Conciliar pedidos web, pagos y caja (Webpay + Mercado Pago) | bloqueada | A | Emir: revisar en el portal Transbank los cobros del 2-3 sep y en Mercado Pago los 9 pedidos con pieza (D2); entregar export de caja para cruzar caja↔web↔inventario. | Lo que falta necesita a Emir: portal Transbank (cobros 2-3 sep), panel Mercado Pago (D2) y export o acceso a la caja, que no está en este proyecto. |
@@ -109,7 +109,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0309 | inventario | Listado de precios — Jeep Grand Cherokee N.º 1 (vehículo 21) | requiere_aprobacion | A | Recorrer el auto (marcado desarmado) y que Emir fije precios. |  |
 | SV-0310 | inventario | Listado de precios — Jeep Grand Cherokee N.º 2 (sin datos: identificar) | bloqueada | A | Emir entrega VIN o padrón y fotos. |  |
 | SV-0311 | operacion | Investigar y cotizar equipamiento de etiquetado y fotografía (impresora térmica, etiquetas, ribbon, foco LED, fondo, trípode, soporte) | requiere_aprobacion | A | Emir elige kit y paga (SV-0312). |  |
-| SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Presentar presupuesto recomendado. |  |
+| SV-0312 | operacion | Pagar compra de equipamiento de etiquetado y fotografía | requiere_aprobacion | B | Emir elige kit esencial ($210.254) o $200.000 escalonado y paga él |  |
 | SV-0313 | operacion | Integrar etiquetas con SKU, código de barras/QR y Supabase para la impresora térmica | probada | A | Cuando llegue la impresora: imprimir una etiqueta real de cada tamaño y leerla con pistola y celular; ajustar márgenes del driver. |  |
 | SV-0314 | operacion | Estación permanente de fotografía y etiquetado + procedimiento foto→etiqueta→publicación | bloqueada | A | Cuando llegue el equipo: probar con una pieza y ajustar. Tras SV-0316: botones de existencia en carpeta.html y marcar etiqueta impresa en etiquetas.html. | Prueba con pieza real requiere el equipo (SV-0312, pago de Emir) y los botones de existencia requieren aplicar SV-0316. |
 | SV-0318 | operacion | Mapa de independencia del dueño: cada tarea de Emir clasificada en software, agente, secretaria, trabajador o solo Emir | requiere_aprobacion | A | Emir decide quién toma atención de clientes y despachos; luego medir una semana de chats respondidos por Emir vs equipo. |  |
@@ -119,10 +119,13 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0325 | desarmaduria | Redesplegar meta-agent desde la rama antes de suscribir el webhook de Messenger e Instagram | requiere_aprobacion | B | Con aprobación de Emir: desplegar meta-agent desde la rama y repetir la prueba de evento sin firma (403). |  |
 | SV-0335 | desarmaduria | Herramienta de precios detenida: ML bloquea la búsqueda (403) y los 3 cron de precios están apagados | requiere_aprobacion | B |  |  |
 | SV-0337 | desarmaduria | Centro de Mando: colores por área, gráficos, botones por agente y ventas desde la caja | requiere_seguimiento | A | Emir abre el panel con su sesión y confirma cifras |  |
-| SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | parcial | A | Contador en el Dashboard de chats con 'Ref W' (no medido mientras el CRM no reciba WhatsApp) + aprobación de despliegue (B) |  |
-| SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | pendiente | A | Revisar la ficha actual (/repuesto/<slug>) contra los 5 puntos y preparar en la rama lo que falta | Textos de garantía/condiciones nuevos: decisión de Emir |
+| SV-0339 | ventas | Medir cuántas conversaciones de WhatsApp nacen de la web | requiere_seguimiento | A | Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'. |  |
+| SV-0340 | ventas | Ficha de repuesto que responde las dudas antes de preguntar (compatibilidad, disponibilidad, confianza) | requiere_seguimiento | A | Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'. | Textos de garantía/condiciones nuevos: decisión de Emir |
 | SV-0343 | desarmaduria | Ingreso Suzuki S-Cross 2023 AT 4x4 a desarme completo (lote 13) | parcial | A | Foto del código del motor grabado en el block; después fotos y precios por pieza (precio = Emir, publicar = B) |  |
-| SV-0344 | desarmaduria | Bandeja de avisos en el Centro de Mando (los avisos no se pierden sin notificaciones push) | probada | A | Desplegar con aprobación de Emir junto con Ref W y conciliador |  |
+| SV-0344 | desarmaduria | Bandeja de avisos en el Centro de Mando (los avisos no se pierden sin notificaciones push) | requiere_seguimiento | A | Medir en 1-2 semanas cuántos chats llegan con 'Mi patente es' y 'Ref W'. |  |
+| SV-0345 | ventas | Buscador de compatibilidad en el panel: modelo + año + motor → piezas con stock | probada | A | B: desplegar a main con aprobación de Emir; después medir uso con el equipo. |  |
+| SV-0347 | desarmaduria | Auditoría comercial y recuperación de ventas (WhatsApp y demás canales) | parcial | A | Emir envía mensajes del Top 30; conectar el PC (Remote Control/Cowork) para revisar WhatsApp en vivo del 1 al 22-dic |  |
+| SV-0348 | desarmaduria | Retomar lo pendiente de la sesión: listado maestro, compras y trabajo físico | parcial | A | Revisar las tareas SV que dependen del PR #4 y corregir su estado; Emir responde lo pendiente |  |
 | SV-0014 | precios | Emir decide los 36 precios de prioridad alta (planilla privada del 10 dic) (D10) | requiere_aprobacion | B |  | Decisión comercial exclusiva de Emir |
 | SV-0015 | precios | Preparar migración de historial automático de precios (trigger a price_history + alerta >30%), sin aplicar | requiere_aprobacion | B | Emir: aprobar aplicar 20261210d_historial_precios.sql en producción (migración nueva, no destructiva; agrega 5 columnas a price_history y un trigger). |  |
 | SV-0017 | inventario | Airbag SX4 (AIR-SX4-M16A-001): revisión legal y de seguridad antes de publicar | requiere_aprobacion | B |  | Revisión legal y física |
@@ -139,6 +142,7 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0328 | web | Quitar 'garantía' de publicaciones aprobadas de piezas eléctricas | requiere_aprobacion | B | Emir confirma cuáles de las 13 son eléctricas (dudosas: parachoques con sensores, tapa maleta con focos, articulación limpiaparabrisas) y aprueba quitar la frase; luego UPDATE solo de esas filas. | Texto comercial: decisión de Emir |
 | SV-0329 | web | Textos automáticos de la base: usted y sin "garantía" en piezas eléctricas | requiere_aprobacion | B | Emir aprueba aplicar la migración (muestra diff, pruebas, riesgos y reversión). |  |
 | SV-0332 | desarmaduria | Ficha #207 (resorte Celerio): el precio publicado y la descripción no coinciden | requiere_aprobacion | B |  |  |
+| SV-0346 | desarmaduria | Quitar la palabra garantía de piezas eléctricas publicadas | requiere_aprobacion | B | Emir decide el criterio para piezas mixtas y si sin garantía también se cambia |  |
 
 ## P2
 
@@ -215,7 +219,8 @@ Niveles: **A** Claude ejecuta solo · **B** se prepara y espera aprobación de E
 | SV-0302 | web | Normalizar a usted las descripciones de repuestos en la base | requiere_aprobacion | B | Emir aprueba escribir en products.description; antes, vista previa de 20 al azar. | Escribir textos comerciales en la base requiere aprobación de Emir. |
 | SV-0303 | web | Decidir: consolidar las 44 páginas repuestos-*.html en las fichas dinámicas /vehiculo (301) o seguir generándolas | requiere_aprobacion | B | Presentar a Emir con recomendación A, riesgos y alternativa. |  |
 | SV-0336 | desarmaduria | Dashboard del panel con plata, lo trabado y semáforo del sistema | pendiente_despliegue | A | Verificar en producción y que Emir lo vea en su celular |  |
-| SV-0342 | desarmaduria | Motor de caja: compra de vehículo pagada con dos medios en un solo lote | pendiente | A | Preparar migración en la rama que acepte lot_id en compra_vehiculo para sumar al costo del lote |  |
+| SV-0342 | desarmaduria | Motor de caja: compra de vehículo pagada con dos medios en un solo lote | pendiente_despliegue | A | Emir aprueba aplicar migración 20261221a y desplegar finance-bot (B); luego probar en Telegram con una compra de 2 medios |  |
+| SV-0349 | desarmaduria | Bajar el tráfico de salida de Supabase: el catálogo se descarga ~1.400 veces al día desde las funciones de Netlify | pendiente | A | Diseñar caché compartida (Netlify Blobs o caché de CDN con s-maxage/stale-while-revalidate) para el catálogo; probar en rama y Deploy Preview. |  |
 | SV-0018 | inventario | Radiador Swift K12C (SWK12C1823-RADIADOR): registrar auto donante y estante; Emir decide publicar | requiere_aprobacion | B |  | Dato físico del taller |
 | SV-0323 | desarmaduria | Anotar el gasto de Supabase Pro repartido entre las dos cajas | bloqueada | A | Cuando Emir dé el monto en pesos, registrar la mitad como gasto en finance (desarmaduría) y la otra mitad en el sistema de Grúas. | Falta el monto real en pesos cobrado en la tarjeta (no se inventa). |
 

@@ -6681,7 +6681,34 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-22"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "tecnologia",
+      "titulo": "Bajar el tráfico de salida de Supabase: el catálogo se descarga ~1.400 veces al día desde las funciones de Netlify",
+      "descripcion": "Medido 23-12 (logs de 24 h): las funciones de Netlify (user-agent node) piden la tabla products 4.412 veces al día; 1.419 son la descarga completa del catálogo (~1,9 MB sin comprimir, 1.014 filas activas). La caché en memoria de 5 min no sobrevive entre instancias. Esto es lo que probablemente pasó la cuota de 5 GB del plan gratis y obliga a estar en Pro.",
+      "origen": "Emir 23-12: revisa por qué tenemos el plan caro de Supabase",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "pendiente",
+      "nivel": "A",
+      "criterio_aceptacion": "Descargas completas del catálogo desde node bajan a menos de 100 al día (medido en edge_logs 24 h) sin que la web muestre stock o precios viejos más de 5 minutos; pruebas de fetch-all pasan.",
+      "siguiente_accion": "Diseñar caché compartida (Netlify Blobs o caché de CDN con s-maxage/stale-while-revalidate) para el catálogo; probar en rama y Deploy Preview.",
+      "ids_relacionados": [
+        "SV-0128",
+        "SV-0323",
+        "SV-0293"
+      ],
+      "evidencia": [
+        "2026-12-23 query_logs edge_logs 24 h: products 4.412 llamadas desde node, 1.419 con select completo; storage 116 MB/día (93,7 MB desde caché CDN)."
+      ],
+      "id": "SV-0349",
+      "actualizado": "2026-12-23T12:27:56.014Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-23"
     }
   ],
-  "actualizado": "2026-12-23T03:14:30.504Z"
+  "actualizado": "2026-12-23T12:27:56.014Z"
 }
