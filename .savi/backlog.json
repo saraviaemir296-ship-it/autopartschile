@@ -5941,10 +5941,12 @@
       "estado": "requiere_aprobacion",
       "nivel": "B",
       "criterio_aceptacion": "Emir aprueba el presupuesto y paga.",
-      "siguiente_accion": "Presentar presupuesto recomendado.",
+      "siguiente_accion": "Emir elige kit esencial ($210.254) o $200.000 escalonado y paga él",
       "id": "SV-0312",
-      "actualizado": "2026-12-16T10:58:11.520Z",
-      "evidencia": [],
+      "actualizado": "2026-12-23T00:23:13.777Z",
+      "evidencia": [
+        "2026-12-23 2026-12-23 kit esencial económico cotizado: $210.254 (precios de buscador); detalle en docs/equipo-ia/mejoras_y_compras.md"
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6680,5 +6682,5 @@
       "fecha_origen": "2026-12-22"
     }
   ],
-  "actualizado": "2026-12-23T00:16:12.891Z"
+  "actualizado": "2026-12-23T00:23:13.777Z"
 }

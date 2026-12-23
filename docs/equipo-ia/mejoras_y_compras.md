@@ -155,3 +155,26 @@ Todos los precios salen de lo que muestra el buscador. No se pudo abrir la ficha
 | **Total** | **$852.025** | **$1.185.736** | |
 
 **Antes de pagar:** pide cotización a valte.cl y a mundoetiquetas.cl por: ribbon de 64–65 mm × 300 m de núcleo 1" con tinta afuera, etiqueta PP 60×40 con 1 etiqueta a lo ancho, el diámetro del rollo (127 mm o menos) y si conviene resina por la grasa.
+
+## Kit esencial económico (23-dic-2026, pedido de Emir: "busca algo más económico")
+
+Los precios salen del buscador (†), sin confirmar en la ficha ni el stock: abre cada enlace antes de pagar.
+
+| Ítem | Opción | Precio | Qué se pierde |
+|---|---|---|---|
+| Impresora | Xprinter XP-420B térmica directa 203 dpi USB (Mercado Libre / Sodimac) | $79.990† | No usa ribbon; la etiqueta dura menos con grasa y sol. También imprime etiquetas de despacho 100×150. |
+| Etiquetas | 5 rollos térmicos 60×40 de 800 u (Lider) | $9.980† | Papel, no sintético. Confirmar núcleo y diámetro. |
+| Protección | Bolsas ziploc 8×12 (100) + amarras (100) | $4.440† | La etiqueta va en la bolsa colgada de la pieza, no pegada sobre la grasa. |
+| Lector | El celular lee el QR | $0 | Más lento en el mesón. El lector láser 1D barato NO lee QR. |
+| Estantes | 2 ProChef acero 90×40×180, 5 bandejas metálicas, 875 kg total (Lider) | $51.980† | Se parte con 2. Descartados los de repisa MDF. |
+| Multímetro | El mismo | $6.990 | — |
+| Luz | 2 reflectores LED 50 W (Sodimac) | $21.980† | Sin trípode ni difusor. |
+| Fondo | 2 cartones pluma blancos 60×40 | $7.000† | Se ensucian; las piezas grandes, contra una pared blanca. |
+| Celular | El que ya tienen | $0 | Se saca el iPhone (−$229.990). |
+| Pesa | Colgante digital 300 kg | $17.680† | Necesita gancho; incómoda con cajas. |
+| Embalaje | 6 cintas 48 mm + film stretch | $10.214† | Sin cajas. |
+| **Total kit esencial** | | **$210.254†** | Antes: mínimo $852.025, recomendado $1.185.736. |
+
+Opcionales: 2 estantes más ($51.980†), lector QR USB ($14.680†), caja de luz chica ($12.990†), fondo PVC lavable ($13.545†), 25 cajas ($11.990†). Con todo: $315.439†.
+
+Si solo hay $200.000: 1) impresora + etiquetas + bolsas ($94.410); 2) 2 estantes + luces + fondo ($80.960); 3) pesa ($17.680). Total $193.050.

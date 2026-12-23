@@ -298,10 +298,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0348",
-    "texto": "Revisar las tareas SV que dependen del PR #4 y corregir su estado; Emir responde lo pendiente",
-    "cuando": "2026-12-23T00:16:12.897Z",
+    "tarea": "SV-0312",
+    "texto": "Emir elige kit esencial ($210.254) o $200.000 escalonado y paga él",
+    "cuando": "2026-12-23T00:23:13.785Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-23T00:16:12.897Z"
+  "actualizado": "2026-12-23T00:23:13.785Z"
 }
