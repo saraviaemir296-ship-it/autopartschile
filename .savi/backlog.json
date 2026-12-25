@@ -6682,7 +6682,26 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-23"
+    },
+    {
+      "titulo": "Verificar precios de los repuestos del Audi A4 B7 2.0 TFSI (vehículo #41) antes de volver a publicarlos",
+      "proyecto": "desarmaduria",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "origen": "Pedido de Emir en chat 23-12: ocultar repuestos del Audi hasta verificar bien el precio",
+      "criterio_aceptacion": "Emir aprueba precios por pieza y la reactivación; fichas reactivadas solo con precio aprobado",
+      "descripcion": "23-12: ocultadas 181 fichas (metadata.oculto_20261223) y 73 publicaciones aprobadas (FB grupos, Marketplace, Google) devueltas a pendiente_aprobacion. Investigación de 10 piezas (nuevo -20%): en piezas sin original en Chile la regla da precios sobre el alternativo nuevo. Siguen vivas: 32 en Marketplace (las baja Emir) y 2 activas en Mercado Libre.",
+      "siguiente": "Emir fija precios (nuevo -20%; usar alternativo nuevo cuando el original solo existe afuera) y aprueba reactivar",
+      "id": "SV-0350",
+      "actualizado": "2026-12-25T01:25:35.511Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-25"
     }
   ],
-  "actualizado": "2026-12-23T20:18:59.093Z"
+  "actualizado": "2026-12-25T01:25:35.512Z"
 }
