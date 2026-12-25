@@ -6701,7 +6701,26 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-25"
+    },
+    {
+      "titulo": "Conciliar ventas de diciembre: piezas marcadas vendidas sin registro en caja",
+      "proyecto": "desarmaduria",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "origen": "Emir 25-12: siento que faltan ventas",
+      "criterio_aceptacion": "Cada pieza vendida en diciembre tiene su venta en caja o vuelve a stock, según lo que confirme Emir",
+      "descripcion": "6 piezas marcadas vendidas en diciembre sin venta en caja (#470, #170, #105, #730, #734, #131; ~$1.534.950 a precio lista). Días sin ventas anotadas: 2, 5, 10, 11, 12, 18, 24. Piezas vendidas sin identificar siguen publicadas (Ciaz $1M, amortiguador y tapa maleta ML).",
+      "siguiente": "Emir confirma monto y medio de pago de cada pieza; se anotan en caja",
+      "id": "SV-0351",
+      "actualizado": "2026-12-25T03:57:00.551Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-25"
     }
   ],
-  "actualizado": "2026-12-25T01:25:35.512Z"
+  "actualizado": "2026-12-25T03:57:00.552Z"
 }
