@@ -2968,36 +2968,6 @@
       ]
     },
     {
-      "id": "SV-0186",
-      "proyecto": "seo",
-      "departamento": "marketing",
-      "titulo": "URLs .html duplicadas: la redirección /*.html no funciona",
-      "descripcion": "Las URL con .html responden 200 y duplican contenido. Activar Pretty URLs o reglas explícitas por página, y corregir canonicals.",
-      "origen": "docs/ramas/colas: doc:docs/BACKLOG_MAESTRO.md",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-09",
-      "prioridad": "P2",
-      "impacto": "medio",
-      "estado": "pendiente_despliegue",
-      "nivel": "B",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 curl producción: /catalogo.html 200 e /index.html 200; netlify.toml:235-236 regla genérica",
-        "2026-12-10 2026-12-10 commit 2f3e6a8: 61 reglas 301 explícitas /pagina.html -> /pagina (más /index.html -> / y /vehiculo.html sin slug -> /vehiculos-en-desarme); TOML válido (94 reglas, 0 duplicadas); simulación contra dist: 65 reglas con destino existente; guardián nuevo (regla 5) probado en negativo y positivo.",
-        "2026-12-10 2026-12-10 Deploy Preview PR #4 (commit 2a3993f): /catalogo.html 301 /catalogo; /catalogo.html?q=swift 301 /catalogo?q=swift; /index.html 301 /; /producto.html?sku=ABC 301 /producto?sku=ABC (1 salto, final 200); /vehiculo.html?slug= 301 a la ficha; /catalogo 200 sin bucle; pago-*, checkout y 404 sin cambio."
-      ],
-      "criterio_aceptacion": "curl -I /catalogo.html devuelve 301 a /catalogo (y /index.html a /).",
-      "actualizado": "2026-12-10T02:50:41.267Z",
-      "siguiente_accion": "Desplegar con aprobación de Emir y repetir los curl en producción.",
-      "bloqueos": "Desplegar a producción requiere aprobación de Emir.",
-      "resultado": "",
-      "verificado": true,
-      "intentos": 0,
-      "ids_relacionados": [
-        "CAT-11, SEO-10"
-      ]
-    },
-    {
       "id": "SV-0187",
       "proyecto": "seo",
       "departamento": "marketing",
@@ -4355,33 +4325,6 @@
       "bloqueos": "Clave de API de imágenes del dueño y costo.",
       "resultado": "",
       "verificado": false,
-      "intentos": 0,
-      "ids_relacionados": []
-    },
-    {
-      "id": "SV-0248",
-      "proyecto": "seguridad",
-      "departamento": "tecnologia",
-      "titulo": "Regla .env en .gitignore solo existe en rama no fusionada",
-      "descripcion": "Claude creó un .gitignore que excluye .env (repo público) en la rama de skills. En main el .gitignore solo tiene una línea y no excluye .env, así que un .env real podría subirse por error.",
-      "origen": "sesiones anteriores: sesion:session_01J98esNduzPNBLWsV5bUaxf",
-      "sesion_original": "session_01J98esNduzPNBLWsV5bUaxf",
-      "fecha_origen": "2026-11-03",
-      "prioridad": "P1",
-      "impacto": "alto",
-      "estado": "pendiente_despliegue",
-      "nivel": "A",
-      "dependencias": [],
-      "evidencia": [
-        "2026-12-10 origin/main:.gitignore tiene 1 línea sin regla .env; regla en commit c361723 (rama feat/skills-diseno-grafico)",
-        "2026-12-10 commit 1c43516 en la rama: .gitignore excluye .env, .env.*, *.pem, *.key y node_modules; git check-ignore lo confirma. Llega a main con el merge del PR #4."
-      ],
-      "criterio_aceptacion": "main ignora .env y .env.* (excepto .env.example).",
-      "actualizado": "2026-12-10T01:15:34.505Z",
-      "siguiente_accion": "Se cierra al fusionar el PR #4 (SV-0008).",
-      "bloqueos": "",
-      "resultado": "",
-      "verificado": true,
       "intentos": 0,
       "ids_relacionados": []
     },
@@ -6643,20 +6586,21 @@
       "prioridad": "P1",
       "impacto": "alto",
       "nivel": "A",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "area": "operacion",
       "proyecto": "desarmaduria",
       "origen": "pedido_emir",
       "criterio_aceptacion": "Listado maestro con estados verificados; compras recotizadas con enlaces; trabajo físico por persona (propuesto, sin asignar definitivo); decisiones de Emir juntas; estado guardado",
-      "siguiente_accion": "Revisar las tareas SV que dependen del PR #4 y corregir su estado; Emir responde lo pendiente",
+      "siguiente_accion": "Emir decide si sube a main el panel de compatibilidad y la compra de lote con varios medios de pago (diff listo en la rama)",
       "id": "SV-0348",
-      "actualizado": "2026-12-23T03:14:30.504Z",
+      "actualizado": "2026-12-26T23:16:54.975Z",
       "evidencia": [
         "2026-12-22 2026-12-22 recotización de diciembre en docs/equipo-ia/mejoras_y_compras.md: mínimo $852.025, recomendado $1.185.736 (precios solo del buscador, sin verificar en ficha)",
         "2026-12-22 2026-12-22 checklist de Emir entregado en chat: 185 tareas que dependen de él agrupadas en 6 bloques (respuestas, paquetes de aprobación, panel/PC, patio, ventas, precios)",
         "2026-12-23 2026-12-22 checklist de pedidos de Emir (157 filas: 69 hechas con evidencia, 44 esperan a Emir, 14 pendientes, 12 en curso, 4 bloqueadas) entregado como xlsx privado. Hallazgo: PR #4 ya está en main desde el 18-12 (b650bf7); hay tareas SV marcadas pendiente_despliegue por ese PR que deben revisarse",
         "2026-12-23 2026-12-23 caja: #345 moldura SX4 35.000 (3-dic, pago por confirmar), #346 bencina Audi 30.000 personal (9-dic, débito inferido), #347 sushi 27.300 personal (19-dic, débito inferido), #348 hermano debe 10.000 del almuerzo #301 (CxC). Equipo: Emir pide opción más económica (recotizando)",
-        "2026-12-23 2026-12-23 checklist recortado: 7 tareas de Emir esta semana, 28 estacionadas, 33 de Claude (archivo privado)"
+        "2026-12-23 2026-12-23 checklist recortado: 7 tareas de Emir esta semana, 28 estacionadas, 33 de Claude (archivo privado)",
+        "2026-12-26 2026-12-26: revisadas las tareas que dependían del PR #4: SV-0248 y SV-0186 validadas en producción; SV-0331 sigue esperando aprobación de migración; la rama lleva 11 archivos sin pasar a main (compatibilidad en panel, finance-bot, migración compra de lote con varios medios), que requieren aprobación B"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6729,5 +6673,5 @@
       "fecha_origen": "2026-12-25"
     }
   ],
-  "actualizado": "2026-12-26T18:08:10.618Z"
+  "actualizado": "2026-12-26T23:16:54.975Z"
 }

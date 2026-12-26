@@ -2690,7 +2690,68 @@
       "intentos": 0,
       "ids_relacionados": [],
       "archivada": "2026-12-23T20:18:59.093Z"
+    },
+    {
+      "id": "SV-0248",
+      "proyecto": "seguridad",
+      "departamento": "tecnologia",
+      "titulo": "Regla .env en .gitignore solo existe en rama no fusionada",
+      "descripcion": "Claude creó un .gitignore que excluye .env (repo público) en la rama de skills. En main el .gitignore solo tiene una línea y no excluye .env, así que un .env real podría subirse por error.",
+      "origen": "sesiones anteriores: sesion:session_01J98esNduzPNBLWsV5bUaxf",
+      "sesion_original": "session_01J98esNduzPNBLWsV5bUaxf",
+      "fecha_origen": "2026-11-03",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 origin/main:.gitignore tiene 1 línea sin regla .env; regla en commit c361723 (rama feat/skills-diseno-grafico)",
+        "2026-12-10 commit 1c43516 en la rama: .gitignore excluye .env, .env.*, *.pem, *.key y node_modules; git check-ignore lo confirma. Llega a main con el merge del PR #4.",
+        "2026-12-26 2026-12-26: git show origin/main:.gitignore contiene .env, .env.*, *.pem y *.key (líneas 5-9)"
+      ],
+      "criterio_aceptacion": "main ignora .env y .env.* (excepto .env.example).",
+      "actualizado": "2026-12-26T23:16:54.906Z",
+      "siguiente_accion": "Se cierra al fusionar el PR #4 (SV-0008).",
+      "bloqueos": "",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [],
+      "archivada": "2026-12-26T23:16:54.912Z"
+    },
+    {
+      "id": "SV-0186",
+      "proyecto": "seo",
+      "departamento": "marketing",
+      "titulo": "URLs .html duplicadas: la redirección /*.html no funciona",
+      "descripcion": "Las URL con .html responden 200 y duplican contenido. Activar Pretty URLs o reglas explícitas por página, y corregir canonicals.",
+      "origen": "docs/ramas/colas: doc:docs/BACKLOG_MAESTRO.md",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-09",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 curl producción: /catalogo.html 200 e /index.html 200; netlify.toml:235-236 regla genérica",
+        "2026-12-10 2026-12-10 commit 2f3e6a8: 61 reglas 301 explícitas /pagina.html -> /pagina (más /index.html -> / y /vehiculo.html sin slug -> /vehiculos-en-desarme); TOML válido (94 reglas, 0 duplicadas); simulación contra dist: 65 reglas con destino existente; guardián nuevo (regla 5) probado en negativo y positivo.",
+        "2026-12-10 2026-12-10 Deploy Preview PR #4 (commit 2a3993f): /catalogo.html 301 /catalogo; /catalogo.html?q=swift 301 /catalogo?q=swift; /index.html 301 /; /producto.html?sku=ABC 301 /producto?sku=ABC (1 salto, final 200); /vehiculo.html?slug= 301 a la ficha; /catalogo 200 sin bucle; pago-*, checkout y 404 sin cambio.",
+        "2026-12-26 2026-12-26 curl producción: /catalogo.html 301 /catalogo; /index.html 301 /; /catalogo.html?q=swift 301 /catalogo?q=swift"
+      ],
+      "criterio_aceptacion": "curl -I /catalogo.html devuelve 301 a /catalogo (y /index.html a /).",
+      "actualizado": "2026-12-26T23:16:54.939Z",
+      "siguiente_accion": "Desplegar con aprobación de Emir y repetir los curl en producción.",
+      "bloqueos": "Desplegar a producción requiere aprobación de Emir.",
+      "resultado": "",
+      "verificado": true,
+      "intentos": 0,
+      "ids_relacionados": [
+        "CAT-11, SEO-10"
+      ],
+      "archivada": "2026-12-26T23:16:54.945Z"
     }
   ],
-  "actualizado": "2026-12-23T20:18:59.095Z"
+  "actualizado": "2026-12-26T23:16:54.947Z"
 }

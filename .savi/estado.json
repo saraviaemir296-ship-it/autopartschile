@@ -291,10 +291,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0347",
-    "texto": "Emir conecta el PC (Remote Control/Cowork) o reenvía los chats",
-    "cuando": "2026-12-26T18:08:10.621Z",
+    "tarea": "SV-0348",
+    "texto": "Emir decide si sube a main el panel de compatibilidad y la compra de lote con varios medios de pago (diff listo en la rama)",
+    "cuando": "2026-12-26T23:16:54.979Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-26T23:12:40.959Z"
+  "actualizado": "2026-12-26T23:16:54.979Z"
 }
