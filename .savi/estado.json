@@ -294,10 +294,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0180",
-    "texto": "Presentar a Emir junto al paquete de merge (SV-0348/SV-0349).",
-    "cuando": "2026-12-26T23:49:47.153Z",
+    "tarea": "SV-0194",
+    "texto": "Medir primero (PageSpeed móvil desde el navegador de Emir o Lighthouse local) la portada y /repuesto/*; inlinear CSS crítico solo si render-blocking > 300 ms. Lo demás (immutable de cart.js, favicon) depende del merge (B) y de Emir.",
+    "cuando": "2026-12-26T23:55:34.197Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-26T23:49:47.153Z"
+  "actualizado": "2026-12-26T23:55:34.197Z"
 }

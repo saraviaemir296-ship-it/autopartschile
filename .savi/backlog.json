@@ -3182,16 +3182,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "parcial",
+      "estado": "requiere_seguimiento",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 index.html: src=\"/cart.js\" sin versión; img/favicon.png 33.712 bytes; index.html y vehiculos-en-desarme.html con supabase.co/rest",
-        "2026-12-15 commit 89c13e3 · guardián OK 359 y regla 9 probada en ambos sentidos (sin ?v= y versión distinta fallan) · eventos-embudo 7/7 · checkout-validacion OK · buscador OK · favicon 33.712 → 1.660 bytes"
+        "2026-12-15 commit 89c13e3 · guardián OK 359 y regla 9 probada en ambos sentidos (sin ?v= y versión distinta fallan) · eventos-embudo 7/7 · checkout-validacion OK · buscador OK · favicon 33.712 → 1.660 bytes",
+        "2026-12-26 2026-12-26: styles.css pesa 73.917 B (15.604 B gzip), se carga en 70 páginas con ?v= (ya cacheable). Inlinear CSS crítico en 70 páginas es un cambio grande con ganancia no medida; PageSpeed API respondió 429 (sin clave), así que no hay medición de LCP/render-blocking para justificarlo. No se ejecuta a ciegas."
       ],
       "criterio_aceptacion": "Assets versionados con caché immutable, favicon < 3 KB y lecturas vía función con caché CDN.",
-      "actualizado": "2026-12-15T23:01:32.258Z",
-      "siguiente_accion": "Falta: styles.css bloqueante (CSS crítico en línea) y lecturas de portada/desarme vía función con caché CDN. Tras el merge (B): curl -sI /cart.js?v=20261215a debe dar immutable. El favicon sigue siendo la 'A' de AutopartsChile: preguntar a Emir.",
+      "actualizado": "2026-12-26T23:55:34.193Z",
+      "siguiente_accion": "Medir primero (PageSpeed móvil desde el navegador de Emir o Lighthouse local) la portada y /repuesto/*; inlinear CSS crítico solo si render-blocking > 300 ms. Lo demás (immutable de cart.js, favicon) depende del merge (B) y de Emir.",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -6677,5 +6678,5 @@
       "fecha_origen": "2026-12-25"
     }
   ],
-  "actualizado": "2026-12-26T23:49:47.148Z"
+  "actualizado": "2026-12-26T23:55:34.193Z"
 }
