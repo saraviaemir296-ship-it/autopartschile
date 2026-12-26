@@ -260,8 +260,26 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 }
 
 // Todos los repuestos Suzuki publicados (una consulta), para las páginas por tipo de pieza.
+// Primero la copia compartida en la caché de Netlify (productos-suzuki.js, SV-0349); si falla, Supabase directo.
+const BASE_PROPIA = process.env.DEPLOY_PRIME_URL || process.env.URL || SITE;
+let copiaSuzuki = null; // { t, p } caché en memoria de la instancia, 5 min
+async function listaSuzukiCompartida() {
+  if (copiaSuzuki && Date.now() - copiaSuzuki.t < 5 * 60 * 1000) return (await copiaSuzuki.p).slice();
+  const p = (async () => {
+    const r = await fetch(BASE_PROPIA + '/.netlify/functions/productos-suzuki', { headers: { accept: 'application/json' } });
+    if (!r.ok) throw new Error('productos-suzuki HTTP ' + r.status);
+    const rows = await r.json();
+    if (!Array.isArray(rows)) throw new Error('productos-suzuki sin lista');
+    return rows;
+  })();
+  copiaSuzuki = { t: Date.now(), p };
+  try { return (await p).slice(); } catch (e) { copiaSuzuki = null; throw e; }
+}
 async function repuestosSuzuki() {
-  const prods = await fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,images,oem_number,part_status,stock,vehicle_compatibility&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&or=(vehicle_compatibility->>make.ilike.suzuki,name.ilike.*suzuki*)&order=updated_at.desc,id.asc', H).catch((e) => { console.error('repuestosSuzuki', e.message); return []; });
+  const prods = await listaSuzukiCompartida().catch((e) => {
+    console.error('repuestosSuzuki copia compartida', e.message);
+    return fetchAll(SUPABASE_URL + '/rest/v1/' + require('./productos-suzuki').Q, H);
+  }).catch((e) => { console.error('repuestosSuzuki', e.message); return []; });
   return prods.filter((p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0 && !/^QA-/i.test(p.sku || ''));
 }
 const modeloDeProd = (p) => (p.vehicle_compatibility && p.vehicle_compatibility.model) || p.name;
