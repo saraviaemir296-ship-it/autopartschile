@@ -99,13 +99,6 @@
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
     },
-    "SV-0194": {
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "desde": "2026-12-15T22:58:13.489Z",
-      "latido": "2026-12-26T23:21:54.589Z",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "sesion_terminada": true
-    },
     "SV-0217": {
       "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "desde": "2026-12-16T10:39:19.501Z",
@@ -295,9 +288,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0194",
-    "texto": "Medir primero (PageSpeed móvil desde el navegador de Emir o Lighthouse local) la portada y /repuesto/*; inlinear CSS crítico solo si render-blocking > 300 ms. Lo demás (immutable de cart.js, favicon) depende del merge (B) y de Emir.",
-    "cuando": "2026-12-26T23:55:34.197Z",
+    "texto": "Solo queda: verificar immutable de cart.js tras el merge (B) y que Emir decida el favicon (sigue la 'A' de AutopartsChile). Posible mejora futura: LCP de la ficha 2,7 s (imagen principal).",
+    "cuando": "2026-12-26T23:59:34.892Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-26T23:55:34.197Z"
+  "actualizado": "2026-12-26T23:59:34.892Z"
 }
