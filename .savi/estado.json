@@ -302,9 +302,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0349",
-    "texto": "Verificar en deploy-preview-4 que /.netlify/functions/productos-suzuki responde 200 con cache-status hit en la segunda llamada y que /suzuki/motores/s-cross renderiza; luego medir llamadas a Supabase 24 h después del merge (merge = B)",
-    "cuando": "2026-12-26T23:48:11.439Z",
+    "texto": "Incluir en el paquete de merge a main (B, junto a SV-0348). Tras desplegar: curl dos veces /.netlify/functions/productos-suzuki (200 y cache-status hit) y /suzuki/motores/s-cross; 24 h después repetir query_logs de products con user-agent node y comparar con 4.412/día.",
+    "cuando": "2026-12-26T23:49:16.837Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-26T23:48:11.439Z"
+  "actualizado": "2026-12-26T23:49:16.837Z"
 }
