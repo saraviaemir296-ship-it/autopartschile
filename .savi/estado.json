@@ -291,10 +291,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0344",
-    "texto": "Desde 2027-01-05: contar chats con 'Mi patente es' y 'Ref W' y comparar con la línea base",
-    "cuando": "2026-12-26T18:05:37.315Z",
+    "tarea": "SV-0347",
+    "texto": "Emir conecta el PC (Remote Control/Cowork) o reenvía los chats",
+    "cuando": "2026-12-26T18:08:10.621Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-26T18:05:37.315Z"
+  "actualizado": "2026-12-26T18:08:10.622Z"
 }

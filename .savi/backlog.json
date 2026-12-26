@@ -6528,15 +6528,16 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Ficha mecánica confirmada con VIN, vehículo vinculado al lote 13 y despiece generado; publicar piezas sigue siendo decisión de Emir",
-      "siguiente_accion": "Foto del código del motor grabado en el block; después fotos y precios por pieza (precio = Emir, publicar = B)",
+      "siguiente_accion": "Emir manda foto del código del motor y fotos por pieza",
       "id": "SV-0343",
-      "estado": "parcial",
-      "actualizado": "2026-12-18T23:04:14.266Z",
+      "estado": "bloqueada",
+      "actualizado": "2026-12-26T18:08:10.580Z",
       "evidencia": [
         "2026-12-18 Emir 18-12: bencinero; desarme completo con motor y caja enteros (se venden como unidad, no se despiezan). Lote 13 actualizado.",
         "2026-12-18 Emir 18-12: bencinero, AT, 4x4, dirección eléctrica, frenos traseros de disco; motor y caja enteros. Lote 13 actualizado.",
         "2026-12-18 VIN válido (dígito verificador ok): año modelo 2017, fabricado en Hungría; Emir dijo 2023. Vehículo 52 (SCA1721) creado sin publicar, VIN guardado solo en la base, vinculado al lote 13 con costo 00.000. Despiece privado listo en el scratchpad, basado en SCR1721 y ajustado a AT 4x4.",
-        "2026-12-18 Emir 18-12: año 2017 por VIN, AT 4x4 confirmada mirando el auto; accesorios del motor se venden aparte. Despiece privado actualizado."
+        "2026-12-18 Emir 18-12: año 2017 por VIN, AT 4x4 confirmada mirando el auto; accesorios del motor se venden aparte. Despiece privado actualizado.",
+        "2026-12-26 2026-12-26: no se puede avanzar sin la foto del código de motor grabado en el block del S-Cross 2023 AT 4x4 (lote 13); los precios los fija Emir y publicar es nivel B"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6620,15 +6621,17 @@
       "prioridad": "P1",
       "impacto": "alto",
       "nivel": "A",
-      "estado": "parcial",
+      "estado": "bloqueada",
       "area": "ventas",
       "proyecto": "desarmaduria",
       "origen": "pedido_emir",
       "criterio_aceptacion": "Top 30 con mensajes; resueltos y perdidos cruzados con caja; deficiencias; revisión en vivo 1-22 dic por lotes; CRM actualizado con aprobación",
-      "siguiente_accion": "Emir envía mensajes del Top 30; conectar el PC (Remote Control/Cowork) para revisar WhatsApp en vivo del 1 al 22-dic",
+      "siguiente_accion": "Emir conecta el PC (Remote Control/Cowork) o reenvía los chats",
       "id": "SV-0347",
-      "actualizado": "2026-12-22T00:05:59.762Z",
-      "evidencia": [],
+      "actualizado": "2026-12-26T18:08:10.618Z",
+      "evidencia": [
+        "2026-12-26 2026-12-26: requiere que Emir envíe los mensajes del Top 30 y conecte su PC para revisar WhatsApp; no hay parte A ejecutable desde la nube"
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6726,5 +6729,5 @@
       "fecha_origen": "2026-12-25"
     }
   ],
-  "actualizado": "2026-12-26T18:05:37.307Z"
+  "actualizado": "2026-12-26T18:08:10.618Z"
 }
