@@ -3830,16 +3830,17 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "parcial",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
         "2026-12-10 grep og:title = 0 en catalogo.html, vehiculos-en-desarme.html, como-comprar.html, garantias.html",
-        "2026-12-16 commit 63fd50c · 5 páginas con og:* y og:url = canonical (verificado en dist/) · dimensiones reales 900x675 · guardián OK"
+        "2026-12-16 commit 63fd50c · 5 páginas con og:* y og:url = canonical (verificado en dist/) · dimensiones reales 900x675 · guardián OK",
+        "2026-12-27 2026-12-27 Open Graph ya listo (commit 63fd50c). Solo queda el H1 de portada (oculto para lectores de pantalla, ~230 caracteres). Es texto de marca: decide Emir. Opciones propuestas: (1) 'Desarmaduría Saravia: repuestos usados originales en La Pintana, Santiago' (2) 'Repuestos usados originales con procedencia acreditada · Desarmaduría Saravia, La Pintana' (3) 'Desarmaduría multimarca en La Pintana: repuestos usados originales desde 2008'."
       ],
       "criterio_aceptacion": "Las páginas clave tienen og:* y el H1 de portada es una frase.",
-      "actualizado": "2026-12-16T10:48:09.243Z",
-      "siguiente_accion": "Falta el H1 de portada (unos 200 caracteres, oculto para lectores de pantalla): proponer a Emir una frase corta, es texto de marca. Ideal: foto og 1200x630 de la fachada.",
+      "actualizado": "2026-12-27T05:10:29.729Z",
+      "siguiente_accion": "Emir elige una opción (o la suya); Claude cambia el H1 en index.html y verifica en dist/",
       "bloqueos": "",
       "resultado": "",
       "verificado": true,
@@ -3920,15 +3921,16 @@
       "fecha_origen": "2026-12-09",
       "prioridad": "P3",
       "impacto": "bajo",
-      "estado": "requiere_seguimiento",
+      "estado": "requiere_aprobacion",
       "nivel": "A",
       "dependencias": [],
       "evidencia": [
-        "2026-12-10 sin evidencia"
+        "2026-12-10 sin evidencia",
+        "2026-12-27 2026-12-27 Ley 21.719: fecha legal 1-dic-2026; la prórroga (boletín 18.623-07, a dic-2027 / oct-2027 según el Senado) no se pudo confirmar publicada en el Diario Oficial con búsqueda web; fuentes contradictorias. Si no se publicó antes del 1-dic, la ley ya rige. Hallazgo: cart.js trae el píxel de Meta (hoy inactivo, META_PIXEL_ID vacío); privacidad.html solo menciona Google Analytics. Texto propuesto para cuando se active: 'Medición: Google Analytics y Meta (Facebook/Instagram) reciben datos de navegación y de compra (página vista, producto visto, compra) sin su nombre, RUT, correo ni teléfono, para medir y mejorar nuestros anuncios.' Si la 21.719 rige: citarla en vez de la 19.628, plazo de respuesta legal y mencionar a la Agencia de Protección de Datos Personales."
       ],
       "criterio_aceptacion": "Privacidad revisada antes de la entrada en vigencia.",
-      "actualizado": "2026-12-10T01:14:05.063Z",
-      "siguiente_accion": "Agendar la revisión.",
+      "actualizado": "2026-12-27T05:11:13.041Z",
+      "siguiente_accion": "Emir (o un abogado) confirma si la 21.719 está vigente en LeyChile/BCN; Emir aprueba el texto (política legal = B). Activar el píxel de Meta solo junto con este cambio.",
       "bloqueos": "",
       "resultado": "",
       "verificado": false,
@@ -6773,5 +6775,5 @@
       "fecha_origen": "2026-12-27"
     }
   ],
-  "actualizado": "2026-12-27T05:09:14.528Z"
+  "actualizado": "2026-12-27T05:11:13.042Z"
 }
