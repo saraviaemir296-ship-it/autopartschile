@@ -21,3 +21,11 @@ Aprobada por Emir el 28-12-2026. **Todas las publicaciones de vehículos (sitio 
 - No se retoca el auto: daños y choques se ven igual; solo cambia el fondo y siempre va el aviso "Foto real del vehículo · fondo editado".
 - El logo de la marca va chico, solo para indicar la marca del auto.
 - No se inventan datos de la ficha ni precios.
+
+## Recortes sin errores (28-dic, pedido de Emir)
+Revisar siempre cada recorte sobre fondo magenta antes de entregar. Campos opcionales por foto:
+- `roi: [x1, y1, x2, y2]` — zona del auto con margen. Se recorta solo esa zona: los autos vecinos quedan fuera y el modelo ve más detalle (así se recuperó el espejo del Morning pegado a una furgoneta).
+- `techo: [[x1, x2, y_max]]` — borra lo que asoma sobre el techo (otro auto detrás).
+- El pasto verde pegado al borde inferior se quita solo (solo borde exterior, 12 % inferior; nunca toca pintura ni llantas).
+- Si otro auto **tapa** parte del vehículo, esa foto no sirve para estudio: se descarta y se pide otra con 1 m de espacio. No se reconstruye el auto.
+- La rueda no se limpia: el pasto alrededor es fondo y se saca; la suciedad de la llanta es el estado real.

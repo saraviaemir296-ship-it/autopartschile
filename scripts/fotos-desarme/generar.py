@@ -48,16 +48,71 @@ LOGO = Image.open(f'{CACHE}/logo.png').convert('RGBA')
 SVG = open(f'{REPO}/img/i.svg').read()
 
 
-def mascara(archivo):
-    """Recorte del auto con rembg birefnet-general, en caché. Usa mucha memoria: una foto a la vez."""
-    dst = f'{CACHE}/mascaras/{os.path.basename(archivo)}.png'
+def mascara(archivo, roi=None):
+    """Recorte del auto con rembg birefnet-general, en caché. Usa mucha memoria: una foto a la vez.
+    roi = [x1, y1, x2, y2]: zona del auto (con margen). Se recorta solo esa zona, así los autos vecinos
+    quedan fuera y el modelo trabaja con más resolución. Después se deja solo la pieza conectada más grande."""
+    sufijo = '' if not roi else '-roi' + '-'.join(map(str, roi))
+    dst = f'{CACHE}/mascaras/{os.path.basename(archivo)}{sufijo}.png'
     if not os.path.exists(dst):
         from rembg import remove, new_session
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         im = ImageOps.exif_transpose(Image.open(archivo)).convert('RGB')
-        sm = im.copy(); sm.thumbnail((1200, 1200))
-        remove(sm, session=new_session('birefnet-general'), only_mask=True).resize(im.size, Image.LANCZOS).save(dst)
-    return Image.open(dst).convert('L')
+        x1, y1, x2, y2 = roi or (0, 0, im.width, im.height)
+        zona = im.crop((x1, y1, x2, y2))
+        sm = zona.copy(); sm.thumbnail((1600, 1600))
+        mz = remove(sm, session=new_session('birefnet-general'), only_mask=True).resize(zona.size, Image.LANCZOS)
+        m = Image.new('L', im.size, 0); m.paste(mz, (x1, y1))
+        m.save(dst)
+    return solo_auto(Image.open(dst).convert('L'))
+
+
+def limpiar_pasto(im, m):
+    """Saca del recorte el pasto pegado abajo de las ruedas (es fondo, no auto).
+    Solo actúa en el 12 % inferior, solo en el borde exterior del recorte (12 px) y solo en verde de pasto:
+    así nunca toca pintura, llantas ni plásticos del auto. El auto no se retoca."""
+    import numpy as np, cv2
+    a = np.array(m); bb = m.getbbox()
+    if not bb: return m
+    y0 = bb[3] - int((bb[3] - bb[1]) * .12)
+    hsv = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2HSV)  # H 0-180
+    h, sat, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    dentro = (a > 20).astype('uint8')
+    borde = dentro - cv2.erode(dentro, np.ones((25, 25), 'uint8'))
+    pasto = (h >= 33) & (h <= 85) & (sat > 60) & (v > 45) & (borde > 0)
+    pasto[:y0] = False
+    a[pasto] = 0
+    return solo_auto(Image.fromarray(a))
+
+
+def limpiar_techo(im, m, zonas):
+    """Quita lo que asoma sobre el techo (otro auto detrás). zonas = [[x1, x2, y_max], ...]:
+    en cada columna de x1 a x2 borra el recorte por encima del primer píxel claro y sin color
+    (el techo) que aparece antes de y_max. Solo para fotos marcadas a mano en el JSON."""
+    import numpy as np, cv2
+    if not zonas: return m
+    a = np.array(m); hsv = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2HSV)
+    techo = (hsv[..., 1] < 35) & (hsv[..., 2] > 150) & (a > 20)
+    for x1, x2, ymax in zonas:
+        for x in range(x1, x2):
+            ys = np.nonzero(techo[:ymax, x])[0]
+            # primer tramo de 6 px seguidos de techo
+            for y in ys:
+                if techo[y:y + 6, x].all(): a[:y, x] = 0; break
+        z = a[:ymax, x1:x2]  # sin puntas sueltas en el borde del techo
+        a[:ymax, x1:x2] = cv2.morphologyEx(z, cv2.MORPH_OPEN, np.ones((9, 9), 'uint8'))
+    return solo_auto(Image.fromarray(a))
+
+
+def solo_auto(m):
+    """Deja solo la mancha conectada más grande (el auto) y descarta restos sueltos del fondo."""
+    import numpy as np, cv2
+    a = np.array(m)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 40).astype('uint8'), 8)
+    if n <= 2: return m
+    grande = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    keep = cv2.dilate((lab == grande).astype('uint8'), np.ones((9, 9), 'uint8'))
+    return Image.fromarray((a * keep).astype('uint8'))
 
 
 def f(p, s): return ImageFont.truetype(p, int(s))
@@ -123,9 +178,9 @@ def abrir(cod, tapar):
     return graduar(im)
 
 
-def estudio(cod, tapar, W, H, ancho_max, alto_max, piso):
+def estudio(cod, tapar, roi, techo, W, H, ancho_max, alto_max, piso):
     im = abrir(cod, tapar)
-    m = mascara(os.path.join(FOTOS, cod)).point(lambda p: 0 if p < 20 else p)
+    m = limpiar_techo(im, limpiar_pasto(im, mascara(os.path.join(FOTOS, cod), roi)), techo).point(lambda p: 0 if p < 20 else p)
     car = im.copy(); car.putalpha(m); car = car.crop(m.getbbox())
     r = min(ancho_max / car.width, alto_max / car.height)
     car = car.resize((round(car.width * r), round(car.height * r)), Image.LANCZOS)
@@ -271,9 +326,9 @@ def pieza(a, foto, fmt):
     W, H = FMT[fmt]; panel, s, sc = LAYOUT[fmt]
     top = H - panel
     if tit is None:
-        if fmt == 'web': lz = estudio(cod, tapar, W, top, 1200, 450, top - 40)
-        elif fmt == 'ig': lz = estudio(cod, tapar, W, top, 960, 520, top - 60)
-        else: lz = estudio(cod, tapar, W, top, 1100, 900, int(top * .70))
+        if fmt == 'web': lz = estudio(cod, tapar, foto.get('roi'), foto.get('techo'), W, top, 1200, 450, top - 40)
+        elif fmt == 'ig': lz = estudio(cod, tapar, foto.get('roi'), foto.get('techo'), W, top, 960, 520, top - 60)
+        else: lz = estudio(cod, tapar, foto.get('roi'), foto.get('techo'), W, top, 1100, 900, int(top * .70))
         full = Image.new('RGBA', (W, H)); full.paste(lz, (0, 0))
         cabecera(full, sc, NOTA if fmt == 'web' else 'Foto real · fondo editado')
         ficha(full, top, s, a, a['modelo'], 'VEHÍCULO EN DESARME · LA PINTANA', fmt, f"Hola, me interesan repuestos del {a['nombre']}")

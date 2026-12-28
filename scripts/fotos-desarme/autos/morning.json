@@ -1,0 +1,150 @@
+{
+ "slug": "kia-morning-12-mt-plata-2017",
+ "carpeta": "morning-plata-2017",
+ "marca": "KIA",
+ "nombre": "Kia Morning 1.2 2017",
+ "corto": "Morning 2017",
+ "modelo": "MORNING 1.2",
+ "linea": "KIA MORNING 1.2 · 2017 · MECÁNICO",
+ "color": [
+  190,
+  192,
+  196
+ ],
+ "specs": [
+  {
+   "icono": "calendar",
+   "etiqueta": "AÑO",
+   "valor": "2017"
+  },
+  {
+   "icono": "c-caja",
+   "etiqueta": "CAJA",
+   "valor": "MECÁNICA"
+  },
+  {
+   "icono": "c-motor",
+   "etiqueta": "MOTOR",
+   "valor": "1.2 BENCINA"
+  },
+  {
+   "icono": null,
+   "etiqueta": "COLOR",
+   "valor": "PLATA"
+  }
+ ],
+ "fotos": [
+  {
+   "archivo": "9977b5a0-image.jpg",
+   "nombre": "01-frontal",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     700,
+     1110,
+     760,
+     1170
+    ]
+   ],
+   "roi": [
+    180,
+    980,
+    1330,
+    2040
+   ]
+  },
+  {
+   "archivo": "2b7bce22-image.jpg",
+   "nombre": "02-tres-cuartos-trasero-derecho",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     190,
+     1470,
+     340,
+     1640
+    ]
+   ]
+  },
+  {
+   "archivo": "7c679318-image.jpg",
+   "nombre": "03-tres-cuartos-trasero-izquierdo",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     1085,
+     1445,
+     1210,
+     1565
+    ]
+   ]
+  },
+  {
+   "archivo": "a09ceaa1-image.jpg",
+   "nombre": "04-trasera",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     595,
+     1715,
+     855,
+     1820
+    ]
+   ]
+  },
+  {
+   "archivo": "b39dc2b4-image.jpg",
+   "nombre": "05-volante-y-tablero",
+   "pieza": "VOLANTE Y TABLERO",
+   "fx": 0.5,
+   "fy": 0.55,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     0,
+     820,
+     110,
+     1100
+    ]
+   ]
+  },
+  {
+   "archivo": "e6186f07-image.jpg",
+   "nombre": "06-asientos-delanteros",
+   "pieza": "ASIENTOS DELANTEROS",
+   "fx": 0.5,
+   "fy": 0.45,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     250,
+     1470,
+     860,
+     2020
+    ]
+   ]
+  },
+  {
+   "archivo": "dfb9e6cb-image.jpg",
+   "nombre": "07-llanta-13",
+   "pieza": "LLANTA 13\"",
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  }
+ ],
+ "clave": "morning"
+}

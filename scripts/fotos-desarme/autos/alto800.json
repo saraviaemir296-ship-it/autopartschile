@@ -1,0 +1,118 @@
+{
+ "slug": "suzuki-alto-800-mt-blanco-2014-2017",
+ "carpeta": "alto-800-blanco",
+ "marca": "SUZUKI",
+ "nombre": "Suzuki Alto 800 2014-2017",
+ "corto": "Alto 800",
+ "modelo": "ALTO 800",
+ "linea": "SUZUKI ALTO 800 · 2014-2017 · MECÁNICO",
+ "color": [
+  236,
+  236,
+  234
+ ],
+ "specs": [
+  {
+   "icono": "calendar",
+   "etiqueta": "AÑOS",
+   "valor": "2014-2017"
+  },
+  {
+   "icono": "c-caja",
+   "etiqueta": "CAJA",
+   "valor": "MECÁNICA"
+  },
+  {
+   "icono": "c-motor",
+   "etiqueta": "MOTOR",
+   "valor": "0.8 BENCINA"
+  },
+  {
+   "icono": null,
+   "etiqueta": "COLOR",
+   "valor": "BLANCO"
+  }
+ ],
+ "fotos": [
+  {
+   "archivo": "3fd22716-image.jpg",
+   "nombre": "01-tres-cuartos-delantero-izquierdo",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "05a3ef82-image.jpg",
+   "nombre": "02-tres-cuartos-delantero-derecho",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "f6e6a3a8-image.jpg",
+   "nombre": "03-frontal",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "28f18127-image.jpg",
+   "nombre": "04-tres-cuartos-trasero-derecho",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [],
+   "techo": [
+    [
+     100,
+     1000,
+     1180
+    ]
+   ]
+  },
+  {
+   "archivo": "b22315bc-image.jpg",
+   "nombre": "05-tres-cuartos-trasero-izquierdo",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "e26e85c8-image.jpg",
+   "nombre": "06-trasera",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "eaed269a-image.jpg",
+   "nombre": "07-tablero-y-volante",
+   "pieza": "TABLERO Y VOLANTE",
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "abda3f34-image.jpg",
+   "nombre": "08-asientos-delanteros",
+   "pieza": "ASIENTOS DELANTEROS",
+   "fx": 0.5,
+   "fy": 0.45,
+   "formatos": "web ig fb",
+   "tapar": []
+  }
+ ],
+ "clave": "alto800"
+}
