@@ -2936,7 +2936,62 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-23",
       "archivada": "2026-12-28T15:56:48.173Z"
+    },
+    {
+      "id": "SV-0023",
+      "proyecto": "savi",
+      "departamento": "tecnologia",
+      "titulo": "Activar SAVI para sesiones nuevas: tras el merge, cambiar rama_estado a main y verificar el hook en una sesión nueva",
+      "descripcion": "",
+      "origen": "informe P0 2026-12-10 (privado)",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "completada",
+      "nivel": "A",
+      "dependencias": [
+        "SV-0008"
+      ],
+      "evidencia": [
+        "2026-12-28 Clon limpio de main (b9cd93c): el hook SessionStart inyecta el resumen SAVI completo (261 activas, siguiente acción, aprendizajes). Se mantiene rama_estado en la rama de trabajo a propósito: allí se escriben backlog y reclamos; main solo recibe merges, así que leer estado desde main lo dejaría desfasado."
+      ],
+      "criterio_aceptacion": "Una sesión nueva desde main recibe el resumen SAVI al iniciar",
+      "actualizado": "2026-12-28T16:11:14.300Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "",
+      "intentos": 0,
+      "ids_relacionados": [],
+      "verificado": true,
+      "archivada": "2026-12-28T16:11:14.307Z"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "marketing",
+      "titulo": "Aplicar en fichas las técnicas de la landing de Copiloto Peludo (barra superior de pago/despacho, CTA fijo con precio, preguntas que responden objeciones, confianza bajo el botón)",
+      "descripcion": "Análisis del 28-12 de copilotopeludo.cl. Solo técnicas honestas: sin precios tachados inventados, sin pago contra entrega mientras no exista, sin pedir patente en textos públicos.",
+      "origen": "pedido de Emir 28-12",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "estado": "duplicada",
+      "criterio_aceptacion": "Ficha de repuesto con las 4 técnicas, guardián y pruebas OK, revisión visual en celular",
+      "siguiente_accion": "Implementar en netlify/functions/repuesto.js en la rama",
+      "id": "SV-0365",
+      "actualizado": "2026-12-28T16:48:55.861Z",
+      "evidencia": [
+        "2026-12-28 Revisada la ficha en producción (netlify/functions/repuesto.js): ya tiene botón fijo con precio y 'Única unidad' (rp-sticky), preguntas frecuentes (rp-faq), 'Cómo comprar en 3 pasos', confianza bajo el botón (rp-cierre) y compatibilidad por WhatsApp. Lo aplicó SV-0112 (f361b72). No queda trabajo nuevo."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28",
+      "ids_relacionados": [
+        "SV-0112"
+      ],
+      "archivada": "2026-12-28T16:48:55.875Z"
     }
   ],
-  "actualizado": "2026-12-28T15:56:48.178Z"
+  "actualizado": "2026-12-28T16:48:55.878Z"
 }

@@ -499,32 +499,6 @@
       "verificado": true
     },
     {
-      "id": "SV-0023",
-      "proyecto": "savi",
-      "departamento": "tecnologia",
-      "titulo": "Activar SAVI para sesiones nuevas: tras el merge, cambiar rama_estado a main y verificar el hook en una sesión nueva",
-      "descripcion": "",
-      "origen": "informe P0 2026-12-10 (privado)",
-      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
-      "fecha_origen": "2026-12-10",
-      "prioridad": "P0",
-      "impacto": "alto",
-      "estado": "pendiente",
-      "nivel": "A",
-      "dependencias": [
-        "SV-0008"
-      ],
-      "evidencia": [],
-      "criterio_aceptacion": "Una sesión nueva desde main recibe el resumen SAVI al iniciar",
-      "actualizado": "2026-12-10T00:59:35.859Z",
-      "siguiente_accion": "",
-      "bloqueos": "",
-      "resultado": "",
-      "intentos": 0,
-      "ids_relacionados": [],
-      "verificado": true
-    },
-    {
       "id": "SV-0024",
       "proyecto": "savi",
       "departamento": "tecnologia",
@@ -6778,27 +6752,7 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28"
-    },
-    {
-      "proyecto": "web",
-      "departamento": "marketing",
-      "titulo": "Aplicar en fichas las técnicas de la landing de Copiloto Peludo (barra superior de pago/despacho, CTA fijo con precio, preguntas que responden objeciones, confianza bajo el botón)",
-      "descripcion": "Análisis del 28-12 de copilotopeludo.cl. Solo técnicas honestas: sin precios tachados inventados, sin pago contra entrega mientras no exista, sin pedir patente en textos públicos.",
-      "origen": "pedido de Emir 28-12",
-      "prioridad": "P2",
-      "impacto": "medio",
-      "nivel": "A",
-      "estado": "pendiente",
-      "criterio_aceptacion": "Ficha de repuesto con las 4 técnicas, guardián y pruebas OK, revisión visual en celular",
-      "siguiente_accion": "Implementar en netlify/functions/repuesto.js en la rama",
-      "id": "SV-0365",
-      "actualizado": "2026-12-28T16:09:12.352Z",
-      "evidencia": [],
-      "dependencias": [],
-      "intentos": 0,
-      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T16:09:12.404Z"
+  "actualizado": "2026-12-28T16:48:55.875Z"
 }
