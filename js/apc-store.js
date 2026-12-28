@@ -174,7 +174,7 @@
     return y ? auto + ' · ' + y : auto;
   }
 
-  var cache = null;
+  var cache = null, REC = {};
   function load() {
     if (cache) return cache;
     var q = 'products?select=sku,name,slug,price_sale,images,category,part_status,stock,brand,vehicle_compatibility,created_at,oem_number,tags,vehiculos(marca,modelo,anio_desde,anio_hasta,motor)' +
@@ -190,7 +190,9 @@
       return fetch('/.netlify/functions/catalogo').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) { if (!Array.isArray(rows) || !rows.length) throw new Error('vacio'); return rows; });
     }
-    cache = viaCache().catch(function () { return page(0, []); })
+    // 28-12 (Emir): estilo único de tarjeta. Las piezas con recorte real usan ese recorte (sin afiches ni textos encima).
+    var recP = fetch('/img/recortes/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REC = (j && j.piezas) || {}; }).catch(function () {});
+    cache = Promise.all([viaCache().catch(function () { return page(0, []); }), recP]).then(function (x) { return x[0]; })
       .then(function (rows) {
         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
           var v = vehiculo(p);
@@ -232,7 +234,14 @@
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
   function card(p) {
-    var img = p.img
+    var rec = REC[p.sku], lg = p.v && p.v.marca ? plain(p.v.marca) : '';
+    // Auto compatible: recorte de un auto real de nuestro patio (mismo modelo y generación) o, si no hay, el logo de la marca.
+    var auto = !rec ? '' : '<span class="apc-card-auto">' + (rec.auto ? '<img src="' + esc(rec.auto) + '" alt="" loading="lazy" width="90" height="48">'
+      : (LOGO_MARCA.indexOf(lg) !== -1 ? '<img class="apc-card-logo" src="/img/marcas/' + lg + '.svg" alt="" width="26" height="26">' : '')) +
+      '<small>' + esc([p.v.marca, p.v.modelo].filter(Boolean).join(' ')) + '</small></span>';
+    var img = rec
+      ? '<img class="apc-card-rec" src="/img/recortes/' + esc(p.sku.toLowerCase()) + '-t.webp" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="320" height="240">' + auto
+      : p.img
       ? '<img ' + imgAttrs(p.img, 't') + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="320" height="240">'
       : (window.APCRef ? APCRef.thumb(p) + '<small class="apc-ref-note">Imagen referencial · pida la foto real por WhatsApp</small>'
         : '<div class="apc-nophoto"><span><svg class=i aria-hidden=true><use href=/img/i.svg#camera></use></svg></span><small>Pida la foto real por WhatsApp</small></div>');
@@ -410,10 +419,10 @@
   // ---------- Portada móvil guiada (08-12-2026) ----------
   // Marca → modelo con un toque, categorías con íconos y cifras reales del inventario. Textos formales (usted).
   // Autos: solo imágenes de estudio (las fotos del patio van únicamente en la sección de desarme). Al llegar más PNG, agregarlos aquí.
-  var FOTO_MODELO = [[/vitara/, 'vitara'], [/swift dzire/, 'swift-dzire'], [/dzire/, 'dzire'], [/swift(?!.*dzire)/, 'swift'], [/alto k10/, 'alto-k10'],
-    [/^alto( 800)?$/, 'alto'], [/celerio/, 'celerio'], [/ciaz/, 'ciaz'], [/s-?cross/, 's-cross'], [/sx4/, 'sx4'], [/s-?presso/, 's-presso'], [/aerio/, 'aerio'], [/d-?max/, 'dmax'], [/santa fe/, 'santa-fe'],
-    [/\b208\b/, 'peugeot-208'], [/expert/, 'peugeot-expert'], [/\ba4\b/, 'audi-a4'], [/picanto/, 'kia-picanto']];
-  var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208', audi: 'audi-a4', kia: 'kia-picanto' };
+  // 28-12 (Emir): nada de fotos de prensa de las marcas. Modelos: solo recortes reales de autos de nuestro patio.
+  // Marcas: logo de la marca (identifica la marca; no es una foto de auto).
+  var FOTO_MODELO = [[/s-?cross/, 'real/suzuki-s-cross'], [/morning|picanto/, 'real/kia-morning']];
+  var LOGO_MARCA = ['suzuki', 'kia', 'peugeot', 'hyundai', 'chevrolet', 'jeep', 'mitsubishi', 'audi'];
   // Categorías: recortes reales de piezas de nuestra bodega.
   var FOTO_CAT = { 'Eléctrico y electrónica': 'electrico', 'Motores y componentes': 'motor', 'Carrocería': 'carroceria', 'Frenos': 'frenos',
     'Ópticos y focos': 'opticos', 'Cajas de cambio y transmisión': 'caja', 'Combustible': 'combustible', 'Vidrios y alzavidrios': 'vidrios',
@@ -432,7 +441,7 @@
     if (!lista.length) return;
     el.innerHTML = lista.map(function (mc) {
       var mods = Object.keys(m[mc].mods).sort(function (a, b) { return m[mc].mods[b] - m[mc].mods[a]; }).slice(0, 3);
-      return '<div class="also-card"><h3>' + esc(mc) + '</h3><p>' + (mods.length ? esc(mods.join(', ')) + ' · ' : '') + m[mc].n.toLocaleString('es-CL') + (m[mc].n === 1 ? ' repuesto' : ' repuestos') + '</p>' +
+      return '<div class="also-card"><h3>' + esc(mc) + '</h3><p>' + (mods.length ? esc(mods.join(', ')) : '') + (m[mc].n >= 10 ? (mods.length ? ' · ' : '') + m[mc].n.toLocaleString('es-CL') + ' repuestos' : '') + '</p>' +
         '<a href="/catalogo?' + new URLSearchParams({ marca: mc }) + '#resultados" class="also-cta">Ver repuestos →</a></div>';
     }).join('');
   }
@@ -463,8 +472,9 @@
       '<div class="hm-paso" data-hm-paso>' +
       '<p class="hm-lbl"><span>1</span> Seleccione la marca de su vehículo</p>' +
       '<div class="hm-marcas">' + listaM.slice(0, 8).map(function (m) {
-        var fm = FOTO_MARCA[plain(m)];
-        return '<button type="button" class="hm-marca' + (fm ? ' hm-foto' : '') + '" data-marca="' + esc(m) + '">' + (fm ? '<img src="/img/autos/' + fm + '.webp" alt="" width="120" height="70">' : '') + '<b>' + esc(m) + '</b><small>' + rep(marcas[m]) + '</small></button>';
+        var lg = LOGO_MARCA.indexOf(plain(m)) !== -1 ? plain(m) : '';
+        // Con menos de 10 piezas publicadas no se muestra la cifra: hay más en bodega que aún no se suben (Emir 28-12).
+        return '<button type="button" class="hm-marca' + (lg ? ' hm-logo' : '') + '" data-marca="' + esc(m) + '">' + (lg ? '<img src="/img/marcas/' + lg + '.svg" alt="" width="64" height="64">' : '') + '<b>' + esc(m) + '</b><small>' + (marcas[m] >= 10 ? rep(marcas[m]) : 'Ver repuestos') + '</small></button>';
       }).join('') + (listaM.slice(0, 8).length % 2 ? '<a class="hm-marca hm-marca-todo" href="/catalogo#resultados"><b>Todas las marcas</b><small>Catálogo completo</small></a>' : '') + '</div></div></div>' +
       '<div class="hm-in hm-light">' +
       (motores.length ? '<a class="hm-motores" href="' + url({ q: 'motor', cat: 'Motores y componentes' }) + '"><img src="/img/categorias/motor.webp" alt="" loading="lazy" width="150" height="110">' +
@@ -536,7 +546,7 @@
       function ph(c) { return groups[c].filter(function (p) { return p.img; }).length; }
       return ph(b) - ph(a) || groups[b].length - groups[a].length;
     });
-    el.innerHTML = order.slice(0, 8).map(function (c) {
+    el.innerHTML = order.slice(0, 3).map(function (c) {
       var list = groups[c].slice().sort(function (a, b) { return (b.img ? 1 : 0) - (a.img ? 1 : 0); }).slice(0, 12);
       var from = Math.min.apply(null, groups[c].map(function (p) { return p.price; }));
       return '<section class="apc-row" aria-label="' + esc(c) + '">' +

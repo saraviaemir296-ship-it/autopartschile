@@ -1,0 +1,19 @@
+{
+ "_nota": "Recortes reales de la pieza (fondo quitado, pieza sin retoque). 'auto' = recorte de un auto real de nuestro patio del mismo modelo y generación; si no hay, la tarjeta muestra el logo de la marca.",
+ "piezas": {
+  "SWK14B-ABS-71L0": {
+   "auto": "/img/autos/real/suzuki-swift-k14b.webp"
+  },
+  "SWK14B-DEPOSITO": {
+   "auto": "/img/autos/real/suzuki-swift-k14b.webp"
+  },
+  "SWK14B-AMORT-DEL-IZQ": {
+   "auto": "/img/autos/real/suzuki-swift-k14b.webp"
+  },
+  "FOCO-TRAS-DER-SX4": {
+   "auto": "/img/autos/real/suzuki-sx4.webp"
+  },
+  "SW1723-BISAGRAS-CAPOT": {},
+  "DMAX25BT-INTERCOOLER": {}
+ }
+}

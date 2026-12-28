@@ -6838,7 +6838,51 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Portada confiable: logos de marca, sin fotos de catálogo, portada más corta",
+      "descripcion": "Pedido de Emir 28-12 (puntos 1-3): marcas con logo, modelos solo con recortes reales del patio, sin cifras bajo 10 piezas, quitar secciones repetidas.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P2",
+      "impacto": "alto",
+      "nivel": "A",
+      "estado": "probada",
+      "criterio_aceptacion": "Portada sin imágenes de prensa de autos, altura en celular bajo 15.000 px, 0 errores JS",
+      "siguiente_accion": "Incluir en el paquete de merge (B)",
+      "id": "SV-0360",
+      "actualizado": "2026-12-28T13:28:03.786Z",
+      "evidencia": [
+        "2026-12-28 Playwright local: altura celular 20.104→14.138 px, marcas con logo, 0 errores JS; guardián 423 OK; build OK"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Estilo único de tarjetas: pieza recortada + auto compatible real (todo el catálogo con foto)",
+      "descripcion": "Pedido de Emir 28-12 (punto 4): reemplazar afiches por recorte real de la pieza sobre fondo claro; auto compatible = recorte de auto real del patio del mismo modelo y generación, o logo de marca. Piloto de 6 hecho; faltan unas 224 piezas con foto.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P2",
+      "impacto": "alto",
+      "nivel": "A",
+      "estado": "parcial",
+      "criterio_aceptacion": "Todas las piezas con foto muestran recorte revisado sobre magenta; ninguna tarjeta muestra afiche",
+      "siguiente_accion": "Emir aprueba el estilo del piloto; luego lote de recortes con revisión sobre magenta, 30 piezas por tanda",
+      "id": "SV-0361",
+      "actualizado": "2026-12-28T13:28:03.832Z",
+      "evidencia": [
+        "2026-12-28 Piloto 6 recortes revisados sobre magenta; tarjeta nueva probada en catalogo (1 tarjeta con recorte en búsqueda 'abs swift'), 0 errores JS"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T12:45:54.471Z"
+  "actualizado": "2026-12-28T13:28:03.832Z"
 }
