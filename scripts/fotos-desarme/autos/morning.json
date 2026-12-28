@@ -1,11 +1,11 @@
 {
- "slug": "kia-morning-12-mt-plata-2017",
+ "slug": "kia-morning-10-mt-plata-2017",
  "carpeta": "morning-plata-2017",
  "marca": "KIA",
- "nombre": "Kia Morning 1.2 2017",
+ "nombre": "Kia Morning 1.0 2017",
  "corto": "Morning 2017",
- "modelo": "MORNING 1.2",
- "linea": "KIA MORNING 1.2 · 2017 · MECÁNICO",
+ "modelo": "MORNING 1.0",
+ "linea": "KIA MORNING 1.0 · 2017 · MECÁNICO",
  "color": [
   190,
   192,
@@ -25,7 +25,7 @@
   {
    "icono": "c-motor",
    "etiqueta": "MOTOR",
-   "valor": "1.2 BENCINA"
+   "valor": "1.0 BENCINA"
   },
   {
    "icono": null,
