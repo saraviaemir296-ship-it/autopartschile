@@ -370,6 +370,20 @@ def main():
             im.resize((1000, 667), Image.LANCZOS).save(f'{dst}/{base}-m.webp', quality=84)
             im.resize((480, 320), Image.LANCZOS).save(f'{dst}/{base}-t.webp', quality=80)
         print('Galería web copiada a', dst)
+        # Sección "Fotos reales sin editar": las tomas del auto completo tal cual, solo con la patente/papeles
+        # pixelados, sin color ni recorte, y sin metadatos (EXIF con GPS) al guardar.
+        os.makedirs(f'{dst}/real', exist_ok=True); n = 0
+        for foto in a['fotos']:
+            if foto['pieza'] is not None: continue
+            n += 1; im = ImageOps.exif_transpose(Image.open(os.path.join(FOTOS, foto['archivo']))).convert('RGB')
+            for (x1, y1, x2, y2) in foto['tapar']:
+                z = im.crop((x1, y1, x2, y2))
+                z = z.resize((max(1, (x2 - x1) // 14), max(1, (y2 - y1) // 14))).resize(z.size, Image.NEAREST).filter(ImageFilter.GaussianBlur(4))
+                im.paste(z, (x1, y1))
+            im.thumbnail((1400, 1400), Image.LANCZOS); base = f"{dst}/real/{a['slug']}-real-{n:02d}"
+            im.save(base + '.jpg', quality=85, optimize=True, progressive=True)
+            t = im.copy(); t.thumbnail((480, 480)); t.save(base + '-t.webp', quality=80)
+        print('Fotos reales sin editar:', n)
 
 
 if __name__ == '__main__':
