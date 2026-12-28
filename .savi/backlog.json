@@ -6747,8 +6747,10 @@
       "siguiente_accion": "Incluir en el paquete de merge; Emir aprueba merge y activación",
       "ids_relacionados": [],
       "id": "SV-0359",
-      "actualizado": "2026-12-28T12:09:24.008Z",
-      "evidencia": [],
+      "actualizado": "2026-12-28T16:09:12.403Z",
+      "evidencia": [
+        "2026-12-28 28-12: Morning (50), ASX (51) y S-Cross (52) siguen is_active=false con 11 fotos cada uno; Morning sin slug ni color. Preguntado a Emir si se publican."
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6776,7 +6778,27 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "marketing",
+      "titulo": "Aplicar en fichas las técnicas de la landing de Copiloto Peludo (barra superior de pago/despacho, CTA fijo con precio, preguntas que responden objeciones, confianza bajo el botón)",
+      "descripcion": "Análisis del 28-12 de copilotopeludo.cl. Solo técnicas honestas: sin precios tachados inventados, sin pago contra entrega mientras no exista, sin pedir patente en textos públicos.",
+      "origen": "pedido de Emir 28-12",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "estado": "pendiente",
+      "criterio_aceptacion": "Ficha de repuesto con las 4 técnicas, guardián y pruebas OK, revisión visual en celular",
+      "siguiente_accion": "Implementar en netlify/functions/repuesto.js en la rama",
+      "id": "SV-0365",
+      "actualizado": "2026-12-28T16:09:12.352Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T15:56:48.173Z"
+  "actualizado": "2026-12-28T16:09:12.404Z"
 }
