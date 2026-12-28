@@ -6803,13 +6803,14 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Paquete por canal listo (fotos + texto en usted, sin precios inventados) entregado a Emir",
-      "siguiente_accion": "Al llegar fotos de Kia Morning, Peugeot Expert y autos nuevos: generarlas con scripts/fotos-desarme y sumar sus textos al mismo paquete. Precios del ASX siguen pendientes de Emir.",
+      "siguiente_accion": "Emir confirma: Morning año/motor 1.2, Alto blanco/mecánico; foto 3/4 delantera del Morning sin auto tapando; crear vehiculos para Alto 800 blanco (B: inventario). Peugeot Expert pendiente de fotos.",
       "ids_relacionados": [],
       "id": "SV-0358",
       "estado": "parcial",
-      "actualizado": "2026-12-28T12:25:57.688Z",
+      "actualizado": "2026-12-28T12:43:49.136Z",
       "evidencia": [
-        "2026-12-28 Textos por canal (FB/Marketplace, IG, estado WhatsApp) del ASX y S-Cross en archivo privado; fotos finales generadas (commit c87cb3a) y plantilla guardada (6425a8f)"
+        "2026-12-28 Textos por canal (FB/Marketplace, IG, estado WhatsApp) del ASX y S-Cross en archivo privado; fotos finales generadas (commit c87cb3a) y plantilla guardada (6425a8f)",
+        "2026-12-28 commit fd55b4c: Kia Morning (7 fotos, vehiculos 50 images=7, inactivo) y Alto 800 2014-2017 (8 fotos) con plantilla oficial; recortes revisados sobre magenta; QR 30/30"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6838,5 +6839,5 @@
       "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T12:25:57.688Z"
+  "actualizado": "2026-12-28T12:43:49.136Z"
 }

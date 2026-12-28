@@ -58,3 +58,4 @@ Solo entra lo comprobado y reutilizable. Formato: `- AAAA-MM-DD [tarea] aprendiz
 - 2026-12-23 [SV-0348] La portada '+30.000 repuestos' la sostiene Emir (cuenta piezas de los autos completos en desarme, no solo fichas publicadas). No volver a proponer cambiarla sin dato nuevo.
 - 2026-12-23 [SV-0348] Regla de precio de Emir (23-12): todo motor 1.0 K10B vale $750.000 (completo o sin accesorios).
 - 2026-12-28 [SV-0358] Plantilla oficial de fotos de vehículos (estudio + ficha, logo de marca, QR WhatsApp) aprobada por Emir: usar siempre scripts/fotos-desarme/generar.py con un JSON por auto; no rediseñar sin pedido de Emir.
+- 2026-12-28 [SV-0358] Recortes de autos: usar roi por foto cuando hay vehículos pegados (recupera espejos), techo para lo que asoma detrás; filtro de pasto solo verde y solo en el borde exterior inferior (versión amplia se comía pintura y llantas). Foto con otro auto tapando parte del vehículo se descarta para estudio.
