@@ -36,6 +36,14 @@ Lo que sí se ve en la foto (daños, llantas y medida de neumático, airbags, ma
   - En piezas sueltas: "PIEZA REVISADA — le enviamos fotos y video antes de que compre".
   - **Las piezas eléctricas nunca llevan la palabra "garantía".**
 
+## Estilo que pide Emir: la maqueta del sitio (28-dic)
+Emir pidió las fotos "como la maqueta del sitio, foto profesional" (galería del Peugeot 208 y del Celerio amarillo 2). Este estilo manda en los tres formatos:
+- Foto a sangre, sin bandas desenfocadas. Se permite un ajuste global de luz y color (autocontraste suave, +15 % de color, nitidez) y una viñeta oscura arriba y abajo.
+- Arriba a la izquierda: placa blanca redondeada con el logo, píldora roja "EN DESARME · LA PINTANA", título grande con sombra y subtítulo (año · caja · tracción · color).
+- Abajo: barra roja redondeada con el WhatsApp y una línea con la dirección y desarmaduriasaravia.cl.
+- Las tomas verticales del auto completo van solo en Facebook (1179x2556) e Instagram (1080x1350). En la galería web (3:2) el recorte corta el auto, así que ahí van las tomas horizontales. La portada web es siempre una toma con el auto entero.
+- Si un adhesivo del parabrisas deja leer la patente, se pixela ese rectángulo.
+
 ## Tres formatos
 1. **Facebook / publicación de desarme**, 1179x2556:
    - Arriba, el logo Desarmaduría Saravia sobre franja negra.
