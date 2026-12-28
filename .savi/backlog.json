@@ -6803,12 +6803,14 @@
       "impacto": "alto",
       "nivel": "A",
       "criterio_aceptacion": "Paquete por canal listo (fotos + texto en usted, sin precios inventados) entregado a Emir",
-      "siguiente_accion": "Redactar textos por canal y armar la cola; juntarlo con Kia Morning, Peugeot Expert y los autos nuevos cuando Emir mande las fotos",
+      "siguiente_accion": "Al llegar fotos de Kia Morning, Peugeot Expert y autos nuevos: generarlas con scripts/fotos-desarme y sumar sus textos al mismo paquete. Precios del ASX siguen pendientes de Emir.",
       "ids_relacionados": [],
       "id": "SV-0358",
-      "estado": "pendiente",
-      "actualizado": "2026-12-28T12:09:23.970Z",
-      "evidencia": [],
+      "estado": "parcial",
+      "actualizado": "2026-12-28T12:25:57.688Z",
+      "evidencia": [
+        "2026-12-28 Textos por canal (FB/Marketplace, IG, estado WhatsApp) del ASX y S-Cross en archivo privado; fotos finales generadas (commit c87cb3a) y plantilla guardada (6425a8f)"
+      ],
       "dependencias": [],
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
@@ -6836,5 +6838,5 @@
       "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T12:09:24.008Z"
+  "actualizado": "2026-12-28T12:25:57.688Z"
 }
