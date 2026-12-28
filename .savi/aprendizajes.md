@@ -62,3 +62,4 @@ Solo entra lo comprobado y reutilizable. Formato: `- AAAA-MM-DD [tarea] aprendiz
 - 2026-12-28 [SV-0358] Kia Morning del desarme (vehículo 50) es motor 1.0, no 1.2 (Emir 28-dic). La ficha 1.2 venía mal cargada: no confiar en motor de fichas viejas sin confirmación.
 - 2026-12-28 Emir distingue tres listas: tareas diarias (panel Hoy), objetivos (contratar/comprar, se cierran con prueba) y metas (número + fecha). Objetivos y metas van en docs/OBJETIVOS_Y_METAS.md, no en el backlog; montos financieros nunca en el repo.
 - 2026-12-28 [SV-0001] Emir decidió (28-12) no apagar Mercado Pago en el checkout; no volver a proponerlo. La vía es desplegar las reservas de stock (SV-0005/0147/0148) con su aprobación.
+- 2026-12-28 Emir 28-12: en fichas de vehículo prefiere fotos reales sin editar y en alta resolución como galería principal; las de plantilla van de complemento. Script: scripts/fotos-desarme/reales.py (pixela patentes con cajas tapar, quita EXIF).

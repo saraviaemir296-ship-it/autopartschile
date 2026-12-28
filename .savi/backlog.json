@@ -6752,7 +6752,26 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28"
+    },
+    {
+      "titulo": "Fotos reales sin editar para los vehículos antiguos (galería principal)",
+      "proyecto": "desarmaduria",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "A",
+      "estado": "bloqueada",
+      "origen": "Emir por chat 28-12: más real sin tanto edit mejor calidad todos los vehículos",
+      "criterio_aceptacion": "Cada vehículo activo con fotos muestra primero fotos reales sin editar (2000 px, patente pixelada, sin EXIF)",
+      "descripcion": "Hecho para Morning, ASX, S-Cross, Alto 800 blanco y DFSK 500 (scripts/fotos-desarme/reales.py). Los otros 13 vehículos con fotos solo tienen fotos con plantilla; los originales no están en el entorno.",
+      "evidencia": "commit 322aec4 en main; fichas en producción con foto real primero",
+      "motivo_bloqueo": "Faltan los originales de las fotos de esos autos: Emir debe reenviarlos",
+      "id": "SV-0366",
+      "actualizado": "2026-12-28T19:22:45.690Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T16:48:55.875Z"
+  "actualizado": "2026-12-28T19:22:45.691Z"
 }
