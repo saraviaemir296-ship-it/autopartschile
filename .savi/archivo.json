@@ -2751,7 +2751,76 @@
         "CAT-11, SEO-10"
       ],
       "archivada": "2026-12-26T23:16:54.945Z"
+    },
+    {
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Objetivo: contratar persona de marketing y branding (part-time o por proyecto)",
+      "descripcion": "Objetivo de Emir 28-12. Apoyo ocasional en marketing, fotos, redes y marca. El aviso de trabajo no puede pedir sexo (Código del Trabajo art. 2): se busca por perfil y portafolio.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "obsoleta",
+      "criterio_aceptacion": "Persona contratada con contrato o boleta de honorarios y tareas definidas",
+      "siguiente_accion": "Emir define presupuesto mensual, horas y fecha; Claude prepara descripción del cargo y aviso",
+      "id": "SV-0362",
+      "actualizado": "2026-12-28T13:39:25.936Z",
+      "evidencia": [
+        "2026-12-28 No es tarea sino objetivo: movido a docs/OBJETIVOS_Y_METAS.md como OBJ-02 (pedido de Emir 28-12: tareas, objetivos y metas van separados)"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28",
+      "archivada": "2026-12-28T13:39:25.944Z"
+    },
+    {
+      "proyecto": "operacion",
+      "departamento": "operacion",
+      "titulo": "Objetivo: contratar desarmador de autos",
+      "descripcion": "Objetivo de Emir 28-12. Desmontaje de piezas en el patio de La Pintana.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "obsoleta",
+      "criterio_aceptacion": "Desarmador contratado con contrato y prueba de trabajo hecha",
+      "siguiente_accion": "Emir define sueldo, jornada y fecha; Claude prepara descripción del cargo, aviso y prueba práctica",
+      "id": "SV-0363",
+      "actualizado": "2026-12-28T13:39:25.980Z",
+      "evidencia": [
+        "2026-12-28 No es tarea sino objetivo: movido a docs/OBJETIVOS_Y_METAS.md como OBJ-01 (pedido de Emir 28-12: tareas, objetivos y metas van separados)"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28",
+      "archivada": "2026-12-28T13:39:25.988Z"
+    },
+    {
+      "proyecto": "gruas",
+      "departamento": "operacion",
+      "titulo": "Objetivo Grúas Saravia: contratar conductor de grúa",
+      "descripcion": "Objetivo de Emir 28-12 para Grúas Saravia (negocio aparte de la desarmaduría). Requiere licencia profesional acorde a la grúa.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "nivel": "B",
+      "estado": "obsoleta",
+      "criterio_aceptacion": "Conductor contratado con licencia verificada",
+      "siguiente_accion": "Emir define sueldo o pago por servicio y tipo de licencia exigida; Claude prepara el aviso",
+      "id": "SV-0364",
+      "actualizado": "2026-12-28T13:39:26.027Z",
+      "evidencia": [
+        "2026-12-28 No es tarea sino objetivo: movido a docs/OBJETIVOS_Y_METAS.md como OBJ-05 (pedido de Emir 28-12: tareas, objetivos y metas van separados)"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28",
+      "archivada": "2026-12-28T13:39:26.036Z"
     }
   ],
-  "actualizado": "2026-12-26T23:16:54.947Z"
+  "actualizado": "2026-12-28T13:39:26.041Z"
 }
