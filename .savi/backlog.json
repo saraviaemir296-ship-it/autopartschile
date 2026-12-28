@@ -6848,9 +6848,10 @@
       "criterio_aceptacion": "Todas las piezas con foto muestran recorte revisado sobre magenta; ninguna tarjeta muestra afiche",
       "siguiente_accion": "Emir aprueba el estilo del piloto (pregunta hecha 28-12); después, recortes en tandas de 30 con revisión sobre magenta",
       "id": "SV-0361",
-      "actualizado": "2026-12-28T13:28:44.148Z",
+      "actualizado": "2026-12-28T15:31:10.942Z",
       "evidencia": [
-        "2026-12-28 Piloto 6 recortes revisados sobre magenta; tarjeta nueva probada en catalogo (1 tarjeta con recorte en búsqueda 'abs swift'), 0 errores JS"
+        "2026-12-28 Piloto 6 recortes revisados sobre magenta; tarjeta nueva probada en catalogo (1 tarjeta con recorte en búsqueda 'abs swift'), 0 errores JS",
+        "2026-12-28 Piloto de tarjetas recortadas apagado en la rama (PILOTO_RECORTES=false) para no mezclar estilos si se sube antes de aprobar el lote; probado local: 0 tarjetas recortadas, 0 errores"
       ],
       "dependencias": [],
       "intentos": 0,
@@ -6858,5 +6859,5 @@
       "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T14:56:52.968Z"
+  "actualizado": "2026-12-28T15:31:10.942Z"
 }

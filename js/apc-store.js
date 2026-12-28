@@ -191,7 +191,10 @@
         .then(function (rows) { if (!Array.isArray(rows) || !rows.length) throw new Error('vacio'); return rows; });
     }
     // 28-12 (Emir): estilo único de tarjeta. Las piezas con recorte real usan ese recorte (sin afiches ni textos encima).
-    var recP = fetch('/img/recortes/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REC = (j && j.piezas) || {}; }).catch(function () {});
+    // Piloto de tarjetas recortadas APAGADO hasta que Emir apruebe el estilo para todo el catálogo (SV-0361):
+    // 6 tarjetas distintas entre más de 1.000 mezclarían estilos. Para encenderlo: PILOTO_RECORTES = true.
+    var PILOTO_RECORTES = false;
+    var recP = !PILOTO_RECORTES ? Promise.resolve() : fetch('/img/recortes/index.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REC = (j && j.piezas) || {}; }).catch(function () {});
     cache = Promise.all([viaCache().catch(function () { return page(0, []); }), recP]).then(function (x) { return x[0]; })
       .then(function (rows) {
         return rows.filter(function (p) { return !/vendid|no_disponible/.test(p.part_status || ''); }).map(function (p) {
