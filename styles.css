@@ -922,7 +922,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* 28-12 (Emir, "combina ambos"): tarjeta ancha con auto + logo oficial junto al nombre */
 .hm-marca.hm-foto b{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
 .hm-marca.hm-foto img.hm-mauto{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:50%;height:auto;max-height:88%;object-fit:contain}
-.hm-marca.hm-foto img.hm-mlogo{width:auto;height:32px;max-width:76px;max-height:none;object-fit:contain;object-position:left center;flex:none;position:static;transform:none}
+.hm-marca.hm-foto img.hm-mlogo{width:auto;height:38px;max-width:80px;max-height:none;object-fit:contain;object-position:left center;flex:none;position:static;transform:none}
 .hm-logo{padding-right:5.2rem}
 .hm-marca.hm-logo .hm-mlogo-solo{position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);width:auto;height:30px;max-width:76px;object-fit:contain;margin:0}
 /* 28-12 (Emir): tarjeta de estilo único — pieza recortada sobre fondo claro + auto compatible */

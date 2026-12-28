@@ -237,7 +237,7 @@
     var rec = REC[p.sku], lg = p.v && p.v.marca ? plain(p.v.marca) : '';
     // Auto compatible: recorte de un auto real de nuestro patio (mismo modelo y generación) o, si no hay, el logo de la marca.
     var auto = !rec ? '' : '<span class="apc-card-auto">' + (rec.auto ? '<img src="' + esc(rec.auto) + '" alt="" loading="lazy" width="90" height="48">'
-      : (LOGO_MARCA.indexOf(lg) !== -1 ? '<img class="apc-card-logo" src="/img/marcas/' + lg + '.svg" alt="" width="26" height="26">' : '')) +
+      : (LOGO_MARCA.indexOf(lg) !== -1 ? '<img class="apc-card-logo" src="' + logoSrc(lg) + '" alt="" width="26" height="26">' : '')) +
       '<small>' + esc([p.v.marca, p.v.modelo].filter(Boolean).join(' ')) + '</small></span>';
     var img = rec
       ? '<img class="apc-card-rec" src="/img/recortes/' + esc(p.sku.toLowerCase()) + '-t.webp" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="320" height="240">' + auto
@@ -425,6 +425,9 @@
   // 28-12 (Emir, "combina ambos"): tarjeta ancha con la imagen del modelo de cada marca + logo oficial junto al nombre.
   var FOTO_MARCA = { suzuki: 'swift', hyundai: 'santa-fe', chevrolet: 'dmax', peugeot: 'peugeot-208', kia: 'kia-picanto' };
   var LOGO_MARCA = ['suzuki', 'kia', 'peugeot', 'hyundai', 'chevrolet', 'jeep', 'mitsubishi', 'audi'];
+  // Logos oficiales que entregó Emir (28-12) en webp; el resto, SVG.
+  var LOGO_WEBP = { suzuki: 1, kia: 1, peugeot: 1, hyundai: 1, chevrolet: 1 };
+  function logoSrc(m) { return '/img/marcas/' + m + (LOGO_WEBP[m] ? '.webp' : '.svg'); }
   // Categorías: recortes reales de piezas de nuestra bodega.
   var FOTO_CAT = { 'Eléctrico y electrónica': 'electrico', 'Motores y componentes': 'motor', 'Carrocería': 'carroceria', 'Frenos': 'frenos',
     'Ópticos y focos': 'opticos', 'Cajas de cambio y transmisión': 'caja', 'Combustible': 'combustible', 'Vidrios y alzavidrios': 'vidrios',
@@ -475,12 +478,12 @@
       '<p class="hm-lbl"><span>1</span> Seleccione la marca de su vehículo</p>' +
       '<div class="hm-marcas">' + listaM.slice(0, 8).map(function (m) {
         var lg = LOGO_MARCA.indexOf(plain(m)) !== -1 ? plain(m) : '', fm = FOTO_MARCA[plain(m)];
-        var logo = lg ? '<img class="hm-mlogo" src="/img/marcas/' + lg + '.svg" alt="" width="28" height="28">' : '';
+        var logo = lg ? '<img class="hm-mlogo" src="' + logoSrc(lg) + '" alt="" width="28" height="28">' : '';
         // Con menos de 10 piezas publicadas no se muestra la cifra: hay más en bodega que aún no se suben (Emir 28-12).
         return '<button type="button" class="hm-marca' + (fm ? ' hm-foto' : (lg ? ' hm-logo' : '')) + '" data-marca="' + esc(m) + '">' +
           (fm ? '<img class="hm-mauto" src="/img/autos/' + fm + '.webp" alt="" width="120" height="70">' : '') +
           '<b>' + (fm ? logo : '') + '<span>' + esc(m) + '</span></b><small>' + (marcas[m] >= 10 ? rep(marcas[m]) : 'Ver repuestos') + '</small>' +
-          (!fm && lg ? '<img class="hm-mlogo-solo" src="/img/marcas/' + lg + '.svg" alt="" width="40" height="40">' : '') + '</button>';
+          (!fm && lg ? '<img class="hm-mlogo-solo" src="' + logoSrc(lg) + '" alt="" width="40" height="40">' : '') + '</button>';
       }).join('') + (listaM.slice(0, 8).length % 2 ? '<a class="hm-marca hm-marca-todo" href="/catalogo#resultados"><b>Todas las marcas</b><small>Catálogo completo</small></a>' : '') + '</div></div></div>' +
       '<div class="hm-in hm-light">' +
       (motores.length ? '<a class="hm-motores" href="' + url({ q: 'motor', cat: 'Motores y componentes' }) + '"><img src="/img/categorias/motor.webp" alt="" loading="lazy" width="150" height="110">' +
