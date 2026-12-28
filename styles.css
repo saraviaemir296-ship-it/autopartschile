@@ -920,11 +920,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .apc-acct-btn{min-width:44px;justify-content:center}
 .co-delivery-opt input[type=radio],.co-chips input[type=radio],.co-chips-2 input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none}
 /* 28-12 (Emir, "combina ambos"): tarjeta ancha con auto + logo oficial junto al nombre */
-.hm-marca.hm-foto b{display:flex;align-items:center;gap:.45rem}
+.hm-marca.hm-foto b{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
 .hm-marca.hm-foto img.hm-mauto{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:50%;height:auto;max-height:88%;object-fit:contain}
-.hm-marca.hm-foto img.hm-mlogo{width:28px;height:28px;max-height:none;object-fit:contain;flex:none;position:static;transform:none}
+.hm-marca.hm-foto img.hm-mlogo{width:auto;height:32px;max-width:76px;max-height:none;object-fit:contain;object-position:left center;flex:none;position:static;transform:none}
 .hm-logo{padding-right:5.2rem}
-.hm-marca.hm-logo .hm-mlogo-solo{position:absolute;right:2rem;top:50%;transform:translateY(-50%);width:40px;height:40px;object-fit:contain;margin:0}
+.hm-marca.hm-logo .hm-mlogo-solo{position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);width:auto;height:30px;max-width:76px;object-fit:contain;margin:0}
 /* 28-12 (Emir): tarjeta de estilo único — pieza recortada sobre fondo claro + auto compatible */
 .apc-card-img .apc-card-rec{object-fit:contain;padding:10% 8% 22%;background:radial-gradient(ellipse at 50% 45%,#fff 0,#eef0f3 70%)}
 .apc-card-auto{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 7px 2px 3px;max-width:calc(100% - 12px)}
