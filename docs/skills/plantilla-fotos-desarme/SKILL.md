@@ -42,6 +42,7 @@ Reemplaza a la "maqueta del sitio" (Emir la encontró improvisada). Generador de
 - **D · Foto real, en primeros planos** (motor, tablero, palanca, asientos, llanta): la foto llena la parte de arriba y el título nombra la pieza.
 - **Ficha negra abajo, igual en los dos:** línea roja arriba; marca en rojo + "VEHÍCULO EN DESARME · LA PINTANA" (o "EN DESARME" + auto y año en primeros planos); título grande en Barlow 700; datos en columnas con los íconos rojos de `img/i.svg` (año, caja, tracción o combustible, motor, color con un círculo del color); botón rojo redondo con el ícono de WhatsApp y el número; sitio y dirección. En Facebook se agrega "Envíenos su patente o el N° de pieza y le cotizamos al tiro" y el horario.
 - Placa blanca con el logo arriba a la izquierda. Sin sombras de texto, píldoras ni oscurecido sobre la foto.
+- **Detalles agregados (28-dic, Emir):** logo original de la marca del auto, chico, en una placa blanca junto al nombre (SVG de `simple-icons` vía npm, color oficial de la marca), solo para indicar la marca, nunca como protagonista. QR que abre WhatsApp con el mensaje prellenado (auto, o pieza + auto en primeros planos), renderizado a tamaño de módulo entero y verificado con zxing-cpp. Franja: "Envíos a todo Chile", "Webpay · Mercado Pago · Transferencia" y el sitio; dirección y horario en letra chica.
 - No inventar datos de la ficha: si la tracción no está confirmada, se pone combustible en su lugar.
 - Si un adhesivo del parabrisas deja leer la patente, se pixela antes del recorte.
 

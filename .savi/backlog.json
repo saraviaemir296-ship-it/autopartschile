@@ -6792,7 +6792,49 @@
       "intentos": 0,
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28"
+    },
+    {
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Publicar ASX 2012 y S-Cross 2021 en todos los canales (preparación)",
+      "descripcion": "Fotos estilo estudio + ficha listas (web 11 por auto, IG 11, FB 4). Falta: textos por canal (FB página y grupos, Marketplace, IG, WhatsApp estados), cola de publicaciones y paquete para Emir.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "A",
+      "criterio_aceptacion": "Paquete por canal listo (fotos + texto en usted, sin precios inventados) entregado a Emir",
+      "siguiente_accion": "Redactar textos por canal y armar la cola; juntarlo con Kia Morning, Peugeot Expert y los autos nuevos cuando Emir mande las fotos",
+      "ids_relacionados": [],
+      "id": "SV-0358",
+      "estado": "pendiente",
+      "actualizado": "2026-12-28T12:09:23.970Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
+    },
+    {
+      "proyecto": "marketing",
+      "departamento": "marketing",
+      "titulo": "Publicar ASX 2012 y S-Cross 2021: ejecución (aprobación de Emir)",
+      "descripcion": "Activar vehiculos 51 y 52 (is_active) junto con el merge a main que sube las fotos; Emir publica en FB, Marketplace, IG y WhatsApp.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P1",
+      "impacto": "alto",
+      "nivel": "B",
+      "estado": "requiere_aprobacion",
+      "criterio_aceptacion": "Páginas de los 2 vehículos visibles en producción con fotos nuevas y publicaciones hechas por Emir",
+      "siguiente_accion": "Incluir en el paquete de merge; Emir aprueba merge y activación",
+      "ids_relacionados": [],
+      "id": "SV-0359",
+      "actualizado": "2026-12-28T12:09:24.008Z",
+      "evidencia": [],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T10:59:13.392Z"
+  "actualizado": "2026-12-28T12:09:24.008Z"
 }
