@@ -29,3 +29,10 @@ Revisar siempre cada recorte sobre fondo magenta antes de entregar. Campos opcio
 - El pasto verde pegado al borde inferior se quita solo (solo borde exterior, 12 % inferior; nunca toca pintura ni llantas).
 - Si otro auto **tapa** parte del vehículo, esa foto no sirve para estudio: se descarta y se pide otra con 1 m de espacio. No se reconstruye el auto.
 - La rueda no se limpia: el pasto alrededor es fondo y se saca; la suciedad de la llanta es el estado real.
+
+## Portada del listado (28-dic, pedido de Emir: "foto principal la editada, como Desarmaduría Ipar")
+La tarjeta de cada auto en /vehiculos-en-desarme y en la portada del sitio usa una imagen editada sin textos: el auto real recortado sobre fondo de estudio, con el aviso "Foto real del vehículo · fondo editado".
+```
+python3 scripts/fotos-desarme/portada.py autos/<auto>.json --fotos /carpeta/de/fotos --toma 03-lateral
+```
+Elija la toma donde el auto se vea más entero (normalmente el lado sin choque). Sale `img/repuestos/<carpeta>/<slug>-00-portada.jpg` con sus `.webp`. Póngala **primera** en `vehiculos.images`; la ficha del auto la omite y abre igual con las fotos reales sin editar.

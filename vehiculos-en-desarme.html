@@ -33,6 +33,8 @@ gtag('config', 'G-TXKXWQCTZ1');
 .desarme-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.09);transition:transform .2s,box-shadow .2s;}
 .desarme-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.14);}
 .dcard-img-wrap img{width:100%;height:190px;object-fit:cover;display:block;}
+.dcard-img-wrap{display:block;background:#18181b;}
+.dcard-img-wrap.is-plantilla img{object-fit:contain;}
 /* SV-0193: mientras llegan los autos de la base la grilla queda oculta y reserva una pantalla, para que las tarjetas no salten al insertarse arriba. */
 .desarmes-grid.dg-cargando{visibility:hidden;min-height:100vh;min-height:100svh}
 .dcard-info{padding:.85rem 1rem 1rem;}
@@ -541,7 +543,11 @@ function tarjeta(v){
   // Miniatura de 480 px (scripts/miniaturas.py) en vez del JPG original; si falta, se usa el original.
   var orig = v.images[0], mt = /^((?:https:\/\/(?:www\.)?(?:desarmaduriasaravia|autopartschile)\.cl)?\/img\/.+)\.(?:jpe?g|png)(?:\?.*)?$/i.exec(orig);
   var img = el('img'); img.alt = title + ' en desarme'; img.loading = 'lazy'; img.decoding = 'async'; img.width = 320; img.height = 330;
-  if(mt){ img.onerror = function(){ img.onerror = null; img.src = orig; }; img.src = mt[1] + '-t.webp'; } else img.src = orig;
+  if(mt){ img.onerror = function(){ img.onerror = null; img.removeAttribute('srcset'); img.src = orig; }; img.src = mt[1] + '-t.webp'; } else img.src = orig;
+  // Portada editada (scripts/fotos-desarme/portada.py) o foto real: se ve completa y nítida en celulares de alta densidad.
+  if(mt && /-portada\.|\/real\//.test(orig)){ img.srcset = mt[1] + '-t.webp 480w, ' + mt[1] + '-m.webp 1000w'; img.sizes = '(max-width:600px) 50vw, 300px'; }
+  // Imagen antigua con textos de plantilla: se muestra entera, sin cortar el texto por la mitad.
+  else wrap.className += ' is-plantilla';
   wrap.appendChild(img);
   var info = el('div', 'dcard-info');
   if(v._d <= DIAS_NUEVO) info.appendChild(el('span', 'dcard-new', v._d <= 0 ? 'Recién llegado · ingresó hoy' : v._d === 1 ? 'Recién llegado · ingresó ayer' : 'Recién llegado · hace ' + v._d + ' días'));

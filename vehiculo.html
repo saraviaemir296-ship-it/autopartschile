@@ -185,7 +185,8 @@ function renderVehiculo() {
   document.getElementById('pageTitle').textContent = v.seo_title || ('Repuestos ' + title + ' ' + years + ' en desarme, con precio | Desarmaduría Saravia');
   document.getElementById('metaDesc').setAttribute('content', v.meta_description || ('Repuestos usados de ' + title + ' ' + years + ' con precio publicado. Compre online con Webpay, despacho a todo Chile o retiro en La Pintana.'));
 
-  var todas = realImgs(v.images);
+  // La portada editada es solo para el listado; la galería abre con las fotos reales.
+  var todas = realImgs(v.images).filter(function(u){ return !/-portada\./.test(u); });
   var editadas = todas.filter(function(u){ return !esReal(u); }), reales = todas.filter(esReal);
   // 28-12 (Emir): "más real, sin tanto edit, mejor calidad". Si hay fotos reales sin editar, mandan ellas (galería principal);
   // las de fondo editado quedan abajo como complemento. Miniaturas livianas (-t.webp) para las reales.
