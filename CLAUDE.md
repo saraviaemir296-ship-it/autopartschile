@@ -16,6 +16,10 @@ Dueño: Emir Saravia, desarmaduría de autos en La Pintana, fundada en 2021 (nun
   - código y pruebas en la rama de trabajo;
   - preparación de migraciones y Deploy Previews;
   - informes privados y mejoras de skills o del backlog.
+  - **Delegado por Emir el 28-12-2026 (por chat, "Te suelto las 3"):**
+    1. subir a producción (merge a `main`) cambios de diseño y textos del sitio, solo con guardián, build y pruebas en verde y revisión visual previa; nunca si tocan pagos, checkout, precios o stock. Se avisa a Emir lo subido y cómo revertir;
+    2. corregir fotos, imágenes y textos de fichas ya publicadas, guardando el valor anterior; nunca precio, stock, garantías ni compatibilidad;
+    3. archivar tareas viejas o de baja prioridad del backlog, con motivo en la evidencia.
 - **B — se prepara y espera la aprobación explícita de Emir:**
   - merge a `main` o despliegue en producción;
   - migraciones en producción;
