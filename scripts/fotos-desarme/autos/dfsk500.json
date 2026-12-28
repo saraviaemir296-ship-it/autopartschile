@@ -1,0 +1,17 @@
+{
+ "slug": "dfsk-500-mt-gris-2022",
+ "carpeta": "dfsk-500-gris-2022",
+ "marca": "DFSK",
+ "nombre": "DFSK 500 2022",
+ "fotos": [
+  {"archivo": "6df5509f-image.jpg", "nombre": "01-tres-cuartos-delantero-izquierdo", "tapar": [[1440, 565, 1545, 655]]},
+  {"archivo": "96a19f95-image.jpg", "nombre": "02-frontal", "tapar": []},
+  {"archivo": "f28be316-image.jpg", "nombre": "03-tres-cuartos-trasero-derecho", "tapar": [[2400, 1030, 2576, 1160]]},
+  {"archivo": "213706dc-image.jpg", "nombre": "04-trasera", "tapar": [[630, 1430, 925, 1565], [1255, 1125, 1375, 1200]]},
+  {"archivo": "df7fde12-image.jpg", "nombre": "05-tres-cuartos-trasero-izquierdo", "tapar": [[650, 1440, 820, 1525], [945, 1290, 1035, 1350]]},
+  {"archivo": "0208a29a-image.jpg", "nombre": "06-tablero-y-volante", "tapar": [[720, 1280, 920, 1450]]},
+  {"archivo": "4c4b461b-image.jpg", "nombre": "07-asiento-delantero", "tapar": []},
+  {"archivo": "195c0658-image.jpg", "nombre": "08-llanta-17", "tapar": []},
+  {"archivo": "d3b0e237-image.jpg", "nombre": "09-llanta-17-neumatico-roto", "tapar": []}
+ ]
+}
