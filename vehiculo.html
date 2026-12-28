@@ -143,6 +143,9 @@ function track(ev, p) { try { if (typeof gtag === 'function') gtag('event', ev, 
 function realImgs(arr) { return (Array.isArray(arr) ? arr : []).filter(function(u){ return typeof u === 'string' && u && !/favicon|placeholder|logo/i.test(u); }); }
 function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
+// Autos que muestran solo sus propias piezas, sin las de otro auto del mismo modelo (Emir 28-12: el S-Cross azul
+// automático 4x4 no lleva los precios del S-Cross mecánico; solo se muestra la camioneta). Igual en netlify/functions/vehiculo.js.
+var SOLO_PROPIAS = [52];
 function esReal(u) { return /\/real\//.test(String(u)); }
 function photoLabel(u) {
   if (esReal(u)) return 'Foto real sin editar';
@@ -165,6 +168,7 @@ function load() {
     return fetch(SUPABASE_URL + '/rest/v1/' + q, { headers: H }).then(function(r){ return r.ok ? r.json() : []; }).then(function(vs){
       var ids = (vs || []).filter(function(x){
         if (x.id === veh.id) return true;
+        if (SOLO_PROPIAS.indexOf(veh.id) >= 0) return false;
         if (!veh.anio_desde || !x.anio_desde) return false;
         var a1 = veh.anio_desde, a2 = veh.anio_hasta || 2100, b1 = x.anio_desde, b2 = x.anio_hasta || 2100;
         return a1 <= b2 && b1 <= a2;

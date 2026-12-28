@@ -18,3 +18,11 @@ Valor anterior de la primera imagen:
 - 53 Alto 800 blanco: img/repuestos/alto-800-blanco/real/suzuki-alto-800-mt-blanco-2014-2017-real-01.jpg (16)
 - 54 DFSK 500: img/repuestos/dfsk-500-gris-2022/real/dfsk-500-mt-gris-2022-real-01.jpg (9)
 Revertir: `update vehiculos set images = images - 0 where id in (50,51,52,53,54) and images->>0 like '%-00-portada.jpg';`
+
+## Peugeot 208 (vehículo 42): repuestos bajados de la web (28-12-2026, pedido de Emir: "Quita los precios del 208 y baja todos los repuestos, solo el auto publicado")
+Se pasaron a `is_active = false` (precio y stock no se tocaron). El trigger pausa sus publicaciones de Mercado Libre.
+Productos (id · sku · precio · ML antes): 1503 P208PT-001 $130.000 MLC4726650680 under_review · 1504 P208PT-002 $279.990 MLC2453425329 under_review · 1506 P208PT-003 $230.000 MLC4741346804 under_review · 1507 P208PT-004 $230.000 MLC4741308510 under_review · 1508 P208PT-005 $210.000 MLC4740747556 under_review · 1509 P208PT-006 $200.000 MLC4741308530 under_review · 1510 P208PT-007 $125.000 MLC4740747562 active · 1511 P208PT-008 $160.000 MLC4741346790 under_review · 1512 P208PT-009 $130.000 sin ML · 1513 P208PT-010 $1.750.000 MLC4741346794 under_review · 1514 P208PT-011 $624.990 sin ML
+Revertir: `update products set is_active = true where id in (1503,1504,1506,1507,1508,1509,1510,1511,1512,1513,1514);` y reactivar en ML las que correspondan.
+
+## Suzuki S-Cross azul 2021 (vehículo 52): solo la camioneta
+La ficha ya no muestra las piezas del S-Cross mecánico (vehículo 34) ni del 13: constante `SOLO_PROPIAS = [52]` en vehiculo.html y netlify/functions/vehiculo.js. Revertir: quitar el 52 de esa lista.

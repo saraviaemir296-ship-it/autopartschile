@@ -62,10 +62,13 @@ exports.handler = async (event) => {
   const v = rows[0];
   if (!v) return { statusCode: 404, headers: html, body: tpl.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">') };
 
+  // Autos que muestran solo sus propias piezas (Emir 28-12: S-Cross azul automático 4x4 sin precios del S-Cross mecánico).
+  const SOLO_PROPIAS = [52];
   // Mismo criterio que la página: piezas de este auto o de otro igual (misma marca/modelo y años que se cruzan).
   const vs = await api('vehiculos?select=id,anio_desde,anio_hasta&marca=ilike.' + encodeURIComponent(v.marca) + '&modelo=ilike.' + encodeURIComponent(v.modelo));
   const ids = vs.filter((x) => {
     if (x.id === v.id) return true;
+    if (SOLO_PROPIAS.includes(v.id)) return false;
     if (!v.anio_desde || !x.anio_desde) return false;
     return v.anio_desde <= (x.anio_hasta || 2100) && x.anio_desde <= (v.anio_hasta || 2100);
   }).map((x) => x.id);
