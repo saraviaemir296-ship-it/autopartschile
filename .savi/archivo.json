@@ -2849,7 +2849,94 @@
       "ids_relacionados": [],
       "verificado": true,
       "archivada": "2026-12-28T14:56:52.968Z"
+    },
+    {
+      "id": "SV-0008",
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Mergear PR #4 a main (build por lista permitida, tarjetas fantasma, fotos ECU, CI y motor SAVI) (D6)",
+      "descripcion": "",
+      "origen": "informe P0 2026-12-10 (privado)",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "validada_produccion",
+      "nivel": "B",
+      "dependencias": [],
+      "evidencia": [
+        "2026-12-10 Deploy Preview verificado: 404 en docs internos, 200 en páginas clave, escaneo de secretos de Netlify 0 coincidencias",
+        "2026-12-10 Ya está en el backlog SAVI como SV-0008 (1915dea y 0590412 en la rama).",
+        "2026-12-28 Merge b9cd93c a main el 28-12 (delegación de Emir, categoría 1). Producción verificada: /, /catalogo, /vehiculos-en-desarme, /checkout, ficha Santa Fe y productos-suzuki responden 200, 0 errores JS, apc-store v=20261228b servido. Revertir: Netlify deploy anterior 6b2885ecf01fabadb44e04a3."
+      ],
+      "criterio_aceptacion": "main desplegado; docs internos dan 404; páginas clave 200; noindex solo en previews",
+      "actualizado": "2026-12-28T15:56:48.077Z",
+      "siguiente_accion": "",
+      "bloqueos": "",
+      "resultado": "",
+      "intentos": 0,
+      "ids_relacionados": [
+        "transcript sesión actual: sesion:actual"
+      ],
+      "verificado": true,
+      "archivada": "2026-12-28T15:56:48.086Z"
+    },
+    {
+      "proyecto": "web",
+      "departamento": "tecnologia",
+      "titulo": "Portada confiable: logos de marca, sin fotos de catálogo, portada más corta",
+      "descripcion": "Pedido de Emir 28-12 (puntos 1-3): marcas con logo, modelos solo con recortes reales del patio, sin cifras bajo 10 piezas, quitar secciones repetidas.",
+      "origen": "pedido de Emir 28-12 por chat",
+      "prioridad": "P2",
+      "impacto": "alto",
+      "nivel": "A",
+      "estado": "validada_produccion",
+      "criterio_aceptacion": "Portada sin imágenes de prensa de autos, altura en celular bajo 15.000 px, 0 errores JS",
+      "siguiente_accion": "Incluir en el paquete de merge (B)",
+      "id": "SV-0360",
+      "actualizado": "2026-12-28T15:56:48.125Z",
+      "evidencia": [
+        "2026-12-28 Playwright local: altura celular 20.104→14.138 px, marcas con logo, 0 errores JS; guardián 423 OK; build OK",
+        "2026-12-28 Merge b9cd93c a main el 28-12 (delegación de Emir, categoría 1). Producción verificada: /, /catalogo, /vehiculos-en-desarme, /checkout, ficha Santa Fe y productos-suzuki responden 200, 0 errores JS, apc-store v=20261228b servido. Revertir: Netlify deploy anterior 6b2885ecf01fabadb44e04a3."
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-28",
+      "archivada": "2026-12-28T15:56:48.134Z"
+    },
+    {
+      "proyecto": "desarmaduria",
+      "departamento": "tecnologia",
+      "titulo": "Bajar el tráfico de salida de Supabase: el catálogo se descarga ~1.400 veces al día desde las funciones de Netlify",
+      "descripcion": "Medido 23-12 (logs de 24 h): las funciones de Netlify (user-agent node) piden la tabla products 4.412 veces al día; 1.419 son la descarga completa del catálogo (~1,9 MB sin comprimir, 1.014 filas activas). La caché en memoria de 5 min no sobrevive entre instancias. Esto es lo que probablemente pasó la cuota de 5 GB del plan gratis y obliga a estar en Pro.",
+      "origen": "Emir 23-12: revisa por qué tenemos el plan caro de Supabase",
+      "prioridad": "P2",
+      "impacto": "medio",
+      "estado": "validada_produccion",
+      "nivel": "A",
+      "criterio_aceptacion": "Descargas completas del catálogo desde node bajan a menos de 100 al día (medido en edge_logs 24 h) sin que la web muestre stock o precios viejos más de 5 minutos; pruebas de fetch-all pasan.",
+      "siguiente_accion": "Incluir en el paquete de merge a main (B, junto a SV-0348). Tras desplegar: curl dos veces /.netlify/functions/productos-suzuki (200 y cache-status hit) y /suzuki/motores/s-cross; 24 h después repetir query_logs de products con user-agent node y comparar con 4.412/día.",
+      "ids_relacionados": [
+        "SV-0128",
+        "SV-0323",
+        "SV-0293"
+      ],
+      "evidencia": [
+        "2026-12-23 query_logs edge_logs 24 h: products 4.412 llamadas desde node, 1.419 con select completo; storage 116 MB/día (93,7 MB desde caché CDN).",
+        "2026-12-26 2026-12-26 diagnóstico con query_logs (24 h, user-agent node): la mayor parte NO es el catálogo completo. repuesto.js hace 2 consultas por render: ficha (2.434/día) y relacionados del mismo auto (2.122/día); payloads chicos. Las descargas grandes son listas por marca/modelo: modelo.js 318/día y marca.js 230/día (fetchAll paginado, cientos de filas c/u), catalogo.js 44/día, sitemap 24/día. Las páginas ya llevan s-maxage=600 durable: el volumen de renders sugiere que la caché se fragmenta por query string (utm/fbclid de anuncios y bots) o por TTL corto. Supabase no entrega content-length en logs: bytes no medidos.",
+        "2026-12-26 2026-12-26 Netlify observability: renders de /suzuki/<pieza>/<modelo> y /repuestos/<marca> son 4-6 por URL al día en cientos de URLs (sin fragmentación por query), cada uno bajaba la lista Suzuki completa. Commit 0d8cdd6: función productos-suzuki (caché CDN durable 10 min) que leen modelo.js y sitemap-repuestos, con respaldo a Supabase. Prueba local scripts/pruebas/productos-suzuki.js 10/10; guardián OK; motor 21/21. Deploy Preview: a los ~5 min la función aún daba 404 (build no terminado o preview sin actualizar).",
+        "2026-12-26 2026-12-26 23:50: commit 0d8cdd6 probado en local (10/10, guardián OK, CI reglas-y-pruebas success). deploy-preview-4 no se reconstruyó: el commit no tiene estado de Netlify en GitHub (solo sitio-en-vivo skipped y reglas-y-pruebas success) y /.netlify/functions/productos-suzuki da 404 a los 10 min. La verificación en vivo queda para el despliegue (B).",
+        "2026-12-28 Merge b9cd93c a main el 28-12 (delegación de Emir, categoría 1). Producción verificada: /, /catalogo, /vehiculos-en-desarme, /checkout, ficha Santa Fe y productos-suzuki responden 200, 0 errores JS, apc-store v=20261228b servido. Revertir: Netlify deploy anterior 6b2885ecf01fabadb44e04a3."
+      ],
+      "id": "SV-0349",
+      "actualizado": "2026-12-28T15:56:48.165Z",
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-23",
+      "archivada": "2026-12-28T15:56:48.173Z"
     }
   ],
-  "actualizado": "2026-12-28T14:56:52.971Z"
+  "actualizado": "2026-12-28T15:56:48.178Z"
 }

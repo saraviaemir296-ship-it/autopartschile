@@ -133,13 +133,6 @@
       "latido": "2026-12-28T15:37:35.326Z",
       "rama": "claude/autopartschile-ai-team-64yelo",
       "sesion_terminada": true
-    },
-    "SV-0349": {
-      "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
-      "desde": "2026-12-26T23:34:59.832Z",
-      "latido": "2026-12-28T15:37:35.326Z",
-      "rama": "claude/autopartschile-ai-team-64yelo",
-      "sesion_terminada": true
     }
   },
   "checkpoints": [
@@ -291,10 +284,10 @@
     }
   ],
   "siguiente_accion": {
-    "tarea": "SV-0361",
-    "texto": "Emir aprueba el estilo del piloto (pregunta hecha 28-12); después, recortes en tandas de 30 con revisión sobre magenta",
-    "cuando": "2026-12-28T15:31:10.946Z",
+    "tarea": "SV-0349",
+    "texto": "Incluir en el paquete de merge a main (B, junto a SV-0348). Tras desplegar: curl dos veces /.netlify/functions/productos-suzuki (200 y cache-status hit) y /suzuki/motores/s-cross; 24 h después repetir query_logs de products con user-agent node y comparar con 4.412/día.",
+    "cuando": "2026-12-28T15:56:48.169Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-28T15:41:07.775Z"
+  "actualizado": "2026-12-28T15:56:48.169Z"
 }
