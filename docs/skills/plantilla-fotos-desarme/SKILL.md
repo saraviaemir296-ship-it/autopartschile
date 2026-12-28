@@ -36,13 +36,14 @@ Lo que sí se ve en la foto (daños, llantas y medida de neumático, airbags, ma
   - En piezas sueltas: "PIEZA REVISADA — le enviamos fotos y video antes de que compre".
   - **Las piezas eléctricas nunca llevan la palabra "garantía".**
 
-## Estilo que pide Emir: la maqueta del sitio (28-dic)
-Emir pidió las fotos "como la maqueta del sitio, foto profesional" (galería del Peugeot 208 y del Celerio amarillo 2). Este estilo manda en los tres formatos:
-- Foto a sangre, sin bandas desenfocadas. Se permite un ajuste global de luz y color (autocontraste suave, +15 % de color, nitidez) y una viñeta oscura arriba y abajo.
-- Arriba a la izquierda: placa blanca redondeada con el logo, píldora roja "EN DESARME · LA PINTANA", título grande con sombra y subtítulo (año · caja · tracción · color).
-- Abajo: barra roja redondeada con el WhatsApp y una línea con la dirección y desarmaduriasaravia.cl.
-- Las tomas verticales del auto completo van solo en Facebook (1179x2556) e Instagram (1080x1350). En la galería web (3:2) el recorte corta el auto, así que ahí van las tomas horizontales. La portada web es siempre una toma con el auto entero.
-- Si un adhesivo del parabrisas deja leer la patente, se pixela ese rectángulo.
+## Estilo vigente: estudio + ficha (aprobado por Emir el 28-dic)
+Reemplaza a la "maqueta del sitio" (Emir la encontró improvisada). Generador de referencia: `produccion.py` + `premium.py` (scratchpad de la sesión del 28-dic; recrearlo si no está).
+- **E · Estudio, en tomas del auto completo:** el auto se recorta (rembg, modelo `birefnet-general`, una foto a la vez porque usa mucha memoria; reducir a 1200 px antes del recorte) y va sobre un fondo gris carbón con luz detrás, piso, sombra de contacto y reflejo tenue. **El auto no se toca:** daños, neumáticos pinchados y choques se ven igual. Siempre lleva en letra chica "Foto real del vehículo · fondo editado". Con el recorte, las tomas verticales (frontal, trasera) también sirven en la web.
+- **D · Foto real, en primeros planos** (motor, tablero, palanca, asientos, llanta): la foto llena la parte de arriba y el título nombra la pieza.
+- **Ficha negra abajo, igual en los dos:** línea roja arriba; marca en rojo + "VEHÍCULO EN DESARME · LA PINTANA" (o "EN DESARME" + auto y año en primeros planos); título grande en Barlow 700; datos en columnas con los íconos rojos de `img/i.svg` (año, caja, tracción o combustible, motor, color con un círculo del color); botón rojo redondo con el ícono de WhatsApp y el número; sitio y dirección. En Facebook se agrega "Envíenos su patente o el N° de pieza y le cotizamos al tiro" y el horario.
+- Placa blanca con el logo arriba a la izquierda. Sin sombras de texto, píldoras ni oscurecido sobre la foto.
+- No inventar datos de la ficha: si la tracción no está confirmada, se pone combustible en su lugar.
+- Si un adhesivo del parabrisas deja leer la patente, se pixela antes del recorte.
 
 ## Tres formatos
 1. **Facebook / publicación de desarme**, 1179x2556:
