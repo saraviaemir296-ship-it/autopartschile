@@ -1,0 +1,157 @@
+{
+ "slug": "suzuki-s-cross-16-m16a-at-4x4-azul",
+ "carpeta": "s-cross-azul-2021",
+ "marca": "SUZUKI",
+ "nombre": "Suzuki S-Cross 1.6 M16A 2021",
+ "corto": "S-Cross 2021",
+ "modelo": "S-CROSS 1.6 M16A",
+ "linea": "SUZUKI S-CROSS 1.6 M16A · 2021 · 4X4",
+ "color": [
+  24,
+  44,
+  92
+ ],
+ "specs": [
+  {
+   "icono": "calendar",
+   "etiqueta": "AÑO",
+   "valor": "2021"
+  },
+  {
+   "icono": "c-caja",
+   "etiqueta": "CAJA",
+   "valor": "AUTOMÁTICA"
+  },
+  {
+   "icono": "car",
+   "etiqueta": "TRACCIÓN",
+   "valor": "4X4"
+  },
+  {
+   "icono": "c-motor",
+   "etiqueta": "MOTOR",
+   "valor": "1.6 BENCINA"
+  },
+  {
+   "icono": null,
+   "etiqueta": "COLOR",
+   "valor": "AZUL"
+  }
+ ],
+ "fotos": [
+  {
+   "archivo": "e3aa4828-image.jpg",
+   "nombre": "01-frontal",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     450,
+     1030,
+     560,
+     1066
+    ]
+   ]
+  },
+  {
+   "archivo": "241ce89d-image.jpg",
+   "nombre": "02-tres-cuartos-delantero",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": [
+    [
+     505,
+     1228,
+     615,
+     1266
+    ]
+   ]
+  },
+  {
+   "archivo": "71f5ee37-image.jpg",
+   "nombre": "03-lateral",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "ea9e7eb6-image.jpg",
+   "nombre": "04-tres-cuartos-trasero-izquierdo",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "7ef3bd6a-image.jpg",
+   "nombre": "05-trasera",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "aa950896-image.jpg",
+   "nombre": "06-tres-cuartos-trasero-derecho",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "b2055315-image.jpg",
+   "nombre": "07-llanta-17",
+   "pieza": "LLANTA ALEACIÓN 17\" · 215/60 R17",
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "dd60d604-image.jpg",
+   "nombre": "08-tablero",
+   "pieza": "TABLERO Y VOLANTE",
+   "fx": 0.45,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "1bbd517d-image.jpg",
+   "nombre": "09-palanca-automatica-selector-4x4",
+   "pieza": "PALANCA Y SELECTOR 4X4",
+   "fx": 0.55,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "6812f46c-image.jpg",
+   "nombre": "10-asientos-delanteros",
+   "pieza": "ASIENTOS DELANTEROS",
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "2efc2e81-image.jpg",
+   "nombre": "11-sunroof-panoramico",
+   "pieza": "SUNROOF PANORÁMICO",
+   "fx": 0.5,
+   "fy": 0.45,
+   "formatos": "web ig",
+   "tapar": []
+  }
+ ],
+ "clave": "scross"
+}

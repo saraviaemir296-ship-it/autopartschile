@@ -1,0 +1,143 @@
+{
+ "slug": "mitsubishi-asx-20-4b11-at-gris",
+ "carpeta": "asx-gris",
+ "marca": "MITSUBISHI",
+ "nombre": "Mitsubishi ASX 2.0 4B11 2012",
+ "corto": "ASX 2012",
+ "modelo": "ASX 2.0 4B11",
+ "linea": "MITSUBISHI ASX 2.0 4B11 · 2012",
+ "color": [
+  120,
+  122,
+  126
+ ],
+ "specs": [
+  {
+   "icono": "calendar",
+   "etiqueta": "AÑO",
+   "valor": "2012"
+  },
+  {
+   "icono": "c-caja",
+   "etiqueta": "CAJA",
+   "valor": "AUTOMÁTICA"
+  },
+  {
+   "icono": "c-motor",
+   "etiqueta": "MOTOR",
+   "valor": "2.0 4B11"
+  },
+  {
+   "icono": "c-combustible",
+   "etiqueta": "COMBUSTIBLE",
+   "valor": "BENCINA"
+  },
+  {
+   "icono": null,
+   "etiqueta": "COLOR",
+   "valor": "GRIS"
+  }
+ ],
+ "fotos": [
+  {
+   "archivo": "d0fb138e-image.jpg",
+   "nombre": "01-lateral",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "58fa7a56-image.jpg",
+   "nombre": "02-frontal",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "57d475dc-image.jpg",
+   "nombre": "03-tres-cuartos-trasero-izquierdo",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "c3bed928-image.jpg",
+   "nombre": "04-tres-cuartos-trasero-derecho",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "56cf9b81-image.jpg",
+   "nombre": "05-trasera",
+   "pieza": null,
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "961990c2-image.jpg",
+   "nombre": "06-motor-4b11-con-caja",
+   "pieza": "MOTOR 2.0 4B11 CON CAJA",
+   "fx": 0.5,
+   "fy": 0.55,
+   "formatos": "web ig fb",
+   "tapar": []
+  },
+  {
+   "archivo": "2f0a65d2-image.jpg",
+   "nombre": "07-motor-4b11-lado-admision",
+   "pieza": "MOTOR 2.0 4B11",
+   "fx": 0.5,
+   "fy": 0.64,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "d314beb6-image.jpg",
+   "nombre": "08-motor-4b11-distribucion",
+   "pieza": "MOTOR 2.0 4B11",
+   "fx": 0.5,
+   "fy": 0.62,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "d084b056-image.jpg",
+   "nombre": "09-tablero",
+   "pieza": "TABLERO Y CONSOLA",
+   "fx": 0.45,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "2e852e2b-image.jpg",
+   "nombre": "10-palanca-automatica",
+   "pieza": "PALANCA AUTOMÁTICA",
+   "fx": 0.4,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  },
+  {
+   "archivo": "59c6107a-image.jpg",
+   "nombre": "11-asientos-delanteros",
+   "pieza": "ASIENTOS DELANTEROS",
+   "fx": 0.5,
+   "fy": 0.5,
+   "formatos": "web ig",
+   "tapar": []
+  }
+ ],
+ "clave": "asx"
+}

@@ -1,0 +1,23 @@
+# Plantilla oficial de fotos de vehículos en desarme
+
+Aprobada por Emir el 28-12-2026. **Todas las publicaciones de vehículos (sitio web, Facebook, Marketplace, Instagram) usan este modelo.** Reglas completas: `docs/skills/plantilla-fotos-desarme/SKILL.md`.
+
+## Cómo se usa con un auto nuevo
+1. Copie un JSON de `autos/` (por ejemplo `scross.json`) a `autos/<auto>.json` y cambie:
+   - `slug`, `carpeta`, `marca` (debe estar en `MARCAS` dentro de `generar.py`), `nombre`, `corto`, `modelo`, `linea`, `color`;
+   - `specs`: solo datos confirmados por Emir (si la tracción no está confirmada, ponga combustible);
+   - `fotos`: `archivo` (nombre del archivo original), `nombre` (NN-descripcion), `pieza` (`null` = auto completo → estudio; texto = primer plano → foto real con ese título), `fx`/`fy` (encuadre del primer plano), `formatos` (`web ig fb`), `tapar` (rectángulos a pixelar si se lee una patente).
+2. Genere:
+   ```
+   python3 scripts/fotos-desarme/generar.py autos/<auto>.json --fotos /carpeta/de/fotos --repo
+   ```
+   Sale web 1500x1000, Instagram 1080x1350 y Facebook 1179x2556 en `~/.cache/saravia-fotos/salida/<auto>/`. Con `--repo` copia la galería web a `img/repuestos/<carpeta>/` con sus `.webp`.
+3. Revise la hoja de contacto, actualice `vehiculos.images` (primera = portada, toma del auto completo) y publique solo con aprobación de Emir (nivel B).
+
+## Requisitos
+`pip install pillow cairosvg fonttools brotli qrcode "rembg[cpu]" zxing-cpp` y `npm` en el PATH (baja los logos de marca de `simple-icons`). El recorte usa mucha memoria: el script procesa una foto a la vez y guarda las máscaras en caché.
+
+## Lo que no se hace
+- No se retoca el auto: daños y choques se ven igual; solo cambia el fondo y siempre va el aviso "Foto real del vehículo · fondo editado".
+- El logo de la marca va chico, solo para indicar la marca del auto.
+- No se inventan datos de la ficha ni precios.
