@@ -2820,7 +2820,36 @@
       "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
       "fecha_origen": "2026-12-28",
       "archivada": "2026-12-28T13:39:26.036Z"
+    },
+    {
+      "id": "SV-0001",
+      "proyecto": "pagos",
+      "departamento": "tecnologia",
+      "titulo": "Desactivar Mercado Pago en el checkout hasta desplegar el motor de reservas (D1)",
+      "descripcion": "La confirmación de pagos MP en producción está atrasada y los links no vencen. Webpay sigue operando.",
+      "origen": "informe P0 2026-12-10 (privado)",
+      "sesion_original": "session_01J98esJSp9MjxcEiAFUwBA9",
+      "fecha_origen": "2026-12-10",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "estado": "obsoleta",
+      "nivel": "B",
+      "dependencias": [
+        "SV-0002"
+      ],
+      "evidencia": [
+        "2026-12-28 Decisión de Emir 28-12 por chat: no apagar Mercado Pago. El riesgo de doble venta se ataca con SV-0005/SV-0147/SV-0148 (reservas de stock), que siguen esperando aprobación."
+      ],
+      "criterio_aceptacion": "Checkout en producción ofrece solo Webpay; verificado en el sitio",
+      "actualizado": "2026-12-28T14:56:52.960Z",
+      "siguiente_accion": "Con aprobación: (1) cart.js APC_FLAGS.mp=false; (2) secreto MP_ENABLED=false en Supabase; (3) desplegar mp-create-preference de la rama; (4) textos fijos que nombran MP. mp-webhook no se toca: los pagos ya iniciados siguen confirmándose.",
+      "bloqueos": "",
+      "resultado": "",
+      "intentos": 0,
+      "ids_relacionados": [],
+      "verificado": true,
+      "archivada": "2026-12-28T14:56:52.968Z"
     }
   ],
-  "actualizado": "2026-12-28T13:39:26.041Z"
+  "actualizado": "2026-12-28T14:56:52.971Z"
 }
