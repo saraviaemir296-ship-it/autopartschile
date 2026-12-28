@@ -285,9 +285,9 @@
   ],
   "siguiente_accion": {
     "tarea": "SV-0361",
-    "texto": "Emir aprueba el estilo del piloto; luego lote de recortes con revisión sobre magenta, 30 piezas por tanda",
-    "cuando": "2026-12-28T13:28:03.838Z",
+    "texto": "Emir aprueba el estilo del piloto (pregunta hecha 28-12); después, recortes en tandas de 30 con revisión sobre magenta",
+    "cuando": "2026-12-28T13:28:44.153Z",
     "sesion": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f"
   },
-  "actualizado": "2026-12-28T13:28:03.838Z"
+  "actualizado": "2026-12-28T13:28:44.153Z"
 }
