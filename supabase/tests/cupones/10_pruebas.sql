@@ -11,6 +11,8 @@ select pg_temp.ok((select email from cupones where codigo='SAR-X7K2') = 'cliente
 do $$ begin perform public.cupon_crear('MAL', 10); perform pg_temp.ok(false,'código corto debió fallar'); exception when check_violation then perform pg_temp.ok(true,'código corto rechazado'); end $$;
 do $$ begin perform public.cupon_crear('TOPE-50', 50); perform pg_temp.ok(false,'50% debió fallar'); exception when check_violation then perform pg_temp.ok(true,'porcentaje > 30 rechazado'); end $$;
 select public.cupon_crear('LIBRE-20', 20, 2);
+select pg_temp.ok(public.cupon_crear(null, 5) ~ '^SAR-[A-HJ-NP-Z2-9]{8}$', 'sin código: genera uno aleatorio de 8');
+select pg_temp.ok(public.cupon_crear('', 5) <> public.cupon_crear('', 5), 'códigos generados distintos');
 select public.cupon_crear('VENCIDO-1', 10, 1, now() - interval '1 minute');
 insert into cupones(codigo, porcentaje, activo) values ('APAGADO-1', 10, false);
 reset test.admin;
@@ -35,7 +37,9 @@ insert into orders(status, cupon_codigo) values ('pending', 'LIBRE-20');
 select pg_temp.ok(public.cupon_usos('LIBRE-20') = 1, 'pendiente reciente cuenta');
 insert into orders(status, cupon_codigo) values ('completed', 'LIBRE-20');
 select pg_temp.ok(public.cupon_usos('LIBRE-20') = 2 and (public.cupon_consultar('LIBRE-20')->>'valido')::boolean = false, 'agotado tras 2 usos');
-insert into orders(status, cupon_codigo) values ('completed', 'SAR-X7K2');
+insert into orders(status, cupon_codigo, created_at, mp_payment_id) values ('pending', 'SAR-X7K2', now() - interval '2 hours', '555');
+select pg_temp.ok((public.cupon_consultar('SAR-X7K2','cliente@correo.cl')->>'valido')::boolean = false, 'pendiente viejo con pago MP iniciado ocupa el cupón');
+update orders set status = 'completed' where mp_payment_id = '555';
 select pg_temp.ok((public.cupon_consultar('SAR-X7K2','cliente@correo.cl')->>'valido')::boolean = false, 'uso único consumido');
 
 -- Permisos

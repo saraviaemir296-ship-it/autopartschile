@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { adminClient, currentEnv, SUPABASE_URL, tbkRequest } from "./webpay_lib.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
-import { aplicarCupon } from "../_shared/cupones.ts";
+import { aplicarCupon, cuponSigueDisponible, MSG_CUPON } from "../_shared/cupones.ts";
 
 /**
  * AutopartsChile — Webpay Plus: crea la orden y la transacción en Transbank.
@@ -210,6 +210,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       .select("id")
       .single();
     if (orderErr) throw orderErr;
+    if (cupon.codigo && !(await cuponSigueDisponible(supabase, cupon.codigo, cupon.usosMax ?? 1))) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Cupón usado por otro pedido al mismo tiempo" }).eq("id", order.id);
+      return jsonRes({ error: MSG_CUPON, code: "cupon_invalido" }, 409);
+    }
 
     const { error: itemsErr } = await supabase.from("order_items").insert(orderItems.map((oi) => ({ ...oi, order_id: order.id })));
     if (itemsErr) {

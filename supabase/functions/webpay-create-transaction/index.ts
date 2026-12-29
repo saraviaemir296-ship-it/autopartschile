@@ -4,7 +4,7 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
-import { aplicarCupon } from "../_shared/cupones.ts";
+import { aplicarCupon, cuponSigueDisponible, MSG_CUPON } from "../_shared/cupones.ts";
 
 // Minutos que la pieza queda reservada para este pago. Verificado el 10-12-2026 en
 // transbankdevelopers.cl/documentacion/webpay-plus: el token vive 5 minutos desde "Crear una
@@ -236,6 +236,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       .select("id")
       .single();
     if (orderErr) throw orderErr;
+    if (cupon.codigo && !(await cuponSigueDisponible(supabase, cupon.codigo, cupon.usosMax ?? 1))) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Cupón usado por otro pedido al mismo tiempo" }).eq("id", order.id);
+      return jsonRes({ error: MSG_CUPON, code: "cupon_invalido" }, 409);
+    }
 
     const { error: itemsErr } = await supabase.from("order_items").insert(orderItems.map((oi) => ({ ...oi, order_id: order.id })));
     if (itemsErr) {

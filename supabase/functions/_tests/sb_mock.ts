@@ -118,7 +118,9 @@ export function createClient(..._a: any[]) {
       if (name === "cupon_usos" && (db.tables as any).cupones) {
         db.rpcCalls.push({ name, args });
         const lim = Date.now() - 30 * 60 * 1000;
-        const n = db.tables.orders.filter((o) => o.cupon_codigo === args.p_codigo && (["completed", "processing"].includes(o.status) || (o.status === "pending" && new Date(o.created_at ?? Date.now()).getTime() > lim))).length;
+        const n = db.tables.orders.filter((o) => o.cupon_codigo === args.p_codigo && (["completed", "processing"].includes(o.status) || (o.status === "pending" && (new Date(o.created_at ?? Date.now()).getTime() > lim || o.mp_payment_id)))).length;
+        // carreraCupon: la primera consulta "no ve" un pedido que otro pago creó al mismo tiempo.
+        if ((db as any).carreraCupon) { (db as any).carreraCupon = false; return { data: 0, error: null }; }
         return { data: n, error: null };
       }
       if (name !== "try_decrement_product_stock") return { data: null, error: { code: "PGRST202", message: `Could not find the function public.${name} in the schema cache` } };

@@ -90,6 +90,38 @@ for (const fn of ["webpay", "mp"]) {
     const r = await handlers[fn](req({ cupon: "SAR-X7K2" }));
     assert(r.status === 200 && Number(nuevo().total) === 90000, "status " + r.status);
   });
+  await t(`${fn}: dos pagos simultáneos con el mismo cupón: el segundo se anula`, async () => {
+    reset(); db.tables.orders.push({ id: 99, status: "pending", cupon_codigo: "SAR-X7K2", created_at: HOY });
+    (db as any).carreraCupon = true; // la revisión previa no ve el pedido #99
+    const r = await handlers[fn](req({ cupon: "SAR-X7K2" }));
+    const j = await r.json();
+    assert(r.status === 409 && j.code === "cupon_invalido", "resp " + r.status + JSON.stringify(j));
+    assert(nuevo().status === "cancelled" && calls.length === 0, "el pedido nuevo debió anularse sin ir al medio de pago");
+  });
+  await t(`${fn}: pendiente viejo con pago MP iniciado sigue ocupando el cupón`, async () => {
+    reset(); db.tables.orders.push({ id: 99, status: "pending", cupon_codigo: "SAR-X7K2", created_at: "2026-01-01T00:00:00Z", mp_payment_id: "123" });
+    const r = await handlers[fn](req({ cupon: "SAR-X7K2" }));
+    assert(r.status === 400, "status " + r.status);
+  });
+  await t(`${fn}: todos los rechazos dan el mismo mensaje`, async () => {
+    const msgs = new Set<string>();
+    for (const [c, em] of [["NO-EXISTE", "cliente@correo.cl"], ["SAR-X7K2", "otro@correo.cl"], ["VENCIDO-1", "cliente@correo.cl"]]) {
+      reset(); const r = await handlers[fn](new Request("https://x", { method: "POST", body: JSON.stringify({ items: [{ sku: "COMP-1" }], customer: { email: em }, delivery: { method: "pickup" }, cupon: c }) }));
+      msgs.add((await r.json()).error);
+    }
+    reset(); db.tables.orders.push({ id: 99, status: "completed", cupon_codigo: "SAR-X7K2", created_at: HOY });
+    msgs.add((await (await handlers[fn](req({ cupon: "SAR-X7K2" }))).json()).error);
+    assert(msgs.size === 1, "mensajes distintos: " + [...msgs].join(" | "));
+  });
+  if (fn === "mp") await t("mp: con cupón el link vence en 15 min y excluye efectivo; sin cupón no cambia", async () => {
+    reset(); await handlers.mp(req({ cupon: "SAR-X7K2" }));
+    const b = calls.find((c) => c.url.includes("mercadopago"))!.body;
+    const min = (new Date(b.expiration_date_to).getTime() - Date.now()) / 60000;
+    assert(b.expires === true && min > 14 && min <= 15 && b.payment_methods.excluded_payment_types.length === 2, JSON.stringify(b));
+    reset(); await handlers.mp(req());
+    const b2 = calls.find((c) => c.url.includes("mercadopago"))!.body;
+    assert(b2.expires === undefined && b2.payment_methods === undefined, "sin cupón no debe cambiar: " + JSON.stringify(b2));
+  });
   await t(`${fn}: despacho gratis se evalúa con el monto ya descontado`, async () => {
     reset(42000); // 42.000 - 20% = 33.600 < 40.000: el económico ya no es gratis
     const r = await handlers[fn](req({ cupon: "LIBRE-20", delivery: { method: "home_delivery", region: "Región Metropolitana", comuna: "La Florida", direccion: "Calle 1", modalidad: "economico" } }));

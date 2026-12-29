@@ -21,7 +21,13 @@ Por eso el cupón se monta sobre lo que corre hoy:
 - Tope 30 %. No se suma a una oferta aceptada. Un pedido cancelado libera el uso; uno pendiente lo ocupa 30 min.
 - Si el cupón tiene email, solo ese cliente lo puede usar.
 - Webpay: Transbank cobra el total descontado y la confirmación lo compara con `orders.total`.
-- Mercado Pago: con cupón, los productos van en una sola línea ya descontada (MP no acepta líneas negativas).
+- Mercado Pago: con cupón, los productos van en una sola línea ya descontada (MP no acepta líneas negativas),
+  el link vence a los 15 min y se excluyen efectivo/cajero (un link viejo no permite reusar el cupón).
+- Pagos simultáneos con el mismo cupón: tras crear el pedido se vuelven a contar los usos; si se pasan, ese pedido
+  se anula (peor caso: se anulan ambos y el cliente reintenta). No es un bloqueo atómico: suficiente para cupones
+  de uso único amarrados a un correo; antes de cupones abiertos de muchos usos, conviene un contador atómico.
+- Un solo mensaje de rechazo (no revela si el código existe, es de otro correo o ya se usó).
+- `cupon_crear` sin código genera uno aleatorio (SAR- + 8 caracteres). No usar códigos adivinables tipo VERANO10.
 
 ## Orden de despliegue (importa)
 1. Migración `supabase/migrations/20261229_cupones_descuento.sql`.
@@ -31,8 +37,11 @@ Por eso el cupón se monta sobre lo que corre hoy:
 4. Crear el cupón de la clienta (SQL privado, fuera del repo).
 
 ## Pruebas
-- `bash supabase/functions/_tests/run_cupones.sh` → 20/20 (y 0/20 contra prod-v14: las pruebas sí detectan el cambio).
-- `PGHOST=… bash supabase/tests/cupones/run.sh` → 23/23 en Postgres local, migración aplicada dos veces.
+- `bash supabase/functions/_tests/run_cupones.sh` → 27/27 (las 20 primeras dan 0/20 contra prod-v14: sí detectan el cambio).
+- `PGHOST=… bash supabase/tests/cupones/run.sh` → 26/26 en Postgres local, migración aplicada dos veces y con los
+  permisos por defecto de Supabase emulados (anon/authenticated).
+- Revisión independiente (subagente, 29-12): sin forma de pagar menos de lo calculado; sus hallazgos 1, 2 y 6 se
+  corrigieron; el 4 (despacho gratis con monto descontado) es decisión comercial de Emir.
 - Sin regresión: `run_webpay.sh` 27/27 (MOTOR=0, MOTOR=1, LIMITE=ok), `montadas_test` 38/38, `mp_interruptor_test` 6/6.
 - Checkout en navegador (Playwright, servidor simulado): muestra descuento, total y botón con el monto descontado,
   envía `cupon`, rechaza código ajeno o sin correo, sin errores de JS.

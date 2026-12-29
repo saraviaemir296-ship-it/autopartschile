@@ -30,13 +30,13 @@ alter table public.orders add column if not exists descuento numeric not null de
 create index if not exists orders_cupon_codigo_idx on public.orders (cupon_codigo) where cupon_codigo is not null;
 
 -- Usos de un cupón: pedidos pagados o en revisión, más los pendientes de los últimos 30 minutos
--- (pago en curso). Un pedido cancelado libera el uso.
+-- (pago en curso), y los pendientes con un pago de Mercado Pago ya iniciado. Un pedido cancelado libera el uso.
 create or replace function public.cupon_usos(p_codigo text)
 returns int language sql stable security definer set search_path = public as $$
   select count(*)::int from public.orders o
    where o.cupon_codigo = upper(btrim(p_codigo))
      and (o.status in ('completed', 'processing')
-          or (o.status = 'pending' and o.created_at > now() - interval '30 minutes'));
+          or (o.status = 'pending' and (o.created_at > now() - interval '30 minutes' or o.mp_payment_id is not null)));
 $$;
 revoke all on function public.cupon_usos(text) from public, anon, authenticated;
 
@@ -66,6 +66,11 @@ returns text language plpgsql security definer set search_path = public as $$
 declare k text := upper(btrim(coalesce(p_codigo, '')));
 begin
   if not public.is_admin() then raise exception 'no autorizado'; end if;
+  -- Sin código: se genera uno aleatorio difícil de adivinar (SAR- + 8 caracteres sin 0/O/1/I/L).
+  if k = '' then
+    select 'SAR-' || string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 1 + floor(random() * 31)::int, 1), '')
+      into k from generate_series(1, 8);
+  end if;
   insert into public.cupones (codigo, porcentaje, usos_max, vence_at, nota, email)
   values (k, p_porcentaje, coalesce(p_usos_max, 1), p_vence_at, left(p_nota, 300), nullif(lower(btrim(coalesce(p_email, ''))), ''));
   return k;

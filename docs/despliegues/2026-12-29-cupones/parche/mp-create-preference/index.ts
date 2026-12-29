@@ -3,7 +3,7 @@
 // El error 500 devuelve un mensaje genérico; el detalle queda en los logs.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { cotizarDespacho } from "../_shared/despacho.ts";
-import { aplicarCupon } from "../_shared/cupones.ts";
+import { aplicarCupon, cuponSigueDisponible, MSG_CUPON } from "../_shared/cupones.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -216,6 +216,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       console.error("orderErr", JSON.stringify(orderErr));
       throw orderErr;
     }
+    if (cupon.codigo && !(await cuponSigueDisponible(supabase, cupon.codigo, cupon.usosMax ?? 1))) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Cupón usado por otro pedido al mismo tiempo" }).eq("id", order.id);
+      return json({ error: MSG_CUPON, code: "cupon_invalido" }, 409);
+    }
 
     const { error: itemsErr } = await supabase.from("order_items").insert(orderItems.map((oi) => ({ ...oi, order_id: order.id })));
     if (itemsErr) {
@@ -243,6 +247,14 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         pending: `${SITE_URL}/pago-pendiente.html?order=${order.id}`,
       },
       auto_return: "approved",
+      // Con cupón, el link vence a los 15 min (el cupón se libera a los 30) y se excluyen los medios que quedan
+      // pendientes por días: así un link viejo no permite usar el mismo cupón otra vez.
+      ...(descuento > 0 ? {
+        expires: true,
+        expiration_date_from: new Date(Date.now() - 60_000).toISOString(),
+        expiration_date_to: new Date(Date.now() + 15 * 60_000).toISOString(),
+        payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }] },
+      } : {}),
       notification_url: `${SUPABASE_URL}/functions/v1/mp-webhook`,
       statement_descriptor: "AUTOPARTSCHILE",
     };

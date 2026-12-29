@@ -6,7 +6,7 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
-import { aplicarCupon } from "../_shared/cupones.ts";
+import { aplicarCupon, cuponSigueDisponible, MSG_CUPON } from "../_shared/cupones.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -273,6 +273,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
     if (orderErr) {
       console.error("orderErr", JSON.stringify(orderErr));
       throw orderErr;
+    }
+    if (cupon.codigo && !(await cuponSigueDisponible(supabase, cupon.codigo, cupon.usosMax ?? 1))) {
+      await supabase.from("orders").update({ status: "cancelled", notes: "Cupón usado por otro pedido al mismo tiempo" }).eq("id", order.id);
+      return json({ error: MSG_CUPON, code: "cupon_invalido" }, 409);
     }
 
     const { error: itemsErr } = await supabase.from("order_items").insert(orderItems.map((oi) => ({ ...oi, order_id: order.id })));
