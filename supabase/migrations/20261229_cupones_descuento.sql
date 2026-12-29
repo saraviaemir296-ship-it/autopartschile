@@ -3,12 +3,7 @@
 -- de los productos; el despacho no se descuenta. El navegador solo consulta si el código es válido.
 -- Un cupón no se suma a una oferta aceptada ("Hacer una oferta"): si el carrito trae una, el cupón no aplica.
 --
--- Revertir:
---   drop function if exists public.cupon_consultar(text, text);
---   drop function if exists public.cupon_usos(text);
---   drop function if exists public.cupon_crear(text, int, int, timestamptz, text, text);
---   alter table public.orders drop column if exists cupon_codigo, drop column if exists descuento;
---   drop table if exists public.cupones;
+-- Revertir: ver docs/despliegues/2026-12-29-cupones/README.md (sección "Cómo revertir").
 
 create table if not exists public.cupones (
   codigo      text primary key check (codigo = upper(codigo) and codigo ~ '^[A-Z0-9-]{4,32}$'),
