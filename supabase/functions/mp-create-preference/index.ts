@@ -6,6 +6,7 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
+import { aplicarCupon } from "../_shared/cupones.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -196,10 +197,16 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       orderItems.push({ product_id: p.id, sku: p.sku, name: p.name, quantity: qty, unit_price: unitPrice, total_price: totalPrice });
     }
 
+    // Cupón de descuento (29-12): se calcula aquí; el despacho no se descuenta.
+    const cupon = await aplicarCupon(supabase, body.cupon, subtotal, ofertas.size > 0, email);
+    if (!cupon.ok) return json({ error: cupon.error, code: "cupon_invalido" }, 400);
+    const descuento = cupon.descuento;
+    const productos = subtotal - descuento;
+
     let shipping = 0;
     let carrier: string | null = null;
     if (delivery.method === "home_delivery") {
-      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad, subtotal);
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad, productos);
       if (!q.ok) return json({ error: q.error }, 400);
       shipping = q.shipping;
       carrier = q.carrier;
@@ -249,8 +256,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         status: "pending",
         source: "direct",
         subtotal,
+        descuento,
+        cupon_codigo: cupon.codigo,
         shipping,
-        total: subtotal + shipping,
+        total: productos + shipping,
         carrier,
         currency: "CLP",
         payment_method: "mercadopago",
@@ -282,7 +291,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const mpPayload = {
       items: [
-        ...orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" })),
+        // Con cupón, Mercado Pago no acepta líneas negativas: los productos van en una sola línea ya descontada.
+        ...(descuento > 0
+          ? [{ title: `Pedido #${order.id} (${orderItems.length} repuesto${orderItems.length > 1 ? "s" : ""}, cupón ${cupon.codigo} -${cupon.porcentaje}%)`.slice(0, 250), quantity: 1, unit_price: productos, currency_id: "CLP" }]
+          : orderItems.map((oi) => ({ title: oi.name, quantity: oi.quantity, unit_price: oi.unit_price, currency_id: "CLP" }))),
         ...(shipping > 0 ? [{ title: `Despacho ${delivery.shipping_address.modalidad === "economico" ? "económico " : ""}a ${delivery.shipping_address.comuna}`, quantity: 1, unit_price: shipping, currency_id: "CLP" }] : []),
       ],
       payer: {

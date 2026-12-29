@@ -4,6 +4,7 @@ import { cotizarDespacho } from "../_shared/despacho.ts";
 import { preciosOferta } from "../_shared/ofertas.ts";
 import { liberarPedido, reservarPedido } from "../_shared/reserva.ts";
 import { MSG_LIMITE, revisarLimitePedido } from "../_shared/limite_pedidos.ts";
+import { aplicarCupon } from "../_shared/cupones.ts";
 
 // Minutos que la pieza queda reservada para este pago. Verificado el 10-12-2026 en
 // transbankdevelopers.cl/documentacion/webpay-plus: el token vive 5 minutos desde "Crear una
@@ -151,10 +152,16 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
       subtotal += unit * qty;
     }
 
+    // Cupón de descuento (29-12): se calcula aquí; el despacho no se descuenta.
+    const cupon = await aplicarCupon(supabase, body.cupon, subtotal, ofertas.size > 0, email);
+    if (!cupon.ok) return jsonRes({ error: cupon.error, code: "cupon_invalido" }, 400);
+    const descuento = cupon.descuento;
+    const productos = subtotal - descuento;
+
     let shipping = 0;
     let carrier: string | null = null;
     if (delivery.method === "home_delivery") {
-      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad, subtotal);
+      const q = cotizarDespacho(delivery.shipping_address.region, delivery.shipping_address.comuna, body.delivery?.carrier, body.delivery?.modalidad, productos);
       if (!q.ok) return jsonRes({ error: q.error }, 400);
       shipping = q.shipping;
       carrier = q.carrier;
@@ -213,8 +220,10 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
         status: "pending",
         source: "direct",
         subtotal,
+        descuento,
+        cupon_codigo: cupon.codigo,
         shipping,
-        total: subtotal + shipping,
+        total: productos + shipping,
         carrier,
         currency: "CLP",
         payment_method: "webpay",
@@ -245,7 +254,7 @@ Deno.serve(withAllowedOrigin(async (req: Request) => {
 
     const buyOrder = `APC${order.id}`.slice(0, 26);
     const sessionId = crypto.randomUUID().replace(/-/g, "");
-    const amount = Math.round(subtotal + shipping);
+    const amount = Math.round(productos + shipping);
 
     const { error: preErr } = await supabase.from("orders").update({ webpay_buy_order: buyOrder, webpay_session_id: sessionId, webpay_status: "creating" }).eq("id", order.id);
     if (preErr) {

@@ -45,6 +45,8 @@ globalThis.__mock = {
   tbkRequest: async () => { reg.tbk++; return { token: "t", url: "u" }; },
   cotizarDespacho: () => ({ ok: true, shipping: 0 }),
   preciosOferta: async () => new Map(),
+  // Cupones (20261229): sin cupón en el pedido no hay descuento.
+  aplicarCupon: async () => ({ ok: true, codigo: null, porcentaje: 0, descuento: 0 }),
   liberarPedido: async () => {},
   // La reserva responde "no disponible" a propósito: así el camino normal termina sin Transbank ni MP,
   // pero queda registrado que la validación dejó pasar la pieza hasta la reserva.
@@ -68,8 +70,8 @@ async function cargar(src, nombre, deps) {
 }
 
 const FUNCIONES = [
-  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
-  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
+  ["webpay-create-transaction", await cargar("supabase/functions/webpay-create-transaction/index.ts", "webpay", ["adminClient", "currentEnv", "SUPABASE_URL", "tbkRequest", "cotizarDespacho", "preciosOferta", "aplicarCupon", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
+  ["mp-create-preference", await cargar("supabase/functions/mp-create-preference/index.ts", "mp", ["createClient", "cotizarDespacho", "preciosOferta", "aplicarCupon", "liberarPedido", "reservarPedido", "revisarLimitePedido", "MSG_LIMITE"])],
 ];
 const BASE_ENV = { SUPABASE_URL: "http://sb", SUPABASE_SERVICE_ROLE_KEY: "k", MP_ACCESS_TOKEN: "x" };
 const pieza = (estado) => [{ id: 1, sku: "TEST-1", name: "Pieza de prueba", price_sale: 50000, stock: 1, is_active: true, part_status: estado }];

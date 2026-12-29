@@ -114,6 +114,13 @@ export function createClient(..._a: any[]) {
       // LIMITE=ok: aplicada y deja pasar. Sin LIMITE: función ausente (PGRST202), igual que antes de aplicarla.
       const limite = (globalThis as any).Deno?.env?.get?.("LIMITE");
       if (limite && name === "limite_pedido") { db.rpcCalls.push({ name, args }); if (limite === "error") return { data: null, error: { code: "57014", message: "canceling statement due to statement timeout" } }; return { data: limite === "ok" ? null : limite, error: null }; }
+      // Cupones (20261229): cuenta usos igual que public.cupon_usos (pagados, en revisión o pendientes de < 30 min).
+      if (name === "cupon_usos" && (db.tables as any).cupones) {
+        db.rpcCalls.push({ name, args });
+        const lim = Date.now() - 30 * 60 * 1000;
+        const n = db.tables.orders.filter((o) => o.cupon_codigo === args.p_codigo && (["completed", "processing"].includes(o.status) || (o.status === "pending" && new Date(o.created_at ?? Date.now()).getTime() > lim))).length;
+        return { data: n, error: null };
+      }
       if (name !== "try_decrement_product_stock") return { data: null, error: { code: "PGRST202", message: `Could not find the function public.${name} in the schema cache` } };
       db.rpcCalls.push({ name, args });
       const p = db.tables.products.find((x) => x.id === args.p_product_id);
