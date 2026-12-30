@@ -51,6 +51,7 @@
 #co-address-fields.is-santiago #co-speed.on{display:block!important}
 #co-address-fields .co-only-santiago,#co-address-fields .co-only-regiones{display:none}#co-address-fields.is-santiago .co-only-santiago,#co-address-fields.is-regiones .co-only-regiones{display:block}
 .co-summary-row{display:flex;justify-content:space-between;font-size:.9rem;padding:.4rem 0;color:#444}
+.co-cupon{margin-top:.8rem;font-size:.92rem}.co-cupon summary{cursor:pointer;color:var(--gray-text,#555);text-decoration:underline}.co-cupon-row{display:flex;gap:.5rem;margin-top:.5rem}.co-cupon-row input{flex:1;min-width:0;padding:.6rem .7rem;border:1px solid var(--gray-border,#ccc);border-radius:8px;text-transform:uppercase;font:inherit}.co-cupon-row button{padding:.6rem 1rem;border:0;border-radius:8px;background:var(--black,#111);color:#fff;font-weight:700;cursor:pointer}.co-cupon-row button:disabled{opacity:.6}.co-cupon-msg{margin:.4rem 0 0;min-height:1em}.co-cupon-msg.ok{color:#1a7f37}.co-cupon-msg.err{color:#c00}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .co-summary-row.total{font-size:1.1rem;font-weight:800;color:var(--black);border-top:1px solid var(--gray-border);margin-top:.5rem;padding-top:.7rem}
 .co-summary-row .tbc{color:var(--red);font-weight:800}
 .co-disclaimer{background:var(--gray-light);border-radius:8px;padding:.7rem .85rem;font-size:.78rem;color:#555;margin-top:.8rem;line-height:1.4}
@@ -172,10 +173,20 @@
   <div class="co-step">
     <h2><span class="n">4</span>Resumen</h2>
     <div class="co-summary-row"><span>Productos</span><span id="co-sum-products">$0</span></div>
+    <div class="co-summary-row save" id="co-sum-cupon" hidden><span id="co-sum-cupon-lbl">Descuento</span><span id="co-sum-cupon-v"></span></div>
     <div class="co-summary-row"><span>Despacho</span><span id="co-sum-shipping">$0</span></div>
     <div class="co-summary-row save" id="co-sum-save" style="display:none"><span>Ahorre en despacho</span><span id="co-sum-save-v"></span></div>
     <div class="co-summary-row total"><span id="co-sum-total-label">Total</span><span id="co-sum-total">$0</span></div>
     <div class="co-disclaimer" id="co-disclaimer" style="display:none"></div>
+    <details class="co-cupon" id="co-cupon">
+      <summary>¿Tiene un código de descuento?</summary>
+      <div class="co-cupon-row">
+        <label for="co-cupon-input" class="sr-only">Código de descuento</label>
+        <input id="co-cupon-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Ej: SAR-AB12">
+        <button type="button" id="co-cupon-btn">Aplicar</button>
+      </div>
+      <p class="co-cupon-msg" id="co-cupon-msg" role="status" aria-live="polite"></p>
+    </details>
   </div>
 
   <div class="co-step">
@@ -200,7 +211,7 @@
 <a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg></a>
 <script src="/cart.js?v=20261218a" defer></script>
 <script src="/js/tarifas-despacho.js?v=20261208d"></script>
-<script src="/js/checkout-pagina.js?v=20261215b"></script>
+<script src="/js/checkout-pagina.js?v=20261229a"></script>
 
 <script src="/js/apc-ui.js?v=20261203a" defer></script>
 </body>

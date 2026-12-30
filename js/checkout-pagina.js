@@ -4,6 +4,8 @@
   var MP_ENDPOINT = "https://zlyforhywunqhitrdreo.supabase.co/functions/v1/mp-create-preference";
   var WEBPAY_ENDPOINT = "https://zlyforhywunqhitrdreo.supabase.co/functions/v1/webpay-create-transaction";
   var STORAGE_KEY = "apc_checkout_customer";
+  // Clave pública (rol anon) de Supabase: solo lectura de catálogo y RPC públicas.
+  var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw";
 
   // WEBPAY_LIVE (2026-09-21): mismo flag y mismo motivo que ya existe en checkout.js —
   // Webpay Plus sigue corriendo contra el ambiente de INTEGRACIÓN de Transbank
@@ -158,11 +160,75 @@
     return c ? c.value : "starken";
   }
 
+  // Cupón de descuento (29-12). Aquí solo se muestra; el descuento real lo calcula el servidor de pago.
+  var cupon = null; // { codigo, porcentaje }
+  var cuponInput = document.getElementById("co-cupon-input");
+  var cuponBtn = document.getElementById("co-cupon-btn");
+  var cuponMsg = document.getElementById("co-cupon-msg");
+  function descuentoCupon(sub) { return cupon ? Math.min(Math.round(sub * cupon.porcentaje / 100), sub) : 0; }
+  function cuponAviso(txt, ok) { if (!cuponMsg) return; cuponMsg.textContent = txt; cuponMsg.className = "co-cupon-msg" + (txt ? (ok ? " ok" : " err") : ""); }
+  function quitarCupon(txt) {
+    cupon = null;
+    try { sessionStorage.removeItem("apc_cupon"); } catch (e) {}
+    cuponAviso(txt || "", false);
+    updateSummary(); guide();
+  }
+  function aplicarCupon(codigo, silencioso) {
+    codigo = String(codigo || "").trim().toUpperCase();
+    if (!codigo) { quitarCupon(""); return; }
+    if (!/^[A-Z0-9-]{4,32}$/.test(codigo)) { quitarCupon("El código no es válido."); return; }
+    var email = String((formEl.querySelector('[name="email"]') || {}).value || "").trim().toLowerCase();
+    if (cuponBtn) cuponBtn.disabled = true;
+    fetch("https://zlyforhywunqhitrdreo.supabase.co/rest/v1/rpc/cupon_consultar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SB_ANON, Authorization: "Bearer " + SB_ANON },
+      body: JSON.stringify({ p_codigo: codigo, p_email: email || null }),
+    })
+      .then(function (r) { return r.ok ? r.json() : { valido: false }; })
+      .then(function (d) {
+        if (d && d.valido) {
+          cupon = { codigo: d.codigo, porcentaje: Number(d.porcentaje) };
+          try { sessionStorage.setItem("apc_cupon", d.codigo); } catch (e) {}
+          cuponAviso("Cupón " + d.codigo + " aplicado: " + d.porcentaje + "% de descuento en los productos.", true);
+          if (cuponInput) cuponInput.value = d.codigo;
+          updateSummary(); guide();
+        } else if (!silencioso) {
+          quitarCupon(email ? "El código no es válido para este correo o ya fue utilizado." : "Escriba primero su correo en el paso 1 y vuelva a aplicar el código.");
+        } else { cupon = null; updateSummary(); guide(); }
+      })
+      .catch(function () { if (!silencioso) quitarCupon("No pudimos revisar el código. Intente de nuevo."); })
+      .then(function () { if (cuponBtn) cuponBtn.disabled = false; });
+  }
+  if (cuponBtn) cuponBtn.addEventListener("click", function () { aplicarCupon(cuponInput && cuponInput.value); });
+  if (cuponInput) cuponInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); aplicarCupon(cuponInput.value); } });
+  (function precargarCupon() {
+    var c = "";
+    try { c = new URLSearchParams(location.search).get("cupon") || sessionStorage.getItem("apc_cupon") || ""; } catch (e) {}
+    if (!c || !cuponInput) return;
+    cuponInput.value = String(c).toUpperCase().slice(0, 32);
+    var det = document.getElementById("co-cupon"); if (det) det.open = true;
+    setTimeout(function () { aplicarCupon(cuponInput.value, true); }, 0);
+  })();
+  (function () {
+    var em = formEl.querySelector('[name="email"]');
+    if (em) em.addEventListener("change", function () { if (cuponInput && cuponInput.value && em.value.trim()) aplicarCupon(cuponInput.value, false); });
+  })();
+
   function updateSummary() {
     var cart = getCart();
-    var subtotal = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+    var bruto = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+    var desc = descuentoCupon(bruto);
+    var subtotal = bruto - desc; // lo que se cobra por productos (igual que el servidor)
     var opt = currentOpt();
-    sumProducts.textContent = formatPrice(subtotal);
+    sumProducts.textContent = formatPrice(bruto);
+    var cupRow = document.getElementById("co-sum-cupon");
+    if (cupRow) {
+      cupRow.hidden = !desc;
+      if (desc) {
+        document.getElementById("co-sum-cupon-lbl").textContent = "Descuento cupón " + cupon.codigo + " (" + cupon.porcentaje + "%)";
+        document.getElementById("co-sum-cupon-v").textContent = "-" + formatPrice(desc);
+      }
+    }
     document.getElementById("co-tag-stgo").textContent = subtotal >= GRATIS_DESDE ? "gratis en 2 a 4 días" : "desde $5.000";
     ["santiago", "regiones", "pickup"].forEach(function (k) {
       document.getElementById("opt-" + k).classList.toggle("selected", opt === k);
@@ -381,6 +447,7 @@
       // Corrección legal 10-12 (main fa4b28c): versión de condiciones aceptadas queda registrada en el pedido.
       condiciones: { version: "2026-12-09-provisional", aceptadas: !!fd.get("acepta_usado") },
     };
+    if (cupon) payload.cupon = cupon.codigo;
 
     var btns = formEl.querySelectorAll(".co-pay-btn");
     btns.forEach(function (b) { b.disabled = true; });
@@ -416,6 +483,7 @@
       })
       .catch(function (err) {
         if (window.apcTrack && window.apcTrack.track) window.apcTrack.track("payment_failed", { payment_type: gateway, stage: "crear_pago", reason: String(err.message || "").slice(0, 90) });
+        if (cupon && /cup[oó]n/i.test(String(err.message || ""))) { quitarCupon(err.message); }
         globalErrorEl.textContent = friendlyError(err.message, cart);
         globalErrorEl.style.display = "block";
         btns.forEach(function (b) { b.disabled = false; });
@@ -440,6 +508,7 @@
     var cart = getCart();
     if (!cart.length) return;
     var sub = cart.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+    sub -= descuentoCupon(sub);
     var opt = currentOpt();
     var fd = new FormData(formEl);
     // Barra de despacho gratis (solo tiene sentido en Santiago)
@@ -521,7 +590,7 @@
   // Sugerencias del mismo vehículo: otras piezas reales y disponibles del auto de donde salió lo que está en el carrito.
   (function sugerencias() {
     var SB = "https://zlyforhywunqhitrdreo.supabase.co/rest/v1/";
-    var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpseWZvcmh5d3VucWhpdHJkcmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDMyNzUsImV4cCI6MjA5NzM3OTI3NX0.jQs_DTUWevii5dxjFSHVcRGrtT0XnKfoLkkxB9BuJAw";
+    var KEY = SB_ANON;
     var H = { headers: { apikey: KEY, Authorization: "Bearer " + KEY } };
     var box = document.getElementById("co-sug"), list = document.getElementById("co-sug-list");
     var cart = getCart();
