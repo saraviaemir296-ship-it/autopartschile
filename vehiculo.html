@@ -188,7 +188,7 @@ function renderVehiculo() {
   years = v.anio_desde ? (v.anio_desde + (v.anio_hasta && v.anio_hasta !== v.anio_desde ? '–' + v.anio_hasta : (v.anio_hasta ? '' : '+'))) : '';
   // El título ya viene del servidor (netlify/functions/vehiculo.js); aquí solo se escribe si esa parte falló.
   if (!document.getElementById('ssr-ld')) document.getElementById('pageTitle').textContent = v.seo_title || ('Repuestos ' + title + ' ' + years + ' en desarme | Desarmaduría Saravia');
-  document.getElementById('metaDesc').setAttribute('content', v.meta_description || ('Repuestos usados de ' + title + ' ' + years + ' con precio publicado. Compre online con Webpay, despacho a todo Chile o retiro en La Pintana.'));
+  if (!document.getElementById('ssr-ld')) document.getElementById('metaDesc').setAttribute('content', v.meta_description || ('Repuestos usados originales de ' + title + ' ' + years + '. Consulte por WhatsApp. Despacho a todo Chile o retiro en La Pintana.'));
 
   // La portada editada es solo para el listado; la galería abre con las fotos reales.
   var todas = realImgs(v.images).filter(function(u){ return !/-portada\./.test(u); });
