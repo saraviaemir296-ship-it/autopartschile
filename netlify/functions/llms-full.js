@@ -9,6 +9,7 @@ const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 const SITE = 'https://desarmaduriasaravia.cl';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 const { fetchAll } = require('./lib/fetch-all');
+const { MIN_CONSULTA, contar, piezasPorConsultar, nombreAuto, enDesarme, urlAuto } = require('./lib/autos-consulta');
 const clp = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
 
 function compat(p, v) {
@@ -39,16 +40,21 @@ exports.handler = async () => {
   try {
     const [ps, vs] = await Promise.all([
       fetchAll(SUPABASE_URL + '/rest/v1/products?select=sku,name,slug,price_sale,oem_number,vehicle_compatibility,vehiculo_id,category,lado,part_status,stock,updated_at,warranty&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&stock=gt.0&order=vehiculo_id.asc,name.asc,id.asc', H).catch(() => []),
-      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,marca,modelo,motor,anio_desde,anio_hasta,color,is_active&order=marca.asc,modelo.asc', { headers: H }).then((r) => (r.ok ? r.json() : [])),
+      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,marca,modelo,motor,transmision,anio_desde,anio_hasta,color,is_active,en_desarme&order=marca.asc,modelo.asc', { headers: H }).then((r) => (r.ok ? r.json() : [])),
     ]);
     const byV = new Map(vs.map((v) => [v.id, v]));
     const avail = ps.filter((p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible');
     const hoy = new Date().toISOString().slice(0, 10);
     const L = [];
+    const marcas = [...new Set(vs.filter((v) => v.is_active && v.marca).map((v) => v.marca))].join(', ');
+    // Autos en desarme con piezas que aún no tienen precio: se listan aparte, sin precio y sin afirmar stock.
+    const autos = enDesarme(vs).sort((a, b) => b.id - a.id);
+    const consulta = await piezasPorConsultar(autos).catch((e) => { console.error('llms-full consulta', e.message); return new Map(); });
+    const porConsultar = autos.filter((v) => contar(consulta.get(v.id)) >= MIN_CONSULTA);
     L.push('# Desarmaduría Saravia — catálogo completo de repuestos (actualizado ' + hoy + ')');
     L.push('');
-    L.push('> Repuestos originales usados retirados de vehículos en desarme en La Pintana, Santiago de Chile. No vende repuestos nuevos. Desarmaduría multimarca: autos, camionetas y furgones de todas las marcas, 2008 en adelante. Hoy: Suzuki (Swift, Celerio, Alto, SX4, Dzire, S-Cross, Ciaz, Vitara, Baleno), Audi, Peugeot, Chevrolet, Hyundai, Kia y Jeep. Despacho a todo Chile (Starken, Chilexpress, Blue Express) o retiro en Av. Lo Blanco 1072, La Pintana. WhatsApp +56 9 5381 7335. Pago: Webpay, Mercado Pago, transferencia, efectivo.');
-    L.push('> Cómo leer cada línea: nombre de la pieza · precio en pesos chilenos · número de parte OEM (si está) · compatibilidad · vehículo de origen · garantía · enlace. Los precios y el stock se actualizan en vivo; si una pieza no aparece aquí, no está disponible.');
+    L.push('> Repuestos originales usados retirados de vehículos en desarme en La Pintana, Santiago de Chile. No vende repuestos nuevos. Desarmaduría multimarca: autos, camionetas y furgones de todas las marcas, 2008 en adelante. Hoy hay repuestos o autos en desarme de ' + marcas + '. Despacho a todo Chile (Starken, Chilexpress, Blue Express) o retiro en Av. Lo Blanco 1072, La Pintana. WhatsApp +56 9 5381 7335. Pago: Webpay, Mercado Pago, transferencia, efectivo.');
+    L.push('> Cómo leer cada línea: nombre de la pieza · precio en pesos chilenos · número de parte OEM (si está) · compatibilidad · vehículo de origen · garantía · enlace. Los precios y el stock se actualizan en vivo; si una pieza no aparece con precio, puede estar en uno de los autos en desarme de la última sección o no estar: el cliente lo confirma por WhatsApp al +56 9 5381 7335.');
     L.push('> Para confirmar compatibilidad, el cliente puede enviar foto del padrón y del número de parte (código OEM) por WhatsApp antes de comprar.');
     L.push('');
     L.push('Total de repuestos disponibles ahora: ' + avail.length + '.');
@@ -73,6 +79,17 @@ exports.handler = async () => {
         L.push('- ' + parts.join(' · '));
       }
       L.push('');
+    }
+    if (porConsultar.length) {
+      L.push('# Autos en desarme con piezas sin precio publicado (consultar por WhatsApp)');
+      L.push('');
+      L.push('> Estos autos están en desarme en La Pintana. La lista indica qué piezas se pueden consultar; no confirma stock ni estado. Disponibilidad, estado y precio se confirman por WhatsApp al +56 9 5381 7335.');
+      L.push('');
+      for (const v of porConsultar) {
+        L.push('## ' + [nombreAuto(v), v.transmision ? 'transmisión ' + v.transmision.toLowerCase() : '', v.color ? 'color ' + v.color.toLowerCase() : ''].filter(Boolean).join(', ') + ' — ' + urlAuto(v));
+        for (const g of consulta.get(v.id)) L.push('- ' + g.sistema + ': ' + g.piezas.join(', '));
+        L.push('');
+      }
     }
     L.push('## Páginas útiles');
     L.push('- Resumen del negocio y modelos: ' + SITE + '/llms.txt');

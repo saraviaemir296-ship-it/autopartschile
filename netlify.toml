@@ -72,6 +72,14 @@
   status = 200
   force = true
 
+# Listado de autos en desarme con las tarjetas escritas en el servidor (30-12-2026): las IA no ejecutan JavaScript.
+# Si la base falla, la función entrega vehiculos-en-desarme.html tal cual.
+[[redirects]]
+  from = "/vehiculos-en-desarme"
+  to = "/.netlify/functions/autos-en-desarme"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/repuestos"
   to = "/.netlify/functions/marca"
@@ -111,6 +119,13 @@
 [[redirects]]
   from = "/llms-full.txt"
   to = "/.netlify/functions/llms-full"
+  status = 200
+  force = true
+
+# llms.txt en vivo (30-12-2026): el archivo fijo más los autos en desarme de hoy. Si la base falla, entrega el archivo fijo.
+[[redirects]]
+  from = "/llms.txt"
+  to = "/.netlify/functions/llms"
   status = 200
   force = true
 
@@ -713,6 +728,12 @@
 
 [functions.vehiculo]
   included_files = ["vehiculo.html"]
+
+[functions.llms]
+  included_files = ["llms.txt"]
+
+[functions.autos-en-desarme]
+  included_files = ["vehiculos-en-desarme.html"]
 
 # Letra de títulos (Barlow Condensed, licencia OFL en /fonts/OFL.txt) e íconos (img/i.svg). 03-12-2026.
 [[headers]]

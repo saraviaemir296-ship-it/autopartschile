@@ -120,7 +120,7 @@ body.has-cartbar .wa-float{bottom:5.5rem;}
 <p style="text-align:center;padding:3rem 0;color:#888;">Cargando vehículo...</p>
 </div></section>
 <section class="cta-final"><div class="container"><h2>¿Tiene el modelo, el año y la pieza?</h2><p>Escríbanos por WhatsApp. Le respondemos por WhatsApp en horario de atención.</p><a href="https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto" class="btn-primary btn-lg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/img/i.svg#wa"/></svg> Consultar por WhatsApp</a></div></section>
-<footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href="/catalogo">Repuestos Suzuki</a></li><li><a href="/vehiculos-en-desarme">Vehículos en Desarme</a></li><li><a href="/catalogo?marca=Kia">Repuestos Kia</a></li><li><a href="/catalogo?marca=Hyundai">Repuestos Hyundai</a></li><li><a href="/catalogo?marca=Chevrolet">Repuestos Chevrolet</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="/garantias">Condiciones y Devoluciones</a></li><li><a href="/envios">Envíos a Todo Chile</a></li><li><a href="/metodos-de-pago">Métodos de Pago</a></li><li><a href="/como-comprar">Cómo Comprar</a></li><li><a href="/por-que-elegirnos">¿Por qué Elegirnos?</a></li><li><a href="/faq">Preguntas Frecuentes</a></li><li><a href="/privacidad">Política de privacidad</a></li>
+<footer class="footer"><div class="container footer-grid"><div class="footer-col"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot, Mitsubishi, DFSK y Jeep.</p><div class="footer-social"><a href="https://instagram.com/desarmaduria.saravia" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/desarmaduria.multimarcas.cyc" target="_blank" rel="noopener">Facebook</a></div></div><div class="footer-col"><h4>Catálogo</h4><ul><li><a href="/catalogo">Repuestos Suzuki</a></li><li><a href="/vehiculos-en-desarme">Vehículos en Desarme</a></li><li><a href="/catalogo?marca=Kia">Repuestos Kia</a></li><li><a href="/catalogo?marca=Hyundai">Repuestos Hyundai</a></li><li><a href="/catalogo?marca=Chevrolet">Repuestos Chevrolet</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="/garantias">Condiciones y Devoluciones</a></li><li><a href="/envios">Envíos a Todo Chile</a></li><li><a href="/metodos-de-pago">Métodos de Pago</a></li><li><a href="/como-comprar">Cómo Comprar</a></li><li><a href="/por-que-elegirnos">¿Por qué Elegirnos?</a></li><li><a href="/faq">Preguntas Frecuentes</a></li><li><a href="/privacidad">Política de privacidad</a></li>
 <li><a href="/sucursales">Sucursales en La Pintana</a></li>
 <li><a href="/desarmaduria-santiago">Desarmaduría en Santiago</a></li>
 <li><a href="/opiniones">Opiniones de clientes</a></li>
@@ -186,8 +186,9 @@ function renderVehiculo() {
   var v = veh;
   title = v.marca + ' ' + v.modelo + (v.motor ? ' ' + v.motor : '');
   years = v.anio_desde ? (v.anio_desde + (v.anio_hasta && v.anio_hasta !== v.anio_desde ? '–' + v.anio_hasta : (v.anio_hasta ? '' : '+'))) : '';
-  document.getElementById('pageTitle').textContent = v.seo_title || ('Repuestos ' + title + ' ' + years + ' en desarme, con precio | Desarmaduría Saravia');
-  document.getElementById('metaDesc').setAttribute('content', v.meta_description || ('Repuestos usados de ' + title + ' ' + years + ' con precio publicado. Compre online con Webpay, despacho a todo Chile o retiro en La Pintana.'));
+  // El título ya viene del servidor (netlify/functions/vehiculo.js); aquí solo se escribe si esa parte falló.
+  if (!document.getElementById('ssr-ld')) document.getElementById('pageTitle').textContent = v.seo_title || ('Repuestos ' + title + ' ' + years + ' en desarme | Desarmaduría Saravia');
+  if (!document.getElementById('ssr-ld')) document.getElementById('metaDesc').setAttribute('content', v.meta_description || ('Repuestos usados originales de ' + title + ' ' + years + '. Consulte por WhatsApp. Despacho a todo Chile o retiro en La Pintana.'));
 
   // La portada editada es solo para el listado; la galería abre con las fotos reales.
   var todas = realImgs(v.images).filter(function(u){ return !/-portada\./.test(u); });
@@ -251,6 +252,13 @@ function sysOf(p) { return (p.part_catalog && p.part_catalog.sistema) || p.categ
 function renderParts() {
   var n = parts.length, f = parts.filter(function(p){ return realImgs(p.images).length; }).length;
   var min = parts.reduce(function(m, p){ return Math.min(m, Number(p.price_sale)); }, Infinity);
+  // Auto sin precios todavía: en vez de "0 repuestos" y un buscador vacío, se lleva a la lista de piezas para consultar.
+  if (!n && document.getElementById('veh-consulta')) {
+    ['.veh-kpis', '#repuestos', '.parts-tools', '#plist', '.no-part'].forEach(function(q){ var e = document.querySelector(q); if (e) e.style.display = 'none'; });
+    var ir = document.querySelector('a[href="#repuestos"]');
+    if (ir) { ir.href = '#veh-consulta'; ir.textContent = 'Ver piezas para consultar ↓'; }
+    return;
+  }
   countUp(document.querySelector('[data-count="kpiN"]'), n);
   countUp(document.querySelector('[data-count="kpiF"]'), f);
   document.getElementById('kpiMin').textContent = n ? clp(min) : '–';
