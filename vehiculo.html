@@ -252,6 +252,13 @@ function sysOf(p) { return (p.part_catalog && p.part_catalog.sistema) || p.categ
 function renderParts() {
   var n = parts.length, f = parts.filter(function(p){ return realImgs(p.images).length; }).length;
   var min = parts.reduce(function(m, p){ return Math.min(m, Number(p.price_sale)); }, Infinity);
+  // Auto sin precios todavía: en vez de "0 repuestos" y un buscador vacío, se lleva a la lista de piezas para consultar.
+  if (!n && document.getElementById('veh-consulta')) {
+    ['.veh-kpis', '#repuestos', '.parts-tools', '#plist', '.no-part'].forEach(function(q){ var e = document.querySelector(q); if (e) e.style.display = 'none'; });
+    var ir = document.querySelector('a[href="#repuestos"]');
+    if (ir) { ir.href = '#veh-consulta'; ir.textContent = 'Ver piezas para consultar ↓'; }
+    return;
+  }
   countUp(document.querySelector('[data-count="kpiN"]'), n);
   countUp(document.querySelector('[data-count="kpiF"]'), f);
   document.getElementById('kpiMin').textContent = n ? clp(min) : '–';
