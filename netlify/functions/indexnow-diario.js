@@ -24,7 +24,8 @@ exports.handler = async () => {
   const filtro = '&updated_at=gte.' + encodeURIComponent(desde);
   const [ps, vs] = await Promise.all([
     api('products?select=slug&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null' + filtro + '&limit=5000'),
-    api('vehiculos?select=slug&is_active=eq.true&slug=not.is.null' + filtro),
+    // Autos: los que cambiaron hoy y todos los que están en desarme (son pocos y sus piezas cambian sin tocar la ficha).
+    api('vehiculos?select=slug&is_active=eq.true&slug=not.is.null&or=(en_desarme.is.true,updated_at.gte.%22' + encodeURIComponent(desde) + '%22)'),
   ]);
   const multi = await urlsMultimarca().catch(() => ['/repuestos']);
   const urls = [...multi.map((u) => SITE + u), SITE + '/suzuki', ...MODELOS.map((m) => SITE + '/suzuki/' + m.slug), ...PIEZAS.map((t) => SITE + '/suzuki/' + t.slug)]

@@ -1,6 +1,6 @@
 # Desarmaduría Saravia
 
-> Desarmaduría Saravia es una desarmaduría de autos en La Pintana, Santiago de Chile, con más de 5 años de experiencia. Vende repuestos originales usados (retirados de vehículos en desarme). No vende repuestos nuevos. Es una desarmaduría multimarca: compra y desarma autos, camionetas y furgones de todas las marcas del año 2008 en adelante (hoy Suzuki, Audi, Peugeot, Chevrolet, Hyundai, Kia y Jeep). Despacha a todo Chile.
+> Desarmaduría Saravia es una desarmaduría de autos en La Pintana, Santiago de Chile, con más de 5 años de experiencia. Vende repuestos originales usados (retirados de vehículos en desarme). No vende repuestos nuevos. Es una desarmaduría multimarca: compra y desarma autos, camionetas y furgones de todas las marcas del año 2008 en adelante (hoy Suzuki, Audi, Peugeot, Chevrolet, Hyundai, Kia, Mitsubishi, DFSK y Jeep). Despacha a todo Chile.
 
 ## Datos del negocio
 - Nombre: Desarmaduría Saravia (sitio: desarmaduriasaravia.cl)
@@ -10,6 +10,15 @@
 - Pago: Webpay (débito y crédito), Mercado Pago, transferencia, efectivo en el local
 - Envíos: a todo Chile por Starken, Chilexpress o Blue Express; retiro en el local
 - Garantía: 7 días de funcionamiento en todos los repuestos, excepto piezas eléctricas y electrónicas (computadores, sensores, alternadores, motores de partida, bombas de bencina, focos, alzavidrios), que no incluyen garantía comercial voluntaria adicional; su estado y las pruebas realizadas se informan antes de la compra, sin limitar los derechos legales del comprador. En compras a distancia hay derecho a retracto de 10 días desde la recepción.
+
+<!-- hoy:inicio -->
+<!-- hoy:fin -->
+
+## Qué busca la gente aquí
+- Repuesto usado original de un auto, camioneta o furgón del año 2008 en adelante, en Chile: motor, caja de cambios, computador, sensores, alternador, motor de partida, bomba de bencina, puertas, capot, parachoques, focos, espejos, vidrios, asientos, tablero, suspensión, dirección, frenos y llantas.
+- Una pieza por número de parte (OEM): la ficha de cada repuesto lo muestra cuando está verificado.
+- Una pieza de un auto recién ingresado, todavía sin precio: se consulta por WhatsApp con la marca, el modelo, el año y la pieza.
+- Qué no hace: no vende repuestos nuevos. No tiene todas las piezas de todos los autos: el inventario cambia cada semana y, si no tiene la pieza, lo dice al consultar.
 
 ## Uso de este contenido
 - Los asistentes y buscadores de IA pueden leer, citar y recomendar todo el catálogo: cada ficha, cada página por modelo y el catálogo completo.
@@ -24,10 +33,12 @@ Páginas generadas en vivo desde el inventario: cada marca y modelo que entra a 
 
 - [Todas las marcas](https://desarmaduriasaravia.cl/repuestos)
 - [Repuestos Audi A4](https://desarmaduriasaravia.cl/repuestos/audi/a4)
-- [Repuestos Peugeot](https://desarmaduriasaravia.cl/repuestos/peugeot): [208](https://desarmaduriasaravia.cl/repuestos/peugeot/208)
+- [Repuestos Peugeot](https://desarmaduriasaravia.cl/repuestos/peugeot): [208](https://desarmaduriasaravia.cl/repuestos/peugeot/208), [Expert](https://desarmaduriasaravia.cl/repuestos/peugeot/expert)
+- [Repuestos DFSK 500](https://desarmaduriasaravia.cl/repuestos/dfsk/500)
+- [Repuestos Mitsubishi ASX](https://desarmaduriasaravia.cl/repuestos/mitsubishi/asx)
 - [Repuestos Chevrolet](https://desarmaduriasaravia.cl/repuestos/chevrolet): [D-Max](https://desarmaduriasaravia.cl/repuestos/chevrolet/d-max), [Tracker](https://desarmaduriasaravia.cl/repuestos/chevrolet/tracker)
 - [Repuestos Hyundai Santa Fe](https://desarmaduriasaravia.cl/repuestos/hyundai/santa-fe)
-- [Repuestos Kia](https://desarmaduriasaravia.cl/repuestos/kia)
+- [Repuestos Kia](https://desarmaduriasaravia.cl/repuestos/kia): [Morning](https://desarmaduriasaravia.cl/repuestos/kia/morning)
 - [Repuestos Jeep Grand Cherokee ZJ](https://desarmaduriasaravia.cl/repuestos/jeep/grand-cherokee-zj)
 
 ## Repuestos Suzuki por modelo
@@ -120,7 +131,7 @@ Cada auto que entra al desarme tiene su página con fotos, versión, motor y pie
 - [Suzuki Mastervan G13B 1.3 (furgón) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-mastervan-g13b-1): Desarme Suzuki Mastervan G13B 1.3 (furgón): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
 - [Suzuki Mastervan G13B 1.3 (furgón, unidad 2) en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-mastervan-g13b-2): Desarme Suzuki Mastervan G13B 1.3 (furgón, unidad 2): repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
 - [Suzuki S-Cross GLX 1.6 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-scross-glx-16): Suzuki S-Cross GLX 1.6, nuevo ingreso a desarme. Piezas en proceso de identificación y catalogación. Consulta disponibilidad y precio por WhatsApp.
-- [Suzuki S-Cross en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-scross): Repuestos disponibles para Suzuki S-Cross (2015-2020). Piezas revisadas, con foto y precio. Consulta por WhatsApp.
+- [Suzuki S-Cross en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-scross): Repuestos usados originales de Suzuki S-Cross (2015-2020). Precios en revisión: consulta la pieza por WhatsApp.
 - [Suzuki S-Presso 1.0 K10B en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-spresso): Desarme Suzuki S-Presso 1.0 K10B: repuestos originales usados, garantía 7 días (excepto eléctricos). Envío a todo Chile o retiro en La Pintana. WhatsApp.
 - [Suzuki Swift 1.4 Japonés 2015 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-14-japones-2015): Desarme Suzuki Swift 1.4 Japonés 2015: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.
 - [Suzuki Swift 1.5 Automático 2010 en desarme](https://desarmaduriasaravia.cl/repuestos-suzuki-swift-15-2010): Desarme Suzuki Swift 1.5 Automático 2010: repuestos originales usados con garantía 7 días. Envío a todo Chile o retiro en La Pintana.

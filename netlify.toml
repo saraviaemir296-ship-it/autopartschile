@@ -114,6 +114,13 @@
   status = 200
   force = true
 
+# llms.txt en vivo (30-12-2026): el archivo fijo más los autos en desarme de hoy. Si la base falla, entrega el archivo fijo.
+[[redirects]]
+  from = "/llms.txt"
+  to = "/.netlify/functions/llms"
+  status = 200
+  force = true
+
 # Código y datos de trabajo del repositorio: no se sirven en el sitio (02-12-2026).
 # La ficha de vehículo se arma en el servidor en /vehiculo?slug=...; la plantilla /vehiculo.html?slug=... era la versión
 # que se arma en el navegador (sin título ni canonical para Google). 301 a la versión del servidor (02-12-2026).
@@ -713,6 +720,9 @@
 
 [functions.vehiculo]
   included_files = ["vehiculo.html"]
+
+[functions.llms]
+  included_files = ["llms.txt"]
 
 # Letra de títulos (Barlow Condensed, licencia OFL en /fonts/OFL.txt) e íconos (img/i.svg). 03-12-2026.
 [[headers]]

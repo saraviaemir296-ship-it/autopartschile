@@ -13,7 +13,7 @@ const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const { fetchAll } = require('./lib/fetch-all');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const M = require('./modelo');
-const { page, STORE, tarjeta, realImgs, clp, esc, anios, aniosRango, api, motorDe, SITE, WA, H, SUPABASE_URL } = M;
+const { tarjetasAutos, seccionConsulta, page, STORE, tarjeta, realImgs, clp, esc, anios, aniosRango, api, motorDe, SITE, WA, H, SUPABASE_URL } = M;
 
 const slugify = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const norm = (s) => slugify(s).replace(/-/g, '');
@@ -73,6 +73,9 @@ async function indice() {
   const desc = `Repuestos usados originales de ${nMarcas.slice(0, 8).join(', ')} y más. ${ps.length} piezas con precio. Desarmaduría multimarca en La Pintana con envío a todo Chile.`;
   const faq = [
     ['¿Qué marcas desarman?', `Somos una desarmaduría multimarca: compramos y desarmamos autos, camionetas y furgones de todas las marcas, del año 2008 en adelante. Hoy tenemos repuestos o vehículos en desarme de ${nMarcas.join(', ')}. El inventario cambia cada semana.`],
+    ['¿Dónde comprar repuestos usados originales en Santiago?', `En Desarmaduría Saravia, Av. Lo Blanco 1072, La Pintana, de lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:30. Hay ${ps.length} repuestos publicados con precio en desarmaduriasaravia.cl y se despacha a todo Chile.`],
+    ['Mi auto o mi pieza no aparece en la página, ¿igual puedo consultar?', 'Sí. Escríbanos por WhatsApp al +56 9 5381 7335 con la marca, el modelo, el año y la pieza. Revisamos también los autos en desarme que aún no tienen precio publicado. Si tenemos la pieza se la cotizamos y, si no la tenemos, se lo decimos.'],
+    ['¿Qué repuestos venden?', 'Todo lo que se retira de un auto en desarme: motor, caja de cambios, computador y sensores, alternador, motor de partida, bomba de bencina, puertas, capot, parachoques, focos, espejos, vidrios, asientos, tablero, radio, suspensión, dirección, frenos, llantas y más. Son repuestos usados originales, no nuevos.'],
     ['¿Compran autos para desarme?', 'Sí. Compramos vehículos 2008 en adelante, chocados, en panne o para desarme, de cualquier marca. Excepción: las Jeep Grand Cherokee que ya tenemos en desarme siguen a la venta. Escríbanos por WhatsApp al +56 9 5381 7335 con fotos, año y kilometraje.'],
     ...FAQ_COMUN,
   ];
@@ -89,6 +92,11 @@ async function indice() {
 ${cta('Hola, necesito un repuesto.\nMarca y modelo: \nN° de parte de mi pieza (o foto del padrón): \nPieza que busco: ')}
 <p class="md-lead">En <b>Desarmaduría Saravia</b> (Av. Lo Blanco 1072, La Pintana, Santiago) desarmamos vehículos de todas las marcas, 2008 en adelante, y vendemos sus repuestos usados originales. Hoy hay <b>${ps.length} piezas con precio</b> publicadas. Retiro en el local o envío a todo Chile.</p>
 <div class="md-models">${marcas.map((ma) => { const mods = [...ma.modelos.values()].filter(visible); const n = mods.reduce((s, md) => s + md.ps.length, 0); return `<a href="${ma.slug === 'suzuki' ? '/suzuki' : '/repuestos/' + ma.slug}">Repuestos ${esc(ma.nombre)}<span>${mods.map((md) => esc(md.nombre)).slice(0, 6).join(', ')}${n ? ' · ' + n + ' publicados' : ''}</span></a>`; }).join('')}</div>
+${tarjetasAutos(vs, 24) ? `<h2 style="margin-top:2rem">Autos en desarme ahora</h2>
+<p class="md-lead">Los últimos ingresos van primero. Si la pieza que busca todavía no tiene precio publicado, consúltela por WhatsApp.</p>
+${tarjetasAutos(vs, 24)}` : ''}
+<h2 style="margin-top:2rem">¿Busca un repuesto y no sabe si lo tenemos?</h2>
+<ol class="md-lead"><li>Mándenos por WhatsApp una foto del padrón y una de su pieza, con el número de parte si se ve.</li><li>Revisamos lo publicado y los autos que están en desarme.</li><li>Le decimos si la tenemos, en qué estado está y cuánto cuesta. Si no la tenemos, se lo decimos.</li></ol>
 ${faqHtml(faq)}
 <p class="md-upd">Actualizado automáticamente desde nuestro inventario: ${hoy()}.</p>`;
   return page({ title, desc, url, ld, body });
@@ -125,6 +133,7 @@ async function marcaPage(slug) {
 ${cta('Hola, necesito un repuesto para ' + ma.nombre + '.\nModelo y año: \nN° de parte de mi pieza (o foto del padrón): \nPieza que busco: ')}
 <p class="md-lead">Repuestos usados originales <b>${esc(ma.nombre)}</b> retirados de vehículos en desarme en Desarmaduría Saravia, La Pintana.${n ? ' Hay <b>' + n + ' piezas publicadas</b>' + (precios.length ? ' desde <b>' + clp(precios[0]) + '</b>' : '') + '.' : ''} Elija su modelo:</p>
 <div class="md-models">${mods.map((m) => `<a href="/repuestos/${slug}/${m.slug}">${esc(ma.nombre)} ${esc(m.nombre)}<span>${esc(resumenModelo(m))}</span></a>`).join('')}</div>
+${tarjetasAutos(vs, 12) ? `<h2>${esc(ma.nombre)} en desarme ahora</h2>${tarjetasAutos(vs, 12)}` : ''}
 ${tipos.length ? `<h2>Repuestos ${esc(ma.nombre)} por tipo de pieza</h2><div class="md-stats">${tipos.slice(0, 16).map(({ t, n: k }) => `<div><b>${k}</b>${esc(t.plural)}</div>`).join('')}</div>` : ''}
 ${lista.length ? `<h2>Últimos repuestos ${esc(ma.nombre)} publicados</h2><div class="md-grid">${lista.slice(0, 48).map(tarjeta).join('')}</div>` : ''}
 ${faqHtml(faq)}
@@ -182,16 +191,19 @@ ${versiones.map((v) => `<tr><td>${esc(marca + ' ' + v.modelo)}</td><td>${esc(v.m
 </table>` : '';
   const tipos = PIEZAS.map((t) => ({ t, n: ps.filter((p) => esPieza(t, p)).length })).filter((x) => x.n);
   const otros = [...ma.modelos.values()].filter((m) => m.slug !== modSlug && visible(m));
+  const consulta = await seccionConsulta(vsActivos);
   const body = `<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/repuestos">Repuestos por marca</a> › <a href="/repuestos/${marcaSlug}">${esc(marca)}</a> › ${esc(nom)}</div>
 <h1>Repuestos ${esc(sujeto)} usados originales</h1>
 ${cta('Hola, necesito un repuesto para ' + sujeto + '.\nN° de parte de mi pieza (o foto del padrón): \nPieza que busco: ')}
 <p class="md-lead">En <b>Desarmaduría Saravia</b> (La Pintana, Santiago) vendemos repuestos usados originales de <b>${esc(sujeto)}</b>${rango ? ' ' + esc(rango) : ''}${motores.length ? ', motor ' + esc(motores.join(', ')) : ''}, retirados de vehículos en desarme. ${ps.length ? 'Hay <b>' + ps.length + ' piezas publicadas</b>' + (precios.length ? ' desde <b>' + clp(precios[0]) + '</b>' : '') + '.' : 'Consulte por cualquier pieza por WhatsApp con foto del padrón y del número de parte de su pieza.'} Envío a todo Chile.</p>
 <div class="md-stats"><div><b>${ps.length}</b>repuestos publicados</div><div><b>${conFoto}</b>con foto</div>${vsActivos.length ? `<div><b>${vsActivos.length}</b>en desarme</div>` : ''}${precios.length ? `<div><b>${clp(precios[0])}</b>desde</div>` : ''}</div>
 ${tablaVeh}
+${tarjetasAutos(vsActivos, 12)}
 ${tablaVers}
 ${tipos.length ? `<h2>${esc(sujeto)} por tipo de pieza</h2><div class="md-models">${tipos.map(({ t, n }) => `<a href="/repuestos/${marcaSlug}/${modSlug}/${t.slug}">${esc(t.plural)} ${esc(sujeto)}<span>${n} ${t.fem ? 'publicada' : 'publicado'}${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''}
 ${lista.length ? `<h2>Repuestos ${esc(sujeto)} disponibles</h2><div class="md-grid">${lista.slice(0, 120).map(tarjeta).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se consultan por WhatsApp: envíenos foto del padrón y del número de parte de su pieza y la pieza.</p>`}
 ${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntenos por WhatsApp.</p>` : ''}
+${consulta}
 ${faqHtml(faq)}
 <p style="margin-top:1.5rem">${otros.length ? `<a class="btn-primary" href="/repuestos/${marcaSlug}">Otros modelos ${esc(marca)}</a> ` : ''}<a class="btn-primary" href="/repuestos">Todas las marcas</a></p>
 <p class="md-upd">Página actualizada automáticamente desde nuestro inventario: ${hoy()}.</p>`;

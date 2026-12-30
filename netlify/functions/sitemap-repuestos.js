@@ -10,13 +10,14 @@ const { fetchAll } = require('./lib/fetch-all');
 const { MODELOS, repuestosSuzuki, deModelo, MOTORES, tieneCodigo, motorDe } = require('./modelo');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
 const { urlsMultimarca } = require('./marca');
+const { MIN_CONSULTA, contar, piezasPorConsultar, enDesarme } = require('./lib/autos-consulta');
 const x = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 
 exports.handler = async () => {
   try {
     const [ps, vs, suz] = await Promise.all([
       fetchAll(SUPABASE_URL + '/rest/v1/products?select=slug,updated_at,part_status,stock,vehiculo_id&is_active=eq.true&deleted_at=is.null&price_sale=gt.0&slug=not.is.null&order=updated_at.desc,id.asc', H).catch(() => []),
-      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,updated_at&is_active=eq.true&slug=not.is.null', { headers: H }).then((r) => (r.ok ? r.json() : [])),
+      fetch(SUPABASE_URL + '/rest/v1/vehiculos?select=id,slug,marca,en_desarme,updated_at&is_active=eq.true&slug=not.is.null', { headers: H }).then((r) => (r.ok ? r.json() : [])),
       repuestosSuzuki(),
     ]);
     const multi = await urlsMultimarca().catch(() => ['/repuestos']);
@@ -36,9 +37,11 @@ exports.handler = async () => {
     for (const u of ['/suzuki', ...MODELOS.map((m) => '/suzuki/' + m.slug)]) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`);
     for (const u of multi) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
     for (const u of piezaUrls) urls.push(`<url><loc>${x(SITE + u)}</loc><changefreq>daily</changefreq><priority>${u.split('/').length > 3 ? '0.8' : '0.9'}</priority></url>`);
-    // Vehículos solo si tienen al menos una pieza disponible (los vacíos van con noindex en vehiculo.js).
+    // Vehículos con al menos una pieza con precio, o en desarme con piezas para consultar (mismo criterio que vehiculo.js).
     const conPiezas = new Set(ps.filter((p) => p.vehiculo_id && p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0).map((p) => p.vehiculo_id));
-    for (const v of vs.filter((x) => conPiezas.has(x.id))) urls.push(`<url><loc>${x(SITE + '/vehiculo?slug=' + encodeURIComponent(v.slug))}</loc>${v.updated_at ? `<lastmod>${v.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq><priority>0.8</priority></url>`);
+    const sinPrecio = enDesarme(vs).filter((v) => !conPiezas.has(v.id));
+    const consulta = await piezasPorConsultar(sinPrecio).catch((e) => { console.error('sitemap consulta', e.message); return new Map(); });
+    for (const v of vs.filter((x) => conPiezas.has(x.id) || contar(consulta.get(x.id)) >= MIN_CONSULTA)) urls.push(`<url><loc>${x(SITE + '/vehiculo?slug=' + encodeURIComponent(v.slug))}</loc>${v.updated_at ? `<lastmod>${v.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq><priority>0.8</priority></url>`);
     for (const p of ps) {
       if (p.part_status === 'vendida' || p.part_status === 'no_disponible' || !(p.stock > 0)) continue;
       urls.push(`<url><loc>${x(SITE + '/repuesto/' + p.slug)}</loc>${p.updated_at ? `<lastmod>${p.updated_at.slice(0, 10)}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>0.7</priority></url>`);

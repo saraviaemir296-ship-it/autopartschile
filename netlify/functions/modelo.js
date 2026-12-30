@@ -13,6 +13,7 @@ const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 const SITE = 'https://desarmaduriasaravia.cl';
 const { marcarFallo, envolver } = require('./lib/sin-cache-si-falla');
 const { PIEZAS, esPieza } = require('./lib/piezas-suzuki');
+const { NOTA, contar, piezasPorConsultar, nombreAuto, enDesarme, htmlGrupos } = require('./lib/autos-consulta');
 const WA = '56953817335';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
@@ -241,14 +242,18 @@ ${versiones.map((v) => `<tr><td>Suzuki ${esc(v.modelo)}</td><td>${esc(v.motor ||
     return `<a class="md-card" href="/repuesto/${esc(p.slug)}"><div class="ph">${img ? `<img ${imgAttrs(img, 't')} alt="${esc(p.name)}" loading="lazy" decoding="async" width="480" height="360">` : 'Foto por WhatsApp'}</div><div class="tx">${esc(p.name)}<b>${clp(p.price_sale)}</b></div></a>`;
   };
 
+  const consulta = await seccionConsulta(vs);
+  const autos = tarjetasAutos(vs, 12);
   const body = `<div class="breadcrumb"><a href="/">Inicio</a> › <a href="/suzuki">Repuestos Suzuki</a> › Suzuki ${esc(m.nombre)}</div>
 <h1>Repuestos Suzuki ${esc(m.nombre)} usados originales</h1>
 <p class="md-cta"><a class="md-wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, necesito un repuesto para Suzuki ' + nombreCorto + '.\nN° de parte de mi pieza (o foto del padrón): \nPieza que busco: ')}" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="md-tel" href="tel:+${WA}">Llamar</a><span>Envíe foto del padrón y de la pieza. Respondemos Lun a Vie 10:00-18:00 y Sáb 10:00-15:30.</span></p>
 <p class="md-lead">En <b>Desarmaduría Saravia</b> (La Pintana, Santiago) vendemos repuestos usados originales de <b>Suzuki ${esc(nombreCorto)}</b>${motores.length ? ', motor ' + esc(motores.join(', ')) : ''}, retirados de vehículos en desarme. ${ps.length ? 'Hay <b>' + ps.length + ' piezas publicadas</b>' + (precios.length ? ' desde <b>' + clp(precios[0]) + '</b>' : '') + '.' : 'Hemos desarmado ' + (fichas.length + versiones.length > 1 ? 'varias unidades' : 'unidades') + ' de este modelo' + (aniosRango(versiones) ? ' (años ' + aniosRango(versiones) + ')' : '') + '.'} Retiro en Av. Lo Blanco 1072 o envío a todo Chile. Consulte por WhatsApp con foto del padrón al <a href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, busco un repuesto de Suzuki ' + nombreCorto)}">+56 9 5381 7335</a>.</p>
 <div class="md-stats"><div><b>${ps.length}</b>repuestos publicados</div><div><b>${conFoto.length}</b>con foto</div>${vs.length ? `<div><b>${vs.length}</b>en desarme</div>` : ''}${precios.length ? `<div><b>${clp(precios[0])}</b>desde</div>` : ''}</div>
 ${tablaVeh}
+${autos}
 ${tablaVersiones}
 ${lista.length ? `<h2>Repuestos Suzuki ${esc(nombreCorto)} disponibles</h2>\n<div class="md-grid">${lista.slice(0, 120).map(card).join('')}</div>` : `<p class="md-lead">Los repuestos de este modelo se consultan por WhatsApp: envíenos foto del padrón y del número de parte de su pieza y la pieza.</p>`}
+${consulta}
 ${listaFichas}
 ${(() => { const ts = PIEZAS.map((t) => ({ t, n: ps.filter((p) => esPieza(t, p)).length })).filter((x) => x.n); return ts.length ? `<h2>Suzuki ${esc(nombreCorto)} por tipo de pieza</h2><div class="md-models">${ts.map(({ t, n }) => `<a href="/suzuki/${t.slug}/${m.slug}">${esc(t.plural)} Suzuki ${esc(nombreCorto)}<span>${n} publicado${n === 1 ? '' : 's'}</span></a>`).join('')}</div>` : ''; })()}
 ${lista.length > 120 ? `<p style="margin-top:1rem">Mostrando 120 de ${lista.length}. <a href="/catalogo">Busque el resto en el catálogo</a> o pregúntenos por WhatsApp.</p>` : ''}
@@ -257,6 +262,29 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p style="margin-top:1.5rem"><a class="btn-primary" href="/suzuki">Ver otros modelos Suzuki</a></p>
 <p class="md-upd">Página actualizada automáticamente desde nuestro inventario: ${new Date().toLocaleDateString('es-CL', { timeZone: 'America/Santiago' })}.</p>`;
   return page({ title, desc, url, ld, body });
+}
+
+// Tarjetas de los autos en desarme (foto + enlace a su ficha), los últimos ingresos primero. Sin precio ni promesa de stock.
+function tarjetasAutos(vs, max) {
+  const lista = enDesarme(vs).filter((v) => realImgs(v.images).length).sort((a, b) => b.id - a.id).slice(0, max || 24);
+  return lista.length ? `<div class="md-grid">${lista.map((v) => {
+    const t = nombreAuto(v) + (v.color ? ' ' + v.color.toLowerCase() : '');
+    return `<a class="md-card" href="/vehiculo?slug=${encodeURIComponent(v.slug)}"><div class="ph"><img ${imgAttrs(realImgs(v.images)[0], 't')} alt="${esc(t)} en desarme" loading="lazy" decoding="async" width="480" height="360"></div><div class="tx">${esc(t)}<b>Ver o consultar piezas</b></div></a>`;
+  }).join('')}</div>` : '';
+}
+// Piezas de los autos en desarme de un modelo que aún no tienen precio: se listan para consultar.
+// Solo autos con bastantes piezas sin publicar; con pocas no aporta y alarga la página.
+const MIN_LISTA_MODELO = 30;
+async function seccionConsulta(vs) {
+  const autos = enDesarme(vs).sort((a, b) => b.id - a.id);
+  const mapa = await piezasPorConsultar(autos).catch((e) => { console.error('seccionConsulta', e.message); marcarFallo(); return new Map(); });
+  const con = autos.filter((v) => contar(mapa.get(v.id)) >= MIN_LISTA_MODELO).slice(0, 3);
+  if (!con.length) return '';
+  return `<h2 style="margin-top:2rem">Piezas sin precio publicado que puede consultar</h2>
+<p class="md-lead">${esc(NOTA)}</p>
+${con.map((v) => `<details${con.length === 1 ? ' open' : ''} style="background:#fff;border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem;box-shadow:0 1px 4px rgba(0,0,0,.05)"><summary style="font-weight:700;cursor:pointer">${esc(nombreAuto(v))}${v.color ? ' ' + esc(v.color.toLowerCase()) : ''}: ${contar(mapa.get(v.id))} piezas para consultar</summary>
+${htmlGrupos(mapa.get(v.id))}
+<p><a href="/vehiculo?slug=${encodeURIComponent(v.slug)}">Ver fotos de este auto</a></p></details>`).join('\n')}`;
 }
 
 // Todos los repuestos Suzuki publicados (una consulta), para las páginas por tipo de pieza.
@@ -424,9 +452,11 @@ exports.handler = async (event) => {
 
 exports.MODELOS = MODELOS;
 exports.PIEZAS = PIEZAS;
+exports.tarjetasAutos = tarjetasAutos;
+exports.seccionConsulta = seccionConsulta;
 
 const HEADER = "<header class=\"header\"><div class=\"container header-inner\"><div class=\"header-brands\"><a href=\"/\" class=\"brand-link brand-saravia\" aria-label=\"Desarmaduría Saravia — Venta de repuestos multimarca\"><span class=\"brand-saravia-plate\"><img src=\"/img/logo/desarmaduria-saravia.svg\" alt=\"Desarmaduría Saravia — Venta de repuestos multimarca\" width=\"52\" height=\"34\"></span><span class=\"brand-indicator\" aria-hidden=\"true\"></span></a></div><div class=\"header-actions\"><a href=\"https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto\" class=\"btn-wa-header\" target=\"_blank\" rel=\"noopener\"><span class=\"wa-full\"><svg class=\"i\" aria-hidden=\"true\"><use href=\"/img/i.svg#wa\"/></svg> Consultar por WhatsApp</span><span class=\"wa-short\"><svg class=\"i\" aria-hidden=\"true\"><use href=\"/img/i.svg#wa\"/></svg> WhatsApp</span></a></div></div></header>\n<nav class=\"nav\"><div class=\"container\"><button class=\"nav-toggle\" onclick=\"document.getElementById('nl').classList.toggle('open')\" aria-label=\"Menú\"><svg class=\"i\" aria-hidden=\"true\"><use href=\"/img/i.svg#menu\"/></svg> Menú</button><ul class=\"nav-list\" id=\"nl\"><li><a href=\"/catalogo\">Catálogo</a></li><li><a href=\"/vehiculos-en-desarme\">Autos en desarme</a></li><li><a href=\"/como-comprar\">Cómo comprar</a></li><li><a href=\"/envios\">Envíos</a></li><li><a href=\"/sucursales\">Sucursales</a></li><li><a href=\"/opiniones\">Opiniones</a></li></ul></div></nav>";
-const FOOTER = "<section class=\"cta-final\"><div class=\"container\"><h2>¿Tiene el modelo, el año y la pieza?</h2><p>Escríbanos por WhatsApp con foto del padrón y del número de parte de su pieza y le respondemos.</p><a href=\"https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto\" class=\"btn-primary btn-lg\" target=\"_blank\" rel=\"noopener\">&#128172; Consultar por WhatsApp</a></div></section>\n<footer class=\"footer\"><div class=\"container footer-grid\"><div class=\"footer-col\"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot y Jeep.</p></div><div class=\"footer-col\"><h4>Catálogo</h4><ul><li><a href=\"/suzuki\">Repuestos Suzuki por modelo</a></li><li><a href=\"/catalogo\">Catálogo completo</a></li><li><a href=\"/vehiculos-en-desarme\">Vehículos en Desarme</a></li></ul></div><div class=\"footer-col\"><h4>Información</h4><ul><li><a href=\"/garantias\">Condiciones y Devoluciones</a></li><li><a href=\"/envios\">Envíos a Todo Chile</a></li><li><a href=\"/metodos-de-pago\">Métodos de Pago</a></li><li><a href=\"/faq\">Preguntas Frecuentes</a></li><li><a href=\"/sucursales\">Sucursales en La Pintana</a></li><li><a href=\"/desarmaduria-santiago\">Desarmaduría en Santiago</a></li><li><a href=\"/opiniones\">Opiniones de clientes</a></li></ul></div><div class=\"footer-col\"><h4>Contacto</h4><p>&#128205; Av. Lo Blanco 1072, La Pintana</p><p>&#128172; <a href=\"https://wa.me/56953817335\">+56 9 5381 7335</a></p><p>&#128336; Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class=\"footer-bottom\"><div class=\"container\"><p>&#169; 2026 Desarmaduría Saravia.</p></div></div></footer>";
+const FOOTER = "<section class=\"cta-final\"><div class=\"container\"><h2>¿Tiene el modelo, el año y la pieza?</h2><p>Escríbanos por WhatsApp con foto del padrón y del número de parte de su pieza y le respondemos.</p><a href=\"https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto\" class=\"btn-primary btn-lg\" target=\"_blank\" rel=\"noopener\">&#128172; Consultar por WhatsApp</a></div></section>\n<footer class=\"footer\"><div class=\"container footer-grid\"><div class=\"footer-col\"><h4>Desarmaduría Saravia</h4><p>Desarmaduría multimarca en La Pintana: repuestos usados originales de autos 2008 en adelante. Más stock en Suzuki; también Chevrolet, Hyundai, Kia, Audi, Peugeot, Mitsubishi, DFSK y Jeep.</p></div><div class=\"footer-col\"><h4>Catálogo</h4><ul><li><a href=\"/suzuki\">Repuestos Suzuki por modelo</a></li><li><a href=\"/catalogo\">Catálogo completo</a></li><li><a href=\"/vehiculos-en-desarme\">Vehículos en Desarme</a></li></ul></div><div class=\"footer-col\"><h4>Información</h4><ul><li><a href=\"/garantias\">Condiciones y Devoluciones</a></li><li><a href=\"/envios\">Envíos a Todo Chile</a></li><li><a href=\"/metodos-de-pago\">Métodos de Pago</a></li><li><a href=\"/faq\">Preguntas Frecuentes</a></li><li><a href=\"/sucursales\">Sucursales en La Pintana</a></li><li><a href=\"/desarmaduria-santiago\">Desarmaduría en Santiago</a></li><li><a href=\"/opiniones\">Opiniones de clientes</a></li></ul></div><div class=\"footer-col\"><h4>Contacto</h4><p>&#128205; Av. Lo Blanco 1072, La Pintana</p><p>&#128172; <a href=\"https://wa.me/56953817335\">+56 9 5381 7335</a></p><p>&#128336; Lun–Vie 10:00–18:00 · Sáb 10:00–15:30</p></div></div><div class=\"footer-bottom\"><div class=\"container\"><p>&#169; 2026 Desarmaduría Saravia.</p></div></div></footer>";
 const WAFLOAT = "<a href=\"https://wa.me/56953817335?text=Hola%2C%20tengo%20una%20consulta%20sobre%20un%20repuesto\" class=\"wa-float\" target=\"_blank\" rel=\"noopener\" aria-label=\"WhatsApp\">&#128172;</a>";
 exports.repuestosSuzuki = repuestosSuzuki;
 exports.deModelo = deModelo;
