@@ -21,7 +21,8 @@ const titulo = (s) => String(s || '').trim().toLowerCase().replace(/(^|[\s-])([a
 // Nombre de marca como se escribe: "BMW", "Mercedes-Benz", "Kia".
 const SIGLAS = { bmw: 'BMW', mg: 'MG', jac: 'JAC', baic: 'BAIC', dfsk: 'DFSK', byd: 'BYD', gac: 'GAC', 'mercedes-benz': 'Mercedes-Benz', vw: 'VW' };
 const nombreMarca = (s) => SIGLAS[slugify(s)] || titulo(s);
-const nombreModelo = (s) => { const t = String(s || '').trim(); return /[a-z]/.test(t) && /[A-Z]/.test(t) ? t : (/\d/.test(t) ? t.toUpperCase() : titulo(t)); };
+// Siglas cortas en mayúsculas: "ASX", "SX4" (también si la base dice "Sx4").
+const nombreModelo = (s) => { const t = String(s || '').trim(); if (/^[A-Z]{2,3}$/.test(t) || /^[a-z]{2}\d$/i.test(t)) return t.toUpperCase(); return /[a-z]/.test(t) && /[A-Z]/.test(t) ? t : (/\d/.test(t) ? t.toUpperCase() : titulo(t)); };
 const hoy = () => new Date().toLocaleDateString('es-CL', { timeZone: 'America/Santiago' });
 const disponible = (p) => p.part_status !== 'vendida' && p.part_status !== 'no_disponible' && p.stock > 0 && !/^QA-/i.test(p.sku || '');
 
