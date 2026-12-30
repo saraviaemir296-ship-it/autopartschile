@@ -2991,7 +2991,29 @@
         "SV-0112"
       ],
       "archivada": "2026-12-28T16:48:55.875Z"
+    },
+    {
+      "titulo": "Cupones de descuento en el checkout web",
+      "proyecto": "desarmaduria",
+      "prioridad": "P0",
+      "impacto": "alto",
+      "nivel": "B",
+      "categoria": "pagos",
+      "estado": "validada_produccion",
+      "origen": "Pedido de Emir 29-12: activar cupones de descuento en el sitio web (caso pedido #60)",
+      "criterio_aceptacion": "El servidor de pago calcula el descuento; el checkout lo muestra; un cupón amarrado a un correo solo sirve para ese correo y un uso.",
+      "descripcion": "Cupones con descuento calculado en el servidor de pago (Webpay y Mercado Pago) y campo en el checkout.",
+      "id": "SV-0367",
+      "actualizado": "2026-12-30T19:04:02.733Z",
+      "evidencia": [
+        "2026-12-30 2026-12-30 aprobado por Emir. Migración cupones_descuento en prod; webpay-create-transaction v15 y mp-create-preference v15 (sobre v14, sin reservas); main 1b3ef1e (checkout.html, js/checkout-pagina.js) servido en producción (checkout-pagina.js?v=20261229a). Pruebas: run_cupones.sh 27/27, guardián y build OK, Playwright sin errores JS, humo prod 400 cupon_invalido en ambas funciones. Cupón compensación pedido #60 creado (10%, 1 uso, amarrado al correo). Revertir: docs/despliegues/2026-12-29-cupones/README.md"
+      ],
+      "dependencias": [],
+      "intentos": 0,
+      "sesion_original": "054597e1-9d9a-52d5-af55-b5c0eaec5a1f",
+      "fecha_origen": "2026-12-30",
+      "archivada": "2026-12-30T19:04:02.741Z"
     }
   ],
-  "actualizado": "2026-12-28T16:48:55.878Z"
+  "actualizado": "2026-12-30T19:04:02.744Z"
 }

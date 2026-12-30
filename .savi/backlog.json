@@ -181,9 +181,11 @@
       "dependencias": [
         "SV-0009"
       ],
-      "evidencia": [],
+      "evidencia": [
+        "2026-12-30 2026-12-30 Emir aprobó hacerlo privado. Revisado: sin forks, sin GitHub Pages, sin enlaces raw.githubusercontent en el sitio ni en la base. Claude no puede: el proxy bloquea cambios de configuración del repo (HTTP 403). Falta el clic de Emir en Settings → Danger Zone → Change visibility."
+      ],
       "criterio_aceptacion": "Repo privado y un deploy de Netlify posterior exitoso",
-      "actualizado": "2026-12-10T00:59:35.859Z",
+      "actualizado": "2026-12-30T19:04:02.787Z",
       "siguiente_accion": "",
       "bloqueos": "",
       "resultado": "",
@@ -6773,5 +6775,5 @@
       "fecha_origen": "2026-12-28"
     }
   ],
-  "actualizado": "2026-12-28T19:22:45.691Z"
+  "actualizado": "2026-12-30T19:04:02.788Z"
 }
