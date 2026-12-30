@@ -72,6 +72,14 @@
   status = 200
   force = true
 
+# Listado de autos en desarme con las tarjetas escritas en el servidor (30-12-2026): las IA no ejecutan JavaScript.
+# Si la base falla, la función entrega vehiculos-en-desarme.html tal cual.
+[[redirects]]
+  from = "/vehiculos-en-desarme"
+  to = "/.netlify/functions/autos-en-desarme"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/repuestos"
   to = "/.netlify/functions/marca"
@@ -723,6 +731,9 @@
 
 [functions.llms]
   included_files = ["llms.txt"]
+
+[functions.autos-en-desarme]
+  included_files = ["vehiculos-en-desarme.html"]
 
 # Letra de títulos (Barlow Condensed, licencia OFL en /fonts/OFL.txt) e íconos (img/i.svg). 03-12-2026.
 [[headers]]

@@ -565,7 +565,7 @@ function tarjeta(v){
 }
 function loadDynamicVehicles(){
   var grid = document.getElementById('desarmesGrid');
-  if(!grid) return;
+  if(!grid || grid.getAttribute('data-servidor')) return; // tarjetas ya escritas por netlify/functions/autos-en-desarme.js
   function mostrar(){ grid.className = grid.className.replace(/\s*dg-cargando/g, ''); }
   setTimeout(mostrar, 4000);
   fetch(API, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
